@@ -2595,21 +2595,26 @@ function openModal(type) {
     currentModalContext = 'contact';
     updateModalBackButton('contact');
     pushModalHistoryState('contact');
-    title.innerText = "Contact Sukun • Suggest a Dua";
+    title.innerText = "Contact Sukun";
     body.innerHTML = `
-      <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px;">
-        Direct Inquiries to: <strong style="color: var(--gold-bright);">kaifofficial4@gmail.com</strong>.<br>
-        Notice an incorrect translation or wish to suggest an authentic Hadith? Submit below:
+      <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px;">
+        Found a translation mistake, or want to suggest an authentic Dua or Hadith? Write it below.
+        Pressing Send opens your email app with the message ready to send.
       </p>
       <div class="auth-input-group">
-        <label class="auth-label">Your Email</label>
-        <input type="email" id="contactEmail" class="auth-input" placeholder="e.g. yourname@gmail.com">
+        <label class="auth-label" for="contactSubject">Topic</label>
+        <select id="contactSubject" class="auth-input">
+          <option>Suggest a Dua</option>
+          <option>Translation correction</option>
+          <option>Bug or problem on the site</option>
+          <option>Other</option>
+        </select>
       </div>
       <div class="auth-input-group">
-        <label class="auth-label">Message / Dua Suggestion</label>
-        <textarea id="contactMessage" rows="4" class="auth-input" placeholder="Enter your suggestion or inquiry..."></textarea>
+        <label class="auth-label" for="contactMessage">Message</label>
+        <textarea id="contactMessage" rows="5" class="auth-input" placeholder="Write your message..."></textarea>
       </div>
-      <button onclick="submitContactForm()" class="primary-btn" style="width: 100%; margin-top: 10px;">SEND MESSAGE</button>
+      <button onclick="submitContactForm()" class="primary-btn" style="width: 100%; margin-top: 10px;">Send</button>
     `;
   }
 
@@ -2856,15 +2861,25 @@ function removeSavedDua(id) {
   openModal('saved');
 }
 
+// The site is static and has no mail server, so the form hands the message to the
+// visitor's own email app instead of pretending it was sent.
+const SUKUN_CONTACT_EMAIL = "kaifofficial4@gmail.com";
+
 function submitContactForm() {
-  const email = document.getElementById("contactEmail").value;
-  const msg = document.getElementById("contactMessage").value;
-  if (!email || !msg) {
-    alert("Please fill in both fields.");
+  const subjectElem = document.getElementById("contactSubject");
+  const msgElem = document.getElementById("contactMessage");
+  const msg = msgElem ? msgElem.value.trim() : "";
+  if (!msg) {
+    showToast("Please write a message first.");
+    if (msgElem) msgElem.focus();
     return;
   }
+  const subject = "Sukun: " + (subjectElem ? subjectElem.value : "Feedback");
+  window.location.href = "mailto:" + SUKUN_CONTACT_EMAIL +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(msg);
   closeModal();
-  showToast("Your inquiry has been logged. Thank you for your sincere feedback!");
+  showToast("Opening your email app. Please press Send there.");
 }
 
 // 13. TOAST NOTIFICATION UTILITY
@@ -4691,6 +4706,11 @@ function initScrollRevealObserver() {
 document.addEventListener("DOMContentLoaded", () => {
   renderChatMessages();
   initScrollRevealObserver();
+});
+
+// Links like about.html → "./#contact" open the contact form directly.
+document.addEventListener("DOMContentLoaded", () => {
+  if (location.hash === "#contact" && typeof openModal === "function") openModal("contact");
 });
 
 // ================= OFFLINE PWA: SERVICE WORKER =================

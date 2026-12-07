@@ -95,7 +95,8 @@ const S = "https://kaif431.github.io/sukun/";
 const routeCases = [
   [S, "GET", "navigate", "network-first"],
   [S + "index.html", "GET", "navigate", "network-first"],
-  [S + "admin.html", "GET", "navigate", "network-first"],
+  [S + "about.html", "GET", "navigate", "network-first"],
+  [S + "privacy.html", "GET", "navigate", "network-first"],
   [S + "assets/js/main.js?v=3.6", "GET", "no-cors", "network-first"],
   [S + "assets/js/surahs.js?v=3.5", "GET", "no-cors", "network-first"],
   [S + "assets/css/style.css?v=3.5", "GET", "no-cors", "stale-while-revalidate"],

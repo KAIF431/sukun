@@ -256,3 +256,109 @@
     padding: 10px 12px;
   }
 }
+
+/* ==========================================================================
+   PR 6 — calmer labels + About / Privacy / 404 pages
+   ========================================================================== */
+
+/* Fewer shouting capitals: smaller letter-spacing on the small labels */
+.hero-subtitle { letter-spacing: 2.5px; }
+.section-label { letter-spacing: 1.6px; }
+.footer-heading { letter-spacing: 1.4px; }
+.action-pill-btn { letter-spacing: 0.6px; }
+.pronunciation-tag, .lang-tag { letter-spacing: 1px; }
+
+.footer-bottom-bar a { color: inherit; }
+
+/* Simple text pages */
+.doc-body {
+  background: var(--bg-deep);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 24px;
+}
+.doc-header .brand-logo { text-decoration: none; display: inline-flex; align-items: baseline; gap: 8px; }
+.doc-back {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+  text-decoration: none;
+}
+.doc-back:hover { text-decoration: underline; }
+
+.doc-page {
+  flex: 1;
+  max-width: 820px;
+  width: calc(100% - 32px);
+  margin: 0 auto 32px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(13, 92, 117, 0.06);
+  padding: 40px 44px;
+  color: var(--text-ivory);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.doc-page h1 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-cream);
+  margin: 0 0 6px;
+}
+.doc-page h2 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin: 30px 0 8px;
+}
+.doc-page p { margin: 0 0 14px; }
+.doc-page ul { margin: 0 0 14px; padding-left: 22px; }
+.doc-page li { margin-bottom: 6px; }
+.doc-page a { color: var(--gold-primary); font-weight: 600; }
+.doc-updated { color: var(--text-muted); font-size: 0.88rem; }
+.doc-lead {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--gold-light);
+  margin-bottom: 22px !important;
+}
+.doc-contact {
+  margin-top: 28px !important;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+.doc-center { text-align: center; padding-top: 64px; padding-bottom: 64px; }
+.doc-code {
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--gold-primary);
+  margin-bottom: 10px !important;
+}
+.doc-home-btn { display: inline-flex; text-decoration: none; color: #ffffff !important; padding: 12px 26px; margin-top: 10px; }
+.doc-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 0 16px 28px;
+}
+.doc-footer a { color: var(--gold-primary); }
+
+@media (max-width: 600px) {
+  .doc-header { padding: 16px; }
+  .doc-page { padding: 26px 20px; border-radius: 12px; }
+  .doc-page h1 { font-size: 1.8rem; }
+}

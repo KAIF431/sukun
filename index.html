@@ -4,7 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sukun (سُكُون) — Sanctuary for the Soul</title>
-  <meta name="description" content="An authentic Islamic spiritual sanctuary offering comfort through Quranic Ayahs, authentic Masnoon Duas, Daily Tilawat, and Digital Tasbih.">
+  <meta name="description" content="Read the Quran and Hadith with Urdu, English and Roman Urdu translation, find authentic Masnoon Duas, keep count with a digital Tasbih, and talk to a gentle AI companion. Free, and works offline.">
+  <link rel="canonical" href="https://kaif431.github.io/sukun/">
+
+  <!-- Link preview (WhatsApp, Facebook, X, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sukun">
+  <meta property="og:title" content="Sukun — Quran, Hadith & Duas for a peaceful heart">
+  <meta property="og:description" content="Quran and Hadith with Urdu, English and Roman Urdu translation, authentic Duas, Tasbih and a gentle AI companion. Free, and works offline.">
+  <meta property="og:url" content="https://kaif431.github.io/sukun/">
+  <meta property="og:image" content="https://kaif431.github.io/sukun/assets/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sukun crescent and star on ocean teal">
+  <meta name="twitter:card" content="summary_large_image">
   
   <!-- Installable offline app (PWA) -->
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,7 +30,7 @@
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.5">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=1">
+  <link rel="stylesheet" href="assets/css/polish.css?v=2">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -70,7 +83,7 @@
 
       <div class="nav-actions">
         <!-- 1. Digital Tasbih Button (Dedicated Popup - Single instance, no duplicate) -->
-        <button onclick="openTasbihModal()" class="nav-btn nav-tasbih-btn" title="Digital Tasbih Counter">
+        <button onclick="openTasbihModal()" class="nav-btn nav-tasbih-btn" title="Digital Tasbih Counter" aria-label="Digital Tasbih Counter">
           <span class="nav-btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-tasbih"/></svg></span> <span class="nav-btn-label">Tasbih</span>
         </button>
 
@@ -161,7 +174,7 @@
           Sanctuary For <span>The Soul</span>
         </h1>
         <p class="compact-hero-desc">
-          Authentic solace through Quranic Tilawat, Prophetic Duas, and conversational spiritual companion.
+          Comfort from the Quran, authentic Duas, and a gentle AI companion to talk to.
         </p>
       </div>
 
@@ -491,26 +504,27 @@
       <div>
         <div class="footer-brand">Sukun (سُكُون)</div>
         <p class="footer-desc">
-          An authentic sanctuary for the modern believer facing anxiety, heartbreak, and emotional burdens. Built with sincerity as a continuous charity (Sadaqah Jariyah). 100% free forever for all humanity.
+          A calm place to read the Quran and Hadith, find authentic Duas, and find comfort in hard times. Built as Sadaqah Jariyah — free for everyone, with no ads.
         </p>
       </div>
 
       <div>
-        <div class="footer-heading">Solace Navigation</div>
+        <div class="footer-heading">Explore</div>
         <ul class="footer-links">
-          <li><a href="javascript:void(0)" onclick="openQuranDrawer('surahs')">114 Quranic Surahs</a></li>
+          <li><a href="javascript:void(0)" onclick="openQuranDrawer('surahs')">Quran — 114 Surahs</a></li>
           <li><a href="javascript:void(0)" onclick="openQuranDrawer('parahs')">30 Parahs (Juz)</a></li>
-          <li><a href="javascript:void(0)" onclick="openQuranDrawer('hadith')">4 Hadith Collections</a></li>
-          <li><a href="javascript:void(0)" onclick="openTasbihModal()">Digital Tasbih Counter</a></li>
+          <li><a href="javascript:void(0)" onclick="openQuranDrawer('hadith')">Hadith — 4 Books</a></li>
+          <li><a href="javascript:void(0)" onclick="openTasbihModal()">Tasbih Counter</a></li>
           <li><a href="#daily-dua">Daily Masnoon Dua</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="footer-heading">Direct Contact & Inquiries</div>
+        <div class="footer-heading">About</div>
         <ul class="footer-links">
-          <li><a href="mailto:kaifofficial4@gmail.com" style="color: var(--gold-bright);">kaifofficial4@gmail.com</a></li>
-          <li><a href="javascript:void(0)" onclick="openModal('contact')">Suggest a Dua / Feedback</a></li>
+          <li><a href="about.html">About Sukun</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openModal('contact')">Contact &amp; Feedback</a></li>
         </ul>
       </div>
     </div>
@@ -531,7 +545,7 @@
         </div>
       </div>
       <div>
-        © 2026 Sukun. Dedicated for the Sake of Allah.
+        © 2026 Sukun · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a>
       </div>
     </div>
   </footer>
@@ -683,6 +697,6 @@
   <!-- Core Scripts -->
   <script src="assets/js/surah-registry.js?v=3.5"></script>
   <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=3.7"></script>
+  <script src="assets/js/main.js?v=3.8"></script>
 </body>
 </html>
