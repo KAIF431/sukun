@@ -1281,6 +1281,22 @@ function setReaderTranslationLang(lang) {
 // FLOATING HASANAT (NEKI) WIDGET CONTROLLER
 // Stays visible on the side of the screen as user recites Surah / Ayahs
 // ==========================================================================
+let hasanatBannerObserver = null;
+
+// The floating box repeats the banner's number, so it stays hidden while the banner is
+// visible and only appears once the banner has scrolled away (it then never covers the
+// translation buttons right under the banner).
+function watchHasanatBanner(widget) {
+  if (hasanatBannerObserver) { hasanatBannerObserver.disconnect(); hasanatBannerObserver = null; }
+  const banner = document.querySelector("#modalBody .hasanat-meter-banner");
+  widget.classList.toggle("banner-visible", !!banner);
+  if (!banner || typeof IntersectionObserver === "undefined") { widget.classList.remove("banner-visible"); return; }
+  hasanatBannerObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => widget.classList.toggle("banner-visible", e.isIntersecting));
+  }, { rootMargin: "0px 0px -120px 0px" });
+  hasanatBannerObserver.observe(banner);
+}
+
 function showFloatingHasanatWidget(recitedVal = 0) {
   let widget = document.getElementById("floatingHasanatWidget");
   if (!widget) {
@@ -1301,6 +1317,7 @@ function showFloatingHasanatWidget(recitedVal = 0) {
     const num = document.getElementById("floatingHasanatNumber");
     if (num) num.innerText = "+" + recitedVal.toLocaleString();
   }
+  watchHasanatBanner(widget);
 }
 
 function updateFloatingHasanat(recitedVal) {
@@ -1316,6 +1333,7 @@ function updateFloatingHasanat(recitedVal) {
 function hideFloatingHasanatWidget() {
   const widget = document.getElementById("floatingHasanatWidget");
   if (widget) widget.style.display = "none";
+  if (hasanatBannerObserver) { hasanatBannerObserver.disconnect(); hasanatBannerObserver = null; }
 }
 
 if (typeof window !== "undefined") {
@@ -1324,6 +1342,8 @@ if (typeof window !== "undefined") {
   window.showFloatingHasanatWidget = showFloatingHasanatWidget;
   window.updateFloatingHasanat = updateFloatingHasanat;
   window.hideFloatingHasanatWidget = hideFloatingHasanatWidget;
+  window.continueReading = continueReading;
+  window.resetCurrentReading = resetCurrentReading;
 }
 
 // 5. INITIALIZATION & LIVE INPUT LISTENERS
@@ -2642,6 +2662,7 @@ function closeModal() {
   document.querySelectorAll(".wbw-word.playing").forEach(el => el.classList.remove("playing"));
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   hideFloatingHasanatWidget();
+  endReadingSession();
   document.body.style.overflow = "auto";
   currentModalContext = null;
   modalHistoryActive = false;
@@ -2662,7 +2683,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
     return;
   }
 
-  currentSessionHasanat = 0;
+  beginReadingSession("surah", surah.number, surahKey, `Surah ${surah.title}`);
   const totalHasanat = surah.ayahs.reduce((acc, a) => acc + (typeof calculateArabicHasanat === 'function' ? calculateArabicHasanat(a.arabic) : (a.arabic.length * 10)), 0);
 
   titleElem.innerHTML = `
@@ -2689,10 +2710,11 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
         <div>
           <div class="hasanat-meter-title">Your Recited Hasanat</div>
           <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+0</div>
+          <button type="button" id="readingResetBtn" class="reading-reset-btn" onclick="resetCurrentReading()" style="display: none;">↺ Start this Surah again</button>
         </div>
       </div>
       <div style="font-size: 0.72rem; color: var(--text-muted); max-width: 220px; line-height: 1.5;">
-        ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited.
+        ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited. Counts are an estimate; the true reward is with Allah.
       </div>
     </div>
 
@@ -2817,6 +2839,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
   `;
 
   showFloatingHasanatWidget(currentSessionHasanat);
+  applySavedReadingState();
 }
 
 function switchSurahView(view) {
@@ -2904,11 +2927,219 @@ function showToast(message) {
 // ==========================================================================
 // num: the element key used in readBtn_/ayahText_ ids (numberInSurah in the Surah reader,
 // global ayah number in the Parah reader). label: optional text for the toast, e.g. "Al-Baqarah 2:142".
+// ==========================================================================
+// READING PROGRESS (saved on this device only, in localStorage)
+// Remembers, per Parah / Surah: which Ayahs were marked recited, the last Ayah on
+// screen, and the Hasanat earned. Also keeps a running total and a per-day total.
+// Nothing is sent to any server.
+// ==========================================================================
+const READING_STORE_KEY = "sukun_reading_v1";
+const READING_DAYS_KEPT = 60;
+let activeReading = null;      // { id: "parah:4", kind, num, open, title, trackAfter }
+let pendingResume = null;      // { id, key } — scroll here once the reader has rendered
+let readingObserver = null;
+let readingSaveTimer = null;
+
+function loadReadingStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(READING_STORE_KEY) || "null");
+    if (raw && raw.contexts && typeof raw.contexts === "object") {
+      raw.days = raw.days || {};
+      raw.total = Number(raw.total) || 0;
+      return raw;
+    }
+  } catch (e) {}
+  return { contexts: {}, last: null, total: 0, days: {} };
+}
+
+function saveReadingStore(store) {
+  try {
+    const days = Object.keys(store.days).sort();
+    while (days.length > READING_DAYS_KEPT) delete store.days[days.shift()];
+    localStorage.setItem(READING_STORE_KEY, JSON.stringify(store));
+  } catch (e) {}
+}
+
+function readingTodayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function sumRecitedHasanat(ctx) {
+  return Object.values((ctx && ctx.recited) || {}).reduce((sum, v) => sum + (Number(v) || 0), 0);
+}
+
+// Called by each reader when it opens. kind: "parah" | "surah"; open: what reopens it
+// (Juz number for openParahModal, Surah key for openModal).
+function beginReadingSession(kind, num, open, title) {
+  stopReadingObserver();
+  activeReading = { id: kind + ":" + num, kind, num, open, title, trackAfter: Date.now() + 1500 };
+  const store = loadReadingStore();
+  const ctx = store.contexts[activeReading.id] || (store.contexts[activeReading.id] = { recited: {} });
+  Object.assign(ctx, { kind, num, open, title, updatedAt: Date.now() });
+  store.last = activeReading.id;
+  saveReadingStore(store);
+  currentSessionHasanat = sumRecitedHasanat(ctx);
+}
+
+function setReadButtonRecited(btn) {
+  btn.dataset.recited = "1";
+  btn.innerHTML = "<span>✓ Recited</span>";
+  btn.style.background = "var(--gold-bright)";
+  btn.style.color = "#ffffff";
+}
+
+// After a reader renders (or renders another batch): restore ✓ Recited marks, the
+// Hasanat count, the saved position, and start tracking the Ayah on screen.
+function applySavedReadingState() {
+  if (!activeReading) return;
+  const ctx = loadReadingStore().contexts[activeReading.id];
+  if (!ctx) return;
+  Object.keys(ctx.recited || {}).forEach(key => {
+    const btn = document.getElementById("readBtn_" + key);
+    if (btn && btn.dataset.recited !== "1") setReadButtonRecited(btn);
+  });
+  currentSessionHasanat = sumRecitedHasanat(ctx);
+  const valElem = document.getElementById("recitedHasanatVal");
+  if (valElem) valElem.innerText = "+" + currentSessionHasanat.toLocaleString();
+  updateFloatingHasanat(currentSessionHasanat);
+  updateReadingResetButton(ctx);
+
+  if (pendingResume && pendingResume.id === activeReading.id) {
+    const target = document.getElementById("readBtn_" + pendingResume.key);
+    if (target) {
+      const card = target.closest(".quran-ayah-card") || target;
+      pendingResume = null;
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+        card.classList.add("resume-highlight");
+        setTimeout(() => card.classList.remove("resume-highlight"), 2600);
+        activeReading && (activeReading.trackAfter = Date.now() + 1500);
+      }, 150);
+    } else if (activeReading.kind === "parah" && activeParahReader && activeParahReader.data &&
+               activeParahReader.rendered < activeParahReader.data.arabic.length) {
+      renderNextParahBatch(); // the saved Ayah is further down: render the next batch, which calls us again
+      return;
+    } else {
+      pendingResume = null;
+    }
+  }
+  observeVisibleAyahs();
+}
+
+function observeVisibleAyahs() {
+  if (typeof IntersectionObserver === "undefined" || !activeReading) return;
+  if (!readingObserver) {
+    readingObserver = new IntersectionObserver(entries => {
+      if (!activeReading || Date.now() < activeReading.trackAfter) return;
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (!visible.length) return;
+      const card = visible[0].target;
+      const btn = card.querySelector('[id^="readBtn_"]');
+      if (!btn) return;
+      const badge = card.querySelector(".ayah-badge");
+      rememberReadingPosition(btn.id.slice("readBtn_".length), badge ? badge.textContent.trim() : "");
+    }, { rootMargin: "-20% 0px -55% 0px" });
+  }
+  document.querySelectorAll("#modalBody .quran-ayah-card").forEach(card => {
+    if (!card.dataset.progressObserved) {
+      card.dataset.progressObserved = "1";
+      readingObserver.observe(card);
+    }
+  });
+}
+
+function stopReadingObserver() {
+  if (readingObserver) { readingObserver.disconnect(); readingObserver = null; }
+}
+
+function rememberReadingPosition(key, label) {
+  if (!activeReading) return;
+  const id = activeReading.id;
+  clearTimeout(readingSaveTimer);
+  readingSaveTimer = setTimeout(() => {
+    const store = loadReadingStore();
+    const ctx = store.contexts[id];
+    if (!ctx) return;
+    ctx.lastAyah = key;
+    ctx.lastLabel = label;
+    ctx.updatedAt = Date.now();
+    store.last = id;
+    saveReadingStore(store);
+  }, 600);
+}
+
+function endReadingSession() {
+  stopReadingObserver();
+  activeReading = null;
+  pendingResume = null;
+  renderContinueReadingCard();
+}
+
+// Reopens the last Parah / Surah at the saved Ayah.
+function continueReading() {
+  const store = loadReadingStore();
+  const ctx = store.last && store.contexts[store.last];
+  if (!ctx) return;
+  pendingResume = ctx.lastAyah ? { id: store.last, key: String(ctx.lastAyah) } : null;
+  if (ctx.kind === "parah") openParahModal(Number(ctx.open));
+  else openModal(ctx.open);
+}
+
+// "Start again": clears the ✓ Recited marks of this Parah / Surah. Today's and total
+// Hasanat are kept, because those Ayahs were really recited.
+function resetCurrentReading() {
+  if (!activeReading) return;
+  if (!confirm("Start this " + (activeReading.kind === "parah" ? "Parah" : "Surah") + " again? Your ✓ Recited marks here will be cleared. Today's and total Hasanat stay.")) return;
+  const store = loadReadingStore();
+  const ctx = store.contexts[activeReading.id];
+  if (ctx) { ctx.recited = {}; ctx.lastAyah = null; ctx.lastLabel = ""; }
+  saveReadingStore(store);
+  const { kind, open } = activeReading;
+  if (kind === "parah") openParahModal(Number(open)); else openModal(open);
+  showToast("Starting fresh. May Allah accept your recitation.");
+}
+
+function updateReadingResetButton(ctx) {
+  const btn = document.getElementById("readingResetBtn");
+  if (btn) btn.style.display = Object.keys((ctx && ctx.recited) || {}).length ? "inline-flex" : "none";
+}
+
+// Small card on the home page: where you stopped, plus today's and total Hasanat.
+function renderContinueReadingCard() {
+  const card = document.getElementById("continueReadingCard");
+  if (!card) return;
+  const store = loadReadingStore();
+  const ctx = store.last && store.contexts[store.last];
+  const today = store.days[readingTodayKey()] || 0;
+  if (!ctx && !store.total) { card.hidden = true; card.innerHTML = ""; return; }
+  const where = ctx ? (ctx.lastLabel ? `Stopped at ${escapeHtml(ctx.lastLabel)}` : "Not started yet") : "";
+  card.innerHTML = `
+    <div class="continue-card-main">
+      <span class="continue-card-icon" aria-hidden="true"><svg class="ico"><use href="#i-quran"/></svg></span>
+      <div class="continue-card-text">
+        <span class="continue-card-kicker">Continue reading</span>
+        <span class="continue-card-title">${ctx ? escapeHtml(ctx.title || "") : "Start a Parah or Surah"}</span>
+        <span class="continue-card-sub">${where}</span>
+      </div>
+      ${ctx ? `<button type="button" class="primary-btn continue-card-btn" onclick="continueReading()">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>` : ""}
+    </div>
+    <div class="continue-card-stats">
+      <div><span class="continue-stat-val">+${today.toLocaleString()}</span><span class="continue-stat-label">Hasanat today</span></div>
+      <div><span class="continue-stat-val">+${store.total.toLocaleString()}</span><span class="continue-stat-label">Hasanat in total</span></div>
+      <p class="continue-card-note">An estimate to encourage you — 10 Hasanat per letter (Tirmidhi 2910). The true reward is with Allah.</p>
+    </div>`;
+  card.hidden = false;
+}
+
 function markAyahRead(num, hasanat, label) {
   const btn = document.getElementById("readBtn_" + num);
-  // Each Ayah is counted once per reading session, so repeated taps or replays don't inflate the total.
-  if (btn && btn.dataset.recited === "1") {
-    showToast(`Ayah ${label || num} is already counted in this session.`);
+  const store = activeReading ? loadReadingStore() : null;
+  const ctx = store ? store.contexts[activeReading.id] : null;
+  // Each Ayah is counted once, also across visits, so repeated taps or replays don't inflate the total.
+  if ((btn && btn.dataset.recited === "1") || (ctx && ctx.recited && ctx.recited[num])) {
+    showToast(`Ayah ${label || num} is already counted.`);
+    if (btn && btn.dataset.recited !== "1") setReadButtonRecited(btn);
     return;
   }
   currentSessionHasanat += hasanat;
@@ -2917,11 +3148,21 @@ function markAyahRead(num, hasanat, label) {
     valElem.innerText = "+" + currentSessionHasanat.toLocaleString();
   }
   updateFloatingHasanat(currentSessionHasanat);
-  if (btn) {
-    btn.dataset.recited = "1";
-    btn.innerHTML = "<span>✓ Recited</span>";
-    btn.style.background = "var(--gold-bright)";
-    btn.style.color = "#ffffff";
+  if (btn) setReadButtonRecited(btn);
+  if (ctx) {
+    ctx.recited = ctx.recited || {};
+    ctx.recited[num] = hasanat;
+    ctx.lastAyah = String(num);
+    const card = btn ? btn.closest(".quran-ayah-card") : null;
+    const badge = card ? card.querySelector(".ayah-badge") : null;
+    ctx.lastLabel = badge ? badge.textContent.trim() : (label || "Ayah " + num);
+    ctx.updatedAt = Date.now();
+    store.last = activeReading.id;
+    store.total += hasanat;
+    const day = readingTodayKey();
+    store.days[day] = (Number(store.days[day]) || 0) + hasanat;
+    saveReadingStore(store);
+    updateReadingResetButton(ctx);
   }
   showToast(`MashaAllah! +${hasanat.toLocaleString()} Hasanat added (Ayah ${label || num})`);
 }
@@ -3007,7 +3248,8 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
   if (!s) s = allSurahs[0];
 
   const estimatedHasanat = s.ayahs * 45 * 10;
-  currentSessionHasanat = 0;
+  beginReadingSession("surah", s.number, surahKey, `Surah ${s.name}`);
+  const readingId = activeReading.id;
 
   titleElem.innerHTML = `
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
@@ -3033,10 +3275,11 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
         <div>
           <div class="hasanat-meter-title">Your Recited Hasanat</div>
           <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+0</div>
+          <button type="button" id="readingResetBtn" class="reading-reset-btn" onclick="resetCurrentReading()" style="display: none;">↺ Start this Surah again</button>
         </div>
       </div>
       <div style="font-size: 0.72rem; color: var(--text-muted); max-width: 220px; line-height: 1.5;">
-        ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited.
+        ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited. Counts are an estimate; the true reward is with Allah.
       </div>
     </div>
 
@@ -3176,6 +3419,8 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
   }
 
   showFloatingHasanatWidget(currentSessionHasanat);
+  // The person may have closed this Surah (or opened another) while it was loading.
+  if (activeReading && activeReading.id === readingId) applySavedReadingState();
 }
 
 // 30 Parahs (Juz) Modal — Full Ayah Reader
@@ -3283,6 +3528,7 @@ function renderNextParahBatch() {
     const btnText = document.getElementById("parahLoadMoreText");
     if (btnText) btnText.textContent = `Load next ${Math.min(PARAH_BATCH_SIZE, remaining)} Ayahs`;
   }
+  if (activeReading && activeReading.kind === "parah" && activeReading.num === reader.juzNumber) applySavedReadingState();
 }
 
 async function loadParahAyahs(juzNumber) {
@@ -3342,7 +3588,7 @@ function openParahModal(juzNumber) {
   const audioUrl = `https://server8.mp3quran.net/afs/${juzNumber.toString().padStart(3, '0')}.mp3`;
   const estimatedHasanat = (parah.ayahsCount || 200) * 45 * 10;
 
-  currentSessionHasanat = 0;
+  beginReadingSession("parah", juzNumber, juzNumber, `Parah ${parah.juzNumber}: ${parah.title}`);
   activeParahReader = { juzNumber, rendered: 0, data: null };
 
   title.innerHTML = `
@@ -3368,7 +3614,8 @@ function openParahModal(juzNumber) {
         <span class="hasanat-meter-icon">🤲</span>
         <div>
           <div class="hasanat-meter-title">Your Recited Hasanat</div>
-          <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+0</div>
+          <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+${currentSessionHasanat.toLocaleString()}</div>
+          <button type="button" id="readingResetBtn" class="reading-reset-btn" onclick="resetCurrentReading()" style="display: none;">↺ Start this Parah again</button>
         </div>
       </div>
       <div class="hasanat-meter-stat">
@@ -3379,7 +3626,7 @@ function openParahModal(juzNumber) {
         </div>
       </div>
       <div style="font-size: 0.72rem; color: var(--text-muted); max-width: 200px;">
-        ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited.
+        ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited. Counts are an estimate; the true reward is with Allah.
       </div>
     </div>
 
@@ -4706,6 +4953,18 @@ function initScrollRevealObserver() {
 document.addEventListener("DOMContentLoaded", () => {
   renderChatMessages();
   initScrollRevealObserver();
+});
+
+// Home: "Continue reading" card, and a header that hides its shortcut links while the
+// Explore cards (the same shortcuts) are on screen, so the two never show at once.
+document.addEventListener("DOMContentLoaded", () => {
+  renderContinueReadingCard();
+  const explore = document.getElementById("explore");
+  if (explore && typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => document.body.classList.toggle("explore-in-view", e.isIntersecting));
+    }, { rootMargin: "-72px 0px 0px 0px" }).observe(explore);
+  }
 });
 
 // Links like about.html → "./#contact" open the contact form directly.
