@@ -1480,6 +1480,13 @@ function stopVoiceRecognition() {
   }
 }
 
+// One-tap example searches under the search box ("Try: Peace · Anxiety · ...").
+function runSuggestedSearch(term) {
+  const input = document.getElementById("searchQuery");
+  if (input) input.value = term;
+  executeSearch(term, true, true);
+}
+
 // Quick Navigation Search Focus (Scrolls directly to Search Hub from top bar)
 function focusSearchInput() {
   const findSec = document.getElementById("find-solution");
@@ -2438,20 +2445,25 @@ function toggleSaveResult() {
   }
 }
 
+// Keeps the bookmark icon and switches only the label, so the button does not change shape.
+function setBookmarkButtonState(btn, isSaved) {
+  btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg>' +
+    '<span class="btn-label">' + (isSaved ? "Saved" : "Bookmark") + '</span>';
+  btn.classList.toggle("is-saved", isSaved);
+  btn.setAttribute("aria-pressed", isSaved ? "true" : "false");
+  btn.style.color = "";
+}
+
 function updateDailyBookmarkUI() {
   const btn = document.getElementById("dailySaveBtn");
   if (!btn) return;
-  const isSaved = savedDuas.some(d => d.id === currentDailyDua.id);
-  btn.innerText = isSaved ? "Saved" : "Bookmark";
-  btn.style.color = isSaved ? "var(--gold-light)" : "var(--text-muted)";
+  setBookmarkButtonState(btn, savedDuas.some(d => d.id === currentDailyDua.id));
 }
 
 function updateResultBookmarkUI() {
   const btn = document.getElementById("resultSaveBtn");
   if (!btn || !currentSearchResult) return;
-  const isSaved = savedDuas.some(d => d.id === currentSearchResult.id);
-  btn.innerText = isSaved ? "Saved" : "Bookmark";
-  btn.style.color = isSaved ? "var(--gold-light)" : "var(--text-muted)";
+  setBookmarkButtonState(btn, savedDuas.some(d => d.id === currentSearchResult.id));
 }
 
 // 11. MODAL CONTROLS & VIEWS

@@ -1,0 +1,258 @@
+/* ==========================================================================
+   SUKUN — PR 5 UI polish (Ice-Blue & Ocean Teal)
+   Loaded after style.css. Keeps the existing theme and fixes:
+   icons, typography, Dua card layout, empty gaps, and the mobile header,
+   search box and action buttons.
+   ========================================================================== */
+
+/* ---------- Icons (inline SVG sprite in index.html) ---------- */
+.ico {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  vertical-align: -0.2em;
+  stroke: currentColor;
+  fill: none;
+}
+
+.nav-link,
+.nav-btn,
+.action-pill-btn,
+.ref-badge,
+.verification-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-link .ico { color: var(--gold-primary); }
+.nav-btn-icon { display: inline-flex; }
+.nav-btn-icon .ico { width: 1.05rem; height: 1.05rem; }
+
+.mobile-nav-link .nav-item-icon { display: inline-flex; color: var(--gold-primary); }
+.mobile-nav-link .nav-item-icon .ico { width: 1.35rem; height: 1.35rem; }
+
+.drawer-icon .ico, .tasbih-modal-icon .ico { width: 1.4rem; height: 1.4rem; color: var(--gold-primary); }
+
+/* ---------- Top ribbon ---------- */
+.top-ribbon {
+  letter-spacing: 1.2px;
+  font-size: 0.74rem;
+  text-transform: none;
+  font-weight: 600;
+}
+.ribbon-arabic {
+  font-family: var(--font-arabic);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+/* ---------- Typography ---------- */
+/* One heading voice: the serif, upright (not italic) for Dua titles */
+.dua-title {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Pronunciation: readable sans, normal weight, darker, a little larger */
+.roman-pronunciation {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #12465c;
+  line-height: 1.75;
+}
+
+.translation-hinglish {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* ﷺ inside the uppercase, letter-spaced badge */
+.sunnah-badge .salawat {
+  font-family: var(--font-arabic);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -0.1em;
+}
+
+/* ---------- Search hub ---------- */
+.search-leading-icon { display: inline-flex; color: var(--gold-primary); }
+.search-leading-icon .ico { width: 1.25rem; height: 1.25rem; }
+
+.voice-mic-btn { color: var(--gold-light); }
+.voice-mic-btn .mic-icon { display: inline-flex; }
+.voice-mic-btn .ico { width: 1.25rem; height: 1.25rem; }
+
+.search-arrow-icon { display: inline-flex; }
+.search-arrow-icon .ico { width: 1.05rem; height: 1.05rem; }
+
+.search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.search-suggestions-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.suggestion-chip {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.suggestion-chip:hover,
+.suggestion-chip:focus-visible {
+  background: rgba(8, 127, 140, 0.08);
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+  outline: none;
+}
+
+/* ---------- Quick access cards ---------- */
+.quick-access-section { margin-bottom: 52px; }
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 20px 20px 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(13, 92, 117, 0.06);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.quick-card:hover,
+.quick-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 10px 26px rgba(8, 127, 140, 0.14);
+  outline: none;
+}
+.quick-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(8, 127, 140, 0.1);
+  color: var(--gold-primary);
+  margin-bottom: 8px;
+}
+.quick-card-icon .ico { width: 1.35rem; height: 1.35rem; }
+.quick-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-cream);
+}
+.quick-card-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Dua card ---------- */
+/* Roman Urdu Matlab spans the full width; Urdu + English sit side by side below it.
+   No more lonely English box with empty space next to it. */
+.translations-container .translation-hinglish-card {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.translation-urdu-card { border-right: 1px solid #d1e3ed; border-left: 3px solid #087f8c; }
+.translation-english-card { border-left: 3px solid #087f8c; }
+
+.action-pill-btn .ico { width: 0.95rem; height: 0.95rem; }
+.action-pill-btn.is-saved {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #ffffff;
+}
+
+.ref-badge .ico, .verification-pill .ico { width: 0.95rem; height: 0.95rem; }
+
+/* ---------- Spacing ---------- */
+.main-wrapper { padding-bottom: 40px; }
+#daily-dua.section-block { margin-bottom: 24px; }
+.site-footer { margin-top: 32px; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .quick-access-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .ribbon-english { display: none; }
+  .top-ribbon { padding: 6px 12px; }
+
+  /* Header: icon-only Tasbih + Saved so the logo has room */
+  .nav-btn .nav-btn-label { display: none; }
+  .nav-btn {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .nav-btn-icon .ico { width: 1.15rem; height: 1.15rem; }
+
+  .translations-container .translation-hinglish-card { grid-column: auto; }
+
+  /* Action buttons: one compact row of four, icon above a short label */
+  .card-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+  .action-pill-btn {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    padding: 9px 4px;
+    border-radius: 12px;
+    font-size: 0.66rem;
+    letter-spacing: 0.4px;
+  }
+  .action-pill-btn .ico { width: 1.1rem; height: 1.1rem; }
+
+  .quick-access-section { margin-bottom: 36px; }
+  .quick-access-grid { gap: 12px; }
+  .quick-card { padding: 16px 14px 14px; border-radius: 12px; }
+  .quick-card-icon { width: 38px; height: 38px; margin-bottom: 6px; }
+
+  .search-suggestions { justify-content: flex-start; }
+
+  /* Search result card: "Read Hadith & Story" gets a full row, the other three share the next row */
+  #scriptureCardWrapper .card-actions { grid-template-columns: repeat(3, 1fr); }
+  #scriptureCardWrapper .card-actions .action-pill-btn:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+}

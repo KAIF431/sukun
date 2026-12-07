@@ -148,7 +148,7 @@ check("manifest display is standalone", manifest.display === "standalone");
   check(`manifest has a ${size} PNG icon on disk`, !!icon && fs.existsSync(file) && fs.readFileSync(file).slice(1, 4).toString() === "PNG");
 });
 check("main.js registers sw.js with scope './'", /serviceWorker\.register\("sw\.js", \{ scope: "\.\/" \}\)/.test(mainJs));
-check("index.html loads main.js?v=3.6", indexHtml.includes("assets/js/main.js?v=3.6"));
+check("index.html cache-busts main.js (?v=)", /assets\/js\/main\.js\?v=\d/.test(indexHtml));
 const shellFiles = (swJs.match(/const SHELL_FILES = \[([\s\S]*?)\];/) || [, ""])[1].match(/"([^"]+)"/g).map(s => s.slice(1, -1));
 check("every pre-cached shell file exists", shellFiles.every(f => f === "./" || fs.existsSync(path.join(root, f))), shellFiles.join(", "));
 

@@ -15,7 +15,7 @@
    ========================================================================== */
 
 const SW_VERSION = "4.0.0";
-const SHELL_CACHE = "sukun-shell-v4";
+const SHELL_CACHE = "sukun-shell-v5";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -25,6 +25,7 @@ const SHELL_FILES = [
   "./",
   "index.html",
   "assets/css/style.css",
+  "assets/css/polish.css",
   "assets/js/surah-registry.js",
   "assets/js/surahs.js",
   "assets/js/main.js",

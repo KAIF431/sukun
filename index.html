@@ -16,15 +16,36 @@
 
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.5">
+  <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
+  <link rel="stylesheet" href="assets/css/polish.css?v=1">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
+  <!-- Icon set (inline SVG, inherits text colour) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-quran" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="i-parah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+      <symbol id="i-hadith" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></symbol>
+      <symbol id="i-tasbih" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.8"/><circle cx="17.5" cy="7" r="1.8"/><circle cx="18" cy="13" r="1.8"/><circle cx="6" cy="13" r="1.8"/><circle cx="6.5" cy="7" r="1.8"/><circle cx="12" cy="16" r="1.8"/><path d="M12 18v4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    </defs>
+  </svg>
+
   <!-- Top Announcement Ribbon -->
   <div class="top-ribbon">
-    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • IN THE REMEMBRANCE OF ALLAH DO HEARTS FIND REST
+    <span class="ribbon-arabic" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><span class="ribbon-english"> • In the remembrance of Allah do hearts find rest</span>
   </div>
 
   <!-- Main Navigation Bar -->
@@ -37,27 +58,28 @@
 
       <nav class="nav-menu">
         <a href="#find-solution" onclick="focusSearchInput()" class="nav-link">
-          <span style="color: var(--gold-bright);">🔍</span> Search Duas
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> Search Duas
         </a>
         <a href="javascript:void(0)" onclick="openQuranDrawer('surahs')" class="nav-link">
-          <span>📖</span> Quran &amp; Hadith
+          <svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg> Quran &amp; Hadith
         </a>
         <a href="#daily-dua" class="nav-link">
-          <span>✦</span> Daily Dua
+          <svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> Daily Dua
         </a>
       </nav>
 
       <div class="nav-actions">
         <!-- 1. Digital Tasbih Button (Dedicated Popup - Single instance, no duplicate) -->
         <button onclick="openTasbihModal()" class="nav-btn nav-tasbih-btn" title="Digital Tasbih Counter">
-          <span class="nav-btn-icon">📿</span> <span class="nav-btn-label">Tasbih</span>
+          <span class="nav-btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-tasbih"/></svg></span> <span class="nav-btn-label">Tasbih</span>
         </button>
 
 
 
         <!-- 3. Saved Duas -->
-        <button onclick="openModal('saved')" class="nav-btn" title="Saved Sanctuary Duas">
-          <span>Saved</span>
+        <button onclick="openModal('saved')" class="nav-btn nav-saved-btn" title="Saved Sanctuary Duas" aria-label="Saved Duas">
+          <span class="nav-btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg></span>
+          <span class="nav-btn-label">Saved</span>
           <span id="savedCounter" class="badge-count">0</span>
         </button>
 
@@ -74,42 +96,42 @@
     <div id="mobileNavDrawer" class="mobile-nav-drawer">
       <nav class="mobile-nav-list">
         <a href="#find-solution" class="mobile-nav-link" onclick="closeMobileMenu(); focusSearchInput();">
-          <span class="nav-item-icon">🔍</span>
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
           <div class="nav-item-text">
             <span class="nav-item-title">Search Duas &amp; Surahs</span>
             <span class="nav-item-sub">Voice Search &amp; Prophetic Remedies</span>
           </div>
         </a>
         <a href="javascript:void(0)" class="mobile-nav-link" onclick="closeMobileMenu(); openQuranDrawer('surahs');">
-          <span class="nav-item-icon">📖</span>
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg></span>
           <div class="nav-item-text">
             <span class="nav-item-title">114 Quranic Surahs</span>
             <span class="nav-item-sub">Tilawat, Ayahs & Neki Tracker</span>
           </div>
         </a>
         <a href="javascript:void(0)" class="mobile-nav-link" onclick="closeMobileMenu(); openQuranDrawer('parahs');">
-          <span class="nav-item-icon">📜</span>
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
           <div class="nav-item-text">
             <span class="nav-item-title">30 Parahs (Juz)</span>
             <span class="nav-item-sub">Full Quran Parah Navigation</span>
           </div>
         </a>
         <a href="javascript:void(0)" class="mobile-nav-link" onclick="closeMobileMenu(); openQuranDrawer('hadith');">
-          <span class="nav-item-icon">📚</span>
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg></span>
           <div class="nav-item-text">
             <span class="nav-item-title">4 Hadith Collections</span>
             <span class="nav-item-sub">Bukhari, Muslim, Tirmidhi, Abu Dawood</span>
           </div>
         </a>
         <a href="javascript:void(0)" class="mobile-nav-link" onclick="closeMobileMenu(); openTasbihModal();">
-          <span class="nav-item-icon">📿</span>
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-tasbih"/></svg></span>
           <div class="nav-item-text">
             <span class="nav-item-title">Digital Tasbih Counter</span>
             <span class="nav-item-sub">Continuous Dhikr & Haptic Counter</span>
           </div>
         </a>
         <a href="#daily-dua" class="mobile-nav-link" onclick="closeMobileMenu()">
-          <span class="nav-item-icon">✦</span>
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></span>
           <div class="nav-item-text">
             <span class="nav-item-title">Daily Masnoon Dua</span>
             <span class="nav-item-sub">Prophetic Morning & Evening Remembrances</span>
@@ -146,15 +168,16 @@
       <!-- CENTERPIECE SEARCH & VOICE HUB -->
       <div class="search-container clean-search-hub reveal-on-scroll">
         <div class="section-label" style="text-align: center; margin-bottom: 14px; font-size: 0.82rem; letter-spacing: 2px;">
-          ✦ SEARCH AUTHENTIC DUAS &amp; QURANIC SURAHS
+          Search authentic Duas &amp; Quranic Surahs
         </div>
 
         <div class="search-input-wrapper">
-          <span class="search-leading-icon">🔍</span>
+          <span class="search-leading-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
           <input 
             type="text" 
             id="searchQuery"
-            placeholder="Search authentic Duas &amp; Surahs (e.g. travel, peace, healing, Surah Yaseen)..."
+            placeholder="Search Duas &amp; Surahs…"
+            aria-label="Search authentic Duas and Surahs"
             class="search-input-box elder-friendly-input"
             autocomplete="off"
           />
@@ -167,7 +190,7 @@
             title="Voice Search (Tap to Speak)"
             aria-label="Voice Search"
           >
-            <span class="mic-icon">🎙️</span>
+            <span class="mic-icon"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span>
             <span class="mic-wave"></span>
           </button>
           <!-- Prominent Search Button (Desktop & Tablet) -->
@@ -178,7 +201,7 @@
             class="primary-btn main-search-action-btn desktop-search-btn"
           >
             <span>SEARCH DUAS</span>
-            <span class="search-arrow-icon">➔</span>
+            <span class="search-arrow-icon"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </button>
         </div>
 
@@ -190,8 +213,18 @@
           class="primary-btn mobile-search-action-btn"
         >
           <span>SEARCH DUAS &amp; SURAHS</span>
-          <span class="search-arrow-icon">➔</span>
+          <span class="search-arrow-icon"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
+
+        <!-- One-tap example searches -->
+        <div class="search-suggestions" aria-label="Example searches">
+          <span class="search-suggestions-label">Try:</span>
+          <button type="button" class="suggestion-chip" onclick="runSuggestedSearch('peace')">Peace</button>
+          <button type="button" class="suggestion-chip" onclick="runSuggestedSearch('anxiety')">Anxiety</button>
+          <button type="button" class="suggestion-chip" onclick="runSuggestedSearch('travel')">Travel</button>
+          <button type="button" class="suggestion-chip" onclick="runSuggestedSearch('healing')">Healing</button>
+          <button type="button" class="suggestion-chip" onclick="runSuggestedSearch('Surah Yaseen')">Surah Yaseen</button>
+        </div>
 
         <!-- Voice Recognition Status Banner -->
         <div id="voiceStatusText" class="voice-status-banner" style="display: none;">
@@ -266,16 +299,16 @@
                 </div>
                 <div class="card-actions">
                   <button onclick="openModal('waqia')" class="action-pill-btn">
-                    <span class="btn-icon">📜</span> Read Hadith &amp; Story
+                    <svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg><span class="btn-label">Read Hadith &amp; Story</span>
                   </button>
                   <button id="resultAudioBtn" onclick="playDuaAudio('result')" class="action-pill-btn">
-                    <span class="btn-icon">🔊</span> Play Audio
+                    <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span class="btn-label">Listen</span>
                   </button>
                   <button onclick="copyDuaText('result')" class="action-pill-btn">
-                    <span class="btn-icon">📋</span> Copy
+                    <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy</span>
                   </button>
                   <button id="resultSaveBtn" onclick="toggleSaveResult()" class="action-pill-btn">
-                    <span class="btn-icon">🔖</span> Bookmark
+                    <svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="btn-label">Bookmark</span>
                   </button>
                 </div>
               </div>
@@ -294,7 +327,7 @@
               <div class="translations-container">
                 <div class="translation-hinglish-card">
                   <div class="translation-header">
-                    <span class="lang-tag">🌟 Roman Urdu Matlab</span>
+                    <span class="lang-tag">Roman Urdu Matlab</span>
                   </div>
                   <p id="resultHinglish" class="translation-hinglish"></p>
                 </div>
@@ -316,17 +349,44 @@
 
               <div class="card-footer-meta">
                 <div class="ref-badge">
-                  <span>📖</span>
+                  <svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg>
                   <span id="resultRef">Reference</span>
                 </div>
                 <div class="verification-pill">
-                  <span>✓</span> Verified Source
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Verified Source
                 </div>
               </div>
             </div>
 
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 1b. QUICK ACCESS: the main libraries, one tap from home -->
+    <section id="explore" class="section-block quick-access-section reveal-on-scroll" aria-label="Explore Sukun">
+      <div class="section-label">Explore</div>
+      <div class="quick-access-grid">
+        <button type="button" class="quick-card" onclick="openQuranDrawer('surahs')">
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg></span>
+          <span class="quick-card-title">Quran</span>
+          <span class="quick-card-sub">114 Surahs</span>
+        </button>
+        <button type="button" class="quick-card" onclick="openQuranDrawer('parahs')">
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
+          <span class="quick-card-title">Parahs</span>
+          <span class="quick-card-sub">30 Juz</span>
+        </button>
+        <button type="button" class="quick-card" onclick="openQuranDrawer('hadith')">
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg></span>
+          <span class="quick-card-title">Hadith</span>
+          <span class="quick-card-sub">4 Books</span>
+        </button>
+        <button type="button" class="quick-card" onclick="openTasbihModal()">
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-tasbih"/></svg></span>
+          <span class="quick-card-title">Tasbih</span>
+          <span class="quick-card-sub">Dhikr counter</span>
+        </button>
       </div>
     </section>
 
@@ -338,21 +398,21 @@
         <!-- Top Meta Header & Actions -->
         <div class="card-meta-header">
           <div class="card-badge-row">
-            <span class="sunnah-badge">✦ Sunnah of the Prophet ﷺ</span>
+            <span class="sunnah-badge">Sunnah of the Prophet <span class="salawat" lang="ar">ﷺ</span></span>
             <span class="category-badge">Daily Remembrance</span>
           </div>
           <div class="card-actions">
             <button onclick="rotateDailyDua()" class="action-pill-btn" title="Shuffle Dua">
-              <span class="btn-icon">🔄</span> Shuffle Dua
+              <svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="btn-label">Shuffle</span>
             </button>
             <button id="dailyAudioBtn" onclick="playDuaAudio('daily')" class="action-pill-btn" title="Listen to Arabic Recitation">
-              <span class="btn-icon">🔊</span> Play Audio
+              <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span class="btn-label">Listen</span>
             </button>
             <button onclick="copyDuaText('daily')" class="action-pill-btn" title="Copy to Clipboard">
-              <span class="btn-icon">📋</span> Copy
+              <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy</span>
             </button>
             <button id="dailySaveBtn" onclick="toggleSaveDaily()" class="action-pill-btn" title="Save to Sanctuary">
-              <span class="btn-icon">🔖</span> Bookmark
+              <svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="btn-label">Bookmark</span>
             </button>
           </div>
         </div>
@@ -384,7 +444,7 @@
         <div class="translations-container">
           <div class="translation-hinglish-card">
             <div class="translation-header">
-              <span class="lang-tag">🌟 Roman Urdu Matlab</span>
+              <span class="lang-tag">Roman Urdu Matlab</span>
             </div>
             <p id="dailyDuaHinglish" class="translation-hinglish">
               Aye Allah! Teri hi taufeeq se humne subah ki, aur Teri hi taufeeq se shaam ki, aur Tere hi hukm se hum jeete hain aur marte hain, aur Teri hi taraf dobara jee uthna hai.
@@ -413,11 +473,11 @@
         <!-- Card Footer Meta & Verified Authentic Badge -->
         <div class="card-footer-meta">
           <div class="ref-badge">
-            <span>📖</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg>
             <span id="dailyDuaRef">Sunan at-Tirmidhi (3391) • Sahih</span>
           </div>
           <div class="verification-pill">
-            <span>✓</span> Authentic Hadith Reference
+            <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Authentic Hadith Reference
           </div>
         </div>
       </div>
@@ -497,7 +557,7 @@
       <button onclick="closeTasbihModal()" class="modal-close" title="Close">✕</button>
       
       <div class="tasbih-modal-header">
-        <span class="tasbih-modal-icon">📿</span>
+        <span class="tasbih-modal-icon"><svg class="ico" aria-hidden="true"><use href="#i-tasbih"/></svg></span>
         <div>
           <h3 class="tasbih-modal-title">Digital Tasbih Sanctuary</h3>
           <p class="tasbih-modal-sub">Continuous Dhikr, Mindfulness &amp; Haptic Counter</p>
@@ -552,7 +612,7 @@
     <!-- Drawer Top Bar -->
     <div class="drawer-header">
       <div class="drawer-title-box">
-        <span class="drawer-icon">📖</span>
+        <span class="drawer-icon"><svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg></span>
         <div>
           <h2 class="drawer-heading">Sacred Scriptures Library</h2>
           <p class="drawer-subheading">114 Surahs • 30 Parahs • 4 Authentic Hadith Collections</p>
@@ -564,19 +624,19 @@
     <!-- Drawer Navigation Tabs -->
     <div class="drawer-tabs-row">
       <button id="drawerTabSurahs" onclick="switchDrawerTab('surahs')" class="drawer-tab-btn active">
-        <span>📖 114 Surahs</span>
+        <span><svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg> 114 Surahs</span>
       </button>
       <button id="drawerTabParahs" onclick="switchDrawerTab('parahs')" class="drawer-tab-btn">
-        <span>📜 30 Parahs (Juz)</span>
+        <span><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg> 30 Parahs (Juz)</span>
       </button>
       <button id="drawerTabHadith" onclick="switchDrawerTab('hadith')" class="drawer-tab-btn">
-        <span>📚 4 Hadith Books</span>
+        <span><svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg> 4 Hadith Books</span>
       </button>
     </div>
 
     <!-- Quick Filter Search Box inside Drawer -->
     <div class="drawer-search-box">
-      <span class="drawer-search-icon">🔍</span>
+      <span class="drawer-search-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
       <input 
         type="text" 
         id="drawerFilterInput" 
@@ -623,6 +683,6 @@
   <!-- Core Scripts -->
   <script src="assets/js/surah-registry.js?v=3.5"></script>
   <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=3.6"></script>
+  <script src="assets/js/main.js?v=3.7"></script>
 </body>
 </html>
