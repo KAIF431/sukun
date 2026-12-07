@@ -2291,16 +2291,16 @@ function updateModalBackButton(ctx) {
     if (backText) backText.textContent = "Back to Hadith Books";
     backBtn.title = "Back to Authentic Hadith Collections";
   } else if (ctx === 'surah') {
-    if (backText) backText.textContent = "Back to 114 Surahs (فہرست سُوَر)";
+    if (backText) backText.textContent = "Back to 114 Surahs";
     backBtn.title = "Back to 114 Quranic Surahs";
   } else if (ctx === 'parah') {
-    if (backText) backText.textContent = "Back to 30 Parahs (پارہ فہرست)";
+    if (backText) backText.textContent = "Back to 30 Parahs";
     backBtn.title = "Back to 30 Holy Parahs (Juz)";
   } else if (ctx === 'saved') {
-    if (backText) backText.textContent = "Back to Sanctuary (واپس)";
+    if (backText) backText.textContent = "Back to Sanctuary";
     backBtn.title = "Close saved Duas";
   } else if (ctx === 'waqia') {
-    if (backText) backText.textContent = "Back to Search Result (نتیجہ)";
+    if (backText) backText.textContent = "Back to Search Result";
     backBtn.title = "Back to Search Result";
   } else {
     if (backText) backText.textContent = "Back to Library";
@@ -2677,25 +2677,34 @@ function showToast(message) {
 // 14. LIVE HASANAT (NEKI) TRACKER & AYAH-BY-AYAH AUDIO CONTROLLERS
 // (Jami' at-Tirmidhi 2910: 10 Hasanat per Arabic letter)
 // ==========================================================================
-function markAyahRead(num, hasanat) {
+// num: the element key used in readBtn_/ayahText_ ids (numberInSurah in the Surah reader,
+// global ayah number in the Parah reader). label: optional text for the toast, e.g. "Al-Baqarah 2:142".
+function markAyahRead(num, hasanat, label) {
+  const btn = document.getElementById("readBtn_" + num);
+  // Each Ayah is counted once per reading session, so repeated taps or replays don't inflate the total.
+  if (btn && btn.dataset.recited === "1") {
+    showToast(`Ayah ${label || num} is already counted in this session.`);
+    return;
+  }
   currentSessionHasanat += hasanat;
   const valElem = document.getElementById("recitedHasanatVal");
   if (valElem) {
     valElem.innerText = "+" + currentSessionHasanat.toLocaleString();
   }
   updateFloatingHasanat(currentSessionHasanat);
-  const btn = document.getElementById("readBtn_" + num);
   if (btn) {
+    btn.dataset.recited = "1";
     btn.innerHTML = "<span>✓ Recited</span>";
     btn.style.background = "var(--gold-bright)";
     btn.style.color = "#ffffff";
   }
-  showToast(`MashaAllah! +${hasanat.toLocaleString()} Hasanat added (Ayah ${num})`);
+  showToast(`MashaAllah! +${hasanat.toLocaleString()} Hasanat added (Ayah ${label || num})`);
 }
 
 let currentAyahAudioObj = null;
 
-function playSingleAyahAudio(surahNum, ayahNum, hasanat) {
+function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
+  const key = elemKey || ayahNum;
   if (currentAyahAudioObj) {
     currentAyahAudioObj.pause();
     currentAyahAudioObj = null;
@@ -2711,16 +2720,16 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat) {
   const audio = new Audio(audioUrl);
   currentAyahAudioObj = audio;
 
-  showToast(`Playing Ayah ${ayahNum} studio recitation (Alafasy)...`);
+  showToast(`Playing Ayah ${label || ayahNum} studio recitation (Alafasy)...`);
 
   audio.onended = () => {
-    markAyahRead(ayahNum, hasanat);
+    markAyahRead(key, hasanat, label);
   };
 
   audio.onerror = () => {
     // Fallback to SpeechSynthesis if offline or network error
     if ('speechSynthesis' in window) {
-      const elem = document.getElementById("ayahText_" + ayahNum);
+      const elem = document.getElementById("ayahText_" + key);
       if (elem) {
         const utterance = new SpeechSynthesisUtterance(elem.innerText);
         utterance.lang = "ar-SA";
@@ -2728,17 +2737,17 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat) {
         const voices = window.speechSynthesis.getVoices();
         const arVoice = voices.find(v => v.lang.startsWith("ar"));
         if (arVoice) utterance.voice = arVoice;
-        utterance.onend = () => markAyahRead(ayahNum, hasanat);
+        utterance.onend = () => markAyahRead(key, hasanat, label);
         window.speechSynthesis.speak(utterance);
       }
     } else {
-      markAyahRead(ayahNum, hasanat);
+      markAyahRead(key, hasanat, label);
     }
   };
 
   audio.play().catch(() => {
     if ('speechSynthesis' in window) {
-      const elem = document.getElementById("ayahText_" + ayahNum);
+      const elem = document.getElementById("ayahText_" + key);
       if (elem) {
         const utterance = new SpeechSynthesisUtterance(elem.innerText);
         utterance.lang = "ar-SA";
@@ -2746,7 +2755,7 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat) {
         const voices = window.speechSynthesis.getVoices();
         const arVoice = voices.find(v => v.lang.startsWith("ar"));
         if (arVoice) utterance.voice = arVoice;
-        utterance.onend = () => markAyahRead(ayahNum, hasanat);
+        utterance.onend = () => markAyahRead(key, hasanat, label);
         window.speechSynthesis.speak(utterance);
       }
     }
@@ -2939,7 +2948,156 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
   showFloatingHasanatWidget(currentSessionHasanat);
 }
 
-// 30 Parahs (Juz) Modal
+// 30 Parahs (Juz) Modal — Full Ayah Reader
+// Text: alquran.cloud /v1/juz/{n}/{edition} (quran-uthmani, ur.jalandhry, en.sahih), fetched once per Juz
+// and kept in memory. Ayahs render in batches of PARAH_BATCH_SIZE so long Juz (e.g. Juz 30, 564 Ayahs)
+// don't freeze phones. Recited Hasanat starts at 0 and only grows on "Read" or after Ayah audio ends.
+const PARAH_BATCH_SIZE = 25;
+const PARAH_EDITIONS = ["quran-uthmani", "ur.jalandhry", "en.sahih"];
+const parahTextCache = {};      // juzNumber -> { arabic: [], urdu: [], english: [] }
+let activeParahReader = null;   // { juzNumber, rendered, data }
+
+async function fetchParahEditions(juzNumber) {
+  if (parahTextCache[juzNumber]) return parahTextCache[juzNumber];
+  const responses = await Promise.all(PARAH_EDITIONS.map(ed =>
+    fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/${ed}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  ));
+  const pick = (res) => (res && res.data && Array.isArray(res.data.ayahs)) ? res.data.ayahs : [];
+  const data = { arabic: pick(responses[0]), urdu: pick(responses[1]), english: pick(responses[2]) };
+  if (data.arabic.length === 0) return null;
+  // Line translations up by global Ayah number, so a missing or short translation never shifts the rows.
+  const byNum = (list) => { const m = {}; list.forEach(x => { m[x.number] = x.text; }); return m; };
+  data.urduByNum = byNum(data.urdu);
+  data.englishByNum = byNum(data.english);
+  parahTextCache[juzNumber] = data;
+  return data;
+}
+
+function parahAyahHasanat(text) {
+  return typeof calculateArabicHasanat === 'function' ? calculateArabicHasanat(text) : (text.length * 10);
+}
+
+function renderParahAyahCard(a, data, isFirstInJuz) {
+  const key = a.number; // global Ayah number (1-6236): unique across Surahs inside a Juz
+  const surahNum = a.surah ? a.surah.number : 0;
+  const surahName = a.surah ? a.surah.englishName : "";
+  const label = `${surahName} ${surahNum}:${a.numberInSurah}`;
+  // Safe inside a single-quoted onclick string (names like "Al-An'aam" carry an apostrophe).
+  const jsLabel = label.replace(/[^A-Za-z0-9 :\-]/g, "");
+  const ayahHasanat = parahAyahHasanat(a.text);
+  const urduText = data.urduByNum[key] || "";
+  const enText = data.englishByNum[key] || "";
+  const showRoman = activeReaderLang === 'roman' || activeReaderLang === 'all';
+  const showUrdu = activeReaderLang === 'urdu' || activeReaderLang === 'all';
+  const showEnglish = activeReaderLang === 'english' || activeReaderLang === 'all';
+
+  const continued = isFirstInJuz && a.numberInSurah !== 1;
+  const surahHeader = (a.numberInSurah === 1 || isFirstInJuz) && a.surah ? `
+    <div class="parah-surah-divider">
+      <span class="parah-surah-divider-arabic">${escapeHtml(a.surah.name || "")}</span>
+      <span class="parah-surah-divider-name">Surah ${escapeHtml(surahName)} (${surahNum})${continued ? ` • continued from Ayah ${a.numberInSurah}` : (a.surah.numberOfAyahs ? ` • ${a.surah.numberOfAyahs} Ayahs` : "")}</span>
+    </div>` : "";
+
+  return `${surahHeader}
+    <div class="quran-ayah-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="ayah-badge" style="font-size: 0.85rem; font-weight: 700;">${escapeHtml(label)}</span>
+          <span class="ayah-hasanat-badge">✨ +${ayahHasanat.toLocaleString()} Hasanat</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button onclick="playSingleAyahAudio(${surahNum}, ${a.numberInSurah}, ${ayahHasanat}, ${key}, '${jsLabel}')" class="ayah-audio-play-btn" title="Listen to this Ayah">
+            <span>🔊 Listen</span>
+          </button>
+          <button onclick="markAyahRead(${key}, ${ayahHasanat}, '${jsLabel}')" id="readBtn_${key}" class="ayah-audio-play-btn" title="Mark recited">
+            <span>✓ Read</span>
+          </button>
+          <button onclick="copySingleAyahText('${key}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
+        </div>
+      </div>
+      <p class="ayah-arabic-text" id="ayahText_${key}">${escapeHtml(a.text)}</p>
+      <div class="ayah-roman-bar">
+        <span class="ayah-roman-tag">Talaffuz (Pronunciation)</span>
+        <p class="ayah-roman-text">${escapeHtml(transliterateArabic(a.text))}</p>
+      </div>
+      <div class="translation-block block-roman block-hinglish ${showRoman ? '' : 'hidden'}" style="display:${showRoman ? 'block' : 'none'};">
+        <div class="hinglish-matlab-card roman-matlab-card">
+          <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab) • Auto-converted:</span>
+          <p class="hinglish-matlab-text roman-matlab-text">${escapeHtml(transliterateUrduToHinglish(urduText))}</p>
+        </div>
+      </div>
+      <div class="translation-block block-urdu ${showUrdu ? '' : 'hidden'}" style="display:${showUrdu ? 'block' : 'none'};">
+        ${urduText ? `<div class="ayah-urdu-text">${escapeHtml(urduText)}</div>` : ''}
+      </div>
+      <div class="translation-block block-english ${showEnglish ? '' : 'hidden'}" style="display:${showEnglish ? 'block' : 'none'};">
+        ${enText ? `<div class="ayah-english-text">${escapeHtml(enText)}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderNextParahBatch() {
+  const reader = activeParahReader;
+  const list = document.getElementById("parahAyahsList");
+  const moreWrap = document.getElementById("parahLoadMoreWrap");
+  if (!reader || !list) return;
+  const all = reader.data.arabic;
+  const next = all.slice(reader.rendered, reader.rendered + PARAH_BATCH_SIZE);
+  list.insertAdjacentHTML("beforeend", next.map((a, i) => renderParahAyahCard(a, reader.data, reader.rendered + i === 0)).join(""));
+  reader.rendered += next.length;
+
+  const progress = document.getElementById("parahProgressText");
+  if (progress) progress.textContent = `Showing ${reader.rendered} of ${all.length} Ayahs`;
+  if (moreWrap) {
+    const remaining = all.length - reader.rendered;
+    moreWrap.style.display = remaining > 0 ? "block" : "none";
+    const btnText = document.getElementById("parahLoadMoreText");
+    if (btnText) btnText.textContent = `Load next ${Math.min(PARAH_BATCH_SIZE, remaining)} Ayahs`;
+  }
+}
+
+async function loadParahAyahs(juzNumber) {
+  const list = document.getElementById("parahAyahsList");
+  if (!list) return;
+  list.innerHTML = `
+    <div style="text-align: center; padding: 30px 16px;">
+      <div class="ai-loading-spinner" style="margin: 0 auto 12px;"></div>
+      <p style="color: var(--gold-bright); font-family: var(--font-serif); font-size: 1.1rem; font-style: italic;">
+        Retrieving the complete Uthmani text &amp; translations for Juz ${juzNumber}...
+      </p>
+    </div>`;
+
+  const data = await fetchParahEditions(juzNumber);
+  // The person may have opened another Parah while this one was loading.
+  if (!activeParahReader || activeParahReader.juzNumber !== juzNumber) return;
+
+  if (!data) {
+    list.innerHTML = `
+      <div style="text-align: center; padding: 22px 16px; background: var(--bg-card-inner); border: 1px solid var(--border-gold); border-radius: 8px;">
+        <p style="color: var(--text-cream); font-size: 0.98rem; line-height: 1.7; margin-bottom: 12px;">
+          The Ayah text for Juz ${juzNumber} could not be loaded right now. The full Tilawat audio above still works.
+        </p>
+        <button onclick="retryParahAyahs(${juzNumber})" class="primary-btn" style="padding: 9px 20px;"><span>↻ Try Again</span></button>
+      </div>`;
+    return;
+  }
+
+  const total = data.arabic.reduce((sum, a) => sum + parahAyahHasanat(a.text), 0);
+  const totalElem = document.getElementById("totalParahHasanatVal");
+  if (totalElem) totalElem.innerText = "+" + total.toLocaleString();
+  const countElem = document.getElementById("parahAyahCountPill");
+  if (countElem) countElem.textContent = `${data.arabic.length} Ayahs`;
+
+  activeParahReader.data = data;
+  activeParahReader.rendered = 0;
+  list.innerHTML = "";
+  renderNextParahBatch();
+}
+
+function retryParahAyahs(juzNumber) {
+  delete parahTextCache[juzNumber];
+  loadParahAyahs(juzNumber);
+}
+
 function openParahModal(juzNumber) {
   currentModalContext = 'parah';
   updateModalBackButton('parah');
@@ -2947,16 +3105,20 @@ function openParahModal(juzNumber) {
 
   const allParahs = getGlobalParahs();
   const parah = allParahs.find(p => p.juzNumber === juzNumber) || allParahs[0];
+  juzNumber = parah.juzNumber;
   const modal = document.getElementById("globalModal");
   const title = document.getElementById("modalTitle");
   const body = document.getElementById("modalBody");
   const audioUrl = `https://server8.mp3quran.net/afs/${juzNumber.toString().padStart(3, '0')}.mp3`;
   const estimatedHasanat = (parah.ayahsCount || 200) * 45 * 10;
 
+  currentSessionHasanat = 0;
+  activeParahReader = { juzNumber, rendered: 0, data: null };
+
   title.innerHTML = `
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
       <span>Juz ${parah.juzNumber}: ${parah.title} (${parah.arabic})</span>
-      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
+      <span id="parahAyahCountPill" style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
         ${parah.ayahsCount} Ayahs
       </span>
     </div>
@@ -2969,7 +3131,14 @@ function openParahModal(juzNumber) {
         <span class="hasanat-meter-icon">✨</span>
         <div>
           <div class="hasanat-meter-title">Total Parah Hasanat (نیکیاں)</div>
-          <div class="hasanat-meter-val">+${estimatedHasanat.toLocaleString()}</div>
+          <div class="hasanat-meter-val" id="totalParahHasanatVal">+${estimatedHasanat.toLocaleString()}</div>
+        </div>
+      </div>
+      <div class="hasanat-meter-stat">
+        <span class="hasanat-meter-icon">🤲</span>
+        <div>
+          <div class="hasanat-meter-title">Your Recited Hasanat</div>
+          <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+0</div>
         </div>
       </div>
       <div class="hasanat-meter-stat">
@@ -2985,7 +3154,7 @@ function openParahModal(juzNumber) {
     </div>
 
     <!-- Parah Tilawat Audio Player -->
-    <div class="surah-audio-bar" style="margin-bottom: 24px;">
+    <div class="surah-audio-bar" style="margin-bottom: 20px;">
       <div style="display: flex; align-items: center; gap: 12px;">
         <span style="font-size: 1.35rem;">🎧</span>
         <div>
@@ -2996,29 +3165,43 @@ function openParahModal(juzNumber) {
       <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" src="${audioUrl}"></audio>
     </div>
 
-    <div style="text-align: center; padding: 24px 16px; background: var(--bg-card-inner); border-radius: 8px; border: 1px solid var(--border-gold);">
-      <div style="font-family: var(--font-arabic-title); font-size: 2.8rem; color: var(--gold-bright); margin-bottom: 12px;">
-        ${parah.arabic}
-      </div>
-      <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--text-cream); margin-bottom: 6px;">
-        Juz ${parah.juzNumber} • ${parah.title}
-      </h3>
-      <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 600px; margin: 0 auto 16px; line-height: 1.7;">
-        Encompassing sacred revelations from <strong>${parah.startSurah}</strong> through <strong>${parah.endSurah}</strong>. Reciting this entire section carries approximately <strong>+${estimatedHasanat.toLocaleString()} Hasanat</strong>.
-      </p>
-      <div style="display: flex; justify-content: center; gap: 12px;">
-        <button onclick="playDrawerSurahAudio('${audioUrl}', 'Juz ${parah.juzNumber}')" class="primary-btn" style="padding: 10px 22px;">
-          <span>🔊 Play Full Tilawat</span>
+    <!-- Translation Language Selector Tabs -->
+    <div class="reader-lang-bar">
+      <span class="reader-lang-label">✦ Translation:</span>
+      <div class="reader-lang-pills">
+        <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
+          🌟 Roman Urdu (Matlab)
         </button>
-        <button onclick="openModal('surah-al-fatihah')" class="action-pill-btn" style="padding: 10px 18px;">
-          <span>📖 Read Starting Surah</span>
+        <button onclick="setReaderTranslationLang('urdu')" id="langBtn_urdu" class="lang-pill ${activeReaderLang === 'urdu' ? 'active' : ''}">
+          اردو (Urdu)
+        </button>
+        <button onclick="setReaderTranslationLang('english')" id="langBtn_english" class="lang-pill ${activeReaderLang === 'english' ? 'active' : ''}">
+          English
+        </button>
+        <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
+          Show All
         </button>
       </div>
     </div>
+
+    <div id="parahAyahsList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+
+    <div id="parahLoadMoreWrap" class="parah-load-more" style="display: none;">
+      <button onclick="renderNextParahBatch()" class="primary-btn" style="padding: 11px 26px;">
+        <span id="parahLoadMoreText">Load next ${PARAH_BATCH_SIZE} Ayahs</span>
+      </button>
+    </div>
+    <p id="parahProgressText" class="parah-progress-text"></p>
+
+    <p class="parah-source-note">
+      Quran text: alquran.cloud (Uthmani) • Urdu: Fateh Muhammad Jalandhry • English: Saheeh International • Roman Urdu is auto-converted from the Urdu translation.
+    </p>
   `;
 
   modal.style.display = "flex";
   document.body.style.overflow = "hidden";
+  showFloatingHasanatWidget(currentSessionHasanat);
+  loadParahAyahs(juzNumber);
 }
 
 // 4 Authentic Hadith Collections Registry & Reader

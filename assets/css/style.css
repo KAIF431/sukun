@@ -1568,7 +1568,7 @@ body, .site-header, .daily-dua-card, .search-result-box, .tasbih-card, .arabic-m
 /* Toast Notifications */
 .toast-msg {
   position: fixed;
-  bottom: 28px;
+  bottom: 96px; /* sits above the floating Hasanat pill instead of covering it */
   right: 28px;
   background: var(--bg-card);
   border: 1px solid var(--gold-primary);
@@ -2261,7 +2261,7 @@ button, a, select, input, textarea, .action-pill-btn, .tasbih-tap-button {
   .toast-msg {
     left: 14px;
     right: 14px;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    bottom: max(84px, calc(env(safe-area-inset-bottom) + 72px));
     padding: 12px 18px;
     font-size: 0.82rem;
     justify-content: center;
@@ -3350,4 +3350,56 @@ button, a, select, input, textarea, .action-pill-btn, .tasbih-tap-button {
 .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ================= 30-PARAH FULL AYAH READER ================= */
+.parah-surah-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 18px 0 4px;
+  padding: 14px 16px;
+  background: var(--bg-card-inner);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--gold-primary);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.parah-surah-divider-arabic {
+  font-family: var(--font-arabic);
+  font-size: 1.7rem;
+  color: #0d2c3f;
+  line-height: 1.6;
+}
+
+.parah-surah-divider-name {
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.parah-load-more {
+  text-align: center;
+  margin: 22px 0 6px;
+}
+
+.parah-progress-text {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+}
+
+.parah-source-note {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  text-align: center;
 }
