@@ -4528,29 +4528,19 @@ function renderDrawerSurahs(filterQuery = '') {
     return;
   }
 
-  container.innerHTML = filtered.map(s => {
-    const hasanatApprox = s.ayahs * 45 * 10;
-    return `
-      <div class="drawer-item-card">
-        <div class="drawer-item-left">
-          <div class="drawer-item-num">${s.number}</div>
-          <div class="drawer-item-text">
-            <h4 class="drawer-item-name">${s.name}</h4>
-            <div class="drawer-item-sub">${s.meaning} • ${s.ayahs} Ayahs &nbsp;<span class="drawer-hasanat-pill">✨ ~${hasanatApprox.toLocaleString()} Hasanat</span></div>
-          </div>
-        </div>
-        <div class="drawer-item-actions">
-          <span class="drawer-item-arabic">${s.arabic}</span>
-          <button onclick="playDrawerSurahAudio('${s.audioUrl}', '${s.name}')" class="drawer-action-btn" title="Listen to Tilawat">
-            <span>🔊 Tilawat</span>
-          </button>
-          <button onclick="closeQuranDrawer(); openModal('${s.id}')" class="drawer-action-btn" style="background: var(--gold-primary); color: #ffffff; font-weight: 600;" title="Read Surah with Ayah by Ayah Neki Counter">
-            <span>📖 Read</span>
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
+  // One tap on the row opens the Surah; the small speaker plays its Tilawat.
+  container.innerHTML = filtered.map(s => `
+      <div class="surah-row">
+        <button type="button" class="surah-row-main" onclick="closeQuranDrawer(); openModal('${s.id}')" title="Read Surah ${escapeHtml(s.name)}">
+          <span class="surah-row-num">${s.number}</span>
+          <span class="surah-row-text">
+            <span class="surah-row-name">${escapeHtml(s.name)}</span>
+            <span class="surah-row-sub">${escapeHtml(s.meaning)} · ${s.ayahs} Ayahs</span>
+          </span>
+          <span class="surah-row-arabic" lang="ar" dir="rtl">${s.arabic}</span>
+        </button>
+        <button type="button" class="hd-icon-btn surah-row-listen" onclick="playDrawerSurahAudio('${s.audioUrl}', '${s.name.replace(/'/g, "\\'")}')" title="Listen to Tilawat" aria-label="Listen to Surah ${escapeHtml(s.name)}"><svg class="ico"><use href="#i-volume"/></svg></button>
+      </div>`).join('');
 }
 
 function playDrawerSurahAudio(audioUrl, surahName) {
