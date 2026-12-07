@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const mainJs = fs.readFileSync('C:/sukun-islamic-ai/assets/js/main.js', 'utf8');
+const mainJs = fs.readFileSync(require('path').join(__dirname, '..', 'assets/js/main.js'), 'utf8');
 const explicitMatch = mainJs.match(/const EXPLICIT_CRISIS_REGEX = (\/.*?\/[a-z]*);/);
 const EXPLICIT_CRISIS_REGEX = eval(explicitMatch[1]);
 

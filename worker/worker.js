@@ -256,6 +256,9 @@ async function createSessionToken(secret) {
   return `${payloadB64}.${sigB64}`;
 }
 
+// Allowed hadith-api paths for the /api/hadith/ proxy (see fetchHadithJson in assets/js/main.js)
+const HADITH_PROXY_PATH_REGEX = /^[a-z]{3}-[a-z0-9]+\/(sections\/)?\d+\.json$/;
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -275,6 +278,17 @@ export default {
     // 1. Hadith Reverse Proxy with 30-Day Edge Cache
     if (url.pathname.startsWith("/api/hadith/")) {
       const pathSuffix = url.pathname.replace("/api/hadith/", "");
+      // Locked-down proxy: GET only, and only hadith-api edition files such as
+      // "ara-bukhari/sections/12.json" or "eng-muslim/123.json". Everything else is a 404.
+      if (request.method !== "GET" || !HADITH_PROXY_PATH_REGEX.test(pathSuffix)) {
+        return new Response(JSON.stringify({ error: "Not Found" }), {
+          status: 404,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Access-Control-Allow-Origin": allowedOrigin
+          }
+        });
+      }
       const targetUrl = `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/${pathSuffix}`;
       const cacheResponse = await fetch(targetUrl, {
         headers: { "User-Agent": "Sukun-App" },

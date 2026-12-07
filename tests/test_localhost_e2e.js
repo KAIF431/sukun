@@ -75,7 +75,7 @@ async function runTests() {
   // TEST 3: Gemini Safety Block / Empty Reply -> Frontend Helpline Card
   // ---------------------------------------------------------------------------
   console.log("\n[TEST 3] Gemini Safety Block / Empty Reply Interception:");
-  const mainJs = fs.readFileSync('C:/sukun-islamic-ai/assets/js/main.js', 'utf8');
+  const mainJs = fs.readFileSync(require('path').join(__dirname, '..', 'assets/js/main.js'), 'utf8');
   eval(mainJs.match(/function getCrisisHelpCardHtml[\s\S]*?^}/m)[0]);
   
   // Simulate safety blocked payload from worker
@@ -103,8 +103,8 @@ async function runTests() {
 
   const fallbackBanner = getAiOfflineFriendlyBanner();
   const hasNoRedError = !fallbackBanner.includes("Error") && !fallbackBanner.includes("Failed");
-  const hasCompassionHeader = fallbackBanner.includes("AI Rahnuma is waqt aaram par hai");
-  const hasLocalScriptures = fallbackBanner.includes("Mukammal 30 Parah Quran, Verified Masnoon Duas aur Digital Tasbih");
+  const hasCompassionHeader = fallbackBanner.includes("Spiritual Solace");
+  const hasLocalScriptures = fallbackBanner.includes("All 30 Parahs of the Quran, Verified Masnoon Duas, and Digital Tasbih");
   const pass4 = hasNoRedError && hasCompassionHeader && hasLocalScriptures;
 
   console.log(`Friendly Banner Generated: ${hasCompassionHeader}`);

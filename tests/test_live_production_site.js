@@ -1,65 +1,92 @@
 /**
  * Live Production Verification Test for https://kaif431.github.io/sukun/
+ *
+ * Matches the cleaned UI (Dec 2026):
+ * - No permanent helpline line under the search box (removed on purpose).
+ * - Helplines live in the crisis card inside main.js and in the AI chat note.
+ * - Turnstile runs in invisible mode (set in the Cloudflare dashboard), so the
+ *   HTML must NOT carry data-size="invisible" (not a valid data-size value).
+ *
+ * Run: node tests/test_live_production_site.js   (exit code 1 if any check fails)
  */
+
+const SITE = "https://kaif431.github.io/sukun/";
+const WORKER = "https://sukun-gateway.kaifofficial4.workers.dev";
+const ORIGIN = "https://kaif431.github.io";
+
+const results = [];
+function check(name, pass, detail = "") {
+  results.push({ name, pass });
+  console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? "  (" + detail + ")" : ""}`);
+}
 
 async function verifyLiveProduction() {
   console.log("================================================================================");
-  console.log("LIVE PRODUCTION VERIFICATION: https://kaif431.github.io/sukun/");
+  console.log("LIVE PRODUCTION VERIFICATION: " + SITE);
   console.log("================================================================================");
 
-  // 1. Live HTML & Turnstile Widget Inspection
-  console.log("\n[CHECK 1] Inspecting Live HTML from GitHub Pages:");
-  const siteRes = await fetch("https://kaif431.github.io/sukun/?cache_bust=" + Date.now(), { cache: "no-store" });
-  console.log(`HTTP Status: ${siteRes.status} ${siteRes.statusText}`);
+  // 1. Live HTML
+  console.log("\n[CHECK 1] Live HTML (index.html):");
+  const siteRes = await fetch(SITE + "?cache_bust=" + Date.now(), { cache: "no-store" });
   const siteHtml = await siteRes.text();
+  check("index.html returns HTTP 200", siteRes.status === 200, `HTTP ${siteRes.status}`);
+  check("Turnstile script is loaded", siteHtml.includes("challenges.cloudflare.com/turnstile/v0/api.js"));
+  check("Turnstile site key is present", siteHtml.includes("0x4AAAAAAF7VYPGNCj2rvvdN"));
+  check("No invalid data-size=\"invisible\" attribute", !siteHtml.includes('data-size="invisible"'));
+  check("Old permanent helpline line under search is gone", !siteHtml.includes("Pareshan hain?"));
+  check("Old Hinglish privacy line is gone", !siteHtml.includes("AI sawal Google AI ko bheja jata hai"));
+  check("AI disclaimer note is inside the AI chat card", /class="ai-disclaimer-note"/.test(siteHtml) && siteHtml.includes("not a fatwa"));
+  check("Footer credits Google Gemini for AI responses", siteHtml.includes("processed by Google Gemini"));
 
-  const hasTurnstileScript = siteHtml.includes("challenges.cloudflare.com/turnstile/v0/api.js");
-  const hasSiteKey = siteHtml.includes("0x4AAAAAAF7VYPGNCj2rvvdN");
-  const hasPermanentHelpline = siteHtml.includes("Tele-MANAS") && siteHtml.includes("14416");
-
-  console.log(`1. Cloudflare Turnstile Script: ${hasTurnstileScript ? "PRESENT" : "MISSING"}`);
-  console.log(`2. Turnstile Widget Container (data-sitekey 0x4AAAAAAF7VYPGNCj2rvvdN): ${hasSiteKey ? "PRESENT" : "MISSING"}`);
-  console.log(`3. Permanent Line ("Pareshan hain? Tele-MANAS 14416 (24x7)"): ${hasPermanentHelpline ? "PRESENT" : "MISSING"}`);
-
-  // 2. Live Main JS Inspection (Worker Endpoint)
-  console.log("\n[CHECK 2] Inspecting Live main.js:");
-  const jsRes = await fetch("https://kaif431.github.io/sukun/assets/js/main.js?cache_bust=" + Date.now(), { cache: "no-store" });
+  // 2. Live main.js
+  console.log("\n[CHECK 2] Live main.js:");
+  const jsRes = await fetch(SITE + "assets/js/main.js?cache_bust=" + Date.now(), { cache: "no-store" });
   const jsCode = await jsRes.text();
-  const hasWorkerUrl = jsCode.includes("https://sukun-gateway.kaifofficial4.workers.dev");
-  console.log(`Live Worker Endpoint: ${hasWorkerUrl ? "CONNECTED (https://sukun-gateway.kaifofficial4.workers.dev)" : "MISSING"}`);
+  check("Worker endpoint is configured", jsCode.includes(WORKER));
+  check("Crisis card carries Tele-MANAS 14416", jsCode.includes("Tele-MANAS") && jsCode.includes('href="tel:14416"'));
+  check("Crisis card carries KIRAN 1800-599-0019", jsCode.includes("1800-599-0019"));
+  check("Hadith requests go through the Worker proxy", jsCode.includes("/api/hadith/") && jsCode.includes("fetchHadithJson("));
+  check("Follow-up chat renders crisis card from metadata.kind", jsCode.includes("kind: 'crisis'"));
 
-  // 3. Live Crisis Interception Test (Using live main.js code)
-  console.log("\n[CHECK 3] Live Crisis Phrase Interception Test:");
+  // 3. Live crisis regex
+  console.log("\n[CHECK 3] Live Crisis Phrase Interception (Layer-1 regex from live main.js):");
   const explicitMatch = jsCode.match(/const EXPLICIT_CRISIS_REGEX = (\/.*?\/[a-z]*);/);
-  const EXPLICIT_CRISIS_REGEX = eval(explicitMatch[1]);
-  const crisisSample = "zindagi se tang aa gaya hu marna chahta hu";
-  const isCrisisCaught = EXPLICIT_CRISIS_REGEX.test(crisisSample);
+  if (!explicitMatch) {
+    check("EXPLICIT_CRISIS_REGEX found in main.js", false);
+  } else {
+    const EXPLICIT_CRISIS_REGEX = eval(explicitMatch[1]);
+    const crisisSample = "zindagi se tang aa gaya hu marna chahta hu";
+    check(`Regex catches "${crisisSample}"`, EXPLICIT_CRISIS_REGEX.test(crisisSample));
+  }
 
-  console.log(`Crisis Query: "${crisisSample}"`);
-  console.log(`Layer-1 Regex Caught: ${isCrisisCaught}`);
-  console.log(`Result: ${isCrisisCaught ? "PASS (Helpline card triggered with Tele-MANAS 14416)" : "FAIL"}`);
-
-  // 4. Live Worker Origin Lock & Security Test
-  console.log("\n[CHECK 4] Live Worker Origin Security Test:");
-  const workerRes = await fetch("https://sukun-gateway.kaifofficial4.workers.dev/api/chat", {
+  // 4. Worker origin lock
+  console.log("\n[CHECK 4] Live Worker Origin Security:");
+  const workerRes = await fetch(WORKER + "/api/chat", {
     method: "POST",
-    headers: {
-      "Origin": "https://kaif431.github.io",
-      "Content-Type": "application/json"
-    },
+    headers: { "Origin": ORIGIN, "Content-Type": "application/json" },
     body: JSON.stringify({ message: "safar ki dua" })
   });
-
-  const workerStatus = workerRes.status;
   const allowOrigin = workerRes.headers.get("Access-Control-Allow-Origin");
-  const workerBody = await workerRes.json();
+  let code = "";
+  try { code = (await workerRes.json()).code; } catch (e) {}
+  check("Chat without Turnstile token is rejected (403)", workerRes.status === 403, `HTTP ${workerRes.status}, code ${code}`);
+  check("CORS is locked to " + ORIGIN, allowOrigin === ORIGIN, `got ${allowOrigin}`);
 
-  console.log(`Worker HTTP Status: ${workerStatus} (Expected: 403 TURNSTILE_REQUIRED without token)`);
-  console.log(`CORS Access-Control-Allow-Origin: ${allowOrigin}`);
-  console.log(`Security Shield Code: ${workerBody.code}`);
-  console.log(`Result: ${workerStatus === 403 && allowOrigin === "https://kaif431.github.io" ? "PASS (Worker securely guards AI behind Turnstile on production domain)" : "FAIL"}`);
+  // 5. Worker Hadith proxy lock-down (needs the updated worker.js deployed with `wrangler deploy`)
+  console.log("\n[CHECK 5] Live Worker Hadith Proxy:");
+  const okRes = await fetch(WORKER + "/api/hadith/eng-bukhari/1.json", { headers: { "Origin": ORIGIN } });
+  check("Allowed hadith path returns 200", okRes.status === 200, `HTTP ${okRes.status}`);
+  const badRes = await fetch(WORKER + "/api/hadith/info.json", { headers: { "Origin": ORIGIN } });
+  check("Non-whitelisted path is blocked (404)", badRes.status === 404, `HTTP ${badRes.status}`);
 
+  const failed = results.filter(r => !r.pass).length;
   console.log("================================================================================");
+  console.log(`${results.length - failed}/${results.length} checks passed`);
+  console.log("================================================================================");
+  process.exitCode = failed ? 1 : 0;
 }
 
-verifyLiveProduction();
+verifyLiveProduction().catch(err => {
+  console.error("Live verification crashed:", err);
+  process.exitCode = 1;
+});

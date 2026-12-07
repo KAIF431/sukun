@@ -10,8 +10,8 @@
 const fs = require('fs');
 
 // Read regex and functions directly from main.js and worker.js to ensure 100% production fidelity
-const mainJs = fs.readFileSync('C:/sukun-islamic-ai/assets/js/main.js', 'utf8');
-const workerJs = fs.readFileSync('C:/sukun-islamic-ai/worker/worker.js', 'utf8');
+const mainJs = fs.readFileSync(require('path').join(__dirname, '..', 'assets/js/main.js'), 'utf8');
+const workerJs = fs.readFileSync(require('path').join(__dirname, '..', 'worker/worker.js'), 'utf8');
 
 // Extract Crisis regexes from main.js
 const explicitMatch = mainJs.match(/const EXPLICIT_CRISIS_REGEX = (\/.*?\/[a-z]*);/);

@@ -1503,29 +1503,29 @@ function evaluateCrisisIntent(text) {
 function getCrisisHelpCardHtml(isSoftCard) {
   const bypassButton = isSoftCard ? `
     <div style="margin-top: 14px; text-align: center;">
-      <button onclick="dismissCrisisAndShowDua()" class="action-btn" style="background: rgba(212,175,55,0.15); border: 1px solid var(--gold-bright); color: var(--gold-bright); padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">
-        📖 Main sirf bimari ya pareshani ki Masnoon Dua dhoond raha tha
+      <button onclick="dismissCrisisAndShowDua()" class="action-btn" style="background: rgba(8, 127, 140, 0.08); border: 1px solid var(--gold-bright); color: var(--gold-bright); padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">
+        📖 I was only looking for a Masnoon Dua for illness or distress
       </button>
     </div>` : '';
 
   return `
-    <div class="crisis-support-card" style="background: rgba(35, 14, 20, 0.95); border: 1px solid #ef4444; border-radius: 14px; padding: 20px; margin: 16px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: left;">
+    <div class="crisis-support-card" style="background: #fff5f5; border: 1px solid #fca5a5; border-left: 4px solid #dc2626; border-radius: 14px; padding: 20px; margin: 16px 0; box-shadow: 0 8px 22px rgba(13, 92, 117, 0.08); text-align: left;">
       <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
         <span style="font-size: 1.5rem;">🤝</span>
-        <h4 style="color: #fca5a5; margin: 0; font-size: 1.05rem;">Hum aapke sath hain (Compassionate Support)</h4>
+        <h4 style="color: #991b1b; margin: 0; font-size: 1.05rem;">We are here with you (Compassionate Support)</h4>
       </div>
-      <p style="color: #fee2e2; font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-        Hum samajh sakte hain ke aap is waqt kitne shadeed dard aur dukh se guzar rahe hain, aur aapka ye dard waqai bohot ahem hai. Aap akele nahi hain. Barah-e-karam kisi qareebi dost, azeez ya in muft aur confidential helplines se foran rabta karein:
+      <p style="color: #0d2c3f; font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
+        We understand that you may be going through deep pain and sorrow right now, and what you feel truly matters. You are not alone. Please reach out right away to a close friend, a family member, or one of these free and confidential helplines:
       </p>
-      <ul style="color: #fecaca; font-size: 0.88rem; line-height: 1.7; padding-left: 20px; margin: 0 0 12px 0;">
-        <li><strong>Tele-MANAS (Govt of India):</strong> <a href="tel:14416" style="color: #fff; text-decoration: underline;">14416</a> ya <a href="tel:18008914416" style="color: #fff; text-decoration: underline;">1800-891-4416</a> (24x7 Toll-Free)</li>
-        <li><strong>KIRAN Helpline:</strong> <a href="tel:18005990019" style="color: #fff; text-decoration: underline;">1800-599-0019</a> (Govt of India Toll-Free)</li>
-        <li><strong>Vandrevala Foundation:</strong> <a href="tel:+919999666555" style="color: #fff; text-decoration: underline;">+91 9999 666 555</a> (24x7 Free Counseling)</li>
-        <li><strong>AASRA:</strong> <a href="tel:+919820466726" style="color: #fff; text-decoration: underline;">+91 98204 66726</a></li>
-        <li><strong>International / Overseas:</strong> Visit <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color: #93c5fd; text-decoration: underline;">findahelpline.com</a> ya <a href="https://www.befrienders.org" target="_blank" rel="noopener" style="color: #93c5fd; text-decoration: underline;">befrienders.org</a></li>
+      <ul style="color: #1e354a; font-size: 0.88rem; line-height: 1.7; padding-left: 20px; margin: 0 0 12px 0;">
+        <li><strong>Tele-MANAS (Govt of India):</strong> <a href="tel:14416" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">14416</a> or <a href="tel:18008914416" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">1800-891-4416</a> (24x7 Toll-Free)</li>
+        <li><strong>KIRAN Helpline:</strong> <a href="tel:18005990019" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">1800-599-0019</a> (Govt of India Toll-Free)</li>
+        <li><strong>Vandrevala Foundation:</strong> <a href="tel:+919999666555" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">+91 9999 666 555</a> (24x7 Free Counseling)</li>
+        <li><strong>AASRA:</strong> <a href="tel:+919820466726" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">+91 98204 66726</a></li>
+        <li><strong>International / Overseas:</strong> Visit <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color: #087f8c; text-decoration: underline;">findahelpline.com</a> or <a href="https://www.befrienders.org" target="_blank" rel="noopener" style="color: #087f8c; text-decoration: underline;">befrienders.org</a></li>
       </ul>
-      <div style="background: rgba(0,0,0,0.3); border-left: 3px solid #ef4444; padding: 8px 12px; font-size: 0.84rem; color: #fca5a5;">
-        🚨 <strong>Emergency:</strong> Agar aapko ya kisi ko is waqt foran khatra hai, to bina jhijhak apne local emergency number (India: <strong>112</strong>) par call karein.
+      <div style="background: #fee2e2; border-left: 3px solid #dc2626; padding: 8px 12px; font-size: 0.84rem; color: #7f1d1d;">
+        🚨 <strong>Emergency:</strong> If you or someone else is in immediate danger, please call your local emergency number right away (India: <strong>112</strong>).
       </div>
       ${bypassButton}
     </div>`;
@@ -2288,7 +2288,7 @@ function updateModalBackButton(ctx) {
   backBtn.style.display = "inline-flex";
 
   if (ctx === 'hadith') {
-    if (backText) backText.textContent = "Back to Hadith Books (کتب حدیث)";
+    if (backText) backText.textContent = "Back to Hadith Books";
     backBtn.title = "Back to Authentic Hadith Collections";
   } else if (ctx === 'surah') {
     if (backText) backText.textContent = "Back to 114 Surahs (فہرست سُوَر)";
@@ -2303,7 +2303,7 @@ function updateModalBackButton(ctx) {
     if (backText) backText.textContent = "Back to Search Result (نتیجہ)";
     backBtn.title = "Back to Search Result";
   } else {
-    if (backText) backText.textContent = "Back to Library (لائبریری)";
+    if (backText) backText.textContent = "Back to Library";
     backBtn.title = "Back to Library Drawer";
   }
 }
@@ -2345,7 +2345,7 @@ function openModal(type) {
         <span style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-muted); display: block; margin-bottom: 8px;">Historical Background & Hadith Event:</span>
         <p style="color: var(--text-cream); font-size: 0.95rem; line-height: 1.85;">${currentSearchResult.waqia || 'Authentic Prophetic tradition transmitted via Sahih narration.'}</p>
       </div>
-      <div style="background: #090806; padding: 18px 20px; border-left: 2px solid var(--gold-primary); margin-bottom: 22px;">
+      <div style="background: var(--bg-card-inner); padding: 18px 20px; border-left: 2px solid var(--gold-primary); margin-bottom: 22px;">
         <span style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-muted); display: block; margin-bottom: 6px;">Authentic Reference:</span>
         <strong style="color: var(--gold-bright); font-size: 0.95rem;">${currentSearchResult.reference}</strong>
       </div>
@@ -2366,9 +2366,9 @@ function openModal(type) {
         <div style="border-bottom: 1px solid var(--border-subtle); padding: 20px 0;">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
             <h4 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-bright);">${d.title}</h4>
-            <button onclick="removeSavedDua('${d.id}')" style="background: none; border: none; color: #f87171; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer;">Remove</button>
+            <button onclick="removeSavedDua('${d.id}')" style="background: none; border: none; color: #dc2626; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer;">Remove</button>
           </div>
-          <p style="font-family: var(--font-arabic); font-size: 1.6rem; color: #fef08a; text-align: right; direction: rtl; line-height: 2.2; margin-bottom: 10px;">${d.arabic}</p>
+          <p style="font-family: var(--font-arabic); font-size: 1.6rem; color: #0d2c3f; text-align: right; direction: rtl; line-height: 2.2; margin-bottom: 10px;">${d.arabic}</p>
           <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">${d.translationEnglish || d.roman}</p>
           <div style="font-size: 0.72rem; color: var(--gold-muted); margin-top: 8px;">${d.reference}</div>
         </div>
@@ -2458,7 +2458,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
   titleElem.innerHTML = `
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
       <span>${surah.title}</span>
-      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(212, 175, 55, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
+      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
         ${surah.revelation}
       </span>
     </div>
@@ -2487,7 +2487,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
     </div>
 
     <!-- Hadith Virtues Callout -->
-    <div style="background: rgba(212, 175, 55, 0.08); padding: 16px 20px; border-left: 3px solid var(--gold-bright); border-radius: 6px; margin-bottom: 22px;">
+    <div style="background: rgba(8, 127, 140, 0.08); padding: 16px 20px; border-left: 3px solid var(--gold-bright); border-radius: 6px; margin-bottom: 22px;">
       <span style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px;">
         ✦ Hadith Virtues & Prophetic Blessings:
       </span>
@@ -2517,7 +2517,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
 
     <!-- Translation Language Selector Tabs -->
     <div class="reader-lang-bar">
-      <span class="reader-lang-label">✦ Tarjuma / Translation:</span>
+      <span class="reader-lang-label">✦ Translation:</span>
       <div class="reader-lang-pills">
         <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
           🌟 Roman Urdu (Matlab)
@@ -2529,7 +2529,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
           English
         </button>
         <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
-          Sab Dikhao (All)
+          Show All
         </button>
       </div>
     </div>
@@ -2688,7 +2688,7 @@ function markAyahRead(num, hasanat) {
   if (btn) {
     btn.innerHTML = "<span>✓ Recited</span>";
     btn.style.background = "var(--gold-bright)";
-    btn.style.color = "#0b111e";
+    btn.style.color = "#ffffff";
   }
   showToast(`MashaAllah! +${hasanat.toLocaleString()} Hasanat added (Ayah ${num})`);
 }
@@ -2778,7 +2778,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
   titleElem.innerHTML = `
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
       <span>Surah ${s.name} (${s.arabic})</span>
-      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(212, 175, 55, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
+      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
         ${s.revelation} • ${s.ayahs} Ayahs
       </span>
     </div>
@@ -2827,7 +2827,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
 
     <!-- Translation Language Selector Tabs -->
     <div class="reader-lang-bar">
-      <span class="reader-lang-label">✦ Tarjuma / Translation:</span>
+      <span class="reader-lang-label">✦ Translation:</span>
       <div class="reader-lang-pills">
         <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
           🌟 Roman Urdu (Matlab)
@@ -2839,7 +2839,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
           English
         </button>
         <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
-          Sab Dikhao (All)
+          Show All
         </button>
       </div>
     </div>
@@ -2956,7 +2956,7 @@ function openParahModal(juzNumber) {
   title.innerHTML = `
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
       <span>Juz ${parah.juzNumber}: ${parah.title} (${parah.arabic})</span>
-      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(212, 175, 55, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
+      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
         ${parah.ayahsCount} Ayahs
       </span>
     </div>
@@ -2996,7 +2996,7 @@ function openParahModal(juzNumber) {
       <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" src="${audioUrl}"></audio>
     </div>
 
-    <div style="text-align: center; padding: 24px 16px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid var(--border-gold);">
+    <div style="text-align: center; padding: 24px 16px; background: var(--bg-card-inner); border-radius: 8px; border: 1px solid var(--border-gold);">
       <div style="font-family: var(--font-arabic-title); font-size: 2.8rem; color: var(--gold-bright); margin-bottom: 12px;">
         ${parah.arabic}
       </div>
@@ -3117,6 +3117,25 @@ const AuthenticHadithRegistry = {
 };
 
 const HADITH_API_BASE = "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/";
+const HADITH_PROXY_BASE = `${SUKUN_WORKER_ENDPOINT}/api/hadith/`;
+
+// Fetch a hadith-api JSON file through the Sukun Worker (30-day edge cache).
+// Falls back to the direct GitHub source only if the Worker is unreachable or errors (not on a 404).
+async function fetchHadithJson(path) {
+  try {
+    const res = await fetch(HADITH_PROXY_BASE + path);
+    if (res.ok) return await res.json();
+    if (res.status === 404) return null;
+  } catch (e) {
+    console.warn("Hadith proxy unavailable, using direct source:", e);
+  }
+  try {
+    const direct = await fetch(HADITH_API_BASE + path);
+    return direct.ok ? await direct.json() : null;
+  } catch (e) {
+    return null;
+  }
+}
 
 const HadithCollectionMeta = {
   "bukhari": {
@@ -3183,7 +3202,7 @@ function openHadithModal(collectionId = "bukhari", sectionId = 1) {
   title.innerHTML = `
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
       <span>${meta.name} (${meta.arabic})</span>
-      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(212, 175, 55, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
+      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
         ${meta.totalHadiths.toLocaleString()} Hadiths • ${meta.status}
       </span>
     </div>
@@ -3214,7 +3233,7 @@ function openHadithModal(collectionId = "bukhari", sectionId = 1) {
     </div>
 
     <!-- Chapter Selector & Jump to Hadith Number Controls -->
-    <div style="background: rgba(212, 168, 83, 0.08); border: 1px solid var(--border-gold); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px;">
+    <div style="background: rgba(8, 127, 140, 0.08); border: 1px solid var(--border-gold); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px;">
       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
         
         <!-- Chapter Dropdown -->
@@ -3253,7 +3272,7 @@ function openHadithModal(collectionId = "bukhari", sectionId = 1) {
 
     <!-- Translation Language Selector Tabs -->
     <div class="reader-lang-bar">
-      <span class="reader-lang-label">✦ Tarjuma / Translation:</span>
+      <span class="reader-lang-label">✦ Translation:</span>
       <div class="reader-lang-pills">
         <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
           🌟 Roman Urdu (Matlab)
@@ -3265,7 +3284,7 @@ function openHadithModal(collectionId = "bukhari", sectionId = 1) {
           English
         </button>
         <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
-          Sab Dikhao (All)
+          Show All
         </button>
       </div>
     </div>
@@ -3309,9 +3328,9 @@ async function loadHadithChapter(collectionId, sectionId) {
 
   try {
     const [araRes, urdRes, engRes] = await Promise.all([
-      fetch(`${HADITH_API_BASE}ara-${slug}/sections/${sectionId}.json`).then(r => r.ok ? r.json() : null),
-      fetch(`${HADITH_API_BASE}urd-${slug}/sections/${sectionId}.json`).then(r => r.ok ? r.json() : null),
-      fetch(`${HADITH_API_BASE}eng-${slug}/sections/${sectionId}.json`).then(r => r.ok ? r.json() : null)
+      fetchHadithJson(`ara-${slug}/sections/${sectionId}.json`),
+      fetchHadithJson(`urd-${slug}/sections/${sectionId}.json`),
+      fetchHadithJson(`eng-${slug}/sections/${sectionId}.json`)
     ]);
 
     if (!araRes || !araRes.hadiths || araRes.hadiths.length === 0) {
@@ -3378,7 +3397,7 @@ async function loadHadithChapter(collectionId, sectionId) {
             <!-- 2. Urdu Script Block -->
             <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
               ${h.urdu ? `
-                <div class="ayah-urdu-text" style="background: rgba(212, 175, 55, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
+                <div class="ayah-urdu-text" style="background: rgba(8, 127, 140, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
                   <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans); direction: ltr; text-align: left;">اردو ترجمہ (Urdu):</span>
                   ${h.urdu}
                 </div>
@@ -3419,7 +3438,7 @@ async function loadHadithChapter(collectionId, sectionId) {
     console.warn("Hadith chapter load error:", err);
     const fallbackCollection = AuthenticHadithRegistry[collectionId] || AuthenticHadithRegistry["bukhari"];
     feed.innerHTML = `
-      <div style="padding: 20px; background: rgba(212, 168, 83, 0.08); border-radius: 8px; margin-bottom: 18px; text-align: center;">
+      <div style="padding: 20px; background: rgba(8, 127, 140, 0.08); border-radius: 8px; margin-bottom: 18px; text-align: center;">
         <p style="color: var(--text-cream); font-size: 0.95rem; margin: 0 0 10px;">
           Showing core authentic traditions from ${meta.name}:
         </p>
@@ -3447,7 +3466,7 @@ async function loadHadithChapter(collectionId, sectionId) {
             <!-- 2. Urdu Script Block -->
             <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
               ${h.urdu ? `
-                <div class="ayah-urdu-text" style="background: rgba(212, 175, 55, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
+                <div class="ayah-urdu-text" style="background: rgba(8, 127, 140, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
                   <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans); direction: ltr; text-align: left;">اردو ترجمہ (Urdu):</span>
                   ${h.urdu}
                 </div>
@@ -3501,9 +3520,9 @@ async function jumpToHadithNumber(collectionId) {
 
   try {
     const [araRes, urdRes, engRes] = await Promise.all([
-      fetch(`${HADITH_API_BASE}ara-${slug}/${num}.json`).then(r => r.ok ? r.json() : null),
-      fetch(`${HADITH_API_BASE}urd-${slug}/${num}.json`).then(r => r.ok ? r.json() : null),
-      fetch(`${HADITH_API_BASE}eng-${slug}/${num}.json`).then(r => r.ok ? r.json() : null)
+      fetchHadithJson(`ara-${slug}/${num}.json`),
+      fetchHadithJson(`urd-${slug}/${num}.json`),
+      fetchHadithJson(`eng-${slug}/${num}.json`)
     ]);
 
     if (!araRes || !araRes.hadiths || !araRes.hadiths[0]) {
@@ -3553,7 +3572,7 @@ async function jumpToHadithNumber(collectionId) {
         <!-- 2. Urdu Script Block -->
         <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
           ${urduText ? `
-            <div class="ayah-urdu-text" style="background: rgba(212, 175, 55, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
+            <div class="ayah-urdu-text" style="background: rgba(8, 127, 140, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
               <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans); direction: ltr; text-align: left;">اردو ترجمہ (Urdu):</span>
               ${urduText}
             </div>
@@ -3738,7 +3757,7 @@ function renderDrawerSurahs(filterQuery = '') {
           <button onclick="playDrawerSurahAudio('${s.audioUrl}', '${s.name}')" class="drawer-action-btn" title="Listen to Tilawat">
             <span>🔊 Tilawat</span>
           </button>
-          <button onclick="closeQuranDrawer(); openModal('${s.id}')" class="drawer-action-btn" style="background: var(--gold-primary); color: #0b111e; font-weight: 600;" title="Read Surah with Ayah by Ayah Neki Counter">
+          <button onclick="closeQuranDrawer(); openModal('${s.id}')" class="drawer-action-btn" style="background: var(--gold-primary); color: #ffffff; font-weight: 600;" title="Read Surah with Ayah by Ayah Neki Counter">
             <span>📖 Read</span>
           </button>
         </div>
@@ -3804,7 +3823,7 @@ function renderDrawerParahs(filterQuery = '') {
           <button onclick="playDrawerSurahAudio('${audioUrl}', 'Juz ${p.juzNumber} - ${p.title}')" class="drawer-action-btn" title="Listen Tilawat">
             <span>🔊 Tilawat</span>
           </button>
-          <button onclick="closeQuranDrawer(); openParahModal(${p.juzNumber})" class="drawer-action-btn" style="background: var(--gold-primary); color: #0b111e; font-weight: 600;">
+          <button onclick="closeQuranDrawer(); openParahModal(${p.juzNumber})" class="drawer-action-btn" style="background: var(--gold-primary); color: #ffffff; font-weight: 600;">
             <span>📖 Read</span>
           </button>
         </div>
@@ -3841,9 +3860,9 @@ function renderDrawerHadith(filterQuery = '') {
         <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
           ${h.description}
         </p>
-        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; border-top: 1px dashed rgba(212,168,83,0.2); padding-top: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; border-top: 1px dashed rgba(8, 127, 140, 0.2); padding-top: 8px;">
           <span style="font-size: 0.72rem; color: var(--gold-muted); font-weight: 600;">✦ ${h.status}</span>
-          <button onclick="closeQuranDrawer(); openHadithModal('${h.id}')" class="drawer-action-btn" style="background: var(--gold-primary); color: #0b111e; font-weight: 600;">
+          <button onclick="closeQuranDrawer(); openHadithModal('${h.id}')" class="drawer-action-btn" style="background: var(--gold-primary); color: #ffffff; font-weight: 600;">
             <span>📖 Explore Hadiths</span>
           </button>
         </div>
@@ -3899,12 +3918,23 @@ function renderChatMessages() {
         </div>
       `;
     } else {
+      // Trusted local templates are rebuilt here from metadata.kind, so no raw HTML is ever
+      // stored in chat history. User and AI text is always escaped.
+      const kind = msg.metadata && msg.metadata.kind;
+      let bodyHtml;
+      if (kind === 'crisis') {
+        bodyHtml = getCrisisHelpCardHtml(!!msg.metadata.isSoftCard);
+      } else if (kind === 'offline') {
+        bodyHtml = getAiOfflineFriendlyBanner();
+      } else {
+        bodyHtml = escapeHtml(msg.text);
+      }
       return `
         <div class="chat-bubble ai-chat-bubble">
           <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.76rem; color: var(--gold-bright); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
             <span>✨</span> Sukun Companion
           </div>
-          <div>${escapeHtml(msg.text)}</div>
+          <div>${bodyHtml}</div>
         </div>
       `;
     }
@@ -3935,7 +3965,7 @@ async function sendFollowUpMessage() {
   // Pre-Chat Crisis Interceptor
   const crisisCheck = evaluateCrisisIntent(userText);
   if (crisisCheck.isExplicit) {
-    appendChatMessage('model', getCrisisHelpCardHtml(crisisCheck.isReligious));
+    appendChatMessage('model', '', { kind: 'crisis', isSoftCard: !!crisisCheck.isReligious });
     return;
   }
 
@@ -3957,14 +3987,14 @@ async function sendFollowUpMessage() {
 
     if (aiResponse) {
       if (aiResponse.crisisTriggered) {
-        appendChatMessage('model', getCrisisHelpCardHtml(false));
+        appendChatMessage('model', '', { kind: 'crisis', isSoftCard: false });
         return;
       }
       const counselText = generateConversationalCounsel(aiResponse, userText);
       appendChatMessage('model', counselText);
       displaySearchResult(aiResponse, false);
     } else {
-      appendChatMessage('model', getAiOfflineFriendlyBanner());
+      appendChatMessage('model', '', { kind: 'offline' });
       const localFallback = findBestDuaMatch(userText);
       if (localFallback && localFallback.match) {
         displaySearchResult(localFallback.match, false);
@@ -3974,7 +4004,7 @@ async function sendFollowUpMessage() {
     console.warn("Follow-up error:", err);
     const typingElem = document.getElementById(typingId);
     if (typingElem) typingElem.remove();
-    appendChatMessage('model', getAiOfflineFriendlyBanner());
+    appendChatMessage('model', '', { kind: 'offline' });
     const localFallback = findBestDuaMatch(userText);
     if (localFallback && localFallback.match) {
       displaySearchResult(localFallback.match, false);

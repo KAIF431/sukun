@@ -1,8 +1,9 @@
 /* ==========================================================================
-   SUKUN (سُكُون) — Master Luxury Islamic Design System
-   Palette: Royal Midnight Navy (#090e1f, #0c1328), Celestial Obsidian (#050811),
-            Lustrous Royal Gold (#d4af37, #fef08a, #f5e8bc), Pearl Ivory (#faf7f0)
-   Zero Muddy Brown • Full Mihrab Illumination • Pure Editorial Splendor
+   SUKUN (سُكُون) — Design System
+   Palette: Soft Ice-Blue background (#f0f7fb), Pure White cards (#ffffff),
+            Blue-Grey borders (#d1e3ed), Deep Slate text (#0d2c3f / #1e354a),
+            Ocean Teal accents (#087f8c, #0d5c75, #006d7e)
+   Note: the legacy --gold-* variable names are kept, but now hold teal values.
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
@@ -73,289 +74,21 @@ body {
   background: var(--bg-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: #192342;
+  background: #b9d3e1;
   border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid var(--border-subtle);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gold-primary);
 }
 
-/* ================= 1.1 ROYAL LIGHT THEME (Pearl Ivory & Antique Gold) ================= */
-body.light-theme {
-  --bg-deep: #f7f5ef;
-  --bg-midnight: #f0ece1;
-  --bg-navy-elevated: #e8e2d4;
-  --bg-card: #ffffff;
-  --bg-card-inner: #fbf9f4;
-  --bg-glass: rgba(255, 255, 255, 0.94);
+/* ================= 1.1 SHARED TRANSITIONS ================= */
 
-  /* Antique 24k Gold for Light Mode */
-  --gold-primary: #a37218;
-  --gold-light: #4a340a;
-  --gold-bright: #8a5e0f;
-  --gold-ochre: #996515;
-  --gold-muted: #6e5831;
-  --gold-glow: rgba(163, 114, 24, 0.2);
-  --gold-soft-tint: rgba(163, 114, 24, 0.08);
-
-  /* Light Borders */
-  --border-gold: rgba(163, 114, 24, 0.35);
-  --border-gold-strong: rgba(163, 114, 24, 0.7);
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-navy: rgba(163, 114, 24, 0.25);
-
-  /* Typography */
-  --text-cream: #181d28;
-  --text-ivory: #242c3d;
-  --text-muted: #525f7a;
-  --text-dim: #717d94;
-
-  background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f6f3eb 50%, #eee8db 100%) !important;
-  background-color: #f7f5ef !important;
-  color: #181d28 !important;
-}
-
-body, .site-header, .daily-dua-card, .search-result-box, .essential-card, .tasbih-card, 
-.arabic-mihrab-frame, .translation-urdu-card, .translation-english-card, .modal-content {
+body, .site-header, .daily-dua-card, .search-result-box, .tasbih-card, .arabic-mihrab-frame, .translation-urdu-card, .translation-english-card, .modal-content {
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-body.light-theme .site-header {
-  background: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid rgba(163, 114, 24, 0.25);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-}
-
-body.light-theme .nav-link {
-  color: #4b5563;
-}
-
-body.light-theme .nav-link:hover {
-  color: #a37218;
-}
-
-body.light-theme .nav-btn {
-  background: rgba(163, 114, 24, 0.07);
-  border-color: rgba(163, 114, 24, 0.35);
-  color: #7c530e;
-}
-
-body.light-theme .nav-btn:hover {
-  background: rgba(163, 114, 24, 0.16);
-  color: #181d28;
-}
-
-body.light-theme .brand-name {
-  color: #7c530e;
-}
-
-body.light-theme .brand-arabic {
-  color: #996515;
-}
-
-body.light-theme .hero-title {
-  color: #181d28;
-}
-
-body.light-theme .hero-desc {
-  color: #525f7a;
-}
-
-body.light-theme .mihrab-gold-border,
-body.light-theme .arabic-mihrab-frame {
-  background: radial-gradient(ellipse at 50% 30%, #fffdf9 0%, #f7f3eb 100%);
-  border-color: rgba(163, 114, 24, 0.45);
-  box-shadow: 0 10px 30px rgba(163, 114, 24, 0.12);
-}
-
-body.light-theme .arabic-display {
-  color: #2b1f0c !important;
-  text-shadow: none;
-}
-
-body.light-theme .translation-urdu-card,
-body.light-theme .translation-english-card {
-  background: #fdfbf7;
-  border: 1px solid rgba(163, 114, 24, 0.25);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-}
-
-body.light-theme .translation-urdu {
-  color: #181d28 !important;
-}
-
-body.light-theme .translation-english {
-  color: #242c3d !important;
-}
-
-body.light-theme .pronunciation-bar {
-  background: rgba(163, 114, 24, 0.07);
-  border: 1px solid rgba(163, 114, 24, 0.25);
-}
-
-body.light-theme .roman-pronunciation {
-  color: #7c530e;
-}
-
-body.light-theme .search-container,
-body.light-theme .daily-dua-card,
-body.light-theme .search-result-box,
-body.light-theme .essential-card,
-body.light-theme .tasbih-card,
-body.light-theme .modal-content {
-  background: #ffffff !important;
-  border: 1px solid rgba(163, 114, 24, 0.35) !important;
-  box-shadow: 0 16px 45px rgba(163, 114, 24, 0.08), 0 4px 18px rgba(0, 0, 0, 0.04) !important;
-}
-
-body.light-theme .search-input-box,
-body.light-theme .auth-input {
-  background: #fbf9f4 !important;
-  border: 1px solid rgba(163, 114, 24, 0.32) !important;
-  color: #181d28 !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04) !important;
-}
-
-body.light-theme .search-input-box::placeholder,
-body.light-theme .auth-input::placeholder {
-  color: #717d94 !important;
-}
-
-body.light-theme .search-input-box:focus,
-body.light-theme .auth-input:focus {
-  border-color: #a37218 !important;
-  background: #ffffff !important;
-  box-shadow: 0 0 18px rgba(163, 114, 24, 0.25) !important;
-}
-
-body.light-theme .privacy-note {
-  color: #6e5831 !important;
-}
-
-body.light-theme .topic-pill {
-  background: #fbf9f4 !important;
-  border: 1px solid rgba(163, 114, 24, 0.28) !important;
-  color: #374151 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
-}
-
-body.light-theme .topic-pill:hover {
-  background: #f3efe6 !important;
-  color: #7c530e !important;
-  border-color: #a37218 !important;
-}
-
-body.light-theme .essential-title {
-  color: #7c530e;
-}
-
-body.light-theme .essential-desc {
-  color: #525f7a;
-}
-
-body.light-theme .tasbih-counter-box {
-  background: #fbf9f4;
-  border-color: rgba(163, 114, 24, 0.3);
-}
-
-body.light-theme .tasbih-tap-button {
-  background: radial-gradient(circle at 40% 30%, #ffffff 0%, #f7f3ea 60%, #eee5d3 100%) !important;
-  border-color: #a37218 !important;
-  color: #7c530e !important;
-  box-shadow: 0 15px 35px rgba(163, 114, 24, 0.22), inset 0 2px 4px #ffffff !important;
-}
-
-body.light-theme .tasbih-display {
-  color: #7c530e;
-}
-
-body.light-theme .section-label,
-body.light-theme .hero-subtitle {
-  color: #a37218 !important;
-}
-
-body.light-theme .sunnah-badge {
-  background: rgba(163, 114, 24, 0.08) !important;
-  border-color: rgba(163, 114, 24, 0.35) !important;
-  color: #7c530e !important;
-}
-
-body.light-theme .category-badge {
-  background: rgba(0, 0, 0, 0.04) !important;
-  color: #4b5563 !important;
-}
-
-body.light-theme .dua-title {
-  color: #7c530e !important;
-}
-
-body.light-theme .ref-badge {
-  background: rgba(163, 114, 24, 0.08) !important;
-  border-color: rgba(163, 114, 24, 0.25) !important;
-  color: #6e5831 !important;
-}
-
-body.light-theme .action-pill-btn {
-  background: rgba(163, 114, 24, 0.07);
-  border-color: rgba(163, 114, 24, 0.35);
-  color: #7c530e;
-}
-
-body.light-theme .action-pill-btn:hover {
-  background: rgba(163, 114, 24, 0.18);
-  color: #181d28;
-}
-
-body.light-theme .site-footer {
-  background: #f3efe6;
-  border-top-color: rgba(163, 114, 24, 0.25);
-}
-
-body.light-theme .footer-title {
-  color: #7c530e;
-}
-
-body.light-theme .footer-desc,
-body.light-theme .footer-link {
-  color: #525f7a;
-}
-
-body.light-theme .footer-link:hover {
-  color: #a37218;
-}
-
-body.light-theme .top-ribbon {
-  background: linear-gradient(90deg, #ede3cf 0%, #d4af37 50%, #ede3cf 100%) !important;
-  color: #4a340a !important;
-  text-shadow: none !important;
-  border-bottom: 1px solid rgba(163, 114, 24, 0.3) !important;
-}
-
-body.light-theme .verification-pill {
-  color: #15803d !important;
-}
-
-.profile-details-card {
-  background: #070c1a;
-}
-
-body.light-theme .profile-details-card {
-  background: #fbf9f4 !important;
-  border-color: rgba(163, 114, 24, 0.3) !important;
-}
-
 /* ================= 0.5 AI SPIRITUAL DIALOGUE & COUNSEL BOX ================= */
-.ai-counsel-box {
-  background: radial-gradient(ellipse at 20% 20%, rgba(26, 41, 84, 0.55) 0%, rgba(10, 16, 36, 0.75) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  border-left: 4px solid var(--gold-bright);
-  border-radius: 10px;
-  padding: 22px 24px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  animation: fadeInCounsel 0.4s ease-out;
-}
 
 @keyframes fadeInCounsel {
   from { opacity: 0; transform: translateY(-8px); }
@@ -368,7 +101,7 @@ body.light-theme .profile-details-card {
   justify-content: space-between;
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+  border-bottom: 1px solid rgba(8, 127, 140, 0.18);
 }
 
 .counsel-agent-info {
@@ -382,12 +115,12 @@ body.light-theme .profile-details-card {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(212, 175, 55, 0.15);
+  background: rgba(8, 127, 140, 0.15);
   border: 1px solid var(--border-gold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 10px rgba(8, 127, 140, 0.2);
 }
 
 .counsel-agent-title {
@@ -402,7 +135,7 @@ body.light-theme .profile-details-card {
 .counsel-live-pill {
   display: inline-block;
   font-size: 0.68rem;
-  color: #4ade80;
+  color: #15803d;
   letter-spacing: 0.5px;
   font-weight: 600;
 }
@@ -410,7 +143,7 @@ body.light-theme .profile-details-card {
 .counsel-speech-bubble {
   font-size: 1.02rem;
   line-height: 1.85;
-  color: #f1f5f9;
+  color: var(--text-cream);
   margin: 0;
   font-family: var(--font-sans);
   font-style: italic;
@@ -418,33 +151,6 @@ body.light-theme .profile-details-card {
 }
 
 /* Light Theme overrides for Counsel Box */
-body.light-theme .ai-counsel-box {
-  background: radial-gradient(ellipse at 20% 20%, #fffdf8 0%, #fbf8f0 100%) !important;
-  border-color: rgba(163, 114, 24, 0.35) !important;
-  border-left: 4px solid #a37218 !important;
-  box-shadow: 0 8px 24px rgba(163, 114, 24, 0.08) !important;
-}
-
-body.light-theme .counsel-header {
-  border-bottom-color: rgba(163, 114, 24, 0.18) !important;
-}
-
-body.light-theme .counsel-avatar {
-  background: rgba(163, 114, 24, 0.1) !important;
-  border-color: rgba(163, 114, 24, 0.3) !important;
-}
-
-body.light-theme .counsel-agent-title {
-  color: #7c530e !important;
-}
-
-body.light-theme .counsel-live-pill {
-  color: #15803d !important;
-}
-
-body.light-theme .counsel-speech-bubble {
-  color: #1e293b !important;
-}
 
 /* ================= 0.6 QURAN TILAWAT SANCTUARY READER ================= */
 .modal-content.quran-reader-modal {
@@ -453,7 +159,7 @@ body.light-theme .counsel-speech-bubble {
 }
 
 .surah-audio-bar {
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(8, 127, 140, 0.08);
   border: 1px solid var(--border-gold);
   padding: 14px 20px;
   border-radius: 8px;
@@ -469,13 +175,13 @@ body.light-theme .counsel-speech-bubble {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(8, 127, 140, 0.2);
   padding-bottom: 12px;
   flex-wrap: wrap;
 }
 
 .tilawat-tab-btn {
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(8, 127, 140, 0.08);
   border: 1px solid var(--border-gold);
   color: var(--gold-light);
   padding: 8px 16px;
@@ -488,22 +194,22 @@ body.light-theme .counsel-speech-bubble {
 
 .tilawat-tab-btn.active {
   background: var(--gold-bright);
-  color: #060a16;
+  color: #ffffff;
   border-color: var(--gold-bright);
 }
 
 .quran-ayah-card {
   padding: 22px 0;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  border-bottom: 1px solid rgba(8, 127, 140, 0.15);
   transition: background 0.2s ease;
 }
 
 .quran-ayah-card:hover {
-  background: rgba(212, 175, 55, 0.02);
+  background: rgba(8, 127, 140, 0.02);
 }
 
 .ayah-badge {
-  background: rgba(212, 175, 55, 0.12);
+  background: rgba(8, 127, 140, 0.12);
   color: var(--gold-bright);
   border: 1px solid var(--border-gold);
   font-size: 0.75rem;
@@ -516,7 +222,7 @@ body.light-theme .counsel-speech-bubble {
 .ayah-arabic-text {
   font-family: var(--font-arabic);
   font-size: 1.85rem;
-  color: #fef08a;
+  color: #0d2c3f;
   text-align: right;
   direction: rtl;
   line-height: 2.4;
@@ -524,7 +230,7 @@ body.light-theme .counsel-speech-bubble {
 }
 
 .ayah-roman-bar {
-  background: rgba(212, 175, 55, 0.06);
+  background: rgba(8, 127, 140, 0.06);
   border-left: 2px solid var(--gold-bright);
   border-radius: 0 6px 6px 0;
   padding: 8px 14px;
@@ -568,14 +274,14 @@ body.light-theme .counsel-speech-bubble {
 .mushaf-continuous-text {
   font-family: var(--font-arabic);
   font-size: 2rem;
-  color: #fef08a;
+  color: #0d2c3f;
   text-align: justify;
   direction: rtl;
   line-height: 2.6;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--bg-card-inner);
   border-radius: 8px;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(8, 127, 140, 0.2);
 }
 
 .mushaf-ayah-num {
@@ -587,63 +293,6 @@ body.light-theme .counsel-speech-bubble {
 }
 
 /* Light Theme overrides for Quran Reader */
-body.light-theme .surah-audio-bar {
-  background: #fbf8f0 !important;
-  border-color: rgba(163, 114, 24, 0.3) !important;
-}
-
-body.light-theme .tilawat-tab-btn {
-  background: #fdfbf7 !important;
-  border-color: rgba(163, 114, 24, 0.3) !important;
-  color: #7c530e !important;
-}
-
-body.light-theme .tilawat-tab-btn.active {
-  background: #a37218 !important;
-  color: #ffffff !important;
-  border-color: #a37218 !important;
-}
-
-body.light-theme .ayah-badge {
-  background: rgba(163, 114, 24, 0.1) !important;
-  color: #7c530e !important;
-  border-color: rgba(163, 114, 24, 0.3) !important;
-}
-
-body.light-theme .ayah-arabic-text {
-  color: #2b1f0c !important;
-}
-
-body.light-theme .ayah-roman-bar {
-  background: rgba(163, 114, 24, 0.08) !important;
-  border-left: 2px solid #b45309 !important;
-}
-
-body.light-theme .ayah-roman-tag {
-  color: #b45309 !important;
-}
-
-body.light-theme .ayah-roman-text {
-  color: #1e293b !important;
-}
-
-body.light-theme .ayah-urdu-text {
-  color: #181d28 !important;
-}
-
-body.light-theme .ayah-english-text {
-  color: #475569 !important;
-}
-
-body.light-theme .mushaf-continuous-text {
-  background: #fcfaf5 !important;
-  color: #2b1f0c !important;
-  border-color: rgba(163, 114, 24, 0.25) !important;
-}
-
-body.light-theme .mushaf-ayah-num {
-  color: #a37218 !important;
-}
 
 /* ================= 1. TOP ANNOUNCEMENT RIBBON ================= */
 .top-ribbon {
@@ -829,7 +478,7 @@ body.light-theme .mushaf-ayah-num {
   font-weight: 400;
   line-height: 1.18;
   color: var(--text-cream);
-  text-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+  text-shadow: 0 0 35px rgba(8, 127, 140, 0.2);
 }
 
 .hero-title span {
@@ -909,7 +558,7 @@ body.light-theme .mushaf-ayah-num {
   align-items: center;
   margin-bottom: 22px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  border-bottom: 1px solid rgba(8, 127, 140, 0.15);
   flex-wrap: wrap;
   gap: 16px;
 }
@@ -922,7 +571,7 @@ body.light-theme .mushaf-ayah-num {
 }
 
 .sunnah-badge {
-  background: rgba(212, 175, 55, 0.12);
+  background: rgba(8, 127, 140, 0.12);
   border: 1px solid var(--border-gold);
   color: var(--gold-bright);
   padding: 4px 10px;
@@ -952,8 +601,8 @@ body.light-theme .mushaf-ayah-num {
 
 /* Luxury Action Pill Buttons (Fixes unstyled tiny gray text) */
 .action-pill-btn {
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(8, 127, 140, 0.08);
+  border: 1px solid rgba(8, 127, 140, 0.35);
   color: var(--gold-light);
   padding: 7px 14px;
   border-radius: 999px;
@@ -970,11 +619,11 @@ body.light-theme .mushaf-ayah-num {
 }
 
 .action-pill-btn:hover {
-  background: rgba(212, 175, 55, 0.22);
+  background: var(--gold-primary);
   border-color: var(--gold-bright);
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 4px 14px rgba(8, 127, 140, 0.3);
 }
 
 .action-pill-btn:active {
@@ -986,15 +635,15 @@ body.light-theme .mushaf-ayah-num {
 }
 
 .action-pill-btn.speaking {
-  background: rgba(212, 175, 55, 0.3);
+  background: rgba(8, 127, 140, 0.3);
   border-color: var(--gold-bright);
   color: var(--gold-bright);
   animation: pulseGold 1.5s infinite;
 }
 
 @keyframes pulseGold {
-  0%, 100% { box-shadow: 0 0 15px rgba(254, 240, 138, 0.6); }
-  50% { box-shadow: 0 0 4px rgba(254, 240, 138, 0.2); }
+  0%, 100% { box-shadow: 0 0 15px rgba(8, 127, 140, 0.6); }
+  50% { box-shadow: 0 0 4px rgba(8, 127, 140, 0.2); }
 }
 
 .dua-title {
@@ -1004,7 +653,7 @@ body.light-theme .mushaf-ayah-num {
   font-weight: 600;
   color: var(--gold-bright);
   margin-bottom: 24px;
-  text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  text-shadow: 0 0 15px rgba(8, 127, 140, 0.2);
 }
 
 /* ================= 6. ILLUMINATED MIHRAB CALLIGRAPHY PLAQUE ================= */
@@ -1108,7 +757,7 @@ body.light-theme .mushaf-ayah-num {
 .translation-header {
   margin-bottom: 10px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .lang-tag {
@@ -1124,7 +773,7 @@ body.light-theme .mushaf-ayah-num {
   font-size: 1.28rem;
   text-align: right;
   direction: rtl;
-  color: #fffaf0;
+  color: #0d2c3f;
   line-height: 2.4;
 }
 
@@ -1140,7 +789,7 @@ body.light-theme .mushaf-ayah-num {
   justify-content: space-between;
   align-items: center;
   padding-top: 18px;
-  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  border-top: 1px solid rgba(8, 127, 140, 0.15);
   font-size: 0.76rem;
   color: var(--gold-muted);
   flex-wrap: wrap;
@@ -1156,7 +805,7 @@ body.light-theme .mushaf-ayah-num {
 }
 
 .verification-pill {
-  color: #4ade80;
+  color: #15803d;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1166,19 +815,6 @@ body.light-theme .mushaf-ayah-num {
 }
 
 /* ================= 6.9 ELDER-FRIENDLY QUICK SURAH BAR ================= */
-.quick-surah-bar-container {
-  background: rgba(12, 19, 42, 0.7);
-  border: 1px solid var(--border-gold);
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 22px;
-  backdrop-filter: blur(10px);
-}
-
-body.light-theme .quick-surah-bar-container {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(163, 114, 24, 0.3);
-}
 
 .quick-surah-header {
   display: flex;
@@ -1198,10 +834,6 @@ body.light-theme .quick-surah-bar-container {
   text-transform: uppercase;
 }
 
-body.light-theme .quick-surah-title {
-  color: #7c530e;
-}
-
 .quick-surah-subtitle {
   font-size: 0.76rem;
   color: var(--text-muted);
@@ -1211,36 +843,6 @@ body.light-theme .quick-surah-title {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-.quick-surah-chip {
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  touch-action: manipulation;
-}
-
-body.light-theme .quick-surah-chip {
-  background: rgba(163, 114, 24, 0.08);
-  border-color: rgba(163, 114, 24, 0.35);
-  color: #7c530e;
-}
-
-.quick-surah-chip:hover {
-  background: rgba(212, 175, 55, 0.25);
-  border-color: var(--gold-bright);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
 }
 
 /* ================= 7. ENHANCED SEARCH HUB & VOICE MIC ================= */
@@ -1264,15 +866,9 @@ body.light-theme .quick-surah-chip {
   box-shadow: 0 2px 8px rgba(13, 92, 117, 0.04);
 }
 
-body.light-theme .search-input-wrapper {
-  background: #fdfbf7;
-  border-color: rgba(163, 114, 24, 0.4);
-  box-shadow: 0 8px 25px rgba(163, 114, 24, 0.1);
-}
-
 .search-input-wrapper:focus-within {
   border-color: var(--gold-bright);
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 25px rgba(8, 127, 140, 0.4);
 }
 
 .search-leading-icon {
@@ -1290,10 +886,6 @@ body.light-theme .search-input-wrapper {
   font-size: 1.1rem;
   outline: none;
   padding: 10px 4px;
-}
-
-body.light-theme .elder-friendly-input {
-  color: #181d28;
 }
 
 .elder-friendly-input::placeholder {
@@ -1318,12 +910,6 @@ body.light-theme .elder-friendly-input {
   transition: all 0.2s ease;
   flex-shrink: 0;
   touch-action: manipulation;
-}
-
-body.light-theme .voice-mic-btn {
-  background: #f0f7fb;
-  border-color: #d1e3ed;
-  color: #087f8c;
 }
 
 .voice-mic-btn:hover {
@@ -1374,7 +960,7 @@ body.light-theme .voice-mic-btn {
   font-weight: 800;
   border-radius: 10px;
   margin-top: 12px;
-  box-shadow: 0 6px 25px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 6px 25px rgba(8, 127, 140, 0.35);
   touch-action: manipulation;
 }
 
@@ -1390,9 +976,9 @@ body.light-theme .voice-mic-btn {
 
 /* Voice Status Banner */
 .voice-status-banner {
-  background: rgba(220, 38, 38, 0.15);
+  background: #fef2f2;
   border: 1px solid #ef4444;
-  color: #fca5a5;
+  color: #b91c1c;
   padding: 10px 16px;
   border-radius: 6px;
   margin-top: 14px;
@@ -1504,49 +1090,11 @@ body.light-theme .voice-mic-btn {
   margin-bottom: 30px;
 }
 
-.topic-pill {
-  background: rgba(15, 23, 48, 0.8);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  cursor: pointer;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.2s ease;
-}
-
-.topic-pill:hover {
-  background: rgba(212, 175, 55, 0.2);
-  border-color: var(--gold-bright);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
-}
-
 /* ================= 8. DAILY TILAWAT ESSENTIALS ================= */
 .essentials-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
-}
-
-.essential-card {
-  background: radial-gradient(ellipse at 50% 20%, #101938 0%, #0a1024 70%, #060914 100%);
-  border: 1px solid var(--border-gold);
-  border-radius: 8px;
-  padding: 26px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.25s ease;
-}
-
-.essential-card:hover {
-  border-color: var(--gold-bright);
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.15);
 }
 
 .essential-header {
@@ -1562,17 +1110,6 @@ body.light-theme .voice-mic-btn {
   text-transform: uppercase;
   color: var(--gold-primary);
   font-weight: 700;
-}
-
-.jummah-tag {
-  background: #14532d;
-  color: #86efac;
-  font-size: 0.65rem;
-  padding: 3px 8px;
-  font-weight: 800;
-  border-radius: 3px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
 }
 
 .essential-title {
@@ -1605,25 +1142,25 @@ body.light-theme .voice-mic-btn {
 }
 
 .read-link:hover {
-  color: #ffffff;
+  color: var(--gold-light);
   transform: translateX(4px);
 }
 
 /* ================= 9. DIGITAL TASBIH COUNTER ================= */
 .tasbih-card {
-  background: radial-gradient(ellipse at 50% 20%, #121c3d 0%, #0a1024 60%, #060914 100%);
+  background: radial-gradient(ellipse at 50% 20%, #ffffff 0%, #f7fafc 60%, #eef6fa 100%);
   border: 1px solid var(--border-gold);
   border-radius: 12px;
   padding: 40px 32px;
   text-align: center;
   max-width: 640px;
   margin: 0 auto;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 25px 60px rgba(13, 92, 117, 0.13), 0 0 35px rgba(8, 127, 140, 0.1);
   position: relative;
 }
 
 .tasbih-dhikr-select {
-  background: #070c1a;
+  background: var(--bg-card);
   border: 1px solid var(--border-gold);
   color: var(--gold-bright);
   padding: 10px 18px;
@@ -1636,7 +1173,7 @@ body.light-theme .voice-mic-btn {
   margin-bottom: 22px;
   max-width: 360px;
   width: 100%;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 15px rgba(13, 92, 117, 0.07);
 }
 
 .tasbih-dhikr-name {
@@ -1644,7 +1181,7 @@ body.light-theme .voice-mic-btn {
   font-size: 2.2rem;
   color: var(--gold-bright);
   margin-bottom: 6px;
-  text-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  text-shadow: 0 0 25px rgba(8, 127, 140, 0.4);
 }
 
 .tasbih-dhikr-meaning {
@@ -1664,7 +1201,7 @@ body.light-theme .voice-mic-btn {
   margin: 10px 0;
   letter-spacing: 3px;
   user-select: none;
-  text-shadow: 0 0 40px rgba(254, 240, 138, 0.5);
+  text-shadow: 0 0 40px rgba(8, 127, 140, 0.5);
 }
 
 .tasbih-target-label {
@@ -1679,7 +1216,7 @@ body.light-theme .voice-mic-btn {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 30%, #1f2e5c 0%, #0d152c 60%, #070b16 100%);
+  background: radial-gradient(circle at 40% 30%, #ffffff 0%, #e8f3f8 60%, #d6e9f2 100%);
   border: 3px solid var(--gold-primary);
   color: var(--gold-bright);
   font-size: 1.15rem;
@@ -1691,14 +1228,14 @@ body.light-theme .voice-mic-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 35px rgba(212, 175, 55, 0.35), inset 0 0 25px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 35px rgba(8, 127, 140, 0.35), inset 0 0 25px rgba(8, 127, 140, 0.2);
   transition: all 0.15s ease;
   user-select: none;
 }
 
 .tasbih-tap-button:active {
   transform: scale(0.93);
-  box-shadow: 0 0 50px rgba(212, 175, 55, 0.7), inset 0 0 35px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 50px rgba(8, 127, 140, 0.7), inset 0 0 35px rgba(8, 127, 140, 0.4);
   border-color: #ffffff;
 }
 
@@ -1711,7 +1248,7 @@ body.light-theme .voice-mic-btn {
 }
 
 .preset-btn {
-  background: #070c1a;
+  background: var(--bg-card);
   border: 1px solid var(--border-gold);
   color: var(--text-muted);
   padding: 6px 14px;
@@ -1725,9 +1262,9 @@ body.light-theme .voice-mic-btn {
 
 .preset-btn:hover, .preset-btn.active {
   border-color: var(--gold-bright);
-  background: rgba(212, 175, 55, 0.18);
+  background: rgba(8, 127, 140, 0.18);
   color: var(--gold-bright);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 12px rgba(8, 127, 140, 0.25);
 }
 
 .tasbih-controls-row {
@@ -1819,11 +1356,23 @@ body.light-theme .voice-mic-btn {
   padding-left: 4px;
 }
 
+.footer-credits {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.footer-credits a {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
 .footer-bottom-bar {
   max-width: 1180px;
   margin: 0 auto;
   padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1844,15 +1393,15 @@ body.light-theme .voice-mic-btn {
 }
 
 .admin-link:hover {
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  color: var(--gold-light);
+  text-shadow: 0 0 10px rgba(8, 127, 140, 0.5);
 }
 
 /* ================= 11. MODAL WINDOWS ================= */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(4, 7, 18, 0.92);
+  background: rgba(13, 44, 63, 0.55);
   backdrop-filter: blur(14px);
   z-index: 100;
   display: flex;
@@ -1886,7 +1435,7 @@ body.light-theme .voice-mic-btn {
 }
 
 .modal-close:hover {
-  color: #ffffff;
+  color: #0d2c3f;
 }
 
 /* Auth Input Form */
@@ -1894,7 +1443,7 @@ body.light-theme .voice-mic-btn {
   display: flex;
   gap: 12px;
   margin-bottom: 24px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(8, 127, 140, 0.2);
   padding-bottom: 12px;
 }
 
@@ -1913,7 +1462,7 @@ body.light-theme .voice-mic-btn {
 }
 
 .auth-tab-btn.active {
-  background: rgba(212, 175, 55, 0.15);
+  background: rgba(8, 127, 140, 0.15);
   color: var(--gold-bright);
   border: 1px solid var(--border-gold);
 }
@@ -1934,7 +1483,7 @@ body.light-theme .voice-mic-btn {
 
 .auth-input {
   width: 100%;
-  background: #070c1a;
+  background: var(--bg-card);
   border: 1px solid var(--border-gold);
   border-radius: 6px;
   padding: 13px 16px;
@@ -1946,18 +1495,18 @@ body.light-theme .voice-mic-btn {
 
 .auth-input:focus {
   border-color: var(--gold-bright);
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 16px rgba(8, 127, 140, 0.35);
 }
 
 .auth-error {
-  color: #f87171;
+  color: #dc2626;
   font-size: 0.8rem;
   margin-top: 8px;
   display: none;
 }
 
 .otp-badge-notice {
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(8, 127, 140, 0.1);
   border: 1px dashed var(--gold-primary);
   padding: 14px 16px;
   border-radius: 6px;
@@ -1977,7 +1526,7 @@ body.light-theme .voice-mic-btn {
 
 /* Action Buttons (General Utility) */
 .action-btn {
-  background: rgba(212, 175, 55, 0.08) !important;
+  background: rgba(8, 127, 140, 0.08) !important;
   border: 1px solid var(--border-gold) !important;
   color: var(--gold-bright) !important;
   padding: 8px 16px;
@@ -1993,10 +1542,10 @@ body.light-theme .voice-mic-btn {
 }
 
 .action-btn:hover {
-  background: rgba(212, 175, 55, 0.22) !important;
+  background: var(--gold-primary) !important;
   border-color: var(--gold-bright) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 12px rgba(8, 127, 140, 0.25);
 }
 
 /* Neural Search Loading Animation */
@@ -2004,12 +1553,12 @@ body.light-theme .voice-mic-btn {
   width: 44px;
   height: 44px;
   margin: 0 auto 16px;
-  border: 3px solid rgba(212, 175, 55, 0.15);
+  border: 3px solid rgba(8, 127, 140, 0.15);
   border-top-color: var(--gold-bright);
   border-right-color: var(--gold-primary);
   border-radius: 50%;
   animation: aiSpin 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 20px rgba(8, 127, 140, 0.2);
 }
 
 @keyframes aiSpin {
@@ -2021,12 +1570,12 @@ body.light-theme .voice-mic-btn {
   position: fixed;
   bottom: 28px;
   right: 28px;
-  background: #0a1126;
+  background: var(--bg-card);
   border: 1px solid var(--gold-primary);
   color: var(--text-cream);
   padding: 13px 24px;
   border-radius: 6px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 20px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 12px 35px rgba(13, 92, 117, 0.14), 0 0 20px rgba(8, 127, 140, 0.2);
   font-size: 0.86rem;
   letter-spacing: 0.5px;
   z-index: 9999;
@@ -2046,7 +1595,7 @@ body.light-theme .voice-mic-btn {
    ========================================================================== */
 
 /* Touch & Tap Enhancements */
-button, a, select, input, textarea, .action-pill-btn, .topic-pill, .tasbih-tap-button {
+button, a, select, input, textarea, .action-pill-btn, .tasbih-tap-button {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -2060,7 +1609,7 @@ button, a, select, input, textarea, .action-pill-btn, .topic-pill, .tasbih-tap-b
   gap: 5px;
   width: 38px;
   height: 38px;
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(8, 127, 140, 0.08);
   border: 1px solid var(--border-gold);
   border-radius: 8px;
   cursor: pointer;
@@ -2069,20 +1618,10 @@ button, a, select, input, textarea, .action-pill-btn, .topic-pill, .tasbih-tap-b
   touch-action: manipulation;
 }
 
-body.light-theme .mobile-menu-btn {
-  background: rgba(163, 114, 24, 0.08);
-  border-color: rgba(163, 114, 24, 0.35);
-}
-
 .mobile-menu-btn:hover,
 .mobile-menu-btn.active {
-  background: rgba(212, 175, 55, 0.22);
+  background: rgba(8, 127, 140, 0.22);
   border-color: var(--gold-bright);
-}
-
-body.light-theme .mobile-menu-btn.active {
-  background: rgba(163, 114, 24, 0.18);
-  border-color: var(--gold-primary);
 }
 
 .hamburger-line {
@@ -2092,10 +1631,6 @@ body.light-theme .mobile-menu-btn.active {
   background: var(--gold-bright);
   border-radius: 2px;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-body.light-theme .hamburger-line {
-  background: #7c530e;
 }
 
 .mobile-menu-btn.active .hamburger-line:nth-child(1) {
@@ -2118,19 +1653,12 @@ body.light-theme .hamburger-line {
   overflow: hidden;
   transition: max-height 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
   opacity: 0;
-  background: rgba(7, 12, 28, 0.98);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--border-gold);
   border-bottom: 1px solid var(--border-gold);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
-}
-
-body.light-theme .mobile-nav-drawer {
-  background: rgba(255, 255, 255, 0.98);
-  border-top: 1px solid rgba(163, 114, 24, 0.3);
-  border-bottom: 1px solid rgba(163, 114, 24, 0.3);
-  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 40px rgba(13, 92, 117, 0.15);
 }
 
 .mobile-nav-drawer.open {
@@ -2152,28 +1680,17 @@ body.light-theme .mobile-nav-drawer {
   padding: 12px 14px;
   border-radius: 8px;
   text-decoration: none;
-  background: rgba(212, 175, 55, 0.05);
-  border: 1px solid rgba(212, 175, 55, 0.15);
+  background: rgba(8, 127, 140, 0.05);
+  border: 1px solid rgba(8, 127, 140, 0.15);
   transition: all 0.2s ease;
   touch-action: manipulation;
 }
 
-body.light-theme .mobile-nav-link {
-  background: rgba(163, 114, 24, 0.06);
-  border-color: rgba(163, 114, 24, 0.2);
-}
-
 .mobile-nav-link:active,
 .mobile-nav-link:hover {
-  background: rgba(212, 175, 55, 0.16);
+  background: rgba(8, 127, 140, 0.16);
   border-color: var(--gold-bright);
   transform: translateX(4px);
-}
-
-body.light-theme .mobile-nav-link:active,
-body.light-theme .mobile-nav-link:hover {
-  background: rgba(163, 114, 24, 0.14);
-  border-color: var(--gold-primary);
 }
 
 .nav-item-icon {
@@ -2183,15 +1700,10 @@ body.light-theme .mobile-nav-link:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(8, 127, 140, 0.1);
   border-radius: 6px;
   flex-shrink: 0;
   color: var(--gold-bright);
-}
-
-body.light-theme .nav-item-icon {
-  background: rgba(163, 114, 24, 0.1);
-  color: var(--gold-primary);
 }
 
 .nav-item-text {
@@ -2207,10 +1719,6 @@ body.light-theme .nav-item-icon {
   color: var(--gold-bright);
 }
 
-body.light-theme .nav-item-title {
-  color: #7c530e;
-}
-
 .nav-item-sub {
   font-size: 0.72rem;
   color: var(--text-muted);
@@ -2219,13 +1727,8 @@ body.light-theme .nav-item-title {
 
 .mobile-nav-admin {
   margin-top: 6px;
-  border-color: rgba(212, 175, 55, 0.4);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.03));
-}
-
-body.light-theme .mobile-nav-admin {
-  background: linear-gradient(135deg, rgba(163, 114, 24, 0.14), rgba(163, 114, 24, 0.03));
-  border-color: rgba(163, 114, 24, 0.35);
+  border-color: rgba(8, 127, 140, 0.4);
+  background: linear-gradient(135deg, rgba(8, 127, 140, 0.14), rgba(8, 127, 140, 0.03));
 }
 
 /* ================= 12. RESPONSIVE BREAKPOINTS ================= */
@@ -2516,13 +2019,6 @@ body.light-theme .mobile-nav-admin {
     display: none;
   }
 
-  .quick-surah-chip {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    font-size: 0.78rem;
-    padding: 8px 14px;
-  }
-
   .search-input-box {
     font-size: 16px !important;
     padding: 14px 16px;
@@ -2545,20 +2041,7 @@ body.light-theme .mobile-nav-admin {
     display: none;
   }
 
-  .topic-pill {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    padding: 8px 14px;
-    font-size: 0.76rem;
-    white-space: nowrap;
-  }
-
   /* Dynamic Solution Result Card & AI Counsel Box */
-  .ai-counsel-box {
-    padding: 16px 14px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-  }
 
   .counsel-header {
     margin-bottom: 10px;
@@ -2587,10 +2070,6 @@ body.light-theme .mobile-nav-admin {
   .essentials-grid {
     grid-template-columns: 1fr;
     gap: 16px;
-  }
-
-  .essential-card {
-    padding: 22px 18px;
   }
 
   .essential-title {
@@ -2924,52 +2403,9 @@ body.light-theme .mobile-nav-admin {
   margin: 18px 0 16px;
 }
 
-.shortcut-pill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-gold);
-  border-radius: 9999px;
-  padding: 10px 16px;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--text-cream);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-  white-space: nowrap;
-}
-
-.shortcut-pill:hover {
-  background: rgba(212, 168, 83, 0.12);
-  border-color: var(--gold-bright);
-  color: var(--gold-bright);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(212, 168, 83, 0.22);
-}
-
-.shortcut-pill:active {
-  transform: translateY(0);
-}
-
 .shortcut-icon {
   font-size: 1.15rem;
   line-height: 1;
-}
-
-body.light-theme .shortcut-pill {
-  background: #ffffff;
-  border-color: rgba(184, 134, 11, 0.28);
-  color: #1a1612;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-body.light-theme .shortcut-pill:hover {
-  background: #fbf7ee;
-  border-color: #b8860b;
-  color: #8b6508;
 }
 
 /* ==========================================================================
@@ -2980,7 +2416,7 @@ body.light-theme .shortcut-pill:hover {
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(13, 44, 63, 0.45);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 9998;
@@ -3015,12 +2451,6 @@ body.light-theme .shortcut-pill:hover {
   transform: translateX(-520px);
 }
 
-body.light-theme .quran-slide-drawer {
-  background: #ffffff;
-  border-left-color: #d1e3ed;
-  box-shadow: -8px 0 35px rgba(13, 92, 117, 0.12);
-}
-
 .drawer-header {
   display: flex;
   align-items: center;
@@ -3029,10 +2459,6 @@ body.light-theme .quran-slide-drawer {
   background: var(--bg-card);
   border-bottom: 1px solid var(--border-gold);
   flex-shrink: 0;
-}
-
-body.light-theme .drawer-header {
-  background: #ffffff;
 }
 
 .drawer-title-box {
@@ -3076,7 +2502,7 @@ body.light-theme .drawer-header {
 }
 
 .drawer-close-btn:hover {
-  background: rgba(212, 168, 83, 0.15);
+  background: rgba(8, 127, 140, 0.15);
   color: var(--gold-bright);
 }
 
@@ -3084,15 +2510,11 @@ body.light-theme .drawer-header {
 .drawer-tabs-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-card-inner);
   border-bottom: 1px solid var(--border-gold);
   padding: 8px 12px;
   gap: 8px;
   flex-shrink: 0;
-}
-
-body.light-theme .drawer-tabs-row {
-  background: #f4ecdc;
 }
 
 .drawer-tab-btn {
@@ -3113,13 +2535,7 @@ body.light-theme .drawer-tabs-row {
   background: var(--bg-card);
   border-color: var(--border-gold);
   color: var(--gold-bright);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-
-body.light-theme .drawer-tab-btn.active {
-  background: #ffffff;
-  border-color: rgba(184, 134, 11, 0.3);
-  color: #8b6508;
+  box-shadow: 0 2px 6px rgba(13, 92, 117, 0.06);
 }
 
 /* Drawer Filter Input */
@@ -3151,10 +2567,6 @@ body.light-theme .drawer-tab-btn.active {
   color: var(--text-muted);
 }
 
-body.light-theme .drawer-filter-input {
-  color: #1a1612;
-}
-
 /* Drawer Scroll View & Item Cards */
 .drawer-scroll-container {
   flex: 1;
@@ -3169,9 +2581,9 @@ body.light-theme .drawer-filter-input {
   margin-bottom: 14px;
   text-align: center;
   padding: 6px 12px;
-  background: rgba(212, 168, 83, 0.06);
+  background: rgba(8, 127, 140, 0.06);
   border-radius: 6px;
-  border: 1px dashed rgba(212, 168, 83, 0.2);
+  border: 1px dashed rgba(8, 127, 140, 0.2);
 }
 
 .drawer-items-list {
@@ -3193,18 +2605,8 @@ body.light-theme .drawer-filter-input {
 
 .drawer-item-card:hover {
   border-color: var(--gold-bright);
-  background: rgba(212, 168, 83, 0.08);
+  background: rgba(8, 127, 140, 0.08);
   transform: translateX(3px);
-}
-
-body.light-theme .drawer-item-card {
-  background: #ffffff;
-  border-color: rgba(184, 134, 11, 0.2);
-}
-
-body.light-theme .drawer-item-card:hover {
-  background: #fbf7ee;
-  border-color: #b8860b;
 }
 
 .drawer-item-left {
@@ -3218,7 +2620,7 @@ body.light-theme .drawer-item-card:hover {
   width: 34px;
   height: 34px;
   border-radius: 6px;
-  background: rgba(212, 168, 83, 0.12);
+  background: rgba(8, 127, 140, 0.12);
   color: var(--gold-bright);
   display: flex;
   align-items: center;
@@ -3237,10 +2639,6 @@ body.light-theme .drawer-item-card:hover {
   font-weight: 600;
   color: var(--text-cream);
   margin: 0;
-}
-
-body.light-theme .drawer-item-name {
-  color: #1a1612;
 }
 
 .drawer-item-sub {
@@ -3281,12 +2679,7 @@ body.light-theme .drawer-item-name {
 .drawer-action-btn:hover {
   background: var(--gold-primary);
   border-color: var(--gold-primary);
-  color: #0b111e;
-}
-
-body.light-theme .drawer-action-btn {
-  background: #fbf7ee;
-  color: #1a1612;
+  color: #ffffff;
 }
 
 /* ==========================================================================
@@ -3302,17 +2695,12 @@ body.light-theme .drawer-action-btn {
   margin-bottom: 20px;
 }
 
-body.light-theme .ai-conversation-hub {
-  background: #ffffff;
-  border-color: rgba(184, 134, 11, 0.28);
-}
-
 .counsel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(212, 168, 83, 0.18);
+  border-bottom: 1px solid rgba(8, 127, 140, 0.18);
   margin-bottom: 16px;
 }
 
@@ -3330,7 +2718,7 @@ body.light-theme .ai-conversation-hub {
 .clear-convo-btn:hover {
   color: var(--gold-bright);
   border-color: var(--gold-bright);
-  background: rgba(212, 168, 83, 0.1);
+  background: rgba(8, 127, 140, 0.1);
 }
 
 .chat-messages-list {
@@ -3352,30 +2740,18 @@ body.light-theme .ai-conversation-hub {
 
 .user-chat-bubble {
   align-self: flex-end;
-  background: rgba(212, 168, 83, 0.16);
+  background: rgba(8, 127, 140, 0.16);
   border: 1px solid var(--gold-bright);
   color: var(--gold-bright);
   border-bottom-right-radius: 2px;
 }
 
-body.light-theme .user-chat-bubble {
-  background: #fdf3d8;
-  border-color: #b8860b;
-  color: #634304;
-}
-
 .ai-chat-bubble {
   align-self: flex-start;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(212, 168, 83, 0.22);
+  background: var(--bg-card-inner);
+  border: 1px solid rgba(8, 127, 140, 0.22);
   color: var(--text-cream);
   border-bottom-left-radius: 2px;
-}
-
-body.light-theme .ai-chat-bubble {
-  background: #fbf7ee;
-  border-color: rgba(184, 134, 11, 0.2);
-  color: #1a1612;
 }
 
 .chat-followup-row {
@@ -3384,12 +2760,26 @@ body.light-theme .ai-chat-bubble {
   gap: 10px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid rgba(212, 168, 83, 0.18);
+  border-top: 1px solid rgba(8, 127, 140, 0.18);
+}
+
+.ai-disclaimer-note {
+  margin: 10px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.ai-disclaimer-note a {
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .chat-followup-input {
   flex: 1;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-card);
   border: 1px solid var(--border-gold);
   border-radius: 8px;
   padding: 10px 14px;
@@ -3402,17 +2792,12 @@ body.light-theme .ai-chat-bubble {
   border-color: var(--gold-bright);
 }
 
-body.light-theme .chat-followup-input {
-  background: #fbf7ee;
-  color: #1a1612;
-}
-
 .chat-send-btn {
   background: var(--gold-primary);
   border: none;
   border-radius: 8px;
   padding: 10px 18px;
-  color: #0b111e;
+  color: #ffffff;
   font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
@@ -3430,7 +2815,7 @@ body.light-theme .chat-followup-input {
    ========================================================================== */
 
 .hasanat-meter-banner {
-  background: linear-gradient(135deg, rgba(212, 168, 83, 0.18) 0%, rgba(26, 42, 68, 0.45) 100%);
+  background: linear-gradient(135deg, rgba(8, 127, 140, 0.08) 0%, rgba(8, 127, 140, 0.03) 100%);
   border: 1px solid var(--gold-bright);
   border-radius: 8px;
   padding: 14px 18px;
@@ -3440,11 +2825,6 @@ body.light-theme .chat-followup-input {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-}
-
-body.light-theme .hasanat-meter-banner {
-  background: linear-gradient(135deg, #fdf5e2 0%, #faebd7 100%);
-  border-color: #b8860b;
 }
 
 .hasanat-meter-stat {
@@ -3472,15 +2852,11 @@ body.light-theme .hasanat-meter-banner {
   color: var(--text-cream);
 }
 
-body.light-theme .hasanat-meter-val {
-  color: #1a1612;
-}
-
 .ayah-hasanat-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(212, 168, 83, 0.14);
+  background: rgba(8, 127, 140, 0.14);
   border: 1px solid var(--border-gold);
   border-radius: 9999px;
   padding: 3px 10px;
@@ -3506,7 +2882,7 @@ body.light-theme .hasanat-meter-val {
 .ayah-audio-play-btn:hover {
   background: var(--gold-primary);
   border-color: var(--gold-primary);
-  color: #0b111e;
+  color: #ffffff;
 }
 
 /* Dedicated Tasbih Modal Styling */
@@ -3555,11 +2931,6 @@ body.light-theme .hasanat-meter-val {
     gap: 8px;
   }
 
-  .shortcut-pill {
-    padding: 8px 12px;
-    font-size: 0.82rem;
-  }
-
   .quran-slide-drawer {
     width: 100vw;
     max-width: 100vw;
@@ -3590,7 +2961,7 @@ body.light-theme .hasanat-meter-val {
 }
 
 .hadith-book-tab {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-card);
   border: 1px solid var(--border-gold);
   border-radius: 6px;
   padding: 8px 6px;
@@ -3606,23 +2977,13 @@ body.light-theme .hasanat-meter-val {
 }
 
 .hadith-book-tab:hover {
-  background: rgba(212, 168, 83, 0.1);
+  background: rgba(8, 127, 140, 0.1);
   color: var(--gold-bright);
 }
 
 .hadith-book-tab.active {
   background: var(--gold-primary);
   border-color: var(--gold-primary);
-  color: #0b111e;
-}
-
-body.light-theme .hadith-book-tab {
-  background: #fbf7ee;
-  color: #1a1612;
-}
-
-body.light-theme .hadith-book-tab.active {
-  background: #b8860b;
   color: #ffffff;
 }
 
@@ -3639,7 +3000,7 @@ body.light-theme .hadith-book-tab.active {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  background: rgba(212, 175, 55, 0.07);
+  background: rgba(8, 127, 140, 0.07);
   border: 1px solid var(--border-gold);
   border-radius: 8px;
   padding: 10px 14px;
@@ -3661,7 +3022,7 @@ body.light-theme .hadith-book-tab.active {
 }
 
 .lang-pill {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card);
   border: 1px solid var(--border-gold);
   border-radius: 999px;
   color: var(--text-muted);
@@ -3673,16 +3034,16 @@ body.light-theme .hadith-book-tab.active {
 }
 
 .lang-pill:hover {
-  background: rgba(212, 175, 55, 0.15);
+  background: rgba(8, 127, 140, 0.15);
   color: var(--gold-light);
 }
 
 .lang-pill.active {
   background: var(--gold-primary) !important;
-  color: #0b111e !important;
+  color: #ffffff !important;
   font-weight: 700;
   border-color: var(--gold-bright) !important;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 10px rgba(8, 127, 140, 0.35);
 }
 
 .translation-block.hidden {
@@ -3691,7 +3052,7 @@ body.light-theme .hadith-book-tab.active {
 
 .roman-matlab-card,
 .hinglish-matlab-card {
-  background: rgba(212, 175, 55, 0.07);
+  background: rgba(8, 127, 140, 0.07);
   border-left: 3px solid var(--gold-bright);
   border-radius: 0 6px 6px 0;
   padding: 10px 14px;
@@ -3724,11 +3085,11 @@ body.light-theme .hadith-book-tab.active {
   bottom: 24px;
   right: 24px;
   z-index: 10000;
-  background: linear-gradient(135deg, rgba(20, 27, 45, 0.95), rgba(11, 17, 30, 0.95));
+  background: rgba(255, 255, 255, 0.96);
   border: 1.5px solid var(--gold-bright);
   border-radius: 999px;
   padding: 8px 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 14px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 24px rgba(13, 92, 117, 0.11), 0 0 14px rgba(8, 127, 140, 0.3);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -3743,7 +3104,7 @@ body.light-theme .hadith-book-tab.active {
 
 @keyframes hasanatPulse {
   0% { transform: scale(1); }
-  50% { transform: scale(1.12); box-shadow: 0 0 20px rgba(212, 175, 55, 0.7); }
+  50% { transform: scale(1.12); box-shadow: 0 0 20px rgba(8, 127, 140, 0.7); }
   100% { transform: scale(1); }
 }
 
@@ -3770,63 +3131,17 @@ body.light-theme .hadith-book-tab.active {
 .drawer-hasanat-pill {
   font-size: 0.72rem;
   color: var(--gold-bright);
-  background: rgba(212, 175, 55, 0.12);
+  background: rgba(8, 127, 140, 0.12);
   padding: 2px 8px;
   border-radius: 4px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(8, 127, 140, 0.3);
   font-weight: 600;
   display: inline-block;
 }
 
-body.light-theme .reader-lang-bar {
-  background: rgba(163, 114, 24, 0.08);
-  border-color: rgba(163, 114, 24, 0.25);
-}
-
-body.light-theme .reader-lang-label {
-  color: #b45309;
-}
-
-body.light-theme .lang-pill {
-  background: #ffffff;
-  border-color: rgba(163, 114, 24, 0.25);
-  color: #475569;
-}
-
-body.light-theme .lang-pill.active {
-  background: #b45309 !important;
-  color: #ffffff !important;
-}
-
-body.light-theme .roman-matlab-card,
-body.light-theme .hinglish-matlab-card {
-  background: rgba(163, 114, 24, 0.08);
-  border-left: 3px solid #b45309;
-}
-
-body.light-theme .roman-matlab-tag,
-body.light-theme .hinglish-matlab-tag {
-  color: #b45309;
-}
-
-body.light-theme .roman-matlab-text,
-body.light-theme .hinglish-matlab-text {
-  color: #1e293b;
-}
-
-body.light-theme .floating-hasanat-widget {
-  background: #ffffff;
-  border-color: #b45309;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 0 14px rgba(180, 83, 9, 0.25);
-}
-
-body.light-theme .floating-hasanat-val {
-  color: #b45309;
-}
-
 .translation-hinglish-card {
-  background: rgba(212, 175, 55, 0.05);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(8, 127, 140, 0.05);
+  border: 1px solid rgba(8, 127, 140, 0.25);
   border-radius: 8px;
   padding: 16px 18px;
   margin-bottom: 14px;
@@ -3837,15 +3152,6 @@ body.light-theme .floating-hasanat-val {
   font-size: 0.95rem;
   line-height: 1.75;
   margin: 0;
-}
-
-body.light-theme .translation-hinglish-card {
-  background: rgba(163, 114, 24, 0.06);
-  border-color: rgba(163, 114, 24, 0.25);
-}
-
-body.light-theme .translation-hinglish {
-  color: #1e293b;
 }
 
 /* ================= 17. MODAL NAVIGATION & BACK CONTROLS ================= */
@@ -3879,7 +3185,7 @@ body.light-theme .translation-hinglish {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(212, 175, 55, 0.12);
+  background: rgba(8, 127, 140, 0.12);
   border: 1px solid var(--border-gold);
   color: var(--gold-bright);
   padding: 7px 16px;
@@ -3893,20 +3199,9 @@ body.light-theme .translation-hinglish {
 
 .modal-back-btn:hover {
   background: var(--gold-primary);
-  color: #0b111e;
-  transform: translateX(-3px);
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
-}
-
-body.light-theme .modal-back-btn {
-  background: rgba(163, 114, 24, 0.1);
-  border-color: rgba(163, 114, 24, 0.35);
-  color: #b45309;
-}
-
-body.light-theme .modal-back-btn:hover {
-  background: #b45309;
   color: #ffffff;
+  transform: translateX(-3px);
+  box-shadow: 0 0 14px rgba(8, 127, 140, 0.4);
 }
 
 /* ================= 18. MAIN PAGE SPIRITUAL & INTERACTIVE ANIMATIONS ================= */
@@ -3930,7 +3225,7 @@ body.light-theme .modal-back-btn:hover {
 .noor-particle {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(212, 175, 55, 0.2) 50%, rgba(212, 175, 55, 0) 70%);
+  background: radial-gradient(circle, rgba(8, 127, 140, 0.55) 0%, rgba(8, 127, 140, 0.15) 50%, rgba(8, 127, 140, 0) 100%);
   filter: blur(1.5px);
   animation: floatNoor 12s infinite ease-in-out;
   opacity: 0.55;
@@ -3953,7 +3248,7 @@ body.light-theme .modal-back-btn:hover {
 
 /* 2. Hero Title Golden Shimmer Glow */
 .compact-hero-title span {
-  background: linear-gradient(135deg, #fef08a 0%, #d4af37 40%, #ffffff 50%, #d4af37 60%, #fef08a 100%);
+  background: linear-gradient(135deg, #0d5c75 0%, #087f8c 40%, #2bb3c0 50%, #087f8c 60%, #0d5c75 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-size: 250% auto;
@@ -3975,42 +3270,25 @@ body.light-theme .modal-back-btn:hover {
 
 @keyframes searchHubBreathe {
   0%, 100% {
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 16px rgba(212, 175, 55, 0.12);
-    border-color: rgba(212, 175, 55, 0.25);
+    box-shadow: 0 10px 40px rgba(13, 92, 117, 0.08), 0 0 16px rgba(8, 127, 140, 0.12);
+    border-color: rgba(8, 127, 140, 0.25);
   }
   50% {
-    box-shadow: 0 16px 52px rgba(0, 0, 0, 0.55), 0 0 30px rgba(212, 175, 55, 0.28);
-    border-color: rgba(212, 175, 55, 0.45);
+    box-shadow: 0 16px 52px rgba(13, 92, 117, 0.1), 0 0 30px rgba(8, 127, 140, 0.28);
+    border-color: rgba(8, 127, 140, 0.45);
   }
-}
-
-body.light-theme .clean-search-hub {
-  animation: searchHubBreatheLight 6s ease-in-out infinite;
 }
 
 @keyframes searchHubBreatheLight {
   0%, 100% {
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08), 0 0 16px rgba(180, 83, 9, 0.1);
+    box-shadow: 0 10px 32px rgba(13, 92, 117, 0.08), 0 0 16px rgba(8, 127, 140, 0.1);
   }
   50% {
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12), 0 0 24px rgba(180, 83, 9, 0.2);
+    box-shadow: 0 14px 40px rgba(13, 92, 117, 0.06), 0 0 24px rgba(8, 127, 140, 0.2);
   }
 }
 
 /* 4. Shortcuts Row Lift & Icon Bounce */
-.shortcut-pill {
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.shortcut-pill:hover {
-  transform: translateY(-4px) scale(1.03) !important;
-  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3) !important;
-  border-color: var(--gold-bright) !important;
-}
-
-.shortcut-pill:hover .shortcut-icon {
-  transform: scale(1.25) rotate(-6deg);
-}
 
 .shortcut-icon {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4018,15 +3296,6 @@ body.light-theme .clean-search-hub {
 }
 
 /* 5. Topic Pills Interactive Glide */
-.topic-pill {
-  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.topic-pill:hover {
-  transform: translateY(-3px) scale(1.025) !important;
-  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25) !important;
-  border-color: var(--gold-bright) !important;
-}
 
 /* 6. Daily Masnoon Dua Card Shimmer */
 .daily-dua-card {
@@ -4035,10 +3304,10 @@ body.light-theme .clean-search-hub {
 
 @keyframes cardAuraPulse {
   0%, 100% {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 16px rgba(212, 175, 55, 0.08);
+    box-shadow: 0 12px 40px rgba(13, 92, 117, 0.07), 0 0 16px rgba(8, 127, 140, 0.08);
   }
   50% {
-    box-shadow: 0 18px 52px rgba(0, 0, 0, 0.5), 0 0 28px rgba(212, 175, 55, 0.24);
+    box-shadow: 0 18px 52px rgba(13, 92, 117, 0.09), 0 0 28px rgba(8, 127, 140, 0.24);
   }
 }
 
