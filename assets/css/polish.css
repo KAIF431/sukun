@@ -613,3 +613,204 @@ body.explore-in-view .nav-tasbih-btn {
   .about-sources li { flex-direction: column; align-items: flex-start; gap: 6px; }
   .about-source-links { justify-content: flex-start; }
 }
+
+/* ===================== PR 7: calm Hadith reader ===================== */
+.hd-title { display: flex; flex-direction: column; gap: 2px; }
+.hd-title-name { font-size: 1.35rem; }
+.hd-title-sub { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; color: var(--text-muted); font-style: normal; }
+.hd-reader { max-width: 760px; margin: 0 auto; }
+.hd-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  gap: 10px;
+  align-items: end;
+}
+.hd-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; }
+.hd-field > span { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); }
+.hd-field select, .hd-jump input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  background: #ffffff;
+  color: var(--text-cream);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  outline: none;
+}
+.hd-field select:focus, .hd-jump input:focus { border-color: var(--gold-primary); }
+.hd-jump { display: flex; gap: 6px; }
+.hd-jump input { width: 104px; }
+.hd-go {
+  height: 40px; padding: 0 14px;
+  border: none; border-radius: 10px;
+  background: var(--gold-primary); color: #ffffff;
+  font-weight: 600; font-size: 0.88rem; cursor: pointer;
+}
+.hd-langbar { margin: 14px 0 6px; }
+.hd-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--gold-soft-tint);
+}
+.hd-seg-btn {
+  border: none; background: transparent;
+  padding: 7px 16px; border-radius: 999px;
+  font-size: 0.86rem; font-weight: 600; color: var(--text-muted);
+  cursor: pointer; font-family: var(--font-sans);
+}
+.hd-seg-btn.active { background: #ffffff; color: var(--gold-primary); box-shadow: 0 1px 4px rgba(13, 92, 117, 0.15); }
+.hd-chapter {
+  text-align: center;
+  padding: 22px 0 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hd-chapter-kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-muted); }
+.hd-chapter-name { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--text-cream); margin: 4px 0 2px; }
+.hd-chapter-count { font-size: 0.82rem; color: var(--text-muted); }
+.hd-list { display: flex; flex-direction: column; }
+.hd-item { padding: 22px 0; border-bottom: 1px solid var(--border-subtle); }
+.hd-item-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.hd-num { font-size: 0.8rem; font-weight: 700; color: var(--gold-primary); }
+.hd-item-actions { display: flex; gap: 4px; }
+.hd-icon-btn {
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%;
+  background: transparent; color: var(--text-muted);
+  cursor: pointer;
+}
+.hd-icon-btn:hover { background: var(--gold-soft-tint); color: var(--gold-primary); }
+.hd-icon-btn .ico { width: 17px; height: 17px; }
+.hd-arabic {
+  font-family: var(--font-arabic);
+  font-size: 1.5rem;
+  line-height: 2.2;
+  color: var(--text-cream);
+  text-align: right;
+  margin: 0 0 12px;
+}
+.hd-trans { margin: 0; font-size: 1rem; line-height: 1.8; color: var(--text-ivory); }
+.hd-urdu { font-family: var(--font-urdu); font-size: 1.12rem; line-height: 2.3; text-align: right; }
+.hd-missing { font-size: 0.88rem; color: var(--text-dim); font-style: italic; }
+.hd-ref { margin: 10px 0 0; font-size: 0.76rem; color: var(--text-dim); }
+.hd-pager { display: flex; justify-content: space-between; gap: 10px; padding: 22px 0 8px; }
+.hd-pager-btn {
+  border: 1px solid var(--border-gold);
+  background: #ffffff;
+  color: var(--gold-primary);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; font-family: var(--font-sans);
+}
+.hd-pager-next { background: var(--gold-primary); color: #ffffff; border-color: var(--gold-primary); }
+.hd-link-btn { margin-top: 6px; border: none; background: none; color: var(--gold-primary); font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+.hd-loading { text-align: center; padding: 48px 16px; color: var(--text-muted); }
+.hd-loading .ai-loading-spinner { margin: 0 auto 12px; }
+.hd-notice { text-align: center; padding: 18px 0; color: var(--text-ivory); border-bottom: 1px solid var(--border-subtle); }
+.hd-notice p { margin: 0 0 10px; }
+
+@media (max-width: 600px) {
+  .hd-toolbar { grid-template-columns: 1fr 1fr; }
+  .hd-field-chapter { grid-column: 1 / -1; order: 3; }
+  .hd-jump input { width: 100%; }
+  .hd-seg { display: flex; }
+  .hd-seg-btn { flex: 1; padding: 7px 8px; }
+  .hd-arabic { font-size: 1.35rem; }
+  .hd-chapter-name { font-size: 1.3rem; }
+  .hd-pager-btn { padding: 10px 14px; font-size: 0.84rem; }
+}
+
+/* ===================== PR 7: Uthmani script in Amiri Quran ===================== */
+/* Quran, Dua and Hadith Arabic use Amiri Quran (SIL Open Font License), made for Uthmani text.
+   Brand and small UI Arabic keep plain Amiri. */
+:root { --font-quran: 'Amiri Quran', 'Amiri', serif; }
+.ayah-arabic-text,
+.mushaf-continuous-text,
+.bismillah-callout,
+.arabic-display,
+.wbw-ar,
+.wbw-end-marker,
+.parah-surah-divider-arabic,
+.hd-arabic,
+.about-ayah,
+.ribbon-arabic { font-family: var(--font-quran); }
+/* Amiri Quran has one weight; faux-bold would blur the harakat. */
+.arabic-display, .ayah-arabic-text, .mushaf-continuous-text { font-weight: 400; }
+
+/* ===================== PR 7: calmer search result ===================== */
+/* The result sits inside the search card: no second frame around it. */
+.search-result-box {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+.search-result-box::before { display: none; }
+.search-result-box:hover { border-color: transparent; box-shadow: none; }
+
+/* AI companion: one soft panel, bubbles without borders */
+.ai-conversation-hub {
+  border: none;
+  background: #f4f9fb;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.counsel-header { padding-bottom: 10px; margin-bottom: 12px; border-bottom-color: var(--border-subtle); }
+.counsel-avatar { display: none; }
+.ai-chat-bubble { background: #ffffff; border: none; box-shadow: 0 1px 3px rgba(13, 92, 117, 0.08); }
+.user-chat-bubble { background: var(--gold-primary); color: #ffffff; border: none; }
+.chat-bubble { max-width: 100%; }
+
+/* Dua card: one main action, small icon buttons for the rest */
+.card-meta-header { justify-content: flex-end; padding-bottom: 12px; margin-bottom: 14px; border-bottom-color: var(--border-subtle); }
+.card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.action-pill-btn.icon-only {
+  width: 38px; height: 38px; padding: 0 !important;
+  justify-content: center;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.action-pill-btn.icon-only .btn-label { display: none; }
+.action-pill-btn.icon-only .ico { margin: 0; }
+.arabic-mihrab-frame { border: none; box-shadow: none; background: #f4f9fb; padding: 22px 18px 24px; margin-bottom: 18px; }
+.pronunciation-bar { margin-bottom: 18px; }
+
+/* One translation at a time */
+.result-lang-switch { margin: 0 0 12px; }
+.translations-container[data-lang] { display: block; }
+.translations-container[data-lang] > div { display: none; margin: 0; }
+.translations-container[data-lang="roman"] > .translation-hinglish-card,
+.translations-container[data-lang="urdu"] > .translation-urdu-card,
+.translations-container[data-lang="english"] > .translation-english-card { display: block; }
+.translations-container[data-lang] .translation-header { display: none; }
+
+@media (max-width: 600px) {
+  .search-container { padding: 18px 14px; }
+  .ai-conversation-hub { padding: 12px; }
+  .card-meta-header { flex-direction: row !important; align-items: center !important; }
+  .card-actions { width: 100%; justify-content: space-between; }
+  .card-actions .action-pill-btn:not(.icon-only) { flex: 1 1 auto; justify-content: center; }
+  .arabic-mihrab-frame { padding: 18px 12px; }
+  .result-lang-switch { display: flex; }
+  .result-lang-switch .hd-seg-btn { flex: 1; }
+}
+
+/* ===================== PR 7: lighter home page ===================== */
+.site-footer { padding: 40px 20px 28px; margin-top: 56px; }
+.footer-container { grid-template-columns: 1fr; gap: 0; margin-bottom: 24px; max-width: 1180px; }
+.footer-desc { max-width: 560px; }
+.footer-bottom-simple { gap: 8px 20px; }
+.compact-hero-title { margin-top: 0; }
+#mainSearchBtn span:first-child, #mobileMainSearchBtn span:first-child { letter-spacing: 0.5px; text-transform: none; font-size: 1rem; }
+@media (max-width: 600px) {
+  .site-footer { padding: 30px 16px 24px; margin-top: 40px; }
+  .footer-container { margin-bottom: 16px; }
+}
+.translations-container[data-lang] > div { background: transparent; border: none; padding: 4px 2px; }
+.pronunciation-bar { background: transparent; border-left-width: 2px; padding: 4px 0 4px 14px; }

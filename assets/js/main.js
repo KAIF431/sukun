@@ -392,8 +392,8 @@ const MasterKnowledge = [
     id: "dua-ghabrahat",
     title: "Dua-e-Yunus (Ayat-e-Kareema for Relief from Distress, Heartbreak & Anxiety)",
     category: "Anxiety & Relief",
-    phrases: ["ayat e kareema", "dua e yunus", "ghabrahat ki dua", "extreme anxiety", "musibat se nijat", "panic attack", "dil toota", "broken heart", "gham ki dua"],
-    keywords: ["ghabrahat", "ghabrahut", "ghabra", "panic", "anxiety", "anxious", "restless", "bechaini", "bechain", "mushkil", "hardship", "trouble", "phas", "phas gaya", "trap", "trapped", "tension", "stress", "suffocation", "dam ghutna", "problem", "overthinking", "dimag kharab", "yunus", "difficulty", "darkness", "andhera", "stuck", "helpless", "musibat", "dil", "tuta", "toota", "dil tuta", "dil toota", "broken", "heartbreak", "heartbroken", "heart", "breakup", "dhoka", "cheated", "betrayal", "tanha", "tanhaai", "lonely", "alone", "udas", "udasi", "sad", "sadness", "crying", "rona", "aansu", "gham", "grief", "pain", "painful", "sorrow", "solace", "rejection", "chhod diya", "dukhi", "depressed", "depression", "hopeless"],
+    phrases: ["ayat e kareema", "dua e yunus", "ghabrahat ki dua", "peace of mind", "inner peace", "mental peace", "dil ka sukoon", "dil ko sukoon", "sukoon chahiye", "sukun chahiye", "extreme anxiety", "musibat se nijat", "panic attack", "dil toota", "broken heart", "gham ki dua"],
+    keywords: ["peace", "sukoon", "sukun", "skoon", "itminan", "itminaan", "relief", "ghabrahat", "ghabrahut", "ghabra", "panic", "anxiety", "anxious", "restless", "bechaini", "bechain", "mushkil", "hardship", "trouble", "phas", "phas gaya", "trap", "trapped", "tension", "stress", "suffocation", "dam ghutna", "problem", "overthinking", "dimag kharab", "yunus", "difficulty", "darkness", "andhera", "stuck", "helpless", "musibat", "dil", "tuta", "toota", "dil tuta", "dil toota", "broken", "heartbreak", "heartbroken", "heart", "breakup", "dhoka", "cheated", "betrayal", "tanha", "tanhaai", "lonely", "alone", "udas", "udasi", "sad", "sadness", "crying", "rona", "aansu", "gham", "grief", "pain", "painful", "sorrow", "solace", "rejection", "chhod diya", "dukhi", "depressed", "depression", "hopeless"],
     arabic: "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
     roman: "Laa ilaaha illaa Anta, subhaanaka innee kuntu minaz-zaalimeen.",
     translationUrdu: "تیرے سوا کوئی معبود نہیں، تو پاک ہے، بے شک میں ہی قصورواروں میں سے تھا۔",
@@ -1297,6 +1297,14 @@ function watchHasanatBanner(widget) {
   hasanatBannerObserver.observe(banner);
 }
 
+// Search result: show one translation at a time (remembered on this device).
+function setResultLang(lang) {
+  if (!['roman', 'urdu', 'english'].includes(lang)) lang = 'roman';
+  document.querySelectorAll('.translations-container[data-lang]').forEach(box => { box.dataset.lang = lang; });
+  document.querySelectorAll('.result-lang-switch .hd-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  try { localStorage.setItem('sukun_result_lang', lang); } catch (e) {}
+}
+
 function showFloatingHasanatWidget(recitedVal = 0) {
   let widget = document.getElementById("floatingHasanatWidget");
   if (!widget) {
@@ -1343,6 +1351,7 @@ if (typeof window !== "undefined") {
   window.updateFloatingHasanat = updateFloatingHasanat;
   window.hideFloatingHasanatWidget = hideFloatingHasanatWidget;
   window.continueReading = continueReading;
+  window.setResultLang = setResultLang;
   window.resetCurrentReading = resetCurrentReading;
 }
 
@@ -1984,42 +1993,132 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
 }
 
 // Surah name detection helper for fast 1-tap navigation
+// ---------- Surah search: all 114 names, common spellings, Urdu/Arabic names and numbers ----------
+// Surahs bundled in surahs.js open from local data; every other Surah opens by its registry id.
+const SURAH_BUNDLED_IDS = { 18: "surah-kahf", 36: "surah-yaseen", 55: "surah-rahman", 56: "surah-waqiah", 67: "surah-mulk" };
+
+// Extra spellings people type, keyed by Surah number (added to the registry name).
+const SURAH_EXTRA_NAMES = {
+  1: ["fatiha", "fatihah", "alhamd", "alhamdu"], 2: ["baqara", "baqrah", "bakara"], 3: ["imran", "aleimran", "aal imran", "al imran"],
+  4: ["nisa", "nissa"], 5: ["maida", "maidah"], 6: ["anam", "anaam"], 7: ["araf", "aaraf"], 9: ["tauba", "taubah", "tawba"],
+  10: ["younus", "yoonus"], 12: ["yousuf", "yusuf", "yoosuf"], 13: ["raad", "rad"], 14: ["ibraheem"], 17: ["bani israel", "bani israil", "isra"],
+  18: ["kahaf", "kehf", "kahf", "kehaf", "kahaff"], 19: ["mariam", "maryam"], 20: ["taha", "ta ha"], 21: ["ambiya", "anbiya"],
+  23: ["muminun", "mominoon", "muminoon"], 24: ["noor"], 26: ["shuara"], 29: ["ankabut", "ankaboot"], 30: ["room"],
+  31: ["luqman", "lukman"], 32: ["sajda", "sajdah", "alif lam meem sajda"], 33: ["ahzab"], 36: ["yaseen", "yasin", "yaasin", "yaaseen", "ya seen", "yasen", "yassin"],
+  37: ["saffat"], 38: ["suad", "saad"], 39: ["zumar"], 40: ["ghafir", "momin", "mumin"], 41: ["fussilat", "ha meem sajda"],
+  44: ["dukhan", "dukhaan"], 47: ["muhammad", "qital"], 48: ["fatah", "fath"], 49: ["hujurat"], 50: ["qaaf", "kaf"],
+  51: ["zariyat", "dhariyat", "zariat"], 53: ["najam", "najm"], 54: ["qamar", "kamar"], 55: ["rahman", "rehman", "rahmaan", "rehmaan", "arrahman"],
+  56: ["waqia", "waqiah", "waqiya", "waqiyah", "wakia", "waqea", "waqeah"], 57: ["hadeed"], 62: ["juma", "jumma", "jumuah", "jumah"],
+  63: ["munafiqoon"], 67: ["mulk", "tabarak", "tabarakallazi", "tabarak allazi"], 68: ["qalam", "noon"], 69: ["haqqa", "haaqqa"],
+  71: ["nooh"], 73: ["muzammil", "muzzamil", "muzzammil"], 74: ["mudassir", "muddassir", "mudaththir"], 75: ["qiyama", "qiyamah"],
+  76: ["dahr", "insan"], 78: ["naba", "amma"], 79: ["naziat"], 80: ["abasa"], 81: ["takweer", "takwir"], 82: ["infitar"],
+  83: ["mutaffifeen"], 84: ["inshiqaq"], 85: ["burooj"], 86: ["tariq"], 87: ["ala", "aala"], 88: ["ghashiya"], 90: ["balad"],
+  91: ["shams"], 92: ["lail", "layl"], 93: ["duha", "zuha", "dhuha"], 94: ["inshirah", "alam nashrah", "sharh"], 95: ["teen", "tin"],
+  96: ["alaq", "iqra"], 97: ["qadr", "qadar"], 98: ["bayyina"], 99: ["zilzal", "zalzala", "zilzaal"], 100: ["adiyat"],
+  101: ["qaria", "qariah"], 102: ["takasur", "takathur"], 103: ["asr"], 104: ["humaza"], 105: ["feel", "fil"], 106: ["quraish", "quresh"],
+  107: ["maun", "maaun"], 108: ["kausar", "kauser", "kawsar", "kawthar"], 109: ["kafiroon", "kafirun", "kafirune"], 110: ["nasr"],
+  111: ["lahab", "masad", "tabbat"], 112: ["ikhlas", "ikhlaas", "qul huwallahu"], 113: ["falaq", "falak"], 114: ["naas", "nas"]
+};
+
+// Bare names that are also everyday words or prayer names: they open a Surah only with "Surah" in the query.
+const SURAH_NEEDS_KEYWORD = new Set(["fajr", "asr", "duha", "zuha", "dhuha", "nur", "noor", "qadr", "qadar", "hajj", "jinn", "nasr", "fath", "fatah",
+  "rum", "room", "saba", "shams", "qamar", "kamar", "layl", "lail", "insan", "tin", "teen", "fil", "feel", "ala", "aala", "noon", "kaf",
+  "rad", "raad", "muhammad", "maryam", "mariam", "yusuf", "yousuf", "ibrahim", "ibraheem", "yunus", "younus", "hud", "nuh", "nooh",
+  "luqman", "lukman", "momin", "mumin", "amma", "iqra", "naba", "balad", "sad", "saad", "taha", "tariq", "nisa", "imran", "insan"]);
+
+// Latin spellings -> comparable keys. Several keys per name: with and without the article (Al-/An-/Ash- ...).
+const SURAH_ARTICLE = /^(ash|adh|al|an|ar|as|at|ad|az)/;
+function surahPhonetic(v) {
+  return v.replace(/ee/g, "i").replace(/oo/g, "u").replace(/aa/g, "a").replace(/(.)\1/g, "$1").replace(/h$/, "");
+}
+function surahLatinKeys(text) {
+  const base = String(text || "").toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/['’`ʿʾ]/g, "").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+  if (!base) return [];
+  const keys = [base.replace(/ /g, "")];
+  const spaced = base.match(/^(ash|adh|al|an|ar|as|at|ad|az) (.+)$/);
+  if (spaced) keys.push(spaced[2].replace(/ /g, ""));
+  const glued = keys[0].replace(SURAH_ARTICLE, "");
+  if (glued !== keys[0] && glued.length >= 3) keys.push(glued);
+  return [...new Set(keys.map(surahPhonetic).filter(k => k.length >= 2))];
+}
+
+function surahArabicKey(text) {
+  return String(text || "")
+    .replace(/[ً-ٰٟۖ-ۭـ]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ی").replace(/ي/g, "ی").replace(/ة/g, "ہ").replace(/ه/g, "ہ").replace(/ك/g, "ک")
+    .replace(/\s+/g, "")
+    .replace(/^ال/, "");
+}
+
+let surahNameIndexCache = null;
+function buildSurahNameIndex() {
+  if (surahNameIndexCache) return surahNameIndexCache;
+  const allSurahs = (typeof getGlobalSurahs === "function") ? getGlobalSurahs() : (window.SukunAllSurahsIndex || []);
+  const latin = new Map(), arabic = new Map(), byNumber = new Map();
+  allSurahs.forEach(s => {
+    byNumber.set(Number(s.number), s);
+    [s.name, ...(SURAH_EXTRA_NAMES[s.number] || [])].forEach(n => surahLatinKeys(n).forEach(k => { if (!latin.has(k)) latin.set(k, s); }));
+    const ak = surahArabicKey(s.arabic); if (ak) arabic.set(ak, s);
+  });
+  surahNameIndexCache = { latin, arabic, byNumber };
+  return surahNameIndexCache;
+}
+
+function surahOpenId(s) {
+  return SURAH_BUNDLED_IDS[s.number] || s.id || `surah-${s.number}`;
+}
+
 function detectSurahInQuery(q) {
   if (!q) return null;
-  const lower = q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim();
-  
-  if (lower.includes("yaseen") || lower.includes("yasin") || lower.includes("ya-sin") || lower.includes("ya seen")) {
-    return "surah-yaseen";
-  }
-  if (lower.includes("rahman") || lower.includes("rehman") || lower.includes("al rahman") || lower.includes("ar rahman")) {
-    return "surah-rahman";
-  }
-  if (lower.includes("waqiah") || lower.includes("waqia") || lower.includes("waqi'ah") || lower.includes("al waqiah") || lower.includes("al waqia")) {
-    return "surah-waqiah";
-  }
-  if (lower.includes("mulk") || lower.includes("al mulk") || lower.includes("tabarak")) {
-    return "surah-mulk";
-  }
-  if (lower.includes("kahf") || lower.includes("al kahf") || lower.includes("surah kahf")) {
-    return "surah-kahf";
-  }
-  if (lower.includes("kursi") || lower.includes("ayatul kursi") || lower.includes("ayat al kursi") || lower.includes("kursy")) {
+  const raw = String(q).trim();
+  const lower = raw.toLowerCase().replace(/[^a-z0-9؀-ۿ'’\s-]/g, " ").replace(/\s+/g, " ").trim();
+  if (!lower) return null;
+
+  if (/\b(ayat(ul|ul-|-ul-| al | ul )?\s*kurs[iy]|ayatulkursi|kursi|kursy)\b/.test(lower) || /آیۃ?\s*الکرسی|آية الكرسي|آیت الکرسی/.test(raw)) {
     return "ayatul-kursi";
   }
 
-  // Check all 114 Surahs dynamically from the Global Registry
-  const allSurahs = (typeof getGlobalSurahs === "function") ? getGlobalSurahs() : (window.SukunAllSurahsIndex || []);
-  const cleanCompact = lower.replace(/\s+/g, "");
-  for (let i = 0; i < allSurahs.length; i++) {
-    const s = allSurahs[i];
-    const sName = (s.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    if (!sName) continue;
-    if (cleanCompact.includes("surah" + sName) || (lower.startsWith("surah ") && cleanCompact.includes(sName))) {
-      return `surah-${s.number}`;
-    }
+  const { latin, arabic, byNumber } = buildSurahNameIndex();
+  const keyword = /^(surah|surat|sura|soorah|soora|surha|suraah|surahh|سورۃ|سورة|سورہ|سوره)\b|^(surah|surat|sura|soorah|soora)\s/;
+  const hasKeyword = keyword.test(lower) || /\b(surah|surat|sura|soorah|soora)\b/.test(lower) || /سور[ۃةہه]/.test(raw);
+  const rest = lower
+    .replace(/\b(surah|surat|sura|soorah|soora|surha|suraah|surahh)\b/g, " ")
+    .replace(/سور[ۃةہه]/g, " ")
+    .replace(/\b(no|number|num|nr|padhna|padhni|parhna|parhni|read|open|sharif|shareef|recite|tilawat|ki|ka|ke|ko|the|please|pls|hai|he|karo|karna|karni|sunao|sunni|listen|audio|full|complete|puri|poori|mujhe|chahiye|dikhao)\b\.?/g, " ")
+    .replace(/\s+/g, " ").trim();
+  if (!rest) return null;
+
+  // "surah 18", "18 surah", "surah no. 18"
+  if (hasKeyword && /^\d{1,3}$/.test(rest)) {
+    const s = byNumber.get(Number(rest));
+    return s ? surahOpenId(s) : null;
   }
 
-  return null;
+  // Arabic / Urdu script name: "سورۃ الکہف", "الملک"
+  if (/[؀-ۿ]/.test(rest)) {
+    const s = arabic.get(surahArabicKey(rest));
+    if (s && (hasKeyword || rest.replace(/\s+/g, "").length >= 3)) return surahOpenId(s);
+    return null;
+  }
+
+  const keys = surahLatinKeys(rest);
+  const key = keys.find(k => latin.has(k));
+  if (!key) return null;
+  const s = latin.get(key);
+  if (!hasKeyword) {
+    // Without "Surah", accept only a short query that is exactly a Surah name and not an everyday word.
+    if (rest.split(" ").length > 3) return null;
+    const bare = rest.replace(/^(al|an|ar|as|at|ad|az|ash|adh)[\s-]+/, "").replace(/[\s'’-]/g, "");
+    if (SURAH_NEEDS_KEYWORD.has(bare) || keys.some(k => SURAH_NEEDS_KEYWORD.has(k))) return null;
+  }
+  return surahOpenId(s);
+}
+
+// When nothing matches, show Dua-e-Yunus (relief from distress), never an unrelated everyday Dua.
+function getFallbackDua() {
+  return MasterKnowledge.find(d => d.id === "dua-ghabrahat") || MasterKnowledge[0];
 }
 
 async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicitSearch = false) {
@@ -2086,7 +2185,7 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
     }
 
     try {
-      const baseDua = (localResult && localResult.match) ? localResult.match : (MasterKnowledge.find(d => d.id === "dua-mushkil-aasan") || MasterKnowledge[0]);
+      const baseDua = (localResult && localResult.match && localResult.score >= 40) ? localResult.match : getFallbackDua();
       const contextPayload = {
         title: baseDua.title || "",
         arabic: baseDua.arabic || "",
@@ -2139,7 +2238,7 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
     currentSearchResult = localResult.match;
     displaySearchResult(localResult.match, shouldScroll);
   } else {
-    currentSearchResult = MasterKnowledge.find(d => d.id === "dua-mushkil-aasan") || MasterKnowledge[0];
+    currentSearchResult = getFallbackDua();
     displaySearchResult(currentSearchResult, shouldScroll);
   }
 }
@@ -3241,6 +3340,9 @@ function copySingleAyahText(num) {
 async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
   const allSurahs = getGlobalSurahs();
   let s = allSurahs.find(item => item.id === surahKey);
+  if (!s && typeof surahKey === 'string' && /^surah-\d{1,3}$/.test(surahKey)) {
+    s = allSurahs.find(item => Number(item.number) === Number(surahKey.slice(6)));
+  }
   if (!s && typeof surahKey === 'string' && surahKey.startsWith('surah-')) {
     const rawName = surahKey.replace('surah-', '').replace(/-/g, ' ').toLowerCase();
     s = allSurahs.find(item => item.name.toLowerCase().includes(rawName));
@@ -4054,10 +4156,50 @@ const HadithCollectionMeta = {
 let currentHadithBook = "bukhari";
 let currentHadithSection = 1;
 
+// ---------- Hadith reader: one clean column (book + chapter on top, Arabic, one translation, Previous/Next) ----------
+const HADITH_BOOK_ORDER = ["bukhari", "muslim", "tirmidhi", "abudawood"];
+
+function hadithTranslationHtml(urdu, english) {
+  const show = key => (activeReaderLang === key || activeReaderLang === 'all');
+  const block = (key, cls, inner) => `<div class="translation-block ${cls} ${show(key) ? '' : 'hidden'}" style="display:${show(key) ? 'block' : 'none'};">${inner}</div>`;
+  const roman = urdu ? transliterateUrduToHinglish(urdu) : '';
+  return [
+    block('roman', 'block-roman block-hinglish', roman ? `<p class="hd-trans hd-roman">${escapeHtml(roman)}</p>` : `<p class="hd-trans hd-missing">Roman Urdu is not available for this Hadith.</p>`),
+    block('urdu', 'block-urdu', urdu ? `<p class="hd-trans hd-urdu" lang="ur" dir="rtl">${escapeHtml(urdu)}</p>` : `<p class="hd-trans hd-missing">Urdu is not available for this Hadith.</p>`),
+    block('english', 'block-english', english ? `<p class="hd-trans hd-english">${escapeHtml(english)}</p>` : `<p class="hd-trans hd-missing">English is not available for this Hadith.</p>`)
+  ].join('');
+}
+
+// One Hadith as a flat item: number + two small icon buttons, Arabic, the chosen translation.
+function renderHadithItem(h, meta) {
+  const id = `hadithText_${h.num}`;
+  const ref = h.reference || `${meta.name} ${h.num}`;
+  return `
+    <article class="hd-item" id="hadith_${h.num}">
+      <div class="hd-item-top">
+        <span class="hd-num">Hadith ${h.num}</span>
+        <div class="hd-item-actions">
+          <button type="button" class="hd-icon-btn" onclick="playHadithAudio('${id}')" title="Listen" aria-label="Listen to Hadith ${h.num}"><svg class="ico"><use href="#i-volume"/></svg></button>
+          <button type="button" class="hd-icon-btn" onclick="copySingleAyahText('${id}')" title="Copy" aria-label="Copy Hadith ${h.num}"><svg class="ico"><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+      <p class="hd-arabic" id="${id}" lang="ar" dir="rtl">${escapeHtml(h.arabic || '')}</p>
+      ${hadithTranslationHtml(h.urdu || '', h.english || '')}
+      <p class="hd-ref">${escapeHtml(ref)}</p>
+    </article>`;
+}
+
+function hadithLangSwitchHtml() {
+  const btn = (key, label) => `<button type="button" onclick="setReaderTranslationLang('${key}')" id="langBtn_${key}" class="hd-seg-btn ${activeReaderLang === key ? 'active' : ''}">${label}</button>`;
+  return `<div class="hd-seg" role="group" aria-label="Translation">${btn('roman', 'Roman Urdu')}${btn('urdu', 'اردو')}${btn('english', 'English')}</div>`;
+}
+
 function openHadithModal(collectionId = "bukhari", sectionId = 1) {
   if (collectionId === "abudawud") collectionId = "abudawood";
   currentHadithBook = collectionId;
   currentHadithSection = parseInt(sectionId, 10) || 1;
+  // One translation at a time keeps the page calm; "Show all" stays a Quran-only option.
+  if (activeReaderLang === 'all') activeReaderLang = 'roman';
 
   currentModalContext = 'hadith';
   updateModalBackButton('hadith');
@@ -4075,100 +4217,41 @@ function openHadithModal(collectionId = "bukhari", sectionId = 1) {
   const bookSections = allSectionsMap[meta.slug] || allSectionsMap[collectionId] || {};
 
   title.innerHTML = `
-    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
-      <span>${meta.name} (${meta.arabic})</span>
-      <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
-        ${meta.totalHadiths.toLocaleString()} Hadiths • ${meta.status}
-      </span>
-    </div>
-  `;
+    <div class="hd-title">
+      <span class="hd-title-name">${meta.name}</span>
+      <span class="hd-title-sub"><bdi lang="ar">${meta.arabic}</bdi> · ${meta.totalHadiths.toLocaleString()} Hadiths</span>
+    </div>`;
 
-  // Build Chapter <option> elements
   const sectionEntries = Object.entries(bookSections).filter(([id, name]) => id !== "0" && name && name.trim());
-  const optionsHtml = sectionEntries.map(([id, name]) => {
-    const isSelected = (parseInt(id, 10) === currentHadithSection) ? 'selected' : '';
-    return `<option value="${id}" ${isSelected}>Book ${id}: ${escapeHtml(name)}</option>`;
+  const chapterOptions = sectionEntries.map(([id, name]) =>
+    `<option value="${id}" ${parseInt(id, 10) === currentHadithSection ? 'selected' : ''}>${id}. ${escapeHtml(name)}</option>`).join('');
+  const bookOptions = HADITH_BOOK_ORDER.map(id => {
+    const m = HadithCollectionMeta[id];
+    return m ? `<option value="${id}" ${id === collectionId ? 'selected' : ''}>${m.name}</option>` : '';
   }).join('');
 
   body.innerHTML = `
-    <!-- Top 4 Hadith Book Switcher Tabs -->
-    <div class="hadith-books-nav-row">
-      <button onclick="openHadithModal('bukhari', 1)" class="hadith-book-tab ${collectionId === 'bukhari' ? 'active' : ''}">
-        <span>Sahih al-Bukhari</span>
-      </button>
-      <button onclick="openHadithModal('muslim', 1)" class="hadith-book-tab ${collectionId === 'muslim' ? 'active' : ''}">
-        <span>Sahih Muslim</span>
-      </button>
-      <button onclick="openHadithModal('tirmidhi', 1)" class="hadith-book-tab ${collectionId === 'tirmidhi' ? 'active' : ''}">
-        <span>Jami' at-Tirmidhi</span>
-      </button>
-      <button onclick="openHadithModal('abudawood', 1)" class="hadith-book-tab ${collectionId === 'abudawood' ? 'active' : ''}">
-        <span>Sunan Abi Dawood</span>
-      </button>
-    </div>
-
-    <!-- Chapter Selector & Jump to Hadith Number Controls -->
-    <div style="background: rgba(8, 127, 140, 0.08); border: 1px solid var(--border-gold); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px;">
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
-        
-        <!-- Chapter Dropdown -->
-        <div style="flex: 1; min-width: 250px;">
-          <label style="display: block; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; margin-bottom: 6px;">
-            📖 Select Book / Chapter (کتاب):
-          </label>
-          <select id="hadithChapterSelect" onchange="loadHadithChapter('${collectionId}', this.value)" style="width: 100%; background: var(--bg-card); color: var(--text-cream); border: 1px solid var(--border-gold); border-radius: 6px; padding: 9px 12px; font-size: 0.88rem; outline: none; cursor: pointer;">
-            ${optionsHtml}
-          </select>
-        </div>
-
-        <!-- Jump to Hadith Number Input -->
-        <div style="display: flex; gap: 8px; align-items: flex-end;">
-          <div>
-            <label style="display: block; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; margin-bottom: 6px;">
-              🔍 Go to Hadith #:
-            </label>
-            <input 
-              type="number" 
-              id="hadithJumpInput" 
-              placeholder="1 to ${meta.totalHadiths}" 
-              min="1" 
-              max="${meta.totalHadiths}" 
-              style="width: 130px; background: var(--bg-card); color: var(--text-cream); border: 1px solid var(--border-gold); border-radius: 6px; padding: 9px 12px; font-size: 0.88rem; outline: none;"
-              onkeydown="if(event.key === 'Enter') jumpToHadithNumber('${collectionId}')"
-            />
+    <div class="hd-reader">
+      <div class="hd-toolbar">
+        <label class="hd-field hd-field-book">
+          <span>Book</span>
+          <select id="hadithBookSelect" onchange="openHadithModal(this.value, 1)">${bookOptions}</select>
+        </label>
+        <label class="hd-field hd-field-chapter">
+          <span>Chapter</span>
+          <select id="hadithChapterSelect" onchange="loadHadithChapter('${collectionId}', this.value)">${chapterOptions}</select>
+        </label>
+        <form class="hd-field hd-field-jump" onsubmit="event.preventDefault(); jumpToHadithNumber('${collectionId}');">
+          <span>Hadith no.</span>
+          <div class="hd-jump">
+            <input type="number" id="hadithJumpInput" inputmode="numeric" placeholder="1–${meta.totalHadiths}" min="1" max="${meta.totalHadiths}" aria-label="Go to Hadith number">
+            <button type="submit" class="hd-go" aria-label="Open Hadith">Go</button>
           </div>
-          <button onclick="jumpToHadithNumber('${collectionId}')" class="primary-btn" style="padding: 9px 16px; font-size: 0.82rem; white-space: nowrap;">
-            Open ➔
-          </button>
-        </div>
-
+        </form>
       </div>
-    </div>
-
-    <!-- Translation Language Selector Tabs -->
-    <div class="reader-lang-bar">
-      <span class="reader-lang-label">✦ Translation:</span>
-      <div class="reader-lang-pills">
-        <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
-          🌟 Roman Urdu (Matlab)
-        </button>
-        <button onclick="setReaderTranslationLang('urdu')" id="langBtn_urdu" class="lang-pill ${activeReaderLang === 'urdu' ? 'active' : ''}">
-          اردو (Urdu)
-        </button>
-        <button onclick="setReaderTranslationLang('english')" id="langBtn_english" class="lang-pill ${activeReaderLang === 'english' ? 'active' : ''}">
-          English
-        </button>
-        <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
-          Show All
-        </button>
-      </div>
-    </div>
-
-    <!-- Active Feed Container -->
-    <div id="hadithFeedContainer" style="min-height: 250px;">
-      <!-- Populated via loadHadithChapter -->
-    </div>
-  `;
+      <div class="hd-langbar">${hadithLangSwitchHtml()}</div>
+      <div id="hadithFeedContainer" class="hd-feed"></div>
+    </div>`;
 
   modal.style.display = "flex";
   document.body.style.overflow = "hidden";
@@ -4176,9 +4259,21 @@ function openHadithModal(collectionId = "bukhari", sectionId = 1) {
   loadHadithChapter(collectionId, currentHadithSection);
 }
 
+function hadithLoadingHtml(text) {
+  return `<div class="hd-loading"><div class="ai-loading-spinner"></div><p>${text}</p></div>`;
+}
+
+function scrollHadithReaderTop() {
+  const body = document.getElementById("modalBody");
+  const scroller = body ? (body.closest(".modal-content") || body) : null;
+  if (scroller) scroller.scrollTop = 0;
+  if (body) body.scrollTop = 0;
+}
+
 async function loadHadithChapter(collectionId, sectionId) {
   currentHadithBook = collectionId;
   currentHadithSection = parseInt(sectionId, 10) || 1;
+  sectionId = currentHadithSection;
 
   const meta = HadithCollectionMeta[collectionId] || HadithCollectionMeta["bukhari"];
   const slug = meta.slug;
@@ -4188,18 +4283,18 @@ async function loadHadithChapter(collectionId, sectionId) {
   const allSectionsMap = (typeof SukunHadithSectionsIndex !== 'undefined') ? SukunHadithSectionsIndex : (window.SukunHadithSectionsIndex || {});
   const bookSections = allSectionsMap[slug] || {};
   const chapterName = bookSections[sectionId] || `Chapter ${sectionId}`;
+  const sectionIds = Object.keys(bookSections).map(Number).filter(n => n > 0).sort((a, b) => a - b);
+  const lastSection = sectionIds.length ? sectionIds[sectionIds.length - 1] : Infinity;
 
-  feed.innerHTML = `
-    <div style="text-align: center; padding: 40px 20px;">
-      <div class="ai-loading-spinner" style="margin: 0 auto 14px;"></div>
-      <p style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-bright); font-style: italic;">
-        Consulting sacred repository for ${meta.name}...
-      </p>
-      <p style="color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">
-        Loading Chapter ${sectionId}: ${chapterName}
-      </p>
-    </div>
-  `;
+  const select = document.getElementById("hadithChapterSelect");
+  if (select) select.value = String(sectionId);
+  feed.innerHTML = hadithLoadingHtml(`Loading ${escapeHtml(chapterName)}…`);
+
+  const navHtml = () => `
+    <nav class="hd-pager" aria-label="Chapters">
+      ${sectionId > 1 ? `<button type="button" class="hd-pager-btn" onclick="loadHadithChapter('${collectionId}', ${sectionId - 1}); scrollHadithReaderTop();">← Previous chapter</button>` : '<span></span>'}
+      ${sectionId < lastSection ? `<button type="button" class="hd-pager-btn hd-pager-next" onclick="loadHadithChapter('${collectionId}', ${sectionId + 1}); scrollHadithReaderTop();">Next chapter →</button>` : '<span></span>'}
+    </nav>`;
 
   try {
     const [araRes, urdRes, engRes] = await Promise.all([
@@ -4213,14 +4308,9 @@ async function loadHadithChapter(collectionId, sectionId) {
     }
 
     const urdMap = new Map();
-    if (urdRes && urdRes.hadiths) {
-      urdRes.hadiths.forEach(h => urdMap.set(h.hadithnumber, h.text));
-    }
-
+    if (urdRes && urdRes.hadiths) urdRes.hadiths.forEach(h => urdMap.set(h.hadithnumber, h.text));
     const engMap = new Map();
-    if (engRes && engRes.hadiths) {
-      engRes.hadiths.forEach(h => engMap.set(h.hadithnumber, h.text));
-    }
+    if (engRes && engRes.hadiths) engRes.hadiths.forEach(h => engMap.set(h.hadithnumber, h.text));
 
     const hadithItems = araRes.hadiths.map(h => ({
       num: h.hadithnumber,
@@ -4229,144 +4319,27 @@ async function loadHadithChapter(collectionId, sectionId) {
       english: engMap.get(h.hadithnumber) || ''
     }));
 
+    // Stale response (the reader moved on while this chapter was loading)
+    if (currentHadithBook !== collectionId || currentHadithSection !== sectionId) return;
+
     feed.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-gold); flex-wrap: wrap; gap: 8px;">
-        <div>
-          <span style="font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700;">
-            ✦ Book ${sectionId}: ${escapeHtml(chapterName)}
-          </span>
-          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
-            Total ${hadithItems.length} authentic traditions in this chapter
-          </div>
-        </div>
-        <div style="display: flex; gap: 6px;">
-          ${sectionId > 1 ? `<button onclick="loadHadithChapter('${collectionId}', ${sectionId - 1})" class="action-btn" style="padding: 4px 10px; font-size: 0.74rem;">⬅ Prev Chapter</button>` : ''}
-          <button onclick="loadHadithChapter('${collectionId}', ${sectionId + 1})" class="action-btn" style="padding: 4px 10px; font-size: 0.74rem;">Next Chapter ➔</button>
-        </div>
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 18px;">
-        ${hadithItems.map(h => `
-          <div class="quran-ayah-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-              <span class="ayah-badge">${meta.name} • Hadith #${h.num}</span>
-              <div style="display: flex; gap: 6px;">
-                <button onclick="playHadithAudio('hadithText_${h.num}')" class="ayah-audio-play-btn" title="Listen to narration">
-                  <span>🔊 Listen</span>
-                </button>
-                <button onclick="copySingleAyahText('hadithText_${h.num}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">
-                  Copy
-                </button>
-              </div>
-            </div>
-            <p class="ayah-arabic-text" id="hadithText_${h.num}" style="font-size: 1.45rem; line-height: 2.3; margin-bottom: 12px;">${h.arabic}</p>
-
-            <!-- 1. Roman Urdu Matlab Block (Default) - IMMEDIATELY below Arabic for instant readability -->
-            <div class="translation-block block-roman block-hinglish ${activeReaderLang === 'roman' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'roman' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-              <div class="hinglish-matlab-card roman-matlab-card">
-                <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab):</span>
-                <p class="hinglish-matlab-text roman-matlab-text">${transliterateUrduToHinglish(h.urdu)}</p>
-              </div>
-            </div>
-
-            <!-- 2. Urdu Script Block -->
-            <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-              ${h.urdu ? `
-                <div class="ayah-urdu-text" style="background: rgba(8, 127, 140, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
-                  <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans); direction: ltr; text-align: left;">اردو ترجمہ (Urdu):</span>
-                  ${h.urdu}
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- 3. English Translation Block -->
-            <div class="translation-block block-english ${activeReaderLang === 'english' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'english' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-              ${h.english ? `
-                <div class="ayah-english-text" style="background: rgba(255, 255, 255, 0.03); padding: 12px 14px; border-radius: 6px; border-left: 3px solid var(--border-gold); margin: 10px 0;">
-                  <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans);">English Translation:</span>
-                  ${h.english}
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- Talaffuz (Arabic Pronunciation) below translations -->
-            <div class="ayah-roman-bar" style="margin-top: 12px;">
-              <span class="ayah-roman-tag">Talaffuz (Arabic Pronunciation)</span>
-              <p class="ayah-roman-text">${transliterateArabic(h.arabic)}</p>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-
-      <!-- Bottom Next / Prev Navigation -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border-gold);">
-        ${sectionId > 1 ? `<button onclick="loadHadithChapter('${collectionId}', ${sectionId - 1})" class="primary-btn" style="padding: 8px 18px; font-size: 0.82rem;">⬅ Previous Chapter</button>` : '<div></div>'}
-        <button onclick="loadHadithChapter('${collectionId}', ${sectionId + 1})" class="primary-btn" style="padding: 8px 18px; font-size: 0.82rem;">Next Chapter ➔</button>
-      </div>
-    `;
-
-    // Sync select dropdown
-    const select = document.getElementById("hadithChapterSelect");
-    if (select) select.value = sectionId.toString();
-
+      <header class="hd-chapter">
+        <span class="hd-chapter-kicker">Chapter ${sectionId}</span>
+        <h3 class="hd-chapter-name">${escapeHtml(chapterName)}</h3>
+        <span class="hd-chapter-count">${hadithItems.length} Hadiths</span>
+      </header>
+      <div class="hd-list">${hadithItems.map(h => renderHadithItem(h, meta)).join('')}</div>
+      ${navHtml()}`;
   } catch (err) {
     console.warn("Hadith chapter load error:", err);
+    if (currentHadithBook !== collectionId || currentHadithSection !== sectionId) return;
     const fallbackCollection = AuthenticHadithRegistry[collectionId] || AuthenticHadithRegistry["bukhari"];
     feed.innerHTML = `
-      <div style="padding: 20px; background: rgba(8, 127, 140, 0.08); border-radius: 8px; margin-bottom: 18px; text-align: center;">
-        <p style="color: var(--text-cream); font-size: 0.95rem; margin: 0 0 10px;">
-          Showing core authentic traditions from ${meta.name}:
-        </p>
-        <button onclick="loadHadithChapter('${collectionId}', ${sectionId})" class="action-btn" style="padding: 6px 14px; font-size: 0.78rem;">
-          🔄 Retry Loading Full Chapter
-        </button>
+      <div class="hd-notice">
+        <p>This chapter could not be loaded. Check your internet connection and try again. Meanwhile, here are a few well-known Hadiths from ${meta.name}.</p>
+        <button type="button" class="hd-pager-btn" onclick="loadHadithChapter('${collectionId}', ${sectionId})">Try again</button>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 16px;">
-        ${fallbackCollection.hadiths.map(h => `
-          <div class="quran-ayah-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-              <span class="ayah-badge">${meta.name} • Hadith #${h.num}</span>
-              <span style="font-size: 0.74rem; color: var(--gold-muted);">${h.reference}</span>
-            </div>
-            <p class="ayah-arabic-text" id="hadithText_${h.num}" style="font-size: 1.45rem; line-height: 2.2; margin-bottom: 12px;">${h.arabic}</p>
-
-            <!-- 1. Roman Urdu Matlab Block (Default) - IMMEDIATELY below Arabic for instant readability -->
-            <div class="translation-block block-roman block-hinglish ${activeReaderLang === 'roman' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'roman' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-              <div class="hinglish-matlab-card roman-matlab-card">
-                <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab):</span>
-                <p class="hinglish-matlab-text roman-matlab-text">${transliterateUrduToHinglish(h.urdu)}</p>
-              </div>
-            </div>
-
-            <!-- 2. Urdu Script Block -->
-            <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-              ${h.urdu ? `
-                <div class="ayah-urdu-text" style="background: rgba(8, 127, 140, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
-                  <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans); direction: ltr; text-align: left;">اردو ترجمہ (Urdu):</span>
-                  ${h.urdu}
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- 3. English Translation Block -->
-            <div class="translation-block block-english ${activeReaderLang === 'english' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'english' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-              ${h.english ? `
-                <div class="ayah-english-text" style="background: rgba(255, 255, 255, 0.03); padding: 12px 14px; border-radius: 6px; border-left: 3px solid var(--border-gold); margin: 10px 0;">
-                  <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans);">English Translation:</span>
-                  ${h.english}
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- Talaffuz (Arabic Pronunciation) below translations -->
-            <div class="ayah-roman-bar" style="margin-top: 12px;">
-              <span class="ayah-roman-tag">Talaffuz (Arabic Pronunciation)</span>
-              <p class="ayah-roman-text">${transliterateArabic(h.arabic)}</p>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
+      <div class="hd-list">${fallbackCollection.hadiths.map(h => renderHadithItem(h, meta)).join('')}</div>`;
   }
 }
 
@@ -4384,14 +4357,7 @@ async function jumpToHadithNumber(collectionId) {
   const feed = document.getElementById("hadithFeedContainer");
   if (!feed) return;
 
-  feed.innerHTML = `
-    <div style="text-align: center; padding: 40px 20px;">
-      <div class="ai-loading-spinner" style="margin: 0 auto 14px;"></div>
-      <p style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-bright); font-style: italic;">
-        Retrieving Hadith #${num} from ${meta.name}...
-      </p>
-    </div>
-  `;
+  feed.innerHTML = hadithLoadingHtml(`Loading Hadith ${num}…`);
 
   try {
     const [araRes, urdRes, engRes] = await Promise.all([
@@ -4404,83 +4370,29 @@ async function jumpToHadithNumber(collectionId) {
       throw new Error("Hadith not found");
     }
 
-    const arabicText = araRes.hadiths[0].text;
-    const urduText = (urdRes && urdRes.hadiths && urdRes.hadiths[0]) ? urdRes.hadiths[0].text : '';
-    const engText = (engRes && engRes.hadiths && engRes.hadiths[0]) ? engRes.hadiths[0].text : '';
-    const chapterName = araRes.metadata ? (Object.values(araRes.metadata.section)[0] || '') : '';
+    const item = {
+      num,
+      arabic: araRes.hadiths[0].text,
+      urdu: (urdRes && urdRes.hadiths && urdRes.hadiths[0]) ? urdRes.hadiths[0].text : '',
+      english: (engRes && engRes.hadiths && engRes.hadiths[0]) ? engRes.hadiths[0].text : ''
+    };
+    const chapterName = araRes.metadata ? (Object.values(araRes.metadata.section || {})[0] || '') : '';
+    const go = n => `document.getElementById('hadithJumpInput').value = ${n}; jumpToHadithNumber('${collectionId}'); scrollHadithReaderTop();`;
 
     feed.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-gold); flex-wrap: wrap; gap: 8px;">
-        <div>
-          <span style="font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700;">
-            ✦ Hadith #${num} • ${meta.name}
-          </span>
-          ${chapterName ? `<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Chapter: ${escapeHtml(chapterName)}</div>` : ''}
-        </div>
-        <button onclick="loadHadithChapter('${collectionId}', 1)" class="action-btn" style="padding: 4px 12px; font-size: 0.74rem;">
-          View Chapters ➔
-        </button>
-      </div>
-
-      <div class="quran-ayah-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-          <span class="ayah-badge">${meta.name} • Hadith #${num}</span>
-          <div style="display: flex; gap: 6px;">
-            <button onclick="playHadithAudio('hadithText_${num}')" class="ayah-audio-play-btn" title="Listen narration">
-              <span>🔊 Listen</span>
-            </button>
-            <button onclick="copySingleAyahText('hadithText_${num}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">
-              Copy
-            </button>
-          </div>
-        </div>
-        <p class="ayah-arabic-text" id="hadithText_${num}" style="font-size: 1.5rem; line-height: 2.3; margin-bottom: 12px;">${arabicText}</p>
-
-        <!-- 1. Roman Urdu Matlab Block (Default) - IMMEDIATELY below Arabic for instant readability -->
-        <div class="translation-block block-roman block-hinglish ${activeReaderLang === 'roman' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'roman' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-          <div class="hinglish-matlab-card roman-matlab-card">
-            <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab):</span>
-            <p class="hinglish-matlab-text roman-matlab-text">${transliterateUrduToHinglish(urduText)}</p>
-          </div>
-        </div>
-
-        <!-- 2. Urdu Script Block -->
-        <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-          ${urduText ? `
-            <div class="ayah-urdu-text" style="background: rgba(8, 127, 140, 0.05); padding: 12px 14px; border-radius: 6px; border-right: 3px solid var(--gold-primary); margin: 10px 0;">
-              <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans); direction: ltr; text-align: left;">اردو ترجمہ (Urdu):</span>
-              ${urduText}
-            </div>
-          ` : ''}
-        </div>
-
-        <!-- 3. English Translation Block -->
-        <div class="translation-block block-english ${activeReaderLang === 'english' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'english' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-          ${engText ? `
-            <div class="ayah-english-text" style="background: rgba(255, 255, 255, 0.03); padding: 12px 14px; border-radius: 6px; border-left: 3px solid var(--border-gold); margin: 10px 0;">
-              <span style="font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright); font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--font-sans);">English Translation:</span>
-              ${engText}
-            </div>
-          ` : ''}
-        </div>
-
-        <!-- Talaffuz (Arabic Pronunciation) below translations -->
-        <div class="ayah-roman-bar" style="margin-top: 12px;">
-          <span class="ayah-roman-tag">Talaffuz (Arabic Pronunciation)</span>
-          <p class="ayah-roman-text">${transliterateArabic(arabicText)}</p>
-        </div>
-      </div>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
-        ${num > 1 ? `<button onclick="document.getElementById('hadithJumpInput').value = ${num - 1}; jumpToHadithNumber('${collectionId}')" class="primary-btn" style="padding: 8px 16px; font-size: 0.8rem;">⬅ Hadith #${num - 1}</button>` : '<div></div>'}
-        <button onclick="document.getElementById('hadithJumpInput').value = ${num + 1}; jumpToHadithNumber('${collectionId}')" class="primary-btn" style="padding: 8px 16px; font-size: 0.8rem;">Hadith #${num + 1} ➔</button>
-      </div>
-    `;
-
-    showToast(`Loaded ${meta.name} Hadith #${num}`);
+      <header class="hd-chapter">
+        <span class="hd-chapter-kicker">Hadith ${num}</span>
+        ${chapterName ? `<h3 class="hd-chapter-name">${escapeHtml(chapterName)}</h3>` : ''}
+        <button type="button" class="hd-link-btn" onclick="loadHadithChapter('${collectionId}', currentHadithSection || 1)">Back to chapter</button>
+      </header>
+      <div class="hd-list">${renderHadithItem(item, meta)}</div>
+      <nav class="hd-pager" aria-label="Hadiths">
+        ${num > 1 ? `<button type="button" class="hd-pager-btn" onclick="${go(num - 1)}">← Hadith ${num - 1}</button>` : '<span></span>'}
+        ${num < meta.totalHadiths ? `<button type="button" class="hd-pager-btn hd-pager-next" onclick="${go(num + 1)}">Hadith ${num + 1} →</button>` : '<span></span>'}
+      </nav>`;
   } catch (err) {
-    showToast(`Could not find Hadith #${num} in ${meta.name}.`);
-    loadHadithChapter(collectionId, 1);
+    showToast(`Could not find Hadith ${num} in ${meta.name}.`);
+    loadHadithChapter(collectionId, currentHadithSection || 1);
   }
 }
 
@@ -4806,9 +4718,6 @@ function renderChatMessages() {
       }
       return `
         <div class="chat-bubble ai-chat-bubble">
-          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.76rem; color: var(--gold-bright); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
-            <span>✨</span> Sukun Companion
-          </div>
           <div>${bodyHtml}</div>
         </div>
       `;
@@ -4958,6 +4867,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Home: "Continue reading" card, and a header that hides its shortcut links while the
 // Explore cards (the same shortcuts) are on screen, so the two never show at once.
 document.addEventListener("DOMContentLoaded", () => {
+  try { setResultLang(localStorage.getItem('sukun_result_lang') || 'roman'); } catch (e) {}
   renderContinueReadingCard();
   const explore = document.getElementById("explore");
   if (explore && typeof IntersectionObserver !== "undefined") {

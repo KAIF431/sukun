@@ -28,9 +28,9 @@
   <meta name="apple-mobile-web-app-title" content="Sukun">
 
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.5">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=3">
+  <link rel="stylesheet" href="assets/css/polish.css?v=4">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -169,7 +169,6 @@
           <span class="noor-particle np-5"></span>
           <span class="noor-particle np-6"></span>
         </div>
-        <div class="hero-subtitle">ISLAMIC SPIRITUAL SANCTUARY</div>
         <h1 class="compact-hero-title">
           Sanctuary For <span>The Soul</span>
         </h1>
@@ -180,16 +179,12 @@
 
       <!-- CENTERPIECE SEARCH & VOICE HUB -->
       <div class="search-container clean-search-hub reveal-on-scroll">
-        <div class="section-label" style="text-align: center; margin-bottom: 14px; font-size: 0.82rem; letter-spacing: 2px;">
-          Search authentic Duas &amp; Quranic Surahs
-        </div>
-
         <div class="search-input-wrapper">
           <span class="search-leading-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
           <input 
             type="text" 
             id="searchQuery"
-            placeholder="Search Duas &amp; Surahs…"
+            placeholder="Search a Dua, a feeling or a Surah…"
             aria-label="Search authentic Duas and Surahs"
             class="search-input-box elder-friendly-input"
             autocomplete="off"
@@ -213,7 +208,7 @@
             onclick="executeSearch(null, true, true)" 
             class="primary-btn main-search-action-btn desktop-search-btn"
           >
-            <span>SEARCH DUAS</span>
+            <span>Search</span>
             <span class="search-arrow-icon"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </button>
         </div>
@@ -225,7 +220,7 @@
           onclick="executeSearch(null, true, true)" 
           class="primary-btn mobile-search-action-btn"
         >
-          <span>SEARCH DUAS &amp; SURAHS</span>
+          <span>Search</span>
           <span class="search-arrow-icon"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
 
@@ -272,8 +267,7 @@
                 <div class="counsel-agent-info">
                   <span class="counsel-avatar">✨</span>
                   <div>
-                    <span class="counsel-agent-title">Sukun Spiritual Companion</span>
-                    <span class="counsel-live-pill">● Conversational Sanctuary Guidance</span>
+                    <span class="counsel-agent-title">Sukun Companion</span>
                   </div>
                 </div>
                 <button onclick="clearConversation()" class="clear-convo-btn" title="Reset Conversation">
@@ -307,20 +301,17 @@
             <!-- Authentic Scripture Mihrab Card (Always accompanying the counsel) -->
             <div id="scriptureCardWrapper" class="scripture-card-wrapper" style="margin-top: 20px;">
               <div class="card-meta-header">
-                <div class="card-badge-row">
-                  <span class="sunnah-badge">✦ Prophetic Spiritual Remedy</span>
-                </div>
                 <div class="card-actions">
                   <button onclick="openModal('waqia')" class="action-pill-btn">
                     <svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg><span class="btn-label">Read Hadith &amp; Story</span>
                   </button>
-                  <button id="resultAudioBtn" onclick="playDuaAudio('result')" class="action-pill-btn">
+                  <button id="resultAudioBtn" onclick="playDuaAudio('result')" class="action-pill-btn icon-only" title="Listen" aria-label="Listen">
                     <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span class="btn-label">Listen</span>
                   </button>
-                  <button onclick="copyDuaText('result')" class="action-pill-btn">
+                  <button onclick="copyDuaText('result')" class="action-pill-btn icon-only" title="Copy" aria-label="Copy">
                     <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy</span>
                   </button>
-                  <button id="resultSaveBtn" onclick="toggleSaveResult()" class="action-pill-btn">
+                  <button id="resultSaveBtn" onclick="toggleSaveResult()" class="action-pill-btn icon-only" title="Save" aria-label="Save">
                     <svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="btn-label">Bookmark</span>
                   </button>
                 </div>
@@ -337,7 +328,12 @@
                 <p id="resultRoman" class="roman-pronunciation"></p>
               </div>
 
-              <div class="translations-container">
+              <div class="result-lang-switch hd-seg" role="group" aria-label="Translation">
+                <button type="button" class="hd-seg-btn active" data-lang="roman" onclick="setResultLang('roman')">Roman Urdu</button>
+                <button type="button" class="hd-seg-btn" data-lang="urdu" onclick="setResultLang('urdu')">اردو</button>
+                <button type="button" class="hd-seg-btn" data-lang="english" onclick="setResultLang('english')">English</button>
+              </div>
+              <div id="resultTranslations" class="translations-container" data-lang="roman">
                 <div class="translation-hinglish-card">
                   <div class="translation-header">
                     <span class="lang-tag">Roman Urdu Matlab</span>
@@ -412,21 +408,17 @@
       <div class="daily-dua-card">
         <!-- Top Meta Header & Actions -->
         <div class="card-meta-header">
-          <div class="card-badge-row">
-            <span class="sunnah-badge">Sunnah of the Prophet <span class="salawat" lang="ar">ﷺ</span></span>
-            <span class="category-badge">Daily Remembrance</span>
-          </div>
           <div class="card-actions">
             <button onclick="rotateDailyDua()" class="action-pill-btn" title="Shuffle Dua">
               <svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="btn-label">Shuffle</span>
             </button>
-            <button id="dailyAudioBtn" onclick="playDuaAudio('daily')" class="action-pill-btn" title="Listen to Arabic Recitation">
+            <button id="dailyAudioBtn" onclick="playDuaAudio('daily')" class="action-pill-btn icon-only" title="Listen" aria-label="Listen">
               <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span class="btn-label">Listen</span>
             </button>
-            <button onclick="copyDuaText('daily')" class="action-pill-btn" title="Copy to Clipboard">
+            <button onclick="copyDuaText('daily')" class="action-pill-btn icon-only" title="Copy" aria-label="Copy">
               <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy</span>
             </button>
-            <button id="dailySaveBtn" onclick="toggleSaveDaily()" class="action-pill-btn" title="Save to Sanctuary">
+            <button id="dailySaveBtn" onclick="toggleSaveDaily()" class="action-pill-btn icon-only" title="Save" aria-label="Save">
               <svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="btn-label">Bookmark</span>
             </button>
           </div>
@@ -437,11 +429,6 @@
 
         <!-- Illuminated Mihrab Calligraphy Plaque -->
         <div class="arabic-mihrab-frame">
-          <div class="mihrab-arch-accent">
-            <span class="ornament-line">❖ ────────</span>
-            <span class="bismillah-callout">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
-            <span class="ornament-line">──────── ❖</span>
-          </div>
           <div id="dailyDuaArabic" class="arabic-display">
             اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ
           </div>
@@ -456,7 +443,12 @@
         </div>
 
         <!-- Translations Container (Hinglish, Urdu & English Panels) -->
-        <div class="translations-container">
+        <div class="result-lang-switch hd-seg" role="group" aria-label="Translation">
+          <button type="button" class="hd-seg-btn active" data-lang="roman" onclick="setResultLang('roman')">Roman Urdu</button>
+          <button type="button" class="hd-seg-btn" data-lang="urdu" onclick="setResultLang('urdu')">اردو</button>
+          <button type="button" class="hd-seg-btn" data-lang="english" onclick="setResultLang('english')">English</button>
+        </div>
+        <div class="translations-container" data-lang="roman">
           <div class="translation-hinglish-card">
             <div class="translation-header">
               <span class="lang-tag">Roman Urdu Matlab</span>
@@ -510,29 +502,10 @@
         </p>
       </div>
 
-      <div>
-        <div class="footer-heading">Explore</div>
-        <ul class="footer-links">
-          <li><a href="javascript:void(0)" onclick="openQuranDrawer('surahs')">Quran — 114 Surahs</a></li>
-          <li><a href="javascript:void(0)" onclick="openQuranDrawer('parahs')">30 Parahs (Juz)</a></li>
-          <li><a href="javascript:void(0)" onclick="openQuranDrawer('hadith')">Hadith — 4 Books</a></li>
-          <li><a href="javascript:void(0)" onclick="openTasbihModal()">Tasbih Counter</a></li>
-          <li><a href="#daily-dua">Daily Masnoon Dua</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-heading">About</div>
-        <ul class="footer-links">
-          <li><a href="about.html">About Sukun</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="javascript:void(0)" onclick="openModal('contact')">Contact &amp; Feedback</a></li>
-        </ul>
-      </div>
     </div>
 
     <div class="footer-bottom-bar footer-bottom-simple">
-      <div>© 2026 Sukun · Free, with no ads · Built as Sadaqah Jariyah</div>
+      <div>© 2026 Sukun</div>
       <div><a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
     </div>
   </footer>
@@ -684,6 +657,6 @@
   <!-- Core Scripts -->
   <script src="assets/js/surah-registry.js?v=3.5"></script>
   <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=3.9"></script>
+  <script src="assets/js/main.js?v=4.0"></script>
 </body>
 </html>
