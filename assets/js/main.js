@@ -944,7 +944,9 @@ const SukunUrduCharMap = {
   "ر": "r", "ڑ": "r", "ز": "z", "ژ": "zh", "س": "s", "ش": "sh", "ص": "s",
   "ض": "z", "ط": "t", "ظ": "z", "ع": "'", "غ": "gh", "ف": "f", "ق": "q",
   "ک": "k", "گ": "g", "ل": "l", "م": "m", "ن": "n", "ں": "n", "و": "o",
-  "ہ": "h", "ۂ": "h", "ۃ": "t", "ھ": "h", "ء": "'", "ی": "ee", "ے": "e", "ئ": "e"
+  "ہ": "h", "ۂ": "h", "ۃ": "t", "ھ": "h", "ء": "'", "ی": "ee", "ے": "e", "ئ": "e",
+  // Arabic-script variants that appear in Urdu translation data
+  "ه": "h", "ة": "t", "ي": "ee", "ك": "k", "ى": "a", "أ": "a", "إ": "i", "ؤ": "o"
 };
 
 function transliterateUrduToHinglish(urduText) {
@@ -957,6 +959,7 @@ function transliterateUrduToHinglish(urduText) {
     .replace(/؟/g, "? ")
     .replace(/[«»"']/g, "")
     .replace(/الحمد لله/gi, "Alhamdulillah")
+    .replace(/(^|[\s(،۔])(?:اللہ|الله)(?=$|[\s)،۔.,!?:;])/g, "$1Allah")
     .replace(/ﷺ/g, " (sallallahu 'alayhi wa sallam)")
     .replace(/ؑ/g, " (alayhis salam)")
     .replace(/ؓ/g, " (radiyallahu 'anhu)")
@@ -2531,6 +2534,9 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
         <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
           Show All
         </button>
+        <button onclick="toggleWordByWord('chapter', ${surah.number}, ['surahStudyView', 'surahMushafView'])" id="wbwToggleBtn" class="lang-pill wbw-toggle-pill" title="Arabic word, Urdu meaning and word audio">
+          🔤 Word-by-Word
+        </button>
       </div>
     </div>
 
@@ -2540,6 +2546,8 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
         بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
       </div>
     ` : ''}
+
+    <div id="wbwView" class="wbw-view" style="display: none;"></div>
 
     <!-- View 1: Ayat-by-Ayat Study View (Default) -->
     <div id="surahStudyView">
@@ -2850,8 +2858,13 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
         <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
           Show All
         </button>
+        <button onclick="toggleWordByWord('chapter', ${s.number}, ['dynamicAyahsContainer'])" id="wbwToggleBtn" class="lang-pill wbw-toggle-pill" title="Arabic word, Urdu meaning and word audio">
+          🔤 Word-by-Word
+        </button>
       </div>
     </div>
+
+    <div id="wbwView" class="wbw-view" style="display: none;"></div>
 
     <div id="dynamicAyahsContainer" style="display: flex; flex-direction: column; gap: 14px;">
       <div style="text-align: center; padding: 30px 16px;">
@@ -3181,8 +3194,13 @@ function openParahModal(juzNumber) {
         <button onclick="setReaderTranslationLang('all')" id="langBtn_all" class="lang-pill ${activeReaderLang === 'all' ? 'active' : ''}">
           Show All
         </button>
+        <button onclick="toggleWordByWord('juz', ${juzNumber}, ['parahAyahsList', 'parahLoadMoreWrap', 'parahProgressText'])" id="wbwToggleBtn" class="lang-pill wbw-toggle-pill" title="Arabic word, Urdu meaning and word audio">
+          🔤 Word-by-Word
+        </button>
       </div>
     </div>
+
+    <div id="wbwView" class="wbw-view" style="display: none;"></div>
 
     <div id="parahAyahsList" style="display: flex; flex-direction: column; gap: 14px;"></div>
 
@@ -3202,6 +3220,216 @@ function openParahModal(juzNumber) {
   document.body.style.overflow = "hidden";
   showFloatingHasanatWidget(currentSessionHasanat);
   loadParahAyahs(juzNumber);
+}
+
+// ==========================================================================
+// WORD-BY-WORD (LAFZ-BA-LAFZ) READER
+// Data: Quran.com / Quran Foundation, only through the Sukun Worker (/api/wbw/{chapter|juz}/{n}/{page}),
+// 50 Ayahs per page, loaded one page at a time. The WBW view shows Quran.com's own words only
+// (it is never mixed with the alquran.cloud text). Pages are kept in the browser's Cache Storage
+// for at most 7 days (Quran Foundation terms: no caching longer than 1 week), capped at
+// WBW_MAX_CACHED_PAGES, oldest removed first.
+// ==========================================================================
+const WBW_CACHE_NAME = "sukun-wbw-v1";
+const WBW_MAX_CACHED_PAGES = 60;
+const WBW_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const WBW_AUDIO_BASE = "https://audio.qurancdn.com/";
+const wbwMemoryCache = {};
+let wbwState = null; // { kind, num, nextPage, token, hiddenIds, prevDisplay }
+let wbwPersistRequested = false;
+let wbwAudioObj = null;
+
+function wbwPageUrl(kind, num, page) {
+  return `${SUKUN_WORKER_ENDPOINT}/api/wbw/${kind}/${num}/${page}`;
+}
+
+function requestPersistentStorageOnce() {
+  if (wbwPersistRequested) return;
+  wbwPersistRequested = true;
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persisted().then(already => { if (!already) navigator.storage.persist(); }).catch(() => {});
+    }
+  } catch (e) {}
+}
+
+async function pruneWbwCache(cache) {
+  try {
+    const keys = await cache.keys();
+    const now = Date.now();
+    const alive = [];
+    for (const req of keys) {
+      const res = await cache.match(req);
+      const savedAt = res ? Number(res.headers.get("X-Sukun-Saved-At")) || 0 : 0;
+      if (!res || now - savedAt > WBW_TTL_MS) await cache.delete(req);
+      else alive.push({ req, savedAt });
+    }
+    alive.sort((a, b) => a.savedAt - b.savedAt);
+    while (alive.length > WBW_MAX_CACHED_PAGES) {
+      await cache.delete(alive.shift().req);
+    }
+  } catch (e) {}
+}
+
+async function getWbwPage(kind, num, page) {
+  const url = wbwPageUrl(kind, num, page);
+  if (wbwMemoryCache[url]) return wbwMemoryCache[url];
+  const canCache = typeof caches !== "undefined";
+  let cache = null;
+  if (canCache) {
+    try {
+      cache = await caches.open(WBW_CACHE_NAME);
+      const hit = await cache.match(url);
+      const savedAt = hit ? Number(hit.headers.get("X-Sukun-Saved-At")) || 0 : 0;
+      if (hit && Date.now() - savedAt <= WBW_TTL_MS) {
+        const data = await hit.json();
+        wbwMemoryCache[url] = data;
+        return data;
+      }
+    } catch (e) { cache = null; }
+  }
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const text = await res.text();
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return null; }
+  if (!data || !Array.isArray(data.verses)) return null;
+  wbwMemoryCache[url] = data;
+  if (cache) {
+    try {
+      await cache.put(url, new Response(text, {
+        headers: { "Content-Type": "application/json", "X-Sukun-Saved-At": String(Date.now()) }
+      }));
+      pruneWbwCache(cache);
+    } catch (e) {}
+  }
+  return data;
+}
+
+function wbwSurahLabel(surahNum) {
+  const s = getGlobalSurahs().find(x => x.number === surahNum);
+  return s ? `Surah ${s.name} (${s.arabic})` : `Surah ${surahNum}`;
+}
+
+function renderWbwVerse(v, kind, isFirst) {
+  const [surahNum, ayahNum] = String(v.verse_key || "").split(":").map(Number);
+  const showHeader = kind === "juz" && (ayahNum === 1 || isFirst);
+  const header = showHeader ? `<div class="wbw-surah-divider">${escapeHtml(wbwSurahLabel(surahNum))}${ayahNum !== 1 ? ` • continued from Ayah ${ayahNum}` : ""}</div>` : "";
+  const words = (v.words || []).map(w => {
+    if (w.char_type_name === "end") {
+      return `<span class="wbw-end-marker" title="End of Ayah ${escapeHtml(v.verse_key)}">${escapeHtml(w.text_uthmani)}</span>`;
+    }
+    const audioOk = typeof w.audio_url === "string" && /^wbw\/[\w\/.-]+\.mp3$/.test(w.audio_url);
+    return `
+      <button type="button" class="wbw-word" ${audioOk ? `data-audio="${escapeHtml(w.audio_url)}" onclick="playWbwWord(this)"` : "disabled"} title="${audioOk ? "Tap to hear this word" : ""}">
+        <span class="wbw-ar">${escapeHtml(w.text_uthmani)}</span>
+        ${w.translation ? `<span class="wbw-ur">${escapeHtml(w.translation)}</span>` : ""}
+        ${w.translation ? `<span class="wbw-roman">${escapeHtml(transliterateUrduToHinglish(w.translation))}</span>` : ""}
+        ${w.transliteration ? `<span class="wbw-translit">${escapeHtml(w.transliteration)}</span>` : ""}
+      </button>`;
+  }).join("");
+  return `${header}
+    <div class="wbw-verse">
+      <div class="wbw-verse-head"><span class="ayah-badge">Ayah ${escapeHtml(v.verse_key)}</span></div>
+      <div class="wbw-words" dir="rtl">${words}</div>
+    </div>`;
+}
+
+async function loadNextWbwPage() {
+  const st = wbwState;
+  if (!st || st.loading || !st.nextPage) return;
+  st.loading = true;
+  const list = document.getElementById("wbwVersesList");
+  const moreBtn = document.getElementById("wbwLoadMoreWrap");
+  const status = document.getElementById("wbwStatusText");
+  if (status) status.textContent = "Loading word-by-word meanings...";
+  if (moreBtn) moreBtn.style.display = "none";
+
+  let data = null;
+  try { data = await getWbwPage(st.kind, st.num, st.nextPage); } catch (e) { data = null; }
+  if (wbwState !== st) return; // the reader was closed or switched meanwhile
+  st.loading = false;
+
+  if (!data || data.verses.length === 0) {
+    if (status) status.innerHTML = `Word-by-word data could not be loaded right now. <button type="button" class="action-btn" style="padding: 4px 12px; font-size: 0.74rem;" onclick="loadNextWbwPage()">↻ Try Again</button>`;
+    return;
+  }
+
+  if (list) list.insertAdjacentHTML("beforeend", data.verses.map((v, i) => renderWbwVerse(v, st.kind, st.shown + i === 0)).join(""));
+  st.shown += data.verses.length;
+  const p = data.pagination || {};
+  st.total = p.total_records || st.total;
+  st.nextPage = p.next_page || null;
+  if (data.source) st.source = data.source;
+
+  if (status) status.textContent = st.total ? `Showing ${st.shown} of ${st.total} Ayahs` : `Showing ${st.shown} Ayahs`;
+  const src = document.getElementById("wbwSourceText");
+  if (src && st.source) src.textContent = st.source;
+  if (moreBtn) moreBtn.style.display = st.nextPage ? "block" : "none";
+
+  // Quietly fetch the following page so "Load next" feels instant (one page ahead only).
+  if (st.nextPage) {
+    const prefetch = () => { if (wbwState === st) getWbwPage(st.kind, st.num, st.nextPage).catch(() => {}); };
+    if ("requestIdleCallback" in window) requestIdleCallback(prefetch, { timeout: 4000 });
+    else setTimeout(prefetch, 1500);
+  }
+}
+
+function playWbwWord(btn) {
+  const path = btn && btn.dataset ? btn.dataset.audio : "";
+  if (!path || !/^wbw\/[\w\/.-]+\.mp3$/.test(path)) return;
+  if (wbwAudioObj) { wbwAudioObj.pause(); wbwAudioObj = null; }
+  if (currentAyahAudioObj) { currentAyahAudioObj.pause(); currentAyahAudioObj = null; }
+  document.querySelectorAll(".wbw-word.playing").forEach(el => el.classList.remove("playing"));
+  btn.classList.add("playing");
+  wbwAudioObj = new Audio(WBW_AUDIO_BASE + path);
+  wbwAudioObj.onended = () => btn.classList.remove("playing");
+  wbwAudioObj.onerror = () => { btn.classList.remove("playing"); showToast("Word audio is not available right now."); };
+  wbwAudioObj.play().catch(() => btn.classList.remove("playing"));
+}
+
+function toggleWordByWord(kind, num, hideIds) {
+  const view = document.getElementById("wbwView");
+  const btn = document.getElementById("wbwToggleBtn");
+  if (!view) return;
+
+  // Turning WBW off: restore the normal reader exactly as it was.
+  if (wbwState && view.style.display !== "none") {
+    view.style.display = "none";
+    (wbwState.hiddenIds || []).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = wbwState.prevDisplay[id] || "";
+    });
+    if (wbwAudioObj) { wbwAudioObj.pause(); wbwAudioObj = null; }
+    if (btn) { btn.classList.remove("active"); btn.innerHTML = "🔤 Word-by-Word"; }
+    wbwState = null;
+    view.innerHTML = "";
+    return;
+  }
+
+  requestPersistentStorageOnce();
+  const prevDisplay = {};
+  (hideIds || []).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { prevDisplay[id] = el.style.display; el.style.display = "none"; }
+  });
+  wbwState = { kind, num, nextPage: 1, shown: 0, total: 0, loading: false, source: "", hiddenIds: hideIds || [], prevDisplay };
+  if (btn) { btn.classList.add("active"); btn.innerHTML = "📖 Full Ayahs"; }
+
+  view.innerHTML = `
+    <div class="wbw-intro">
+      Tap any word to hear it. Each word shows the Arabic, its Urdu meaning, the Roman Urdu meaning (auto-converted) and its pronunciation.
+    </div>
+    <div id="wbwVersesList" class="wbw-verses-list"></div>
+    <div id="wbwLoadMoreWrap" class="parah-load-more" style="display: none;">
+      <button type="button" onclick="loadNextWbwPage()" class="primary-btn" style="padding: 11px 26px;"><span>Load next 50 Ayahs</span></button>
+    </div>
+    <p id="wbwStatusText" class="parah-progress-text"></p>
+    <p class="parah-source-note">
+      Word-by-word data &amp; word audio: Quran.com by Quran Foundation (<span id="wbwSourceText">Quran.com</span>). Roman Urdu meanings are auto-converted from the Urdu word meanings.
+    </p>`;
+  view.style.display = "block";
+  loadNextWbwPage();
 }
 
 // 4 Authentic Hadith Collections Registry & Reader

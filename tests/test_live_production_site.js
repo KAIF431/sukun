@@ -79,6 +79,17 @@ async function verifyLiveProduction() {
   const badRes = await fetch(WORKER + "/api/hadith/info.json", { headers: { "Origin": ORIGIN } });
   check("Non-whitelisted path is blocked (404)", badRes.status === 404, `HTTP ${badRes.status}`);
 
+  // 6. Worker Word-by-Word proxy (needs PR 3 worker.js deployed with `wrangler deploy`)
+  console.log("\n[CHECK 6] Live Worker Word-by-Word Proxy:");
+  const wbwRes = await fetch(WORKER + "/api/wbw/chapter/1/1", { headers: { "Origin": ORIGIN } });
+  let wbwBody = null;
+  try { wbwBody = await wbwRes.json(); } catch (e) {}
+  const firstWord = wbwBody && wbwBody.verses && wbwBody.verses[0] && wbwBody.verses[0].words && wbwBody.verses[0].words[0];
+  check("Al-Fatihah word-by-word returns 7 Ayahs", wbwRes.status === 200 && wbwBody && wbwBody.verses.length === 7, `HTTP ${wbwRes.status}`);
+  check("Words carry Arabic, Urdu meaning and audio path", !!(firstWord && firstWord.text_uthmani && firstWord.translation && /^wbw\//.test(firstWord.audio_url || "")), firstWord ? JSON.stringify(firstWord).slice(0, 120) : "no words");
+  const wbwBad = await fetch(WORKER + "/api/wbw/chapter/115/1", { headers: { "Origin": ORIGIN } });
+  check("Out-of-range Surah is blocked (404)", wbwBad.status === 404, `HTTP ${wbwBad.status}`);
+
   const failed = results.filter(r => !r.pass).length;
   console.log("================================================================================");
   console.log(`${results.length - failed}/${results.length} checks passed`);

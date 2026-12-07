@@ -22,6 +22,8 @@
 | **Secret** | `GEMINI_API_KEY` | Google AI Studio access | Developer apne Google AI Studio se banayega |
 | **Secret** | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile verification | Cloudflare Turnstile dashboard se secret key |
 | **Secret** | `SESSION_SECRET` | 30-min HMAC session signing | Developer terminal me generate karega (`openssl rand -hex 32`) |
+| **Secret (optional)** | `QF_CLIENT_ID` | Quran Foundation Content API (word-by-word) | api-docs.quran.foundation se client credentials. Na ho to Worker legacy api.quran.com v4 use karta hai |
+| **Secret (optional)** | `QF_CLIENT_SECRET` | Quran Foundation OAuth2 client secret | Sirf `wrangler secret put QF_CLIENT_SECRET` se, kabhi frontend ya git me nahi |
 | **Variable** | `GEMINI_MODEL` | Active model selection | `gemini-3.7-flash` ya `gemini-3.5-flash-lite` |
 | **Variable** | `ENVIRONMENT` | Environment switcher | Production me `production` (Localhost test ke liye `development`) |
 

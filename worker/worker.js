@@ -256,11 +256,155 @@ async function createSessionToken(secret) {
   return `${payloadB64}.${sigB64}`;
 }
 
+// ==========================================================================
+// Word-by-Word (Quran.com / Quran Foundation) proxy: /api/wbw/chapter/{1-114}/{page}
+// and /api/wbw/juz/{1-30}/{page}. 50 Ayahs per page.
+// - If QF_CLIENT_ID + QF_CLIENT_SECRET Worker secrets are set, uses the Quran Foundation
+//   Content API (OAuth2 client credentials). Otherwise, or if it fails, uses the legacy
+//   api.quran.com/api/v4 (deprecated 2026-12-01, still online, no sunset date yet).
+// - Quran Foundation developer terms: content may not be cached longer than 1 week, and the
+//   Quran text must not be modified. We only drop unused fields; word text is passed as-is.
+// ==========================================================================
+const WBW_PATH_REGEX = /^(chapter|juz)\/(\d{1,3})\/(\d{1,2})$/;
+const WBW_PER_PAGE = 50;
+const WBW_CACHE_SECONDS = 604800; // 7 days (QF terms: max 1 week)
+const QF_CONTENT_BASE = "https://apis.quran.foundation/content/api/v4";
+const QF_OAUTH_URL = "https://oauth2.quran.foundation/oauth2/token";
+const LEGACY_QURAN_BASE = "https://api.quran.com/api/v4";
+let qfTokenCache = { token: null, expiresAt: 0 };
+
+async function getQuranFoundationToken(env) {
+  if (!env.QF_CLIENT_ID || !env.QF_CLIENT_SECRET) return null;
+  const now = Date.now();
+  if (qfTokenCache.token && now < qfTokenCache.expiresAt - 60000) return qfTokenCache.token;
+  const res = await fetch(QF_OAUTH_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Authorization": "Basic " + btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)
+    },
+    body: "grant_type=client_credentials&scope=content"
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (!data.access_token) return null;
+  qfTokenCache = { token: data.access_token, expiresAt: now + (Number(data.expires_in) || 3600) * 1000 };
+  return qfTokenCache.token;
+}
+
+function buildWbwQuery(kind, num, page) {
+  const route = kind === "chapter" ? `verses/by_chapter/${num}` : `verses/by_juz/${num}`;
+  const params = new URLSearchParams({
+    language: "ur",
+    words: "true",
+    word_fields: "text_uthmani",
+    per_page: String(WBW_PER_PAGE),
+    page: String(page)
+  });
+  return `${route}?${params.toString()}`;
+}
+
+// Keep only what the reader needs (smaller payload for phones). Word text is not altered.
+function trimWbwPayload(data) {
+  const verses = (data && Array.isArray(data.verses)) ? data.verses : [];
+  return {
+    verses: verses.map(v => ({
+      verse_key: v.verse_key,
+      words: (Array.isArray(v.words) ? v.words : []).map(w => ({
+        position: w.position,
+        char_type_name: w.char_type_name,
+        text_uthmani: w.text_uthmani || w.text || "",
+        translation: w.translation && w.translation.text ? w.translation.text : "",
+        transliteration: w.transliteration && w.transliteration.text ? w.transliteration.text : "",
+        audio_url: w.audio_url || null
+      }))
+    })),
+    pagination: data && data.pagination ? {
+      current_page: data.pagination.current_page,
+      next_page: data.pagination.next_page,
+      total_pages: data.pagination.total_pages,
+      total_records: data.pagination.total_records,
+      per_page: data.pagination.per_page
+    } : null,
+    source: null
+  };
+}
+
+async function fetchWbwUpstream(env, query) {
+  try {
+    const token = await getQuranFoundationToken(env);
+    if (token) {
+      const res = await fetch(`${QF_CONTENT_BASE}/${query}`, {
+        headers: { "x-auth-token": token, "x-client-id": env.QF_CLIENT_ID, "Accept": "application/json" }
+      });
+      if (res.ok) {
+        const out = trimWbwPayload(await res.json());
+        out.source = "Quran Foundation Content API";
+        return out;
+      }
+    }
+  } catch (e) {
+    // fall through to the legacy API
+  }
+  const legacy = await fetch(`${LEGACY_QURAN_BASE}/${query}`, { headers: { "Accept": "application/json" } });
+  if (!legacy.ok) return null;
+  const out = trimWbwPayload(await legacy.json());
+  out.source = "Quran.com API v4";
+  return out;
+}
+
+async function handleWbwRequest(request, env, url, allowedOrigin, ctx) {
+  const jsonHeaders = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": allowedOrigin
+  };
+  const pathSuffix = url.pathname.replace("/api/wbw/", "");
+  const m = WBW_PATH_REGEX.exec(pathSuffix);
+  const kind = m && m[1];
+  const num = m ? Number(m[2]) : 0;
+  const page = m ? Number(m[3]) : 0;
+  const maxNum = kind === "chapter" ? 114 : 30;
+  if (request.method !== "GET" || !m || num < 1 || num > maxNum || page < 1 || page > 20) {
+    return new Response(JSON.stringify({ error: "Not Found" }), { status: 404, headers: jsonHeaders });
+  }
+
+  // Edge cache keyed on the clean path only (no query string), max 7 days.
+  const cache = caches.default;
+  const cacheKey = new Request(`https://sukun-wbw-cache.internal/${kind}/${num}/${page}`);
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    return new Response(cached.body, {
+      status: 200,
+      headers: { ...jsonHeaders, "Cache-Control": `public, max-age=${WBW_CACHE_SECONDS}`, "X-Sukun-Cache": "HIT" }
+    });
+  }
+
+  const clientIp = request.headers.get("CF-Connecting-IP") || "127.0.0.1";
+  if (!checkBurstRateLimit(clientIp)) {
+    return new Response(JSON.stringify({ error: "Rate limit exceeded. Please wait a moment." }), { status: 429, headers: jsonHeaders });
+  }
+
+  const payload = await fetchWbwUpstream(env, buildWbwQuery(kind, num, page));
+  if (!payload || payload.verses.length === 0) {
+    return new Response(JSON.stringify({ error: "Word-by-word data unavailable" }), { status: 502, headers: jsonHeaders });
+  }
+  const body = JSON.stringify(payload);
+  const toCache = new Response(body, {
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, s-maxage=${WBW_CACHE_SECONDS}` }
+  });
+  if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(cacheKey, toCache));
+  else await cache.put(cacheKey, toCache);
+  return new Response(body, {
+    status: 200,
+    headers: { ...jsonHeaders, "Cache-Control": `public, max-age=${WBW_CACHE_SECONDS}`, "X-Sukun-Cache": "MISS" }
+  });
+}
+
 // Allowed hadith-api paths for the /api/hadith/ proxy (see fetchHadithJson in assets/js/main.js)
 const HADITH_PROXY_PATH_REGEX = /^[a-z]{3}-[a-z0-9]+\/(sections\/)?\d+\.json$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const allowedOrigin = getAllowedOrigin(request, env);
 
@@ -273,6 +417,11 @@ export default {
           "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Turnstile-Token"
         }
       });
+    }
+
+    // 0. Word-by-Word Proxy (Quran Foundation / Quran.com), 7-day edge cache
+    if (url.pathname.startsWith("/api/wbw/")) {
+      return handleWbwRequest(request, env, url, allowedOrigin, ctx);
     }
 
     // 1. Hadith Reverse Proxy with 30-Day Edge Cache
