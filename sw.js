@@ -6,9 +6,10 @@
    Strategies:
    - HTML pages and JS files ........ network-first (fresh when online, cached copy offline)
    - CSS, icons, images, manifest ... stale-while-revalidate
-   - Scripture JSON (Quran, Hadith,
-     word-by-word) .................. cache-first (scripture text never changes)
+   - Scripture JSON (Quran, Hadith) . cache-first (scripture text never changes)
    - /api/chat (AI companion) ....... NEVER intercepted or cached
+   - /api/wbw/ (word-by-word pages) . not intercepted: main.js keeps its own
+                                      sukun-wbw-v1 cache with a 7-day TTL and page cap
    - Anything else (audio, Turnstile,
      other APIs) .................... not intercepted
    ========================================================================== */
@@ -58,8 +59,11 @@ function sukunRouteFor(urlString, method, mode, scopeHref) {
     return "bypass";
   }
 
-  // Scripture JSON served through the Sukun Worker (Hadith books, word-by-word pages).
-  if (/^\/api\/(hadith|wbw)\//i.test(path)) return "cache-first";
+  // Word-by-word pages are cached by main.js itself (sukun-wbw-v1: 7-day TTL, page cap,
+  // pruning). A second copy here would ignore that TTL and cap, so leave them alone.
+  if (/^\/api\/wbw\//i.test(path)) return "bypass";
+  // Hadith book JSON served through the Sukun Worker.
+  if (/^\/api\/hadith\//i.test(path)) return "cache-first";
   // Quran text + translations (alquran.cloud).
   if (url.hostname === "api.alquran.cloud" && path.startsWith("/v1/")) return "cache-first";
   // Direct Hadith source, used only when the Worker is unreachable.
