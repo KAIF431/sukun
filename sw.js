@@ -1,0 +1,222 @@
+/* ==========================================================================
+   SUKUN — Offline Service Worker (PWA)
+   Registered from main.js as "sw.js" with scope "./", which is /sukun/ on
+   GitHub Pages (https://kaif431.github.io/sukun/).
+
+   Strategies:
+   - HTML pages and JS files ........ network-first (fresh when online, cached copy offline)
+   - CSS, icons, images, manifest ... stale-while-revalidate
+   - Scripture JSON (Quran, Hadith,
+     word-by-word) .................. cache-first (scripture text never changes)
+   - /api/chat (AI companion) ....... NEVER intercepted or cached
+   - Anything else (audio, Turnstile,
+     other APIs) .................... not intercepted
+   ========================================================================== */
+
+const SW_VERSION = "4.0.0";
+const SHELL_CACHE = "sukun-shell-v4";
+const SCRIPTURE_CACHE = "sukun-scripture-v1";
+const SCRIPTURE_MAX_ENTRIES = 400;
+const NETWORK_TIMEOUT_MS = 4000;
+
+// App shell, relative to the service worker's own folder (/sukun/).
+const SHELL_FILES = [
+  "./",
+  "index.html",
+  "assets/css/style.css",
+  "assets/js/surah-registry.js",
+  "assets/js/surahs.js",
+  "assets/js/main.js",
+  "manifest.webmanifest",
+  "assets/icons/icon-192.png",
+  "assets/icons/icon-512.png"
+];
+
+const SCOPE_URL = new URL("./", self.location.href);
+
+// Decide how a request is handled. Pure function so tests can call it directly.
+// Returns "bypass" | "network-first" | "cache-first" | "stale-while-revalidate".
+function sukunRouteFor(urlString, method, mode, scopeHref) {
+  if ((method || "GET").toUpperCase() !== "GET") return "bypass";
+
+  let url;
+  try { url = new URL(urlString); } catch (e) { return "bypass"; }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return "bypass";
+
+  const path = url.pathname;
+
+  // The AI companion must always be live, on any host. Never cache it.
+  if (/\/api\/chat(\/|$)/i.test(path)) return "bypass";
+
+  const scope = new URL(scopeHref || SCOPE_URL.href);
+  if (url.origin === scope.origin) {
+    if (!path.startsWith(scope.pathname)) return "bypass";
+    if (/\/sw\.js$/i.test(path)) return "bypass";
+    if (mode === "navigate" || path.endsWith("/") || /\.html?$/i.test(path)) return "network-first";
+    if (/\.m?js$/i.test(path)) return "network-first";
+    if (/\.(css|png|jpe?g|webp|gif|svg|ico|webmanifest|woff2?)$/i.test(path)) return "stale-while-revalidate";
+    return "bypass";
+  }
+
+  // Scripture JSON served through the Sukun Worker (Hadith books, word-by-word pages).
+  if (/^\/api\/(hadith|wbw)\//i.test(path)) return "cache-first";
+  // Quran text + translations (alquran.cloud).
+  if (url.hostname === "api.alquran.cloud" && path.startsWith("/v1/")) return "cache-first";
+  // Direct Hadith source, used only when the Worker is unreachable.
+  if (url.hostname === "raw.githubusercontent.com" && path.startsWith("/fawazahmed0/hadith-api/")) return "cache-first";
+
+  return "bypass";
+}
+
+// Shell files are stored without their query string (?v=3.6), so a version bump
+// never leaves stale duplicates behind and offline lookups still find the file.
+function shellKey(urlString) {
+  const url = new URL(urlString);
+  return url.origin + url.pathname;
+}
+
+function isCacheable(response) {
+  return !!response && response.ok && (response.type === "basic" || response.type === "cors" || response.type === "default");
+}
+
+function offlineResponse() {
+  return new Response(
+    "<!DOCTYPE html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+    "<title>Sukun — Offline</title><body style=\"font-family:system-ui,sans-serif;background:#f0f7fb;color:#1e354a;" +
+    "display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:24px\">" +
+    "<div><h1 style=\"color:#087f8c\">You are offline</h1><p>Sukun could not reach the internet and this page is not saved yet.</p>" +
+    "<p>Please reconnect and try again.</p></div></body>",
+    { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
+}
+
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), ms);
+    promise.then(
+      value => { clearTimeout(timer); resolve(value); },
+      error => { clearTimeout(timer); reject(error); }
+    );
+  });
+}
+
+async function networkFirst(event) {
+  const request = event.request;
+  const cache = await caches.open(SHELL_CACHE);
+  const key = shellKey(request.url);
+
+  const network = fetch(request, { cache: "no-cache" }).then(response => {
+    if (isCacheable(response)) {
+      const copy = response.clone();
+      event.waitUntil(cache.put(key, copy).catch(() => {}));
+    }
+    return response;
+  });
+  // Keep the worker alive until the network copy is saved, even if the cache answered first.
+  event.waitUntil(network.then(() => {}, () => {}));
+
+  try {
+    return await withTimeout(network, NETWORK_TIMEOUT_MS);
+  } catch (e) {
+    const cached = (await cache.match(key, { ignoreSearch: true })) ||
+      (request.mode === "navigate" ? await cache.match(shellKey(new URL("index.html", SCOPE_URL).href)) : undefined) ||
+      (request.mode === "navigate" ? await cache.match(shellKey(SCOPE_URL.href)) : undefined);
+    if (cached) return cached;
+    try {
+      return await network;
+    } catch (err) {
+      if (request.mode === "navigate") return offlineResponse();
+      throw err;
+    }
+  }
+}
+
+async function staleWhileRevalidate(event) {
+  const request = event.request;
+  const cache = await caches.open(SHELL_CACHE);
+  const key = shellKey(request.url);
+  const cached = await cache.match(key, { ignoreSearch: true });
+
+  const network = fetch(request).then(response => {
+    if (isCacheable(response)) {
+      const copy = response.clone();
+      return cache.put(key, copy).catch(() => {}).then(() => response);
+    }
+    return response;
+  });
+
+  if (cached) {
+    event.waitUntil(network.then(() => {}, () => {}));
+    return cached;
+  }
+  return network;
+}
+
+async function trimCache(cacheName, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys(); // oldest first
+    for (let i = 0; i < keys.length - maxEntries; i++) {
+      await cache.delete(keys[i]);
+    }
+  } catch (e) {}
+}
+
+async function cacheFirst(event) {
+  const request = event.request;
+  const cache = await caches.open(SCRIPTURE_CACHE);
+  const cached = await cache.match(request.url);
+  if (cached) return cached;
+
+  const response = await fetch(request);
+  if (isCacheable(response)) {
+    const copy = response.clone();
+    event.waitUntil(
+      cache.put(request.url, copy)
+        .then(() => trimCache(SCRIPTURE_CACHE, SCRIPTURE_MAX_ENTRIES))
+        .catch(() => {})
+    );
+  }
+  return response;
+}
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL_CACHE);
+    // Add files one by one so a single missing file never blocks installation.
+    await Promise.all(SHELL_FILES.map(async file => {
+      try {
+        const url = new URL(file, SCOPE_URL).href;
+        const response = await fetch(new Request(url, { cache: "reload" }));
+        if (isCacheable(response)) await cache.put(shellKey(url), response);
+      } catch (e) {}
+    }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names
+      .filter(name =>
+        (name.startsWith("sukun-shell-") && name !== SHELL_CACHE) ||
+        (name.startsWith("sukun-scripture-") && name !== SCRIPTURE_CACHE))
+      .map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const route = sukunRouteFor(request.url, request.method, request.mode);
+  if (route === "bypass") return; // let the browser handle it normally
+
+  if (route === "network-first") event.respondWith(networkFirst(event));
+  else if (route === "stale-while-revalidate") event.respondWith(staleWhileRevalidate(event));
+  else if (route === "cache-first") event.respondWith(cacheFirst(event));
+});
+
+// Exposed for the PR 4 verification test (tests/pr4_pwa_verification.js).
+self.sukunRouteFor = sukunRouteFor;
+self.SUKUN_SW_VERSION = SW_VERSION;

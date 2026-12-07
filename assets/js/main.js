@@ -938,82 +938,266 @@ const SukunUrduDictionary = {
   "بہرحال": "baharhaal", "ہمیشہ": "hamesha", "کبھی": "kabhi", "پھر": "phir", "پہلے": "pehle", "بعد": "baad"
 };
 
+// High-frequency Urdu words from Hadith chains (sanad), Hadith text and Quran
+// translations. Merged over the base dictionary, so entries here win.
+Object.assign(SukunUrduDictionary, {
+  // Narration / sanad vocabulary
+  "بیان": "bayan", "روایت": "riwayat", "روایات": "riwayaat", "مروی": "marwi", "منقول": "manqool",
+  "خبر": "khabar", "حدیثیں": "hadeesen", "سنا": "suna", "سنی": "suni", "سنتے": "sunte", "سنو": "suno",
+  "کہ": "ke", "کہتے": "kehte", "کہتی": "kehti", "کہتا": "kehta", "کہنا": "kehna", "کہو": "kaho",
+  "کہیں": "kahin", "کہاں": "kahan", "کہی": "kahi", "کہے": "kahe",
+  "فرما": "farma", "فرماتے": "farmate", "فرماتی": "farmati", "فرماتا": "farmata", "فرمائیں": "farmayen", "فرمائی": "farmayi",
+  "پوچھا": "poochha", "پوچھے": "poochhe", "عرض": "arz", "جواب": "jawab", "سوال": "sawal",
+  "ابن": "ibn", "ابی": "Abi", "بن": "bin", "بنت": "bint", "ابو": "Abu", "ام": "Umm", "عبد": "Abd",
+  "نبوی": "Nabawi", "کریم": "Kareem", "صحابہ": "Sahaba", "صحابی": "Sahabi", "امت": "ummat",
+  "تعالی": "Ta'ala", "سبحانہ": "Subhanahu", "وتعالی": "wa Ta'ala",
+
+  // Pronouns
+  "انہوں": "unhon", "انھوں": "unhon", "انہیں": "unhen", "انھیں": "unhen", "انہی": "unhi",
+  "جنہوں": "jinhon", "جنہیں": "jinhen", "جنھیں": "jinhen", "جنہی": "jinhi",
+  "مجھ": "mujh", "مجھے": "mujhe", "تجھ": "tujh", "تجھے": "tujhe", "ہمیں": "hamein", "تمہیں": "tumhein",
+  "میرا": "mera", "میری": "meri", "میرے": "mere", "ہمارا": "hamara", "ہماری": "hamari", "ہمارے": "hamare",
+  "تمہارا": "tumhara", "تمہاری": "tumhari", "تمہارے": "tumhare", "تیرا": "tera", "تیری": "teri", "تیرے": "tere",
+  "اسے": "use", "اسی": "usi", "کسی": "kisi", "کسے": "kise", "جسے": "jise", "خود": "khud",
+
+  // Verbs and verb endings
+  "دی": "di", "دیا": "diya", "دیے": "diye", "دیئے": "diye", "دیں": "den", "دے": "de", "دینا": "dena",
+  "لیا": "liya", "لی": "li", "لے": "le", "لو": "lo", "لئے": "liye", "کیلئے": "ke liye", "کیلیے": "ke liye",
+  "گیا": "gaya", "گئی": "gayi", "گئے": "gaye", "گئیں": "gayin", "جائے": "jaye", "جائیں": "jayen", "جاتا": "jata",
+  "جاتی": "jati", "جاتے": "jate", "جانا": "jana", "جاؤ": "jao", "آیا": "aaya", "آئی": "aayi", "آئے": "aaye", "آنا": "aana",
+  "رہا": "raha", "رہی": "rahi", "رہے": "rahe", "رہو": "raho", "رہنا": "rehna",
+  "گا": "ga", "گی": "gi", "گے": "ge", "ہوگا": "hoga", "ہوگی": "hogi", "ہوں": "hon", "ہوکر": "hokar",
+  "ملا": "mila", "ملی": "mili", "ملے": "mile", "ملتا": "milta", "ملتی": "milti", "ملتے": "milte",
+  "کیے": "kiye", "کئے": "kiye", "کرو": "karo", "کریں": "karen", "کرکے": "karke",
+  "دیکھا": "dekha", "دیکھو": "dekho", "دیکھتے": "dekhte", "رکھا": "rakha", "رکھو": "rakho", "رکھتے": "rakhte", "رکھتا": "rakhta",
+  "لاتے": "laate", "لائے": "laaye", "لایا": "laaya", "سکے": "sake", "سکو": "sako",
+  "چاہیے": "chahiye", "چاہئے": "chahiye", "چاہتا": "chahta", "چاہتے": "chahte", "چاہتی": "chahti",
+  "جانتا": "jaanta", "جانتے": "jaante", "جانتی": "jaanti", "معلوم": "maloom", "پیدا": "paida",
+
+  // Connectors and adverbs
+  "یا": "ya", "لیکن": "lekin", "مگر": "magar", "اگر": "agar", "بلکہ": "balke", "یعنی": "yani", "پس": "pas",
+  "چنانچہ": "chunanche", "کیونکہ": "kyunke", "کیوں": "kyun", "کیسے": "kaise", "ایسا": "aisa", "ایسی": "aisi",
+  "ایسے": "aise", "جیسا": "jaisa", "جیسی": "jaisi", "جیسے": "jaise", "ویسا": "waisa", "ویسے": "waise",
+  "بہت": "bahut", "زیادہ": "zyada", "کم": "kam", "صرف": "sirf", "ابھی": "abhi", "ضرور": "zaroor",
+  "یہاں": "yahan", "وہاں": "wahan", "جہاں": "jahan", "ساتھ": "saath", "بغیر": "baghair", "درمیان": "darmiyan",
+  "اوپر": "upar", "نیچے": "neeche", "اندر": "andar", "باہر": "bahar", "طرف": "taraf", "طرح": "tarah",
+  "بارے": "baare", "ذریعے": "zariye", "ذریعہ": "zariya", "حتی": "hatta", "تمام": "tamaam", "کئی": "kai",
+  "بعض": "baaz", "وغیرہ": "waghaira", "ہاں": "haan", "جی": "ji", "اے": "ae", "مطابق": "mutabiq",
+
+  // Names that recur in Hadith chains
+  "عمر": "Umar", "عثمان": "Usman", "علی": "Ali", "ابوبکر": "Abu Bakr", "عائشہ": "Aisha", "ابوہریرہ": "Abu Hurairah",
+  "ہریرہ": "Hurairah", "انس": "Anas", "عباس": "Abbas", "عبداللہ": "Abdullah", "مالک": "Malik", "ابراہیم": "Ibrahim",
+  "موسی": "Musa", "عیسی": "Isa", "یحیی": "Yahya", "نوح": "Nooh", "یوسف": "Yusuf", "مریم": "Maryam", "جبریل": "Jibreel",
+  "اسماعیل": "Ismail", "سعید": "Saeed", "سفیان": "Sufyan", "زبیر": "Zubair", "خطاب": "Khattab", "کعب": "Ka'b",
+  "مسعود": "Masood", "حسن": "Hasan", "حسین": "Husain", "فاطمہ": "Fatimah", "خدیجہ": "Khadijah", "معاذ": "Muaz",
+  "جابر": "Jabir", "عبدالرحمن": "Abdur Rahman", "بخاری": "Bukhari", "ترمذی": "Tirmidhi", "داود": "Dawood",
+  "ماجہ": "Majah", "نسائی": "Nasai", "قریش": "Quraish", "مکہ": "Makkah", "مدینہ": "Madinah",
+
+  // Common Quran-translation vocabulary
+  "پروردگار": "Parwardigar", "مہربان": "meharbaan", "نہایت": "nihayat", "تعریف": "tareef", "تعریفیں": "tareefen",
+  "سزاوار": "sazawar", "مخلوقات": "makhlooqat", "مخلوق": "makhlooq", "حاکم": "haakim", "انصاف": "insaaf",
+  "نازل": "nazil", "یقین": "yaqeen", "کافر": "kafir", "کافروں": "kafiron", "منافق": "munafiq", "ظالم": "zaalim",
+  "ظالموں": "zaalimon", "اہل": "ahl", "زندگی": "zindagi", "موت": "maut", "شیطان": "Shaitan", "فرشتے": "farishte",
+  "فرشتوں": "farishton", "آدمی": "aadmi", "عورت": "aurat", "عورتوں": "auraton", "مرد": "mard", "بیٹا": "beta",
+  "بیٹی": "beti", "ماں": "maa", "باپ": "baap", "والدین": "walidain", "اولاد": "aulad", "گھر": "ghar", "پانی": "paani",
+  "کھانا": "khana", "علم": "ilm", "حق": "haq", "باطل": "baatil", "سچ": "sach", "سچے": "sache", "سچا": "sacha",
+  "جھوٹ": "jhoot", "بات": "baat", "باتیں": "baaten", "کام": "kaam", "چیز": "cheez", "چیزیں": "cheezen",
+  "مسجد": "masjid", "منبر": "minbar", "زبان": "zabaan", "نتیجہ": "nateeja", "خواب": "khwab", "خوابوں": "khwabon",
+  "وحی": "wahi", "ابتداء": "ibtida", "ابتدا": "ibtida", "شاخ": "shaakh", "شاخیں": "shaakhen", "حیاء": "haya",
+  "حیا": "haya", "ساٹھ": "saath", "یوم": "yaum", "آیات": "aayaat", "ایمان": "imaan", "ایمانداروں": "imaandaron",
+  "زمین": "zameen", "سوا": "siwa", "پہلا": "pehla", "پہلی": "pehli",
+  "ہوئیں": "huin", "کتابیں": "kitaaben", "کتابوں": "kitaabon", "بڑا": "bara", "بڑی": "bari", "بڑے": "bare"
+});
+
 const SukunUrduCharMap = {
   "ا": "a", "آ": "aa", "ب": "b", "پ": "p", "ت": "t", "ٹ": "t", "ث": "s",
   "ج": "j", "چ": "ch", "ح": "h", "خ": "kh", "د": "d", "ڈ": "d", "ذ": "z",
   "ر": "r", "ڑ": "r", "ز": "z", "ژ": "zh", "س": "s", "ش": "sh", "ص": "s",
-  "ض": "z", "ط": "t", "ظ": "z", "ع": "'", "غ": "gh", "ف": "f", "ق": "q",
+  "ض": "z", "ط": "t", "ظ": "z", "ع": "a", "غ": "gh", "ف": "f", "ق": "q",
   "ک": "k", "گ": "g", "ل": "l", "م": "m", "ن": "n", "ں": "n", "و": "o",
-  "ہ": "h", "ۂ": "h", "ۃ": "t", "ھ": "h", "ء": "'", "ی": "ee", "ے": "e", "ئ": "e",
-  // Arabic-script variants that appear in Urdu translation data
-  "ه": "h", "ة": "t", "ي": "ee", "ك": "k", "ى": "a", "أ": "a", "إ": "i", "ؤ": "o"
+  "ہ": "h", "ۂ": "h", "ۃ": "t", "ھ": "h", "ء": "", "ی": "ee", "ے": "e", "ئ": "i",
+  "ى": "a", "أ": "a", "إ": "i", "ؤ": "o", "": "a"
 };
+
+// Fixed phrases (honorifics, du'as and narration formulas). Matched on whole
+// words before word-by-word conversion so they read naturally.
+const SukunUrduPhrases = [
+  ["صلی اللہ علیہ و سلم", "sallallahu alayhi wa sallam"],
+  ["صلی اللہ علیہ وسلم", "sallallahu alayhi wa sallam"],
+  ["رضی اللہ عنہما", "radiyallahu anhuma"],
+  ["رضی اللہ عنہم", "radiyallahu anhum"],
+  ["رضی اللہ عنہا", "radiyallahu anha"],
+  ["رضی اللہ عنہ", "radiyallahu anhu"],
+  ["رحمہ اللہ", "rahimahullah"],
+  ["علیہم السلام", "alayhimus salaam"],
+  ["علیہ السلام", "alayhis salaam"],
+  ["رسول اللہ", "Rasoolullah"],
+  ["عبد اللہ", "Abdullah"],
+  ["ان شاء اللہ", "In sha Allah"],
+  ["انشاء اللہ", "In sha Allah"],
+  ["ما شاء اللہ", "Masha Allah"],
+  ["ماشاء اللہ", "Masha Allah"],
+  ["سبحان اللہ", "SubhanAllah"],
+  ["جزاک اللہ", "JazakAllah"],
+  ["اللہ اکبر", "Allahu Akbar"],
+  ["بسم اللہ", "Bismillah"],
+  ["الحمد للہ", "Alhamdulillah"],
+  ["الحمدللہ", "Alhamdulillah"],
+  ["بیان کیا", "bayan kiya"],
+  ["روایت کیا", "riwayat kiya"],
+  ["کیا گیا", "kiya gaya"],
+  ["میں نے", "maine"]
+].map(([urdu, roman]) => [
+  new RegExp("(^|[\\s(\\[،۔,.!?:;])" + urdu.split(" ").join("\\s+") + "(?=$|[\\s)\\]،۔,.!?:;])", "g"),
+  roman
+]);
+
+const URDU_VOWEL_LETTERS = "اآوےیىئ";
+const URDU_NON_CONSONANTS = "اآوےیىئءعںھۂۃ";
+
+function isUrduConsonant(ch) {
+  return !!ch && SukunUrduCharMap[ch] !== undefined && !URDU_NON_CONSONANTS.includes(ch);
+}
+
+function isUrduVowelLetter(ch) {
+  return !!ch && URDU_VOWEL_LETTERS.includes(ch);
+}
+
+// Letter-by-letter romanization for words that are not in the dictionary.
+// Urdu leaves most short vowels unwritten, so these positional rules aim for
+// the spelling a Roman Urdu reader expects, not a strict transliteration.
+function romanizeUrduWord(word) {
+  // یٰ / ىٰ (Musa, Isa, Yahya, Ta'ala) is a long "a"; a lone dagger alif is a long "a" too.
+  const w = word.replace(/[یى]ٰ/g, "").replace(/ٰ/g, "ا");
+  const n = w.length;
+  // Where the second sound of the word sits: an aspirate ھ joins the first consonant.
+  const clusterAt = w[1] === "ھ" ? 2 : 1;
+  let out = "";
+
+  for (let i = 0; i < n; i++) {
+    const ch = w[i];
+    const prev = w[i - 1];
+    const next = w[i + 1];
+    const isLast = i === n - 1;
+
+    if (SukunUrduCharMap[ch] === undefined) { out += ch; continue; }
+
+    // Word-initial "ای" / "او": a single vowel sound (ek, esa, opar).
+    if (i === 0 && ch === "ا" && n > 2 && (next === "ی" || next === "و") && isUrduConsonant(w[2])) {
+      out += next === "ی" ? "e" : "o";
+      i++;
+      continue;
+    }
+
+    // Urdu words never open with two consonants: speech puts a short vowel
+    // between them (zaban, khabar, farma, rahe). Before ہ + consonant that
+    // vowel is heard as "e" (kehte, pehle, mehrban).
+    if (i === clusterAt && isUrduConsonant(w[i - 1]) && i < n - 1) {
+      const consonantal = isUrduConsonant(ch) ||
+        ((ch === "ی" || ch === "و") && isUrduVowelLetter(next) && !(ch === "و" && prev === "خ"));
+      if (consonantal) {
+        out += (ch === "ہ" && isUrduConsonant(next)) ? "e" : "a";
+      }
+    }
+
+    switch (ch) {
+      case "ی":
+        if (i === 0) out += isUrduConsonant(next) ? "ya" : "y";
+        else if (isLast) out += "i";
+        else if (next === "ں" && i === n - 2) out += "e";
+        else if (isUrduVowelLetter(next)) out += "y";
+        else if (prev === "ا" || prev === "آ") out += "ya";
+        else out += "ee";
+        break;
+      case "و":
+        if (i === 0) out += isUrduConsonant(next) ? "wa" : "w";
+        else if (isLast || (next === "ں" && i === n - 2)) out += "o";
+        else if (isUrduVowelLetter(next)) out += "w";
+        else out += "oo";
+        break;
+      case "ہ":
+      case "ۂ":
+        if (isLast && i === 1 && isUrduConsonant(prev)) out += "eh";
+        else if (isLast && prev !== "ا" && prev !== "آ" && prev !== "و") out += "a";
+        else out += "h";
+        break;
+      case "ئ":
+        if (next === "ی") out += "";
+        else if (next === "ے" || next === "ا") out += "y";
+        else out += "i";
+        break;
+      case "ع":
+        if (isLast) break;
+        if (i > 0 && /[aeiou]$/.test(out)) break;
+        out += "a";
+        break;
+      default:
+        out += SukunUrduCharMap[ch];
+    }
+  }
+
+  return out;
+}
 
 function transliterateUrduToHinglish(urduText) {
   if (!urduText || typeof urduText !== "string") return "";
 
   let text = urduText
+    // Arabic-script letter forms that appear in Urdu data → Urdu forms
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/ه/g, "ہ")
+    .replace(/ة/g, "ۃ")
+    // Strip short-vowel marks (keep the dagger alif ٰ, which changes the sound) and ZWNJ
+    .replace(/[ً-ٟ‌]/g, "")
+    .replace(/اللٰہ/g, "اللہ")
     .replace(/۔/g, ". ")
     .replace(/،/g, ", ")
     .replace(/؛/g, "; ")
     .replace(/؟/g, "? ")
     .replace(/[«»"']/g, "")
-    .replace(/الحمد لله/gi, "Alhamdulillah")
-    .replace(/(^|[\s(،۔])(?:اللہ|الله)(?=$|[\s)،۔.,!?:;])/g, "$1Allah")
-    .replace(/ﷺ/g, " (sallallahu 'alayhi wa sallam)")
-    .replace(/ؑ/g, " (alayhis salam)")
-    .replace(/ؓ/g, " (radiyallahu 'anhu)")
+    .replace(/ﷺ/g, " (sallallahu alayhi wa sallam)")
+    .replace(/ؑ/g, " (alayhis salaam)")
+    .replace(/ؓ/g, " (radiyallahu anhu)")
     .replace(/ؒ/g, " (rahimahullah)");
 
-  const tokens = text.split(/(\s+|[.,;!?()]+)/);
+  for (const [pattern, roman] of SukunUrduPhrases) {
+    text = text.replace(pattern, (m, lead) => lead + roman);
+  }
+  text = text.replace(/(^|[\s(\[،۔,.])(?:اللہ|الله)(?=$|[\s)\]،۔.,!?:;])/g, "$1Allah");
+
+  const tokens = text.split(/(\s+|[.,;:!?()\[\]]+)/);
 
   const convertedTokens = tokens.map(token => {
-    if (!token || !token.trim() || /^[.,;!?()]+$/.test(token)) {
+    if (!token || !token.trim() || /^[.,;:!?()\[\]]+$/.test(token)) {
       return token;
     }
 
-    const cleanWord = token.replace(/[\u064B-\u065F\u0670]/g, "").trim();
+    const word = token.trim();
+    const cleanWord = word.replace(/ٰ/g, "");
 
     if (SukunUrduDictionary[cleanWord]) {
       return SukunUrduDictionary[cleanWord];
     }
 
+    // Two dictionary words written without a space (e.g. "فرمائےگا"). Only split
+    // where the second part starts a new syllable, so "جنہیں" is not read as "jin hain".
     for (const [w, roman] of Object.entries(SukunUrduDictionary)) {
-      if (cleanWord.endsWith(w) && cleanWord.length > w.length) {
+      if (cleanWord.length > w.length && cleanWord.endsWith(w) && !"ہھیوںےئ".includes(w[0])) {
         const prefix = cleanWord.slice(0, cleanWord.length - w.length);
-        if (SukunUrduDictionary[prefix]) {
+        if (prefix.length > 1 && SukunUrduDictionary[prefix]) {
           return SukunUrduDictionary[prefix] + " " + roman;
         }
       }
     }
 
-    let out = "";
-    for (let i = 0; i < cleanWord.length; i++) {
-      const ch = cleanWord[i];
-      if (SukunUrduCharMap[ch] !== undefined) {
-        if (ch === "و") {
-          if (i === 0) out += "w";
-          else if (i === cleanWord.length - 1) out += "o";
-          else out += "oo";
-        } else if (ch === "ی") {
-          if (i === 0) out += "y";
-          else out += "ee";
-        } else if (ch === "ے") {
-          out += "e";
-        } else {
-          out += SukunUrduCharMap[ch];
-        }
-      } else {
-        out += ch;
-      }
-    }
-
-    return out;
+    return romanizeUrduWord(word);
   });
 
   let result = convertedTokens.join("")
     .replace(/\s+/g, " ")
-    .replace(/\s+([.,;!?])/g, "$1")
+    .replace(/\s+([.,;:!?)\]])/g, "$1")
+    .replace(/([(\[])\s+/g, "$1")
     .trim();
 
   result = result.replace(/(^\s*|[.!?]\s+)([a-z])/g, (m, p1, p2) => p1 + p2.toUpperCase());
@@ -2433,6 +2617,12 @@ function closeModal() {
     currentAyahAudioObj.pause();
     currentAyahAudioObj = null;
   }
+  // Word-by-word pronunciation audio keeps playing after the modal closes unless stopped here.
+  if (wbwAudioObj) {
+    wbwAudioObj.pause();
+    wbwAudioObj = null;
+  }
+  document.querySelectorAll(".wbw-word.playing").forEach(el => el.classList.remove("playing"));
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   hideFloatingHasanatWidget();
   document.body.style.overflow = "auto";
@@ -4491,4 +4681,19 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollRevealObserver();
 });
 
+// ================= OFFLINE PWA: SERVICE WORKER =================
+// sw.js sits next to index.html, so scope "./" is /sukun/ on GitHub Pages.
+// Service workers need https (or localhost for local testing).
+function registerSukunServiceWorker() {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+  const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (location.protocol !== "https:" && !isLocal) return;
+  navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(err => {
+    console.warn("Offline mode is not available:", err);
+  });
+}
 
+if (typeof window !== "undefined") {
+  if (document.readyState === "complete") registerSukunServiceWorker();
+  else window.addEventListener("load", registerSukunServiceWorker);
+}
