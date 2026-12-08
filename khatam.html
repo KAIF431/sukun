@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khatam Planner — Sukun</title>
+  <meta name="description" content="Plan your Khatam: choose the days, see today's pages of the Quran, and stay on track. Free, without ads, saved on your device.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#087f8c">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/polish.css?v=17">
+</head>
+<body class="doc-body khatam-body">
+  <header class="doc-header">
+    <a href="./" class="brand-logo">
+      <span class="brand-name">Sukun</span>
+      <span class="brand-arabic">(سُكُون)</span>
+    </a>
+    <a href="./" class="doc-back">← Back to Sukun</a>
+  </header>
+
+  <main class="prayer-page khatam-page" id="khatamApp">
+    <h1 class="prayer-title">Khatam Planner</h1>
+
+    <section class="prayer-settings khatam-setup" id="khatamSetup" hidden aria-labelledby="khatamSetupTitle">
+      <h2 id="khatamSetupTitle">Make your plan</h2>
+      <p class="khatam-sub">Choose how many days you want to finish the Quran in. Sukun shows the pages for each day (Madani Mushaf, 604 pages).</p>
+      <form id="khatamForm" class="khatam-form">
+        <p class="khatam-field-label">Finish in</p>
+        <div class="prayer-chips" id="khatamDaysChips" role="group" aria-label="Number of days">
+          <button type="button" data-days="7" aria-pressed="false">7 days</button>
+          <button type="button" data-days="10" aria-pressed="false">10 days</button>
+          <button type="button" data-days="15" aria-pressed="false">15 days</button>
+          <button type="button" data-days="30" aria-pressed="true">30 days (Ramadan)</button>
+          <button type="button" data-days="60" aria-pressed="false">60 days</button>
+          <button type="button" data-days="120" aria-pressed="false">4 months</button>
+        </div>
+        <div class="khatam-row">
+          <label class="prayer-option"><span>Days</span><input id="khatamDays" class="prayer-input" type="number" min="1" max="365" value="30" inputmode="numeric"></label>
+          <label class="prayer-option"><span>Start from page</span><input id="khatamFrom" class="prayer-input" type="number" min="1" max="604" value="1" inputmode="numeric"></label>
+          <label class="prayer-option"><span>or from Juz</span><select id="khatamJuz" class="prayer-select"></select></label>
+        </div>
+        <button type="submit" class="prayer-btn">Start my plan</button>
+        <p class="prayer-status" id="khatamFormMsg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="khatam-today" id="khatamToday" hidden aria-label="Today's reading">
+      <p class="khatam-day" id="khatamDayNo"></p>
+      <div class="khatam-portion" id="khatamPortion"></div>
+      <div class="khatam-actions" id="khatamActions">
+        <a class="prayer-btn khatam-read" id="khatamRead" href="./">Read now</a>
+        <button type="button" class="prayer-geo khatam-done" id="khatamDoneBtn">Done for today</button>
+      </div>
+      <div class="khatam-progress" role="progressbar" aria-label="Khatam progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="khatamBar"></span></div>
+      <p class="khatam-sub" id="khatamProgress"></p>
+      <p class="khatam-pace" id="khatamPace" role="status"></p>
+
+      <form class="khatam-upto" id="khatamUpToForm">
+        <label for="khatamUpTo">Read a different amount? I have read up to page</label>
+        <div class="khatam-upto-row">
+          <input id="khatamUpTo" class="prayer-input" type="number" min="1" max="604" inputmode="numeric" placeholder="e.g. 45">
+          <button type="submit" class="prayer-geo">Save</button>
+        </div>
+        <p class="prayer-status" id="khatamUpToMsg" role="status"></p>
+      </form>
+      <div class="khatam-foot">
+        <button type="button" class="azkar-reset" id="khatamExtend" hidden>Add 7 more days</button>
+        <button type="button" class="azkar-reset" id="khatamReset">Start a new plan</button>
+      </div>
+    </section>
+
+    <p class="prayer-note">Your plan is saved only on this device. Page numbers follow the 604-page Madani Mushaf; your printed Quran may differ slightly. <a href="prayer.html">Prayer Times</a> · <a href="qibla.html">Qibla</a> · <a href="azkar.html">Azkar</a></p>
+  </main>
+
+  <footer class="doc-footer">
+    © 2026 Sukun · <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a>
+  </footer>
+  <script src="assets/js/khatam-data.js?v=1" defer></script>
+  <script src="assets/js/khatam.js?v=1" defer></script>
+</body>
+</html>

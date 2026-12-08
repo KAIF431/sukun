@@ -5505,8 +5505,14 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Links like about.html → "./#contact" open the contact form directly.
+// Links like "./#read=2:142" (from the Khatam planner) open that Surah at that Ayah.
 document.addEventListener("DOMContentLoaded", () => {
   if (location.hash === "#contact" && typeof openModal === "function") openModal("contact");
+  const m = /^#read=(\d{1,3}):(\d{1,3})$/.exec(location.hash);
+  if (m && +m[1] >= 1 && +m[1] <= 114) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    openSavedAyah(+m[1], +m[2]);
+  }
 });
 
 // ================= OFFLINE PWA: SERVICE WORKER =================

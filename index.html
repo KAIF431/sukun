@@ -30,7 +30,7 @@
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=16">
+  <link rel="stylesheet" href="assets/css/polish.css?v=17">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -159,6 +159,13 @@
           <div class="nav-item-text">
             <span class="nav-item-title">Qibla Direction</span>
             <span class="nav-item-sub">Degrees from North &amp; live compass</span>
+          </div>
+        </a>
+        <a href="khatam.html" class="mobile-nav-link">
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
+          <div class="nav-item-text">
+            <span class="nav-item-title">Khatam Planner</span>
+            <span class="nav-item-sub">Finish the Quran in the days you choose</span>
           </div>
         </a>
         <a href="azkar.html" class="mobile-nav-link">
@@ -445,6 +452,11 @@
           <span class="quick-card-title">Qibla</span>
           <span class="quick-card-sub">Direction to Makkah</span>
         </a>
+        <a class="quick-card" href="khatam.html">
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
+          <span class="quick-card-title">Khatam</span>
+          <span class="quick-card-sub">Daily reading plan</span>
+        </a>
         <a class="quick-card" href="asma.html">
           <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
           <span class="quick-card-title">99 Names</span>
@@ -558,7 +570,7 @@
 
     <div class="footer-bottom-bar footer-bottom-simple">
       <div>© 2026 Sukun</div>
-      <div><a href="prayer.html">Prayer Times</a> · <a href="qibla.html">Qibla</a> · <a href="azkar.html">Azkar</a> · <a href="asma.html">99 Names</a> · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
+      <div><a href="prayer.html">Prayer Times</a> · <a href="qibla.html">Qibla</a> · <a href="khatam.html">Khatam</a> · <a href="azkar.html">Azkar</a> · <a href="asma.html">99 Names</a> · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
     </div>
   </footer>
 
@@ -709,6 +721,6 @@
   <!-- Core Scripts -->
   <script src="assets/js/surah-registry.js?v=3.5"></script>
   <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=4.5"></script>
+  <script src="assets/js/main.js?v=4.6"></script>
 </body>
 </html>

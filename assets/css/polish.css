@@ -1332,3 +1332,37 @@ body:not(.has-ur-voice) .tts-ur { display: none !important; }
 @media (max-width: 420px) { .qibla-facts { grid-template-columns: 1fr 1fr; } .qibla-facts div:last-child { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .qibla-dial { transition: none; } }
 .qibla-compass-btn { padding: 11px 20px; margin-top: 2px; }
+
+/* ---------- Khatam planner (khatam.html) ---------- */
+.khatam-sub { margin: 0 0 6px; font-size: 0.88rem; color: var(--text-muted); }
+.khatam-form { display: flex; flex-direction: column; gap: 12px; }
+.khatam-field-label { margin: 0; font-weight: 700; font-size: 0.88rem; color: var(--text-ivory); }
+.khatam-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.khatam-row .prayer-input, .khatam-row .prayer-select { width: 100%; }
+#khatamDaysChips button[aria-pressed="true"] { background: var(--gold-primary); border-color: var(--gold-primary); color: #ffffff; }
+.khatam-today { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 20px; padding: 22px 20px; box-shadow: 0 10px 30px rgba(8, 127, 140, 0.08); display: flex; flex-direction: column; gap: 10px; }
+.khatam-day { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-primary); }
+.khatam-portion { background: linear-gradient(135deg, #0b6d7a 0%, #0e8f9c 100%); color: #ffffff; border-radius: 16px; padding: 18px 18px 14px; }
+.khatam-portion p { margin: 0 0 4px; }
+.khatam-portion .khatam-sub { color: rgba(255, 255, 255, 0.85); margin: 0; }
+.khatam-label { font-size: 0.8rem; opacity: 0.9; }
+.khatam-pages { font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.2; }
+.khatam-pages span { font-family: inherit; font-size: 1rem; opacity: 0.85; }
+.khatam-refs { font-weight: 600; font-size: 0.95rem; }
+.khatam-done-big { font-family: var(--font-serif); font-size: 1.6rem; }
+.khatam-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.khatam-actions .khatam-read { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.khatam-done:disabled { opacity: 0.7; cursor: default; color: #0f7b3f; border-color: #0f7b3f; }
+.khatam-progress { height: 10px; border-radius: 999px; background: #e3f2f4; overflow: hidden; }
+.khatam-progress span { display: block; height: 100%; width: 0; background: var(--gold-primary); border-radius: inherit; transition: width 0.4s ease; }
+.khatam-pace { margin: 0; font-weight: 600; color: var(--text-ivory); font-size: 0.92rem; }
+.khatam-upto { border-top: 1px solid var(--border-subtle); padding-top: 12px; }
+.khatam-upto label { display: block; font-size: 0.86rem; color: var(--text-muted); margin-bottom: 6px; }
+.khatam-upto-row { display: flex; gap: 8px; }
+.khatam-upto-row .prayer-input { max-width: 140px; }
+.khatam-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 560px) { .khatam-row { grid-template-columns: 1fr 1fr; } .khatam-row label:last-child { grid-column: 1 / -1; } .khatam-pages { font-size: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { .khatam-progress span { transition: none; } }
+.khatam-setup[hidden], .khatam-today[hidden], .khatam-actions[hidden] { display: none !important; }
+.khatam-form > .prayer-btn { padding: 12px 22px; align-self: flex-start; }
+.khatam-actions .prayer-btn, .khatam-actions .prayer-geo { padding: 11px 20px; }
