@@ -30,7 +30,7 @@
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=15">
+  <link rel="stylesheet" href="assets/css/polish.css?v=16">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -54,6 +54,7 @@
       <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6z"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 9.4 22 9.7 16.2 14.3 18.2 21.5 12 17.3 5.8 21.5 7.8 14.3 2 9.7 9.4 9.4z"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     </defs>
@@ -151,6 +152,13 @@
           <div class="nav-item-text">
             <span class="nav-item-title">Prayer Times</span>
             <span class="nav-item-sub">Today's times &amp; next prayer countdown</span>
+          </div>
+        </a>
+        <a href="qibla.html" class="mobile-nav-link">
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          <div class="nav-item-text">
+            <span class="nav-item-title">Qibla Direction</span>
+            <span class="nav-item-sub">Degrees from North &amp; live compass</span>
           </div>
         </a>
         <a href="azkar.html" class="mobile-nav-link">
@@ -432,6 +440,11 @@
           <span class="quick-card-title">Azkar</span>
           <span class="quick-card-sub">Morning &amp; evening</span>
         </a>
+        <a class="quick-card" href="qibla.html">
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          <span class="quick-card-title">Qibla</span>
+          <span class="quick-card-sub">Direction to Makkah</span>
+        </a>
         <a class="quick-card" href="asma.html">
           <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
           <span class="quick-card-title">99 Names</span>
@@ -545,7 +558,7 @@
 
     <div class="footer-bottom-bar footer-bottom-simple">
       <div>© 2026 Sukun</div>
-      <div><a href="prayer.html">Prayer Times</a> · <a href="azkar.html">Azkar</a> · <a href="asma.html">99 Names</a> · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
+      <div><a href="prayer.html">Prayer Times</a> · <a href="qibla.html">Qibla</a> · <a href="azkar.html">Azkar</a> · <a href="asma.html">99 Names</a> · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
     </div>
   </footer>
 
