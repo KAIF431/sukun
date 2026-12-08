@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning &amp; Evening Azkar — Sukun</title>
+  <meta name="description" content="Morning and evening Azkar from Hisn al-Muslim with Arabic, transliteration, English meaning, references and a tap counter.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#087f8c">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.6">
+  <link rel="stylesheet" href="assets/css/polish.css?v=8">
+</head>
+<body class="doc-body azkar-body">
+  <header class="doc-header">
+    <a href="./" class="brand-logo">
+      <span class="brand-name">Sukun</span>
+      <span class="brand-arabic">(سُكُون)</span>
+    </a>
+    <a href="./" class="doc-back">← Back to Sukun</a>
+  </header>
+
+  <main class="azkar-page" id="azkarApp">
+    <h1 class="prayer-title">Morning &amp; Evening Azkar</h1>
+    <p class="azkar-intro">Read the morning Azkar after Fajr and the evening Azkar after Asr. Tap the counter after each recitation; your count is kept on this device for today.</p>
+
+    <div class="azkar-tabs" role="tablist" aria-label="Morning or evening">
+      <button type="button" class="azkar-tab" role="tab" data-tab="morning" aria-selected="false">Morning</button>
+      <button type="button" class="azkar-tab" role="tab" data-tab="evening" aria-selected="false">Evening</button>
+    </div>
+
+    <div class="azkar-bar">
+      <div class="azkar-progress">
+        <span id="azkarProgressText">0 completed</span>
+        <div class="azkar-track" role="progressbar" aria-label="Azkar completed" aria-valuemin="0" aria-valuenow="0" aria-valuemax="1"><div class="azkar-fill" id="azkarProgressBar"></div></div>
+      </div>
+      <button type="button" class="azkar-reset" id="azkarReset">Reset</button>
+    </div>
+    <div class="azkar-toggles">
+      <label><input type="checkbox" id="azkarShowTr" checked> Transliteration</label>
+      <label><input type="checkbox" id="azkarShowEn" checked> English meaning</label>
+    </div>
+
+    <p class="azkar-done-msg" id="azkarDone" role="status" hidden></p>
+
+    <div class="azkar-list" id="azkarList"></div>
+
+    <p class="prayer-note azkar-credit">Text, English meaning, counts and references: <em>Hisn al-Muslim</em> by Sa'id al-Qahtani, from the open <a href="https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB" target="_blank" rel="noopener">Morning and Evening Adhkar DB</a> (MIT licence). Quranic text: Uthmani script from alquran.cloud, the same text as the Sukun Quran reader.</p>
+  </main>
+
+  <footer class="doc-footer">
+    © 2026 Sukun · <a href="./">Home</a> · <a href="prayer.html">Prayer Times</a> · <a href="privacy.html">Privacy</a>
+  </footer>
+  <script src="assets/js/azkar-data.js?v=1" defer></script>
+  <script src="assets/js/azkar.js?v=1" defer></script>
+</body>
+</html>

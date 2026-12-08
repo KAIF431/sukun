@@ -1036,3 +1036,77 @@ body.explore-in-view .nav-tasbih-btn {
   .prayer-settings { padding: 16px; }
 }
 a.quick-card { text-decoration: none; color: inherit; }
+
+/* ---------- Morning & Evening Azkar page (azkar.html) ---------- */
+.azkar-page {
+  flex: 1; max-width: 720px; width: calc(100% - 32px); margin: 0 auto 36px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.azkar-intro { margin: 0; color: var(--text-ivory); line-height: 1.65; }
+.azkar-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+  background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 14px;
+}
+.azkar-tab {
+  font: inherit; font-weight: 700; font-size: 0.98rem; color: var(--text-muted);
+  background: transparent; border: 0; border-radius: 10px; padding: 11px 8px; cursor: pointer;
+}
+.azkar-tab.is-active { background: var(--gold-primary); color: #ffffff; box-shadow: 0 6px 16px rgba(8, 127, 140, 0.22); }
+.azkar-bar { display: flex; align-items: center; gap: 12px; }
+.azkar-progress { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; font-weight: 600; color: var(--text-ivory); }
+.azkar-track { height: 8px; border-radius: 999px; background: #dcebf2; overflow: hidden; }
+.azkar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #087f8c, #0aa0a8); border-radius: inherit; transition: width 0.3s ease; }
+.azkar-reset {
+  font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--gold-primary);
+  background: transparent; border: 1px solid var(--border-gold); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.azkar-toggles { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.86rem; color: var(--text-ivory); }
+.azkar-toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.azkar-toggles input { accent-color: var(--gold-primary); width: 16px; height: 16px; }
+.azkar-done-msg {
+  margin: 0; padding: 14px 16px; border-radius: 12px; font-weight: 700;
+  background: var(--gold-soft-tint); color: var(--gold-bright); border: 1px solid var(--border-gold);
+}
+.azkar-done-msg[hidden] { display: none; }
+.azkar-list { display: flex; flex-direction: column; gap: 14px; }
+.azkar-card {
+  background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 16px;
+  padding: 18px 18px 14px; box-shadow: 0 8px 24px rgba(13, 92, 117, 0.05);
+  scroll-margin-top: 16px; transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+.azkar-card.is-done { border-color: var(--border-gold); background: #f7fbfc; }
+.azkar-card.is-done .azkar-ar, .azkar-card.is-done .azkar-tr, .azkar-card.is-done .azkar-en { opacity: 0.6; }
+.azkar-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.azkar-num {
+  width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: var(--gold-primary); background: var(--gold-soft-tint);
+}
+.azkar-times, .azkar-quran {
+  font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  color: var(--gold-bright); background: #eef7f9; border: 1px solid #d5ebef;
+}
+.azkar-quran { color: var(--text-muted); background: #f4f7fa; border-color: var(--border-subtle); }
+.azkar-pre { margin: 0 0 4px; font-family: var(--font-arabic); font-size: 1.15rem; color: var(--text-muted); line-height: 1.9; }
+.azkar-ar { margin: 0 0 10px; font-family: var(--font-arabic); font-size: 1.6rem; line-height: 2.1; color: var(--text-cream); }
+.azkar-tr { margin: 0 0 8px; font-style: italic; color: var(--gold-bright); line-height: 1.65; white-space: pre-line; }
+.azkar-en { margin: 0 0 8px; color: var(--text-ivory); line-height: 1.7; }
+.azkar-hide-tr .azkar-tr, .azkar-hide-en .azkar-en { display: none; }
+.azkar-more { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+.azkar-more summary { cursor: pointer; font-weight: 600; color: var(--gold-primary); }
+.azkar-more p { margin: 8px 0 0; line-height: 1.6; }
+.azkar-count {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font: inherit; color: #ffffff; background: var(--gold-primary); border: 0; border-radius: 12px;
+  padding: 14px 16px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, background 0.2s ease;
+}
+.azkar-count:active { transform: scale(0.985); }
+.azkar-count-label { font-weight: 600; font-size: 0.92rem; }
+.azkar-count-num { font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.azkar-card.is-done .azkar-count { background: #e3f1f3; color: var(--gold-bright); cursor: default; }
+.azkar-error { color: #a4372b; }
+.azkar-credit { margin-top: 6px; }
+@media (max-width: 560px) {
+  .azkar-card { padding: 16px 14px 12px; }
+  .azkar-ar { font-size: 1.45rem; }
+}
