@@ -30,7 +30,7 @@
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=6">
+  <link rel="stylesheet" href="assets/css/polish.css?v=7">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -52,6 +52,7 @@
       <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
       <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     </defs>
   </svg>
@@ -141,6 +142,13 @@
           <div class="nav-item-text">
             <span class="nav-item-title">Digital Tasbih Counter</span>
             <span class="nav-item-sub">Continuous Dhikr & Haptic Counter</span>
+          </div>
+        </a>
+        <a href="prayer.html" class="mobile-nav-link">
+          <span class="nav-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <div class="nav-item-text">
+            <span class="nav-item-title">Prayer Times</span>
+            <span class="nav-item-sub">Today's times &amp; next prayer countdown</span>
           </div>
         </a>
         <a href="#daily-dua" class="mobile-nav-link" onclick="closeMobileMenu()">
@@ -398,6 +406,11 @@
           <span class="quick-card-title">Tasbih</span>
           <span class="quick-card-sub">Dhikr counter</span>
         </button>
+        <a class="quick-card" href="prayer.html">
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <span class="quick-card-title">Prayer Times</span>
+          <span class="quick-card-sub">Next prayer countdown</span>
+        </a>
       </div>
     </section>
 
@@ -506,7 +519,7 @@
 
     <div class="footer-bottom-bar footer-bottom-simple">
       <div>© 2026 Sukun</div>
-      <div><a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
+      <div><a href="prayer.html">Prayer Times</a> · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
     </div>
   </footer>
 
