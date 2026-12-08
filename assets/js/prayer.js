@@ -257,7 +257,7 @@
       shownKey = key;
       const g = new Date(Date.UTC(now.y, now.m - 1, now.d));
       els.date.textContent = g.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-      els.hijri.textContent = today.hijri;
+      showHijri(now);
       els.nextName.textContent = "";
       if (els.status.textContent === LOADING) setStatus(""); // never clear a newer message
       tick();
@@ -314,6 +314,15 @@
 
   els.method.addEventListener("change", () => { if (settings) applySettings({}); });
   [els.schoolHanafi, els.schoolShafi].forEach(r => r.addEventListener("change", () => { if (settings) applySettings({}); }));
+
+  // The Hijri date follows the reader's moon-sighting setting (hijri.js) when it is loaded.
+  let lastNow = null;
+  function showHijri(now) {
+    lastNow = now;
+    const H = window.SukunHijri;
+    els.hijri.textContent = H ? H.format(H.hijriFor(now.y, now.m, now.d, H.getOffset())) : (today && today.hijri) || "";
+  }
+  document.addEventListener("sukun-hijri-change", () => { if (lastNow) showHijri(lastNow); });
 
   document.addEventListener("visibilitychange", () => { if (!document.hidden && today) tick(); });
 

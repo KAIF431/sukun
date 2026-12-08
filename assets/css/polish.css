@@ -1175,3 +1175,27 @@ a.quick-card { text-decoration: none; color: inherit; }
   .asma-ar { font-size: 1.6rem; }
   .asma-d-ar { font-size: 2.4rem; }
 }
+
+/* ---------- Hijri date (home ribbon) and Islamic dates (prayer.html) ---------- */
+.ribbon-hijri {
+  color: inherit; text-decoration: none; white-space: nowrap; display: inline-block;
+  direction: ltr; unicode-bidi: isolate;
+  margin-left: 10px; padding-left: 10px; border-left: 1px solid rgba(13, 92, 117, 0.25);
+}
+.ribbon-hijri:hover { text-decoration: underline; }
+.hijri-today { margin: 0; color: var(--text-ivory); }
+.hijri-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hijri-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 11px 2px; border-top: 1px solid #eef4f8;
+}
+.hijri-row:first-child { border-top: 0; }
+.hijri-name { display: flex; flex-direction: column; font-weight: 700; color: var(--text-cream); }
+.hijri-note { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+.hijri-when { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 0.85rem; color: var(--text-ivory); }
+.hijri-left { font-weight: 700; color: var(--gold-primary); }
+.hijri-adjust { margin-top: 4px; }
+@media (max-width: 768px) {
+  .top-ribbon { white-space: nowrap; }
+  .ribbon-hijri { margin-left: 8px; padding-left: 8px; }
+}

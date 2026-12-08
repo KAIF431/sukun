@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prayer Times — Sukun</title>
+  <title>Prayer Times &amp; Islamic Dates — Sukun</title>
   <meta name="description" content="Today's prayer times for your city with a countdown to the next prayer. Hanafi or Shafi'i Asr, free and without ads.">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#087f8c">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="preconnect" href="https://api.aladhan.com" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/polish.css?v=9">
+  <link rel="stylesheet" href="assets/css/polish.css?v=10">
 </head>
 <body class="doc-body prayer-body">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -49,6 +49,21 @@
 
     <ul class="prayer-list" id="prayerList" aria-label="Today's prayer times"></ul>
 
+    <section class="prayer-settings hijri-card" aria-labelledby="hijriTitle">
+      <h2 id="hijriTitle">Islamic dates</h2>
+      <p class="hijri-today">Today: <strong id="hijriToday"></strong></p>
+      <ul class="hijri-list" id="hijriEvents" aria-label="Coming Islamic dates"></ul>
+      <label class="prayer-option hijri-adjust">
+        <span>Moon sighting in your area</span>
+        <select id="hijriOffset" class="prayer-select">
+          <option value="-1">1 day behind Makkah (Umm al-Qura)</option>
+          <option value="0">Same as Makkah (Umm al-Qura)</option>
+          <option value="1">1 day ahead of Makkah (Umm al-Qura)</option>
+        </select>
+      </label>
+      <p class="prayer-note">Hijri dates follow the Umm al-Qura calendar. The real start of each month depends on the moon being seen, so please confirm Ramadan and Eid with your local masjid. In India and Pakistan the date is often one day behind Makkah.</p>
+    </section>
+
     <section class="prayer-settings" aria-label="Prayer time settings">
       <h2>Your city</h2>
       <form class="prayer-form" id="prayerForm" autocomplete="off">
@@ -80,13 +95,14 @@
         </fieldset>
       </div>
 
-      <p class="prayer-note">Times are calculated by <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan.com</a>. They can differ by a few minutes from your local masjid, so please follow your masjid's timetable for Jama'ah. The Hijri date may differ by a day from local moon sighting. Your location stays on this device and is sent only to AlAdhan to calculate the times.</p>
+      <p class="prayer-note">Times are calculated by <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan.com</a>. They can differ by a few minutes from your local masjid, so please follow your masjid's timetable for Jama'ah. Your location stays on this device and is sent only to AlAdhan to calculate the times.</p>
     </section>
   </main>
 
   <footer class="doc-footer">
     © 2026 Sukun · <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a>
   </footer>
-  <script src="assets/js/prayer.js?v=2" defer></script>
+  <script src="assets/js/hijri.js?v=1" defer></script>
+  <script src="assets/js/prayer.js?v=3" defer></script>
 </body>
 </html>

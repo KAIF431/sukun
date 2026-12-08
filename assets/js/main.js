@@ -5189,6 +5189,38 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Today's Hijri date in the top ribbon. Uses the browser's own Umm al-Qura calendar (works
+// offline) and the moon-sighting setting saved on the Prayer Times page (hijri.js).
+const SUKUN_HIJRI_MONTHS = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhirah",
+  "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhul Qa'dah", "Dhul Hijjah"];
+function sukunHijriToday(now) {
+  const d = now || new Date();
+  let offset = 0;
+  try { const v = +localStorage.getItem("sukun_hijri_offset_v1"); if (v === 1 || v === -1) offset = v; } catch (e) {}
+  try {
+    const p = {};
+    new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })
+      .formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + offset * 86400000))
+      .forEach(x => { p[x.type] = x.value; });
+    const m = +p.month;
+    if (!m || !SUKUN_HIJRI_MONTHS[m - 1]) return "";
+    return `${+p.day} ${SUKUN_HIJRI_MONTHS[m - 1]} ${parseInt(p.year, 10)} AH`;
+  } catch (e) {
+    return "";
+  }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const ribbon = document.querySelector(".top-ribbon");
+  const text = sukunHijriToday();
+  if (!ribbon || !text) return;
+  const a = document.createElement("a");
+  a.className = "ribbon-hijri";
+  a.href = "prayer.html#hijriTitle";
+  a.textContent = text;
+  a.title = "Islamic dates";
+  ribbon.appendChild(a);
+});
+
 // Links like about.html → "./#contact" open the contact form directly.
 document.addEventListener("DOMContentLoaded", () => {
   if (location.hash === "#contact" && typeof openModal === "function") openModal("contact");
