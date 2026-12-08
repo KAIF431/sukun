@@ -1237,3 +1237,16 @@ a.quick-card { text-decoration: none; color: inherit; }
 .parah-play-controls .parah-play-btn { padding: 8px 16px; font-size: 0.82rem; }
 .parah-play-controls .parah-stop-btn { padding: 7px 12px; font-size: 0.78rem; }
 .quran-ayah-card.is-playing { outline: 2px solid var(--gold-primary); outline-offset: 2px; background: rgba(14, 116, 144, 0.06); }
+
+/* ---- Read aloud: only in a voice of the text's own language ---- */
+body:not(.has-ar-voice) .tts-ar,
+body:not(.has-ur-voice) .tts-ur { display: none !important; }
+.hd-voice-btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px;
+  border: 1px solid var(--border-navy); border-radius: 999px; background: transparent;
+  color: var(--text-muted); font: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+}
+.hd-voice-btn .ico { width: 15px; height: 15px; }
+.hd-voice-btn:hover { background: var(--gold-soft-tint); color: var(--gold-primary); }
+.hd-voice-btn.speaking { background: var(--gold-primary); border-color: var(--gold-primary); color: #ffffff; }
+.hd-item-actions { flex-wrap: wrap; justify-content: flex-end; align-items: center; }

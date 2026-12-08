@@ -30,7 +30,7 @@
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=12">
+  <link rel="stylesheet" href="assets/css/polish.css?v=13">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -329,7 +329,7 @@
                   <button onclick="openModal('waqia')" class="action-pill-btn">
                     <svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg><span class="btn-label">Read Hadith &amp; Story</span>
                   </button>
-                  <button id="resultAudioBtn" onclick="playDuaAudio('result')" class="action-pill-btn icon-only" title="Listen" aria-label="Listen">
+                  <button id="resultAudioBtn" onclick="playDuaAudio('result')" class="action-pill-btn icon-only tts-ar" title="Listen in Arabic" aria-label="Listen in Arabic">
                     <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span class="btn-label">Listen</span>
                   </button>
                   <button onclick="copyDuaText('result')" class="action-pill-btn icon-only" title="Copy" aria-label="Copy">
@@ -451,7 +451,7 @@
             <button onclick="rotateDailyDua()" class="action-pill-btn" title="Shuffle Dua">
               <svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="btn-label">Shuffle</span>
             </button>
-            <button id="dailyAudioBtn" onclick="playDuaAudio('daily')" class="action-pill-btn icon-only" title="Listen" aria-label="Listen">
+            <button id="dailyAudioBtn" onclick="playDuaAudio('daily')" class="action-pill-btn icon-only tts-ar" title="Listen in Arabic" aria-label="Listen in Arabic">
               <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span class="btn-label">Listen</span>
             </button>
             <button onclick="copyDuaText('daily')" class="action-pill-btn icon-only" title="Copy" aria-label="Copy">
@@ -696,6 +696,6 @@
   <!-- Core Scripts -->
   <script src="assets/js/surah-registry.js?v=3.5"></script>
   <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=4.4"></script>
+  <script src="assets/js/main.js?v=4.5"></script>
 </body>
 </html>

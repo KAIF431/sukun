@@ -2570,49 +2570,96 @@ function displaySearchResult(item, shouldScroll = true) {
 }
 
 // 7. AUDIO RECITATION (Web Speech API)
+// Text is read only by a voice of its own language: Arabic by an Arabic voice, Urdu by an
+// Urdu voice. When the device has no such voice the button is hidden (body.has-ar-voice /
+// body.has-ur-voice), so nothing is ever read in an English voice.
+function sukunVoiceFor(lang) {
+  if (!("speechSynthesis" in window)) return null;
+  const re = new RegExp("^" + lang + "([-_]|$)", "i");
+  const voices = window.speechSynthesis.getVoices().filter(v => re.test(v.lang));
+  return voices.find(v => v.localService) || voices[0] || null;
+}
+
+function updateVoiceFlags() {
+  if (!document.body) return;
+  document.body.classList.toggle("has-ar-voice", !!sukunVoiceFor("ar"));
+  document.body.classList.toggle("has-ur-voice", !!sukunVoiceFor("ur"));
+}
+
+// Long text is spoken in short pieces: some browsers stop a single long utterance part-way.
+function splitSpeechText(text) {
+  const parts = String(text || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?؟۔،,;:])\s+/);
+  const out = [];
+  parts.forEach(p => {
+    while (p.length > 220) {
+      let cut = p.lastIndexOf(" ", 220);
+      if (cut < 80) cut = 220;
+      out.push(p.slice(0, cut)); p = p.slice(cut).trim();
+    }
+    if (p) out.push(p);
+  });
+  return out;
+}
+
+const sukunSpeech = { btn: null, run: 0 };
+
+function stopSpeaking() {
+  sukunSpeech.run++;
+  if (sukunSpeech.btn) sukunSpeech.btn.classList.remove("speaking");
+  sukunSpeech.btn = null;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+// Returns false when there is no voice for the language. Pressing the same button again stops it.
+function speakInVoice(text, lang, btn, onDone) {
+  const voice = sukunVoiceFor(lang);
+  if (!voice) return false;
+  const again = btn && sukunSpeech.btn === btn;
+  stopSpeaking();
+  if (again) return true;
+  const chunks = splitSpeechText(text);
+  if (!chunks.length) return true;
+  const run = sukunSpeech.run;
+  sukunSpeech.btn = btn || null;
+  if (btn) btn.classList.add("speaking");
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = lang === "ar" ? 0.85 : 0.95;
+    if (i === chunks.length - 1) {
+      u.onend = () => {
+        if (run !== sukunSpeech.run) return;
+        if (btn) btn.classList.remove("speaking");
+        sukunSpeech.btn = null;
+        if (onDone) onDone();
+      };
+    }
+    u.onerror = () => { if (run === sukunSpeech.run && btn) btn.classList.remove("speaking"); };
+    window.speechSynthesis.speak(u);
+  });
+  return true;
+}
+
+if ("speechSynthesis" in window) {
+  try { window.speechSynthesis.addEventListener("voiceschanged", updateVoiceFlags); } catch (e) {}
+}
+document.addEventListener("DOMContentLoaded", updateVoiceFlags);
+
 function playDuaAudio(type) {
-  if (!('speechSynthesis' in window)) {
-    showToast("Audio recitation is not supported by your browser.");
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
   let textToSpeak = "";
   let btnId = "";
-
-  if (type === 'daily') {
+  if (type === 'daily' && currentDailyDua) {
     textToSpeak = currentDailyDua.arabic;
     btnId = "dailyAudioBtn";
   } else if (type === 'result' && currentSearchResult) {
     textToSpeak = currentSearchResult.arabic;
     btnId = "resultAudioBtn";
   }
-
   if (!textToSpeak) return;
-
-  const btn = document.getElementById(btnId);
-  if (btn) btn.classList.add("speaking");
-
-  const utterance = new SpeechSynthesisUtterance(textToSpeak);
-  utterance.lang = "ar-SA";
-  utterance.rate = 0.85;
-
-  const voices = window.speechSynthesis.getVoices();
-  const arabicVoice = voices.find(v => v.lang.startsWith("ar"));
-  if (arabicVoice) {
-    utterance.voice = arabicVoice;
+  if (!speakInVoice(textToSpeak, "ar", document.getElementById(btnId))) {
+    showToast("Your device has no Arabic voice, so this Dua cannot be read aloud here.");
   }
-
-  utterance.onend = () => {
-    if (btn) btn.classList.remove("speaking");
-  };
-
-  utterance.onerror = () => {
-    if (btn) btn.classList.remove("speaking");
-  };
-
-  window.speechSynthesis.speak(utterance);
 }
 
 // 8. CLIPBOARD COPY ENGINE
@@ -3017,7 +3064,7 @@ function closeModal() {
     wbwAudioObj = null;
   }
   document.querySelectorAll(".wbw-word.playing").forEach(el => el.classList.remove("playing"));
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopSpeaking();
   hideFloatingHasanatWidget();
   endReadingSession();
   document.body.style.overflow = "auto";
@@ -3649,9 +3696,7 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
     currentAyahAudioObj.pause();
     currentAyahAudioObj = null;
   }
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  stopSpeaking();
 
   const sPad = String(surahNum).padStart(3, '0');
   const aPad = String(ayahNum).padStart(3, '0');
@@ -3667,40 +3712,18 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
     markAyahRead(key, hasanat, label);
   };
 
-  audio.onerror = () => {
-    // Fallback to SpeechSynthesis if offline or network error
-    if ('speechSynthesis' in window) {
-      const elem = document.getElementById("ayahText_" + key);
-      if (elem) {
-        const utterance = new SpeechSynthesisUtterance(elem.innerText);
-        utterance.lang = "ar-SA";
-        utterance.rate = 0.85;
-        const voices = window.speechSynthesis.getVoices();
-        const arVoice = voices.find(v => v.lang.startsWith("ar"));
-        if (arVoice) utterance.voice = arVoice;
-        utterance.onend = () => markAyahRead(key, hasanat, label);
-        window.speechSynthesis.speak(utterance);
-      }
-    } else {
-      markAyahRead(key, hasanat, label);
-    }
+  // If the recitation cannot load (offline), an Arabic device voice reads the Ayah instead —
+  // only when the device has one; it is never read in another language's voice.
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack || currentAyahAudioObj !== audio) return;
+    fellBack = true;
+    const elem = document.getElementById("ayahText_" + key);
+    const ok = elem && speakInVoice(elem.textContent, "ar", null, () => markAyahRead(key, hasanat, label));
+    if (!ok) showToast("The recitation could not be loaded. Please check your internet connection.");
   };
-
-  audio.play().catch(() => {
-    if ('speechSynthesis' in window) {
-      const elem = document.getElementById("ayahText_" + key);
-      if (elem) {
-        const utterance = new SpeechSynthesisUtterance(elem.innerText);
-        utterance.lang = "ar-SA";
-        utterance.rate = 0.85;
-        const voices = window.speechSynthesis.getVoices();
-        const arVoice = voices.find(v => v.lang.startsWith("ar"));
-        if (arVoice) utterance.voice = arVoice;
-        utterance.onend = () => markAyahRead(key, hasanat, label);
-        window.speechSynthesis.speak(utterance);
-      }
-    }
-  });
+  audio.onerror = fallback;
+  audio.play().catch(fallback);
 }
 
 function copySingleAyahText(num) {
@@ -4588,7 +4611,8 @@ function renderHadithItem(h, meta) {
       <div class="hd-item-top">
         <span class="hd-num">Hadith ${h.num}</span>
         <div class="hd-item-actions">
-          <button type="button" class="hd-icon-btn" onclick="playHadithAudio('${id}')" title="Listen" aria-label="Listen to Hadith ${h.num}"><svg class="ico"><use href="#i-volume"/></svg></button>
+          <button type="button" class="hd-voice-btn tts-ar" onclick="playHadithAudio('${id}', this)" title="Listen in Arabic" aria-label="Listen to Hadith ${h.num} in Arabic"><svg class="ico"><use href="#i-volume"/></svg><span>Arabic</span></button>
+          ${h.urdu ? `<button type="button" class="hd-voice-btn tts-ur" onclick="playHadithUrdu(${Number(h.num) || 0}, this)" title="Listen in Urdu" aria-label="Listen to Hadith ${h.num} in Urdu"><svg class="ico"><use href="#i-volume"/></svg><span>Urdu</span></button>` : ''}
           <button type="button" class="hd-icon-btn" onclick="copySingleAyahText('${id}')" title="Copy" aria-label="Copy Hadith ${h.num}"><svg class="ico"><use href="#i-copy"/></svg></button>
         </div>
       </div>
@@ -4834,24 +4858,18 @@ async function jumpToHadithNumber(collectionId) {
   }
 }
 
-function playHadithAudio(elemId) {
+function playHadithAudio(elemId, btn) {
   const elem = document.getElementById(elemId);
   if (!elem) return;
-  if (!('speechSynthesis' in window)) {
-    showToast("Audio is not supported by your browser.");
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(elem.innerText);
-  utterance.lang = "ar-SA";
-  utterance.rate = 0.85;
+  if (!speakInVoice(elem.textContent, "ar", btn)) showToast("Your device has no Arabic voice, so this Hadith cannot be read aloud here.");
+}
 
-  const voices = window.speechSynthesis.getVoices();
-  const arVoice = voices.find(v => v.lang.startsWith("ar"));
-  if (arVoice) utterance.voice = arVoice;
-
-  window.speechSynthesis.speak(utterance);
-  showToast("Playing authentic Hadith recitation...");
+// The Urdu translation is read only by an Urdu voice (never an English one).
+function playHadithUrdu(num, btn) {
+  const item = btn ? btn.closest(".hd-item") : document.getElementById("hadith_" + num);
+  const urdu = item ? item.querySelector(".hd-urdu") : null;
+  if (!urdu || !urdu.textContent.trim()) { showToast("Urdu is not available for this Hadith."); return; }
+  if (!speakInVoice(urdu.textContent, "ur", btn)) showToast("Your device has no Urdu voice, so the Urdu cannot be read aloud here.");
 }
 
 // ==========================================================================
