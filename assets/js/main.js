@@ -1073,6 +1073,7 @@ function romanizeUrduWord(word) {
   // Where the second sound of the word sits: an aspirate ھ joins the first consonant.
   const clusterAt = w[1] === "ھ" ? 2 : 1;
   let out = "";
+  let lastVowelAt = 0;
 
   for (let i = 0; i < n; i++) {
     const ch = w[i];
@@ -1092,12 +1093,26 @@ function romanizeUrduWord(word) {
     // Urdu words never open with two consonants: speech puts a short vowel
     // between them (zaban, khabar, farma, rahe). Before ہ + consonant that
     // vowel is heard as "e" (kehte, pehle, mehrban).
-    if (i === clusterAt && isUrduConsonant(w[i - 1]) && i < n - 1) {
+    if (i === clusterAt && isUrduConsonant(w[0]) && i < n - 1) {
       const consonantal = isUrduConsonant(ch) ||
         ((ch === "ی" || ch === "و") && isUrduVowelLetter(next) && !(ch === "و" && prev === "خ"));
       if (consonantal) {
         out += (ch === "ہ" && isUrduConsonant(next)) ? "e" : "a";
+        lastVowelAt = i;
       }
+    }
+
+    // Three consonants in a row are never said together: a short "a" goes
+    // before the third (qadrat, not qadrt; mahtarma, not mahtrma).
+    // Verb endings -na/-ne/-ni/-ta/-te/-ti keep the cluster (bakhshne, karte).
+    const verbEnding = (ch === "ن" || ch === "ت") && i === n - 2 && "اےی".includes(next);
+    if (isUrduConsonant(ch) && i > clusterAt && !verbEnding) {
+      let run = 0;
+      for (let j = i - 1; j >= lastVowelAt && run < 2; j--) {
+        if (w[j] === "ھ") continue;
+        if (isUrduConsonant(w[j])) run++; else break;
+      }
+      if (run >= 2 && !/[aeiou]$/.test(out)) { out += "a"; lastVowelAt = i; }
     }
 
     switch (ch) {
@@ -1139,27 +1154,138 @@ function romanizeUrduWord(word) {
   return out;
 }
 
+// Short words that are often written joined to the next or previous word in the
+// source data ("کاحکم", "نےکہا"). Only these may be split off an unknown word,
+// so a real word such as "امام" or "جناب" is never broken into two.
+// Huroof Muqatta'at (the opening letters of 29 Surahs), keyed without vowel marks
+const URDU_MUQATTAAT = {
+  "الم": "Alif Laam Meem", "المص": "Alif Laam Meem Saad", "الر": "Alif Laam Ra", "المر": "Alif Laam Meem Ra",
+  "کہیعص": "Kaaf Ha Ya Ain Saad", "طہ": "Ta Ha", "طسم": "Ta Seen Meem", "طس": "Ta Seen", "یس": "Ya Seen",
+  "ص": "Saad", "حم": "Ha Meem", "عسق": "Ain Seen Qaaf", "ق": "Qaaf", "ن": "Noon"
+};
+const URDU_JOINED_BEFORE =new Set(["کا", "کی", "کے", "کو", "سے", "نے", "اور", "میں", "پر"]);
+const URDU_JOINED_AFTER = new Set(["گا", "گی", "گے"]);
+const URDU_VERB_HEADS = ["کر", "ہو", "آ", "لے", "دے", "جا", "رکھ", "بنا", "دکھا", "سنا", "ڈال", "اٹھا", "بیٹھ", "چھوڑ", "نکال"];
+const URDU_VERB_AUX = new Set([
+  "دیا", "دی", "دے", "دیں", "دو", "دیتا", "دیتے", "دیتی", "دیئے", "دیے", "دیجیے", "دیجئے", "دوں",
+  "لیا", "لی", "لے", "لو", "لیں", "لیتا", "لیتے", "لیتی", "لوں", "لیجیے", "لیجئے",
+  "گیا", "گئی", "گئے", "گئیں", "جائے", "جائیں", "جاتا", "جاتے", "جاتی", "جاؤ", "جا", "جاؤں",
+  "سکتا", "سکتے", "سکتی", "سکے", "سکو", "سکیں", "سکا", "سکوں",
+  "چکا", "چکے", "چکی", "چکیں", "رہا", "رہے", "رہی", "کر", "پہنچا", "پکڑا", "موجود"
+]);
+
+// The big hand-checked word list (assets/js/urdu-roman-dict.js) is loaded on first need,
+// so the home page stays light. Until it arrives the base list above is used.
+let urduRomanDictPromise = null;
+function ensureUrduRomanDict() {
+  if (window.SukunUrduRomanExtra) {
+    if (!ensureUrduRomanDict.merged) { Object.assign(SukunUrduDictionary, window.SukunUrduRomanExtra); ensureUrduRomanDict.merged = true; }
+    return Promise.resolve(true);
+  }
+  if (typeof document === "undefined") return Promise.resolve(false);
+  if (!urduRomanDictPromise) {
+    urduRomanDictPromise = new Promise(resolve => {
+      const s = document.createElement("script");
+      s.src = "assets/js/urdu-roman-dict.js?v=1";
+      s.async = true;
+      s.onload = () => { ensureUrduRomanDict(); resolve(true); };
+      s.onerror = () => { urduRomanDictPromise = null; resolve(false); };
+      document.head.appendChild(s);
+    });
+  }
+  return urduRomanDictPromise;
+}
+
+// Source text fixes that do not change meaning: a few Hadith in the data lost
+// their opening "ہم" ("کو حمیدی نے ..." instead of "ہم کو حمیدی نے ...").
+function cleanHadithUrdu(text) {
+  if (!text || typeof text !== "string") return "";
+  return text.replace(/^\s*(کو|سے)\s+(?=\S+\s+(?:\S+\s+){0,3}نے\s)/, "ہم $1 ");
+}
+
+function urduRomanLookup(word) {
+  return SukunUrduDictionary[word] || null;
+}
+
+// One Urdu word → Roman: dictionary first, then a joined pair of words, then letter rules.
+function romanizeUrduToken(word, raw) {
+  const known = urduRomanLookup(word);
+  if (known) return known;
+  // Compound verbs written as one word: کردیا → kar diya, ہوگئے → ho gaye, آجائے → aa jaye
+  for (const head of URDU_VERB_HEADS) {
+    const rest = word.slice(head.length);
+    if (word.startsWith(head) && URDU_VERB_AUX.has(rest)) {
+      return urduRomanLookup(head) + " " + urduRomanLookup(rest);
+    }
+  }
+  // بے + word: بےحیائی → behayayi, بےخبر → bekhabar
+  if (word.startsWith("بے") && word.length > 3 && urduRomanLookup(word.slice(2))) {
+    return "be" + urduRomanLookup(word.slice(2)).toLowerCase();
+  }
+  for (let i = 1; i < word.length; i++) {
+    const a = word.slice(0, i), b = word.slice(i);
+    if ((URDU_JOINED_BEFORE.has(a) && b.length >= 3 && urduRomanLookup(b)) ||
+        (URDU_JOINED_AFTER.has(b) && a.length >= 2 && urduRomanLookup(a))) {
+      return urduRomanLookup(a) + " " + urduRomanLookup(b);
+    }
+  }
+  return romanizeUrduWord(raw || word);
+}
+
+// Words the source split by a stray space ("رسو ل", "انہو ں", "ا للہ", "او رات").
+function joinBrokenUrduWords(words) {
+  const out = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i], next = words[i + 1];
+    if (next && !urduRomanLookup(w) && ((next.length === 1 && next !== "و") || (urduRomanLookup(w + next) && (w.length <= 3 || next.length <= 2)))) {
+      out.push(w + next); i++; continue;
+    }
+    if (w === "او" && next && next[0] === "ر" && next.length > 1) {
+      out.push("اور"); words[i + 1] = next.slice(1); continue;
+    }
+    out.push(w);
+  }
+  return out;
+}
+
 function transliterateUrduToHinglish(urduText) {
   if (!urduText || typeof urduText !== "string") return "";
 
   let text = urduText
     // Arabic-script letter forms that appear in Urdu data → Urdu forms
     .replace(/ي/g, "ی")
+    .replace(/ى/g, "ی")
     .replace(/ك/g, "ک")
     .replace(/ه/g, "ہ")
     .replace(/ة/g, "ۃ")
+    .replace(/[أإ]/g, "ا")
     // Strip short-vowel marks (keep the dagger alif ٰ, which changes the sound) and ZWNJ
-    .replace(/[ً-ٟ‌]/g, "")
+    .replace(/[ً-ٟ‌ٴ]/g, "")
     .replace(/اللٰہ/g, "اللہ")
+    // Footnote markers such as "۱؎" are notes for the printed book, not part of the text
+    .replace(/[۰-۹0-9]*؎/g, "")
+    .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
     .replace(/۔/g, ". ")
     .replace(/،/g, ", ")
     .replace(/؛/g, "; ")
     .replace(/؟/g, "? ")
-    .replace(/[«»"']/g, "")
+    .replace(/[«»"'’‘“”]/g, "")
     .replace(/ﷺ/g, " (sallallahu alayhi wa sallam)")
     .replace(/ؑ/g, " (alayhis salaam)")
     .replace(/ؓ/g, " (radiyallahu anhu)")
     .replace(/ؒ/g, " (rahimahullah)");
+
+  // Opening letters of a Surah (Huroof Muqatta'at) are read letter by letter
+  let muqattaat = "";
+  text = text.replace(/^\s*([^\s.,;:!?]+)(?=$|[\s.,;:!?])/, (m, first) => {
+    const name = URDU_MUQATTAAT[first.replace(/ٰ/g, "")];
+    if (!name) return m;
+    muqattaat = name;
+    return " ";
+  });
+
+  // Mend words split by a stray space before matching phrases
+  text = text.replace(/[^\s.,;:!?()\[\]]+(?:\s+[^\s.,;:!?()\[\]]+)*/g, run => joinBrokenUrduWords(run.split(/\s+/)).join(" "));
 
   for (const [pattern, roman] of SukunUrduPhrases) {
     text = text.replace(pattern, (m, lead) => lead + roman);
@@ -1172,27 +1298,26 @@ function transliterateUrduToHinglish(urduText) {
     if (!token || !token.trim() || /^[.,;:!?()\[\]]+$/.test(token)) {
       return token;
     }
-
     const word = token.trim();
+    if (!/[؀-ۿ]/.test(word)) return word;
     const cleanWord = word.replace(/ٰ/g, "");
-
-    if (SukunUrduDictionary[cleanWord]) {
-      return SukunUrduDictionary[cleanWord];
-    }
-
-    // Two dictionary words written without a space (e.g. "فرمائےگا"). Only split
-    // where the second part starts a new syllable, so "جنہیں" is not read as "jin hain".
-    for (const [w, roman] of Object.entries(SukunUrduDictionary)) {
-      if (cleanWord.length > w.length && cleanWord.endsWith(w) && !"ہھیوںےئ".includes(w[0])) {
-        const prefix = cleanWord.slice(0, cleanWord.length - w.length);
-        if (prefix.length > 1 && SukunUrduDictionary[prefix]) {
-          return SukunUrduDictionary[prefix] + " " + roman;
-        }
-      }
-    }
-
-    return romanizeUrduWord(word);
+    return romanizeUrduToken(cleanWord, word);
   });
+
+  // "کیا" is "kya" (what / did?) at the start of a clause and "kiya" (did) after a word;
+  // "میں" is "main" (I) at the start of a clause and "mein" (in) after a word.
+  let prevWord = "";
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (!t || !t.trim()) continue;
+    if (/^[.,;:!?()\[\]]+$/.test(t)) { prevWord = ""; continue; }
+    const w = t.trim();
+    const clauseStart = !prevWord || prevWord === "کہ" || prevWord === "تو" || prevWord === "اور" || prevWord === "پس";
+    if (w === "کیا" && !clauseStart) convertedTokens[i] = "kiya";
+    if (w === "میں" && clauseStart) convertedTokens[i] = "main";
+    if (w === "ہوں" && (prevWord === "نہیں" || /(تا|رہا|چکا|سکا|ہوا)$/.test(prevWord))) convertedTokens[i] = "hoon";
+    prevWord = w;
+  }
 
   let result = convertedTokens.join("")
     .replace(/\s+/g, " ")
@@ -1201,6 +1326,7 @@ function transliterateUrduToHinglish(urduText) {
     .trim();
 
   result = result.replace(/(^\s*|[.!?]\s+)([a-z])/g, (m, p1, p2) => p1 + p2.toUpperCase());
+  if (muqattaat) result = muqattaat + (result ? (/^[.,;:!?]/.test(result) ? "" : " ") + result : "");
   return result;
 }
 
@@ -4300,7 +4426,8 @@ async function loadHadithChapter(collectionId, sectionId) {
     const [araRes, urdRes, engRes] = await Promise.all([
       fetchHadithJson(`ara-${slug}/sections/${sectionId}.json`),
       fetchHadithJson(`urd-${slug}/sections/${sectionId}.json`),
-      fetchHadithJson(`eng-${slug}/sections/${sectionId}.json`)
+      fetchHadithJson(`eng-${slug}/sections/${sectionId}.json`),
+      ensureUrduRomanDict()
     ]);
 
     if (!araRes || !araRes.hadiths || araRes.hadiths.length === 0) {
@@ -4308,7 +4435,7 @@ async function loadHadithChapter(collectionId, sectionId) {
     }
 
     const urdMap = new Map();
-    if (urdRes && urdRes.hadiths) urdRes.hadiths.forEach(h => urdMap.set(h.hadithnumber, h.text));
+    if (urdRes && urdRes.hadiths) urdRes.hadiths.forEach(h => urdMap.set(h.hadithnumber, cleanHadithUrdu(h.text)));
     const engMap = new Map();
     if (engRes && engRes.hadiths) engRes.hadiths.forEach(h => engMap.set(h.hadithnumber, h.text));
 
