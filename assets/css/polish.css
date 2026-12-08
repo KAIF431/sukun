@@ -1199,3 +1199,29 @@ a.quick-card { text-decoration: none; color: inherit; }
   .top-ribbon { white-space: nowrap; }
   .ribbon-hijri { margin-left: 8px; padding-left: 8px; }
 }
+
+/* ---------- Saved Ayahs + notes (Saved modal, Quran reader) ---------- */
+.ayah-save-btn.is-saved { background: var(--gold-soft-tint); border-color: var(--gold-primary); color: var(--gold-bright); }
+.saved-section-title {
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  color: var(--gold-muted); margin: 6px 0 4px;
+}
+.saved-ayah { border-bottom: 1px solid var(--border-subtle); padding: 16px 0; }
+.saved-ayah-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.saved-ayah-head h4 { font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-bright); margin: 0; }
+.saved-ayah-actions { display: flex; align-items: center; gap: 8px; }
+.saved-ayah-actions .action-btn { padding: 5px 12px; font-size: 0.75rem; }
+.saved-remove {
+  background: none; border: none; color: #b42318; font-size: 0.7rem; letter-spacing: 1.2px;
+  text-transform: uppercase; cursor: pointer; padding: 6px 4px;
+}
+.saved-ayah-ar { font-family: var(--font-arabic); font-size: 1.55rem; line-height: 2.1; color: #0d2c3f; margin: 0 0 8px; }
+.saved-ayah-tr { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; margin: 0 0 10px; }
+.saved-ayah-tr[lang="ur"] { font-family: var(--font-urdu); line-height: 2.1; }
+.saved-ayah-note-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-ivory); margin-bottom: 4px; }
+.saved-ayah-note {
+  width: 100%; font: inherit; font-size: 0.9rem; color: var(--text-cream); resize: vertical; min-height: 56px;
+  padding: 9px 11px; border: 1px solid var(--border-navy); border-radius: 10px; background: #f7fbfd;
+}
+.saved-ayah-note:focus { outline: 2px solid var(--gold-primary); outline-offset: 1px; border-color: transparent; }
+.saved-ayah-status { display: block; min-height: 1em; font-size: 0.74rem; color: var(--gold-muted); margin-top: 4px; }

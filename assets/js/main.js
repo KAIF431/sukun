@@ -2792,7 +2792,7 @@ function loadSavedFromStorage() {
 
 function updateSavedBadge() {
   const badge = document.getElementById("savedCounter");
-  if (badge) badge.innerText = savedDuas.length;
+  if (badge) badge.innerText = savedDuas.length + (typeof loadAyahBookmarks === "function" ? loadAyahBookmarks().length : 0);
 }
 
 function toggleSaveItem(item) {
@@ -2932,11 +2932,12 @@ function openModal(type) {
     currentModalContext = 'saved';
     updateModalBackButton('saved');
     pushModalHistoryState('saved');
-    title.innerText = "Your Saved Sanctuary Duas";
+    title.innerText = "Saved Duas & Ayahs";
+    const ayahsHtml = savedAyahsHtml();
     if (savedDuas.length === 0) {
-      body.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 48px 0;">No Duas saved yet. Click 'Bookmark' on any Dua to preserve it here.</p>`;
+      body.innerHTML = ayahsHtml + `<p style="color: var(--text-muted); text-align: center; padding: ${ayahsHtml ? "24px" : "48px"} 0;">No Duas saved yet. Tap 'Bookmark' on any Dua, or '☆ Save' on any Ayah in the Quran reader, to keep it here.</p>`;
     } else {
-      body.innerHTML = savedDuas.map(d => `
+      body.innerHTML = ayahsHtml + (ayahsHtml ? `<h3 class="saved-section-title">Saved Duas (${savedDuas.length})</h3>` : "") + savedDuas.map(d => `
         <div style="border-bottom: 1px solid var(--border-subtle); padding: 20px 0;">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
             <h4 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-bright);">${d.title}</h4>
@@ -3152,6 +3153,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
                 <span>✓ Read</span>
               </button>
               <button onclick="copySingleAyah(${a.ayahNumber})" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
+              ${ayahSaveButtonHtml(surah.number, a.ayahNumber)}
             </div>
           </div>
           <p class="ayah-arabic-text" id="ayahText_${a.ayahNumber}">${a.ayahNumber === 1 ? stripLeadingBismillah(a.arabic, surah.number) : a.arabic}</p>
@@ -3232,6 +3234,126 @@ function removeSavedDua(id) {
   updateDailyBookmarkUI();
   updateResultBookmarkUI();
   openModal('saved');
+}
+
+// ================= SAVED AYAHS + NOTES =================
+// Kept only on this device. Each entry: { id: "s:a", s, a, surah, arabic, en, ur, note, savedAt }.
+const AYAH_BOOKMARKS_KEY = "sukun_ayah_bookmarks_v1";
+const AYAH_NOTE_MAX = 1000;
+
+function loadAyahBookmarks() {
+  try {
+    const list = JSON.parse(localStorage.getItem(AYAH_BOOKMARKS_KEY) || "[]");
+    return Array.isArray(list) ? list.filter(b => b && b.id && b.s && b.a) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveAyahBookmarks(list) {
+  try { localStorage.setItem(AYAH_BOOKMARKS_KEY, JSON.stringify(list)); } catch (e) {
+    showToast("Your browser storage is full, so this could not be saved.");
+  }
+  updateSavedBadge();
+}
+
+function isAyahBookmarked(s, a) {
+  const id = Number(s) + ":" + Number(a);
+  return loadAyahBookmarks().some(b => b.id === id);
+}
+
+function setAyahSaveButton(btn, saved) {
+  btn.classList.toggle("is-saved", saved);
+  btn.setAttribute("aria-pressed", saved ? "true" : "false");
+  btn.innerHTML = saved ? "★ Saved" : "☆ Save";
+  btn.title = saved ? "Remove from Saved" : "Save this Ayah";
+}
+
+// The Save button shown on every Ayah card in the Surah and Parah readers.
+function ayahSaveButtonHtml(s, a) {
+  const saved = isAyahBookmarked(s, a);
+  return `<button type="button" onclick="toggleAyahBookmark(${Number(s)}, ${Number(a)}, this)" class="action-btn ayah-save-btn${saved ? " is-saved" : ""}" data-ayah-id="${Number(s)}:${Number(a)}" aria-pressed="${saved}" title="${saved ? "Remove from Saved" : "Save this Ayah"}" style="padding: 4px 10px; font-size: 0.7rem;">${saved ? "★ Saved" : "☆ Save"}</button>`;
+}
+
+function toggleAyahBookmark(s, a, btn) {
+  s = Number(s); a = Number(a);
+  const id = s + ":" + a;
+  const list = loadAyahBookmarks();
+  const idx = list.findIndex(b => b.id === id);
+  if (idx >= 0) {
+    if (list[idx].note && !confirm("Remove this Ayah from Saved? Your note on it will be deleted too.")) return;
+    list.splice(idx, 1);
+    showToast("Ayah removed from Saved.");
+  } else {
+    const card = btn && btn.closest ? btn.closest(".quran-ayah-card") : null;
+    const text = sel => {
+      const el = card && card.querySelector(sel);
+      return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+    };
+    const info = (typeof buildSurahNameIndex === "function") ? buildSurahNameIndex().byNumber.get(s) : null;
+    list.unshift({
+      id, s, a, surah: info ? info.name : "Surah " + s,
+      arabic: text(".ayah-arabic-text"), en: text(".ayah-english-text"), ur: text(".ayah-urdu-text"),
+      note: "", savedAt: Date.now()
+    });
+    showToast("Ayah saved. You can add a note under Saved.");
+  }
+  saveAyahBookmarks(list);
+  document.querySelectorAll(`.ayah-save-btn[data-ayah-id="${id}"]`).forEach(b => setAyahSaveButton(b, idx < 0));
+}
+
+let ayahNoteTimer = null;
+function updateAyahNote(id, value) {
+  clearTimeout(ayahNoteTimer);
+  ayahNoteTimer = setTimeout(() => {
+    const list = loadAyahBookmarks();
+    const item = list.find(b => b.id === id);
+    if (!item) return;
+    item.note = String(value || "").slice(0, AYAH_NOTE_MAX);
+    saveAyahBookmarks(list);
+    const st = document.querySelector(`.saved-ayah[data-id="${id}"] .saved-ayah-status`);
+    if (st) st.textContent = "Note saved on this device";
+  }, 400);
+}
+
+function removeAyahBookmark(id) {
+  const list = loadAyahBookmarks();
+  const item = list.find(b => b.id === id);
+  if (!item) return;
+  if (item.note && !confirm("Remove this Ayah from Saved? Your note on it will be deleted too.")) return;
+  saveAyahBookmarks(list.filter(b => b.id !== id));
+  openModal('saved');
+}
+
+// Open the Surah reader and scroll to the saved Ayah.
+function openSavedAyah(s, a) {
+  const info = (typeof buildSurahNameIndex === "function") ? buildSurahNameIndex().byNumber.get(Number(s)) : null;
+  if (!info) { showToast("This Surah could not be opened."); return; }
+  pendingResume = { id: "surah:" + Number(s), key: String(Number(a)) };
+  openModal(surahOpenId(info));
+}
+
+function savedAyahsHtml() {
+  const list = loadAyahBookmarks();
+  if (!list.length) return "";
+  return `<h3 class="saved-section-title">Saved Ayahs (${list.length})</h3>` + list.map(b => {
+    const meaning = b.en || b.ur || "";
+    const isUrdu = !b.en && !!b.ur;
+    return `<div class="saved-ayah" data-id="${escapeHtml(b.id)}">
+  <div class="saved-ayah-head">
+    <h4>${escapeHtml(b.surah)} · Ayah ${Number(b.a)}</h4>
+    <div class="saved-ayah-actions">
+      <button type="button" class="action-btn" onclick="openSavedAyah(${Number(b.s)}, ${Number(b.a)})">Open</button>
+      <button type="button" class="saved-remove" onclick="removeAyahBookmark('${escapeHtml(b.id)}')">Remove</button>
+    </div>
+  </div>
+  ${b.arabic ? `<p class="saved-ayah-ar" lang="ar" dir="rtl">${escapeHtml(b.arabic)}</p>` : ""}
+  ${meaning ? `<p class="saved-ayah-tr"${isUrdu ? ' lang="ur" dir="rtl"' : ""}>${escapeHtml(meaning)}</p>` : ""}
+  <label class="saved-ayah-note-label" for="note_${escapeHtml(b.id.replace(":", "_"))}">My note</label>
+  <textarea class="saved-ayah-note" id="note_${escapeHtml(b.id.replace(":", "_"))}" maxlength="${AYAH_NOTE_MAX}" rows="2" placeholder="Write a reflection or reminder for yourself…" oninput="updateAyahNote('${escapeHtml(b.id)}', this.value)">${escapeHtml(b.note || "")}</textarea>
+  <span class="saved-ayah-status" aria-live="polite"></span>
+</div>`;
+  }).join("");
 }
 
 // The site is static and has no mail server, so the form hands the message to the
@@ -3738,6 +3860,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
                     <span>✓ Read</span>
                   </button>
                   <button onclick="copySingleAyahText('${a.numberInSurah}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
+                  ${ayahSaveButtonHtml(s.number, a.numberInSurah)}
                 </div>
               </div>
               <p class="ayah-arabic-text" id="ayahText_${a.numberInSurah}">${a.text}</p>
@@ -3859,6 +3982,7 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
             <span>✓ Read</span>
           </button>
           <button onclick="copySingleAyahText('${key}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
+          ${ayahSaveButtonHtml(surahNum, a.numberInSurah)}
         </div>
       </div>
       <p class="ayah-arabic-text" id="ayahText_${key}">${escapeHtml(a.text)}</p>
