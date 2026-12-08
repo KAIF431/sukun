@@ -881,3 +881,29 @@ body.explore-in-view .nav-tasbih-btn {
 .surah-row-sub { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .surah-row-arabic { flex: 0 0 auto; font-family: var(--font-quran); font-size: 1.35rem; color: var(--gold-bright); line-height: 1.6; }
 .surah-row-listen { flex: 0 0 auto; }
+
+/* PR 8: Hadith "Load more" (25 at a time) */
+.hd-more { display: flex; justify-content: center; margin: 6px 0 4px; }
+.hd-more:empty { display: none; }
+.hd-more-btn { width: 100%; max-width: 360px; justify-content: center; }
+.hd-more-left { opacity: .7; font-weight: 500; margin-left: 4px; }
+.hd-urdu-peek { margin: 4px 0 2px; }
+.hd-urdu-peek summary { cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--primary, #087f8c); list-style: none; display: inline-block; padding: 2px 0; }
+.hd-urdu-peek summary::-webkit-details-marker { display: none; }
+.hd-urdu-peek summary::before { content: "+ "; }
+.hd-urdu-peek[open] summary::before { content: "− "; }
+.hd-urdu-peek .hd-urdu { margin-top: 6px; }
+
+/* PR 8: four-Qul chooser in search */
+.qul-chooser { padding: 4px 2px; }
+.qul-title { margin: 0 0 12px; font-weight: 600; color: var(--text-main, #12333a); }
+.qul-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.qul-choice { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(8, 127, 140, .18); background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .15s, box-shadow .15s; }
+.qul-choice:hover, .qul-choice:focus-visible { border-color: #087f8c; box-shadow: 0 4px 14px rgba(8, 127, 140, .12); outline: none; }
+.qul-num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #087f8c; color: #fff; font-size: .8rem; font-weight: 700; }
+.qul-name { font-weight: 600; }
+.qul-ar { font-family: var(--font-arabic-title, 'Amiri Quran', serif); font-size: 1.15rem; color: #087f8c; }
+@media (max-width: 560px) { .qul-grid { grid-template-columns: 1fr; } }
+
+/* PR 8: Bismillah as its own line when a new Surah starts inside a Parah */
+.parah-bismillah { display: block; margin-top: 10px; font-family: var(--font-arabic-title, 'Amiri Quran', serif); font-size: 1.5rem; line-height: 2; color: #087f8c; text-align: center; }

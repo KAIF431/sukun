@@ -75,7 +75,7 @@ const MasterKnowledge = [
     title: "Leaving the Mosque (Masjid Se Nikalne Ki Dua)",
     category: "Prayer & Worship",
     phrases: ["masjid se nikalne", "masjid se bahar", "leaving masjid", "leaving mosque", "exiting mosque"],
-    keywords: ["masjid", "mosque", "nikalne", "exit", "leaving", "fadl", "bounty", "rizq"],
+    keywords: ["masjid", "mosque", "nikalne", "exit", "leaving", "fadl", "bounty"],
     arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
     roman: "Allahumma innee as'aluka min fadlik.",
     translationUrdu: "اے اللہ! میں تجھ سے تیرے فضل اور فیاضی کا سوال کرتا ہوں۔",
@@ -406,8 +406,8 @@ const MasterKnowledge = [
     id: "dua-karz",
     title: "Relief from Overwhelming Debt, Poverty & Laziness",
     category: "Debt & Sustenance",
-    phrases: ["karz ki dua", "qarz ki dua", "debt relief", "paisa aane ki dua", "rizq me barkat", "financial problem"],
-    keywords: ["karz", "qarz", "debt", "loan", "borrowed", "paisa", "paise", "money", "rozi", "rizq", "income", "ghareebi", "poverty", "tangi", "job", "naukri", "kam", "kaam", "berozgar", "unemployed", "bills", "financial", "loss", "nuksan", "ameer", "kamyabi", "business", "dukan", "wealth", "sustenance", "lazy", "susti", "kasal", "kasli", "bukhli", "kanjoos"],
+    phrases: ["karz ki dua", "qarz ki dua", "debt relief", "financial problem"],
+    keywords: ["karz", "qarz", "debt", "loan", "borrowed", "paisa", "paise", "money", "ghareebi", "poverty", "tangi", "bills", "financial", "loss", "nuksan", "ameer", "kamyabi", "business", "dukan", "wealth", "sustenance", "lazy", "susti", "kasal", "kasli", "bukhli", "kanjoos"],
     arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",
     roman: "Allahumma innee a'oodhu bika minal-hammi wal-hazani, wa a'oodhu bika minal-'ajzi wal-kasali, wa a'oodhu bika minal-jubni wal-bukhli, wa a'oodhu bika min ghalabatid-dayni wa qahrir-rijaal.",
     translationUrdu: "اے اللہ! میں فکر اور غم سے، سستی اور بے بسی سے، بزدلی اور بخل سے، اور قرض کے بوجھ اور لوگوں کے دباؤ سے تیری پناہ مانگتا ہوں۔",
@@ -463,7 +463,7 @@ const MasterKnowledge = [
     title: "Istikhara: Seeking Divine Clarity in Confusion & Decisions",
     category: "Guidance & Decisions",
     phrases: ["istikhara ki dua", "faisla karne ki dua", "confusion dua", "career decision", "shadi istikhara"],
-    keywords: ["confused", "confusion", "faisla", "decision", "kya karu", "career", "shadi", "marriage", "job offer", "choice", "rasta", "guidance", "hidayat", "direction", "right path", "samajh nahi aa raha", "future plan", "dilemma", "istikhara"],
+    keywords: ["confused", "confusion", "faisla", "decision", "kya karu", "career", "job offer", "choice", "rasta", "guidance", "hidayat", "direction", "right path", "samajh nahi aa raha", "future plan", "dilemma", "istikhara"],
     arabic: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ",
     roman: "Allahumma innee astakheeruka bi-'ilmika, wa astaqdiruka bi-qudratika, wa as'aluka min fadlikal-'azeem.",
     translationUrdu: "اے اللہ! میں تیرے علم کی مدد سے خیر مانگتا ہوں، تیری قدرت کے ذریعے طاقت مانگتا ہوں، اور تیرے بڑے فضل کا سوال کرتا ہوں۔",
@@ -491,7 +491,7 @@ const MasterKnowledge = [
     title: "Peace, Love & Comfort in the Household & Marriage",
     category: "Family & Relationships",
     phrases: ["ghar me sukoon", "ghar me shanti", "shadi shuda", "family peace", "rishta acha", "mian biwi me mohabbat", "aulad ki dua"],
-    keywords: ["family", "ghar sukoon", "shanti", "parents", "walidain", "maa", "baap", "bhai", "behan", "wife", "shohar", "husband", "rishta", "love", "pyar", "mohabbat", "ladai", "jhagda", "household peace", "home harmony", "divorce", "relationship", "children", "aulaad", "bachhe"],
+    keywords: ["family", "ghar sukoon", "shanti", "bhai", "behan", "wife", "shohar", "husband", "rishta", "love", "pyar", "mohabbat", "ladai", "jhagda", "household peace", "home harmony", "divorce", "relationship", "children", "aulaad", "bachhe"],
     arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
     roman: "Rabbanaa hab lanaa min azwaajinaa wa dhurriyyatinaa qurrata a'yunin waj'alnaa lil-muttaqeena imaamaa.",
     translationUrdu: "اے ہمارے رب! ہمیں ہماری بیویوں اور ہماری اولاد سے آنکھوں کی ٹھنڈک عطا فرما، اور ہمیں پرہیزگاروں کا پیشوا بنا۔",
@@ -557,11 +557,39 @@ const MasterKnowledge = [
     lesson: "The single most complete prayer encompassing halal wealth, joyful health, pious family, and eternal Jannah."
   },
   {
+    id: "dua-rizq",
+    title: "Halal Provision, Useful Knowledge & Accepted Deeds (Rizq Ki Dua)",
+    category: "Rizq & Work",
+    phrases: ["rizq ki dua", "rizq me barkat", "naukri ki dua", "job ki dua", "paisa aane ki dua", "halal rozi", "kamai ki dua", "business ki dua"],
+    keywords: ["rizq", "rozi", "naukri", "job", "kaam", "income", "kamai", "business", "karobar", "berozgar", "unemployed", "salary", "provision", "barakah", "barkat", "halal"],
+    arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+    roman: "Allahumma innee as'aluka 'ilman naafi'an, wa rizqan tayyiban, wa 'amalan mutaqabbalan.",
+    translationUrdu: "اے اللہ! میں تجھ سے نفع بخش علم، پاکیزہ روزی اور مقبول عمل کا سوال کرتا ہوں۔",
+    translationEnglish: "O Allah, I ask You for beneficial knowledge, goodly provision and acceptable deeds.",
+    reference: "Sunan Ibn Majah (925) • graded Sahih by Al-Albani",
+    waqia: "Umm Salamah (R.A) narrated that when the Prophet ﷺ finished the Fajr prayer with the Salam, he would say this supplication.",
+    lesson: "Ask Allah for provision that is pure and halal, together with useful knowledge and deeds He accepts. Recite it after Fajr and keep making the effort."
+  },
+  {
+    id: "dua-nikah",
+    title: "For a Righteous Spouse & Family (Shadi Ki Dua)",
+    category: "Marriage & Family",
+    phrases: ["shadi ki dua", "nikah ki dua", "rishta ki dua", "achha rishta", "marriage dua", "dua for marriage", "nek biwi", "nek shohar", "jeevan saathi"],
+    keywords: ["shadi", "nikah", "marriage", "rishta", "rishte", "spouse", "biwi", "shohar", "husband", "wife", "zauja", "azwaj", "aulad"],
+    arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+    roman: "Rabbanaa hab lanaa min azwaajinaa wa dhurriyyaatinaa qurrata a'yunin waj'alnaa lil-muttaqeena imaamaa.",
+    translationUrdu: "اے پروردگار! ہم کو ہماری بیویوں کی طرف سے (دل کا چین) اور اولاد کی طرف سے آنکھ کی ٹھنڈک عطا فرما اور ہمیں پرہیزگاروں کا امام بنا۔",
+    translationEnglish: "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.",
+    reference: "Surah Al-Furqan (25:74)",
+    waqia: "Allah describes His true servants (Ibad ar-Rahman) as those who make this supplication for their spouses and children.",
+    lesson: "A Quranic Dua for a spouse and family who bring peace to the heart. Pair it with Istikhara when choosing a proposal."
+  },
+  {
     id: "dua-walidain",
     title: "Supplication for Parents' Divine Mercy (Maa Baap Ki Maghfirat)",
     category: "Family & Parents",
-    phrases: ["maa baap ki dua", "parents dua", "walidain ki dua", "mother father dua", "maghfirat parents"],
-    keywords: ["parents", "maa", "baap", "walidain", "mother", "father", "mercy", "childhood", "rabbir-hamhuma"],
+    phrases: ["maa baap ki dua", "parents dua", "walidain ki dua", "mother father dua", "maghfirat parents", "walidain", "maa baap", "parents ke liye", "ammi abbu"],
+    keywords: ["parents", "maa", "baap", "walidain", "mother", "father", "mercy", "childhood", "rabbir-hamhuma", "ammi", "abbu", "ammi abbu"],
     arabic: "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
     roman: "Rabbir-hamhumaa kamaa rabbayaanee sagheeraa.",
     translationUrdu: "اے میرے پروردگار! تو ان دونوں (ماں باپ) پر رحم فرما جیسا کہ انہوں نے بچپن میں مجھے پالا۔",
@@ -730,6 +758,21 @@ function playCompletionChime() {
 // ARABIC TO ROMAN URDU PHONETIC TRANSLITERATOR (TALAFFUZ ENGINE)
 // Enables non-Arabic / non-Urdu script readers and elders to recite fluently
 // ==========================================================================
+// The Quran text sources put "Bismillah" at the start of Ayah 1 of every Surah except
+// Al-Fatihah (where it IS Ayah 1) and At-Tawbah (which has none). The reader shows Bismillah
+// as its own line above the Surah, so it is taken off Ayah 1 here.
+function stripLeadingBismillah(text, surahNumber) {
+  if (!text || surahNumber === 1 || surahNumber === 9) return text;
+  const words = String(text).trim().split(/\s+/);
+  if (words.length < 4) return text;
+  const bare = words.slice(0, 4).join("")
+    .replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿ]/g, "")
+    .replace(/[ٱأإآ]/g, "ا");
+  if (bare !== "بسماللهالرحمنالرحيم") return text;
+  const rest = words.slice(4).join(" ");
+  return rest || text;
+}
+
 function transliterateArabic(text) {
   if (!text || typeof text !== "string") return "";
 
@@ -897,7 +940,7 @@ const SukunUrduDictionary = {
   "تب": "tab", "اب": "ab", "سب": "sab", "ہر": "har", "ایک": "ek", "دو": "do", "تین": "teen", "چار": "chaar",
   "جو": "jo", "وہی": "wahi", "یہی": "yahi", "لیے": "liye", "لیئے": "liye", "تک": "tak", "پاس": "paas",
   "تم": "tum", "ہم": "hum", "آپ": "aap", "کوئی": "koi", "وقت": "waqt",
-  "اپنے": "apne", "अपनी": "apni", "اپنی": "apni", "اپنا": "apna", "اپنوں": "apnon",
+  "اپنے": "apne", "اپنی": "apni", "اپنا": "apna", "اپنوں": "apnon",
 
   "اعمال": "a'maal", "عمل": "amal", "دارومدار": "daromadar", "نیت": "niyyat", "نیتوں": "niyyaton",
   "انسان": "insaan", "لوگ": "log", "لوگوں": "logon", "مومن": "momin", "مسلمان": "musalman",
@@ -1177,6 +1220,12 @@ const URDU_VERB_AUX = new Set([
 // The big hand-checked word list (assets/js/urdu-roman-dict.js) is loaded on first need,
 // so the home page stays light. Until it arrives the base list above is used.
 let urduRomanDictPromise = null;
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  // Fetch the word list quietly once the page has settled, so readers open instantly.
+  window.addEventListener("load", () => setTimeout(() => {
+    (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => ensureUrduRomanDict());
+  }, 3000));
+}
 function ensureUrduRomanDict() {
   if (window.SukunUrduRomanExtra) {
     if (!ensureUrduRomanDict.merged) { Object.assign(SukunUrduDictionary, window.SukunUrduRomanExtra); ensureUrduRomanDict.merged = true; }
@@ -1186,7 +1235,7 @@ function ensureUrduRomanDict() {
   if (!urduRomanDictPromise) {
     urduRomanDictPromise = new Promise(resolve => {
       const s = document.createElement("script");
-      s.src = "assets/js/urdu-roman-dict.js?v=1";
+      s.src = "assets/js/urdu-roman-dict.js";
       s.async = true;
       s.onload = () => { ensureUrduRomanDict(); resolve(true); };
       s.onerror = () => { urduRomanDictPromise = null; resolve(false); };
@@ -1424,6 +1473,22 @@ function watchHasanatBanner(widget) {
 }
 
 // Search result: show one translation at a time (remembered on this device).
+// The result area is sometimes replaced by a one-off card (the Qul chooser, the crisis help card).
+// Keep a copy of its normal layout and put it back before showing a Dua again.
+let resultCardTemplate = null;
+function ensureResultCardStructure() {
+  const content = document.getElementById("resultCardContent");
+  if (!content) return;
+  if (document.getElementById("resultTitle")) {
+    if (!resultCardTemplate) resultCardTemplate = content.innerHTML;
+    return;
+  }
+  if (!resultCardTemplate) return;
+  content.innerHTML = resultCardTemplate;
+  try { setResultLang(localStorage.getItem('sukun_result_lang') || 'roman'); } catch (e) {}
+  if (typeof renderChatMessages === "function") renderChatMessages();
+}
+
 function setResultLang(lang) {
   if (!['roman', 'urdu', 'english'].includes(lang)) lang = 'roman';
   document.querySelectorAll('.translations-container[data-lang]').forEach(box => { box.dataset.lang = lang; });
@@ -2247,6 +2312,28 @@ function getFallbackDua() {
   return MasterKnowledge.find(d => d.id === "dua-ghabrahat") || MasterKnowledge[0];
 }
 
+// ---------- "Char Qul" chooser: Al-Kafiroon, Al-Ikhlas, Al-Falaq, An-Nas
+const QUL_SURAHS = [109, 112, 113, 114];
+function isQulQuery(q) {
+  const raw = String(q || "");
+  const s = raw.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (/چار\s*قل|^\s*(سورۃ|سورہ|سورة)?\s*قل\s*$/.test(raw)) return true;
+  if (!s) return false;
+  return /^(surah |surat |sura )?(char |chaar |chaaro |charon |chaaron |4 |four )?(qul|kul|qulh|qull|quls)( sharif| shareef| surah| surahs| surtein| ki surah| ki surtein| ki surten)?$/.test(s) ||
+    /\b(char|chaar|chaaro|chaaron|charon|4|four)\s*(qul|kul|quls)\b/.test(s);
+}
+function qulChooserHtml() {
+  const index = (typeof SukunAllSurahsIndex !== "undefined" ? SukunAllSurahsIndex : (window.SukunAllSurahsIndex || []));
+  const rows = QUL_SURAHS.map(n => {
+    const s = index.find(x => x.number === n);
+    if (!s) return "";
+    return `<button type="button" class="qul-choice" onclick="openModal('${escapeHtml(surahOpenId(s))}')">
+        <span class="qul-num">${n}</span><span class="qul-name">Surah ${escapeHtml(s.name)}</span>
+        <span class="qul-ar" lang="ar" dir="rtl">${escapeHtml(s.arabicName || s.arabic || "")}</span></button>`;
+  }).join("");
+  return `<div class="qul-chooser"><p class="qul-title">The four Quls: which one would you like to read?</p><div class="qul-grid">${rows}</div></div>`;
+}
+
 async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicitSearch = false) {
   const inputElem = document.getElementById("searchQuery");
   const query = (forcedQuery !== null ? forcedQuery : (inputElem ? inputElem.value : "")).trim();
@@ -2256,6 +2343,15 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
 
   if (!query) {
     if (box) box.style.display = "none";
+    return;
+  }
+
+  // 0. "Char Qul" / "Surah Qul": four Surahs start with "Qul", so let the reader pick one
+  if (isQulQuery(query)) {
+    if (box) box.style.display = "block";
+    if (loader) loader.style.display = "none";
+    if (content) { content.style.display = "block"; content.innerHTML = qulChooserHtml(); }
+    if (shouldScroll && box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
 
@@ -2412,6 +2508,7 @@ function displaySearchResult(item, shouldScroll = true) {
   const box = document.getElementById("searchResultBox");
   if (!box) return;
 
+  ensureResultCardStructure();
   // Sanitize all scripture outputs (purging any romantic terms, Chinese, Hindi, or stray letters)
   item = sanitizeScriptureOutput(item);
 
@@ -2427,11 +2524,16 @@ function displaySearchResult(item, shouldScroll = true) {
   if (counselElem) counselElem.innerText = dialogueText;
   if (counselBox) counselBox.style.display = "block";
 
-  // Conversational interactive chat stream
-  if (userQuery && (!chatConversationHistory.length || chatConversationHistory[chatConversationHistory.length - 1].text !== userQuery)) {
-    chatConversationHistory.push({ role: 'user', text: userQuery, timestamp: Date.now() });
+  // Conversational chat stream: a new search starts a fresh conversation, and a second
+  // answer for the same search (quick local match, then the AI reply) replaces the first.
+  const lastUser = [...chatConversationHistory].reverse().find(m => m.role === 'user');
+  if (userQuery && (!lastUser || lastUser.text !== userQuery)) {
+    chatConversationHistory = [{ role: 'user', text: userQuery, timestamp: Date.now() }];
   }
-  chatConversationHistory.push({ role: 'model', text: dialogueText, item, timestamp: Date.now() });
+  const last = chatConversationHistory[chatConversationHistory.length - 1];
+  const reply = { role: 'model', text: dialogueText, item, timestamp: Date.now() };
+  if (last && last.role === 'model' && !(last.metadata && last.metadata.kind)) chatConversationHistory[chatConversationHistory.length - 1] = reply;
+  else chatConversationHistory.push(reply);
   renderChatMessages();
 
   const scriptureCard = document.getElementById("scriptureCardWrapper");
@@ -2525,11 +2627,39 @@ function copyDuaText(type) {
     `English Translation:\n${target.translationEnglish}\n\n` +
     `Reference:\n${target.reference}`;
 
-  navigator.clipboard.writeText(formattedText).then(() => {
-    showToast("Dua copied to clipboard with authentic references.");
-  }).catch(() => {
-    showToast("Unable to copy to clipboard.");
-  });
+  sukunCopyText(formattedText, "Dua copied with its reference.");
+}
+
+// Copy with a fallback: the Clipboard API is blocked in some browsers and in-app views,
+// so try the older copy command too, and always tell the reader what happened.
+function sukunCopyText(text, okMessage) {
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  };
+  const done = ok => showToast(ok ? okMessage : "Your browser blocked copying. Please select the text and copy it yourself.");
+  if (!text) { done(false); return Promise.resolve(false); }
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => { done(true); return true; })
+      .catch(() => { const ok = fallback(); done(ok); return ok; });
+  }
+  const ok = fallback();
+  done(ok);
+  return Promise.resolve(ok);
 }
 
 // 9. DIGITAL TASBIH ENGINE
@@ -3024,10 +3154,10 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
               <button onclick="copySingleAyah(${a.ayahNumber})" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
             </div>
           </div>
-          <p class="ayah-arabic-text" id="ayahText_${a.ayahNumber}">${a.arabic}</p>
+          <p class="ayah-arabic-text" id="ayahText_${a.ayahNumber}">${a.ayahNumber === 1 ? stripLeadingBismillah(a.arabic, surah.number) : a.arabic}</p>
           <div class="ayah-roman-bar">
             <span class="ayah-roman-tag">Talaffuz (Pronunciation)</span>
-            <p class="ayah-roman-text">${transliterateArabic(a.arabic)}</p>
+            <p class="ayah-roman-text">${transliterateArabic(a.ayahNumber === 1 ? stripLeadingBismillah(a.arabic, surah.number) : a.arabic)}</p>
           </div>
 
           <!-- 1. Roman Urdu Matlab Block (Default) -->
@@ -3092,12 +3222,7 @@ function toArabicIndic(num) {
 }
 
 function copySingleAyah(num) {
-  const elem = document.getElementById("ayahText_" + num);
-  if (elem) {
-    navigator.clipboard.writeText(elem.innerText).then(() => {
-      showToast("Ayah " + num + " copied to clipboard!");
-    });
-  }
+  copySingleAyahText(num);
 }
 
 function removeSavedDua(id) {
@@ -3202,7 +3327,7 @@ function beginReadingSession(kind, num, open, title) {
   const store = loadReadingStore();
   const ctx = store.contexts[activeReading.id] || (store.contexts[activeReading.id] = { recited: {} });
   Object.assign(ctx, { kind, num, open, title, updatedAt: Date.now() });
-  store.last = activeReading.id;
+  // "Continue reading" moves to this Surah/Parah only once an Ayah is actually read or scrolled to.
   saveReadingStore(store);
   currentSessionHasanat = sumRecitedHasanat(ctx);
 }
@@ -3454,12 +3579,19 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
 }
 
 function copySingleAyahText(num) {
-  const elem = document.getElementById("ayahText_" + num);
-  if (elem) {
-    navigator.clipboard.writeText(elem.innerText).then(() => {
-      showToast(`Ayah ${num} copied to clipboard!`);
-    });
+  // Quran readers pass the Ayah key; the Hadith reader passes the element id ("hadithText_12").
+  const hadith = String(num).startsWith("hadithText_");
+  const elem = document.getElementById(hadith ? String(num) : "ayahText_" + num);
+  if (!elem) return;
+  if (hadith) {
+    const item = elem.closest(".hd-item");
+    const visible = item ? [...item.querySelectorAll(".translation-block")].find(b => b.style.display !== "none") : null;
+    const trans = visible ? (visible.querySelector(".hd-roman, .hd-urdu, .hd-english") || visible).innerText.trim() : "";
+    const ref = item && item.querySelector(".hd-ref") ? item.querySelector(".hd-ref").innerText.trim() : "";
+    sukunCopyText([elem.innerText.trim(), trans, ref].filter(Boolean).join("\n\n"), "Hadith copied.");
+    return;
   }
+  sukunCopyText(elem.innerText.trim(), "Ayah copied.");
 }
 
 // Dynamic Surah Renderer for all 114 Surahs
@@ -3566,10 +3698,14 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
 
   // Fetch full Ayahs live from Quran API
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/surah/${s.number}/editions/quran-uthmani,ur.jalandhry,en.sahih`);
+    const [res] = await Promise.all([
+      fetch(`https://api.alquran.cloud/v1/surah/${s.number}/editions/quran-uthmani,ur.jalandhry,en.sahih`),
+      ensureUrduRomanDict()
+    ]);
     if (res.ok) {
       const data = await res.json();
       const arabicAyahs = data.data?.[0]?.ayahs || [];
+      if (arabicAyahs[0]) arabicAyahs[0].text = stripLeadingBismillah(arabicAyahs[0].text, s.number);
       const urduAyahs = data.data?.[1]?.ayahs || [];
       const enAyahs = data.data?.[2]?.ayahs || [];
 
@@ -3662,12 +3798,18 @@ let activeParahReader = null;   // { juzNumber, rendered, data }
 
 async function fetchParahEditions(juzNumber) {
   if (parahTextCache[juzNumber]) return parahTextCache[juzNumber];
-  const responses = await Promise.all(PARAH_EDITIONS.map(ed =>
-    fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/${ed}`).then(r => r.ok ? r.json() : null).catch(() => null)
-  ));
+  const [responses] = await Promise.all([
+    Promise.all(PARAH_EDITIONS.map(ed =>
+      fetch(`https://api.alquran.cloud/v1/juz/${juzNumber}/${ed}`).then(r => r.ok ? r.json() : null).catch(() => null)
+    )),
+    ensureUrduRomanDict()
+  ]);
   const pick = (res) => (res && res.data && Array.isArray(res.data.ayahs)) ? res.data.ayahs : [];
   const data = { arabic: pick(responses[0]), urdu: pick(responses[1]), english: pick(responses[2]) };
   if (data.arabic.length === 0) return null;
+  data.arabic.forEach(a => {
+    if (a.numberInSurah === 1 && a.surah) a.text = stripLeadingBismillah(a.text, a.surah.number);
+  });
   // Line translations up by global Ayah number, so a missing or short translation never shifts the rows.
   const byNum = (list) => { const m = {}; list.forEach(x => { m[x.number] = x.text; }); return m; };
   data.urduByNum = byNum(data.urdu);
@@ -3699,6 +3841,7 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
     <div class="parah-surah-divider">
       <span class="parah-surah-divider-arabic">${escapeHtml(a.surah.name || "")}</span>
       <span class="parah-surah-divider-name">Surah ${escapeHtml(surahName)} (${surahNum})${continued ? ` • continued from Ayah ${a.numberInSurah}` : (a.surah.numberOfAyahs ? ` • ${a.surah.numberOfAyahs} Ayahs` : "")}</span>
+      ${a.numberInSurah === 1 && surahNum !== 1 && surahNum !== 9 ? `<span class="parah-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>` : ""}
     </div>` : "";
 
   return `${surahHeader}
@@ -4290,7 +4433,9 @@ function hadithTranslationHtml(urdu, english) {
   const block = (key, cls, inner) => `<div class="translation-block ${cls} ${show(key) ? '' : 'hidden'}" style="display:${show(key) ? 'block' : 'none'};">${inner}</div>`;
   const roman = urdu ? transliterateUrduToHinglish(urdu) : '';
   return [
-    block('roman', 'block-roman block-hinglish', roman ? `<p class="hd-trans hd-roman">${escapeHtml(roman)}</p>` : `<p class="hd-trans hd-missing">Roman Urdu is not available for this Hadith.</p>`),
+    block('roman', 'block-roman block-hinglish', roman
+      ? `<p class="hd-trans hd-roman">${escapeHtml(roman)}</p><details class="hd-urdu-peek"><summary>Read in Urdu script</summary><p class="hd-trans hd-urdu" lang="ur" dir="rtl">${escapeHtml(urdu)}</p></details>`
+      : `<p class="hd-trans hd-missing">Roman Urdu is not available for this Hadith.</p>`),
     block('urdu', 'block-urdu', urdu ? `<p class="hd-trans hd-urdu" lang="ur" dir="rtl">${escapeHtml(urdu)}</p>` : `<p class="hd-trans hd-missing">Urdu is not available for this Hadith.</p>`),
     block('english', 'block-english', english ? `<p class="hd-trans hd-english">${escapeHtml(english)}</p>` : `<p class="hd-trans hd-missing">English is not available for this Hadith.</p>`)
   ].join('');
@@ -4396,6 +4541,30 @@ function scrollHadithReaderTop() {
   if (body) body.scrollTop = 0;
 }
 
+// Long chapters (Muslim has 400+ Hadiths in one) are shown 25 at a time, so phones stay fast.
+const HADITH_PAGE_SIZE = 25;
+let hadithChapterState = null;
+
+function updateHadithMoreButton() {
+  const wrap = document.getElementById("hadithMoreWrap");
+  if (!wrap || !hadithChapterState) return;
+  const left = hadithChapterState.items.length - hadithChapterState.shown;
+  wrap.innerHTML = left > 0
+    ? `<button type="button" class="hd-pager-btn hd-more-btn" onclick="showMoreHadiths()">Load ${Math.min(HADITH_PAGE_SIZE, left)} more Hadiths <span class="hd-more-left">(${left} left)</span></button>`
+    : "";
+}
+
+function showMoreHadiths() {
+  const st = hadithChapterState;
+  const list = document.getElementById("hadithChapterList");
+  if (!st || !list || st.collectionId !== currentHadithBook || st.sectionId !== currentHadithSection) return;
+  const meta = HadithCollectionMeta[st.collectionId] || HadithCollectionMeta["bukhari"];
+  const next = st.items.slice(st.shown, st.shown + HADITH_PAGE_SIZE);
+  list.insertAdjacentHTML("beforeend", next.map(h => renderHadithItem(h, meta)).join(""));
+  st.shown += next.length;
+  updateHadithMoreButton();
+}
+
 async function loadHadithChapter(collectionId, sectionId) {
   currentHadithBook = collectionId;
   currentHadithSection = parseInt(sectionId, 10) || 1;
@@ -4455,8 +4624,11 @@ async function loadHadithChapter(collectionId, sectionId) {
         <h3 class="hd-chapter-name">${escapeHtml(chapterName)}</h3>
         <span class="hd-chapter-count">${hadithItems.length} Hadiths</span>
       </header>
-      <div class="hd-list">${hadithItems.map(h => renderHadithItem(h, meta)).join('')}</div>
+      <div class="hd-list" id="hadithChapterList">${hadithItems.slice(0, HADITH_PAGE_SIZE).map(h => renderHadithItem(h, meta)).join('')}</div>
+      <div id="hadithMoreWrap" class="hd-more"></div>
       ${navHtml()}`;
+    hadithChapterState = { collectionId, sectionId, items: hadithItems, shown: Math.min(HADITH_PAGE_SIZE, hadithItems.length) };
+    updateHadithMoreButton();
   } catch (err) {
     console.warn("Hadith chapter load error:", err);
     if (currentHadithBook !== collectionId || currentHadithSection !== sectionId) return;
@@ -4490,7 +4662,8 @@ async function jumpToHadithNumber(collectionId) {
     const [araRes, urdRes, engRes] = await Promise.all([
       fetchHadithJson(`ara-${slug}/${num}.json`),
       fetchHadithJson(`urd-${slug}/${num}.json`),
-      fetchHadithJson(`eng-${slug}/${num}.json`)
+      fetchHadithJson(`eng-${slug}/${num}.json`),
+      ensureUrduRomanDict()
     ]);
 
     if (!araRes || !araRes.hadiths || !araRes.hadiths[0]) {
@@ -4500,7 +4673,7 @@ async function jumpToHadithNumber(collectionId) {
     const item = {
       num,
       arabic: araRes.hadiths[0].text,
-      urdu: (urdRes && urdRes.hadiths && urdRes.hadiths[0]) ? urdRes.hadiths[0].text : '',
+      urdu: (urdRes && urdRes.hadiths && urdRes.hadiths[0]) ? cleanHadithUrdu(urdRes.hadiths[0].text) : '',
       english: (engRes && engRes.hadiths && engRes.hadiths[0]) ? engRes.hadiths[0].text : ''
     };
     const chapterName = araRes.metadata ? (Object.values(araRes.metadata.section || {})[0] || '') : '';
@@ -4633,14 +4806,19 @@ function renderDrawerSurahs(filterQuery = '') {
   const allSurahs = getGlobalSurahs();
   const q = filterQuery.toLowerCase().trim();
 
+  // Same spelling-tolerant matching as the main search: "yaseen" finds Ya-Sin, "kahaf" finds Al-Kahf.
+  const qKeys = q && typeof surahLatinKeys === "function" ? surahLatinKeys(q).filter(k => k.length >= 2) : [];
   const filtered = allSurahs.filter(s => {
     if (!q) return true;
-    return (
+    if (
       s.name.toLowerCase().includes(q) ||
       s.arabic.includes(q) ||
       s.meaning.toLowerCase().includes(q) ||
       s.number.toString() === q
-    );
+    ) return true;
+    if (!qKeys.length) return false;
+    const sKeys = [s.name, ...((typeof SURAH_EXTRA_NAMES !== "undefined" && SURAH_EXTRA_NAMES[s.number]) || [])].flatMap(n => surahLatinKeys(n));
+    return sKeys.some(k => qKeys.some(qk => k.startsWith(qk)));
   });
 
   if (filtered.length === 0) {
@@ -4800,6 +4978,22 @@ function appendChatMessage(role, text, metadata = {}) {
   renderChatMessages();
 }
 
+// AI and companion text → safe HTML: everything is escaped first, then only **bold**,
+// simple "- " / "* " / "1. " list lines and line breaks are turned into markup.
+// A reply that ends with ":" points at the Dua card below it, so it says so.
+function formatAiReplyHtml(text, hasDua = false) {
+  let t = String(text || "").trim().replace(/:\s*$/, hasDua ? ". The Dua is shown below." : ".");
+  t = escapeHtml(t)
+    .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|\s)\*([^*\n]+?)\*(?=\s|$|[.,!?])/g, "$1<em>$2</em>")
+    .replace(/^[ \t]*(?:[-*•]|\d+[.)])[ \t]+/gm, "• ")
+    .replace(/\*\*/g, "")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/\n{2,}/g, "<br><br>")
+    .replace(/\n/g, "<br>");
+  return t;
+}
+
 function renderChatMessages() {
   const container = document.getElementById("chatMessagesList");
   if (!container) return;
@@ -4831,7 +5025,7 @@ function renderChatMessages() {
       } else if (kind === 'offline') {
         bodyHtml = getAiOfflineFriendlyBanner();
       } else {
-        bodyHtml = escapeHtml(msg.text);
+        bodyHtml = formatAiReplyHtml(msg.text, !!msg.item);
       }
       return `
         <div class="chat-bubble ai-chat-bubble">
@@ -4984,6 +5178,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Home: "Continue reading" card, and a header that hides its shortcut links while the
 // Explore cards (the same shortcuts) are on screen, so the two never show at once.
 document.addEventListener("DOMContentLoaded", () => {
+  ensureResultCardStructure();
   try { setResultLang(localStorage.getItem('sukun_result_lang') || 'roman'); } catch (e) {}
   renderContinueReadingCard();
   const explore = document.getElementById("explore");

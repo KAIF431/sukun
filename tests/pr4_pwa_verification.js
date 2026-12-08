@@ -48,7 +48,7 @@ const wordCases = [
   ["شکایت", "shakayat"],   // ی after alif → ya
   ["شہر", "shehr"],        // ہ before a consonant → eh
   ["رہنا", "rehna"],
-  ["علقمہ", "alqma"],      // final ہ after a consonant → a (not "lqmh")
+  ["علقمہ", "alqama"],     // final ہ after a consonant → a; three consonants get a short "a" (not "lqmh"/"alqma")
   ["راہ", "rah"],          // final ہ after alif stays h
   ["وقاص", "waqas"],       // initial و before a consonant → wa
   ["خوابیدہ", "khwabeeda"] // خوا is khwa

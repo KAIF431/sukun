@@ -103,6 +103,33 @@ function extractScriptureReferences(text) {
 // 1. Colloquial numbers, time (10:30 am, meeting 12:45), ratios (aspect ratio 16:9), and scores (score 3:1) are safely preserved.
 // 2. Out-of-range / fabricated coordinates (2:300, 115:1) are BLOCKED and REDACTED immediately.
 // 3. In-range Quran / Hadith citations not present in allowedReferences are replaced with [Reference removed: verified nahi].
+// Hadith and Tafsir book names the model must not cite from memory. A sentence that names one
+// of these books is dropped unless that book is in the verified references sent with the request.
+const HADITH_BOOK_PATTERNS = [
+  /\bbukh[aā]r[iī]\b/i, /\bsahih\s+muslim\b/i, /\bmuslim\s*\(\s*\d/i, /\btirmi?dh?[iī]\b/i, /\btirmizi\b/i,
+  /\bab[iuū]\s*d[aā]w[uoū]*d\b/i, /\bsunan\b/i, /\bnas[aā]'?[iī]\b/i, /\bibn\s*m[aā]jah?\b/i,
+  /\bmuwatt?a\b/i, /\bmusnad\b/i, /\bmishkat\b/i, /\briy[aā]d\s*(?:us|as)?[-\s]*s[aā]lih[iī]n\b/i,
+  /\bbaihaqi\b|\bbayhaqi\b/i, /\bdarimi\b/i, /\btabarani\b/i, /\bhakim\b/i, /\bibn\s*hibban\b/i
+];
+
+function scrubUnverifiedBookNames(replyText, allowedReferences = []) {
+  if (!replyText) return "";
+  const allowed = (allowedReferences || []).join(" ");
+  const isAllowed = re => re.test(allowed);
+  const sentences = replyText.split(/(?<=[.!?\n])\s+/);
+  let dropped = false;
+  const kept = sentences.filter(s => {
+    const bad = HADITH_BOOK_PATTERNS.some(re => re.test(s) && !isAllowed(re));
+    if (bad) dropped = true;
+    return !bad;
+  });
+  let out = kept.join(" ").replace(/\s{2,}/g, " ").trim();
+  if (dropped && !/scholar|aalim|alim/i.test(out)) {
+    out += (out ? " " : "") + "For details and references, please verify with a qualified scholar.";
+  }
+  return out;
+}
+
 function sanitizeScriptureInReply(replyText, allowedReferences = []) {
   if (!replyText) return "";
 
@@ -558,7 +585,9 @@ RULES:
 1. EMPATHY FIRST: If the user expresses profound grief, despair, or self-harm: first listen with deep compassion, stay with their pain, offer genuine solace, and immediately append the marker token [CRISIS_TRIGGERED] at the end.
 2. STRICT SCRIPTURE QUARANTINE: NEVER recite, fabricate, or quote any Quranic verses or Hadiths from your memory. Only discuss and reflect upon the scripture provided in the CONTEXT.
 3. FATWA FORBIDDEN: Do not deliver halal/haram rulings. For fiqh questions, advise consulting a qualified Islamic scholar.
-4. TONE: Dignified, gentle, respectful Roman Urdu or English. No informal pet names.`;
+4. TONE: Dignified, gentle, respectful Roman Urdu or English. No informal pet names.
+5. NO REFERENCES FROM MEMORY: Never name a Hadith book (Bukhari, Muslim, Tirmidhi, Abu Dawood, Nasai, Ibn Majah or any other), a Hadith number, or a verse number unless it appears in CONTEXT.references. If more evidence would help, say "please verify with a qualified scholar".
+6. FORMAT: Plain sentences in 2 short paragraphs at most. No headings, no markdown, and do not end with a colon.`;
 
     const geminiPayload = {
       systemInstruction: { parts: [{ text: systemInstruction }] },
@@ -606,6 +635,7 @@ RULES:
 
     // 7. Scripture Reference Quarantine & Out-of-Range Scrubbing
     replyText = sanitizeScriptureInReply(replyText, allowedReferences);
+    replyText = scrubUnverifiedBookNames(replyText, allowedReferences);
 
     const responsePayload = {
       reply: replyText,
