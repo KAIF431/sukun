@@ -3006,6 +3006,7 @@ function closeModal() {
   // Stop audio if playing
   const audioElem = modal ? modal.querySelector("audio") : null;
   if (audioElem) audioElem.pause();
+  if (parahPlayer.audio) stopParahPlayback();
   if (currentAyahAudioObj) {
     currentAyahAudioObj.pause();
     currentAyahAudioObj = null;
@@ -3089,11 +3090,12 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
       <div style="display: flex; align-items: center; gap: 12px;">
         <span style="font-size: 1.35rem;">🎧</span>
         <div>
-          <strong style="color: var(--gold-bright); font-size: 0.85rem; display: block;">Mishary Rashid Alafasy Recitation</strong>
+          <strong class="reciter-name" style="color: var(--gold-bright); font-size: 0.85rem; display: block;">${escapeHtml(getReciter().name)} Recitation</strong>
           <span style="color: var(--text-muted); font-size: 0.74rem;">Full Studio Tilawat Audio</span>
         </div>
       </div>
-      <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" src="${surah.audioUrl}"></audio>
+      <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" data-surah-audio="${surah.number}" src="${surahAudioUrl(surah.number)}"></audio>
+      ${reciterSelectHtml()}
     </div>
 
     <!-- Mode Selector Tabs -->
@@ -3653,12 +3655,13 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
 
   const sPad = String(surahNum).padStart(3, '0');
   const aPad = String(ayahNum).padStart(3, '0');
-  const audioUrl = `https://everyayah.com/data/Alafasy_128kbps/${sPad}${aPad}.mp3`;
+  const audioUrl = ayahAudioUrl(sPad, aPad);
+  if (parahPlayer.playing) { parahPlayer.audio.pause(); parahPlayer.playing = false; updateParahPlayerUi("Paused"); }
 
   const audio = new Audio(audioUrl);
   currentAyahAudioObj = audio;
 
-  showToast(`Playing Ayah ${label || ayahNum} studio recitation (Alafasy)...`);
+  showToast(`Playing Ayah ${label || ayahNum} (${getReciter().name})...`);
 
   audio.onended = () => {
     markAyahRead(key, hasanat, label);
@@ -3770,11 +3773,12 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
       <div style="display: flex; align-items: center; gap: 12px;">
         <span style="font-size: 1.35rem;">🎧</span>
         <div>
-          <strong style="color: var(--gold-bright); font-size: 0.85rem; display: block;">Mishary Rashid Alafasy Recitation</strong>
+          <strong class="reciter-name" style="color: var(--gold-bright); font-size: 0.85rem; display: block;">${escapeHtml(getReciter().name)} Recitation</strong>
           <span style="color: var(--text-muted); font-size: 0.74rem;">Full Studio Tilawat Audio (${s.name})</span>
         </div>
       </div>
-      <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" src="${s.audioUrl}"></audio>
+      <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" data-surah-audio="${s.number}" src="${surahAudioUrl(s.number)}"></audio>
+      ${reciterSelectHtml()}
     </div>
 
     <!-- Bismillah Calligraphy (Except Surah 9) -->
@@ -3898,7 +3902,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
       container.innerHTML = `
         <div style="text-align: center; padding: 20px;">
           <p style="color: var(--text-cream); font-size: 1rem; line-height: 1.7;">
-            Tilawat audio for Surah ${s.name} is ready above. Tap play to listen to complete recitation by Mishary Rashid Alafasy.
+            Tilawat audio for Surah ${s.name} is ready above. Tap play to listen to the complete recitation by your chosen reciter.
           </p>
         </div>
       `;
@@ -4045,7 +4049,7 @@ async function loadParahAyahs(juzNumber) {
     list.innerHTML = `
       <div style="text-align: center; padding: 22px 16px; background: var(--bg-card-inner); border: 1px solid var(--border-gold); border-radius: 8px;">
         <p style="color: var(--text-cream); font-size: 0.98rem; line-height: 1.7; margin-bottom: 12px;">
-          The Ayah text for Juz ${juzNumber} could not be loaded right now. The full Tilawat audio above still works.
+          The Ayah text for Juz ${juzNumber} could not be loaded right now. Please check your internet connection and try again.
         </p>
         <button onclick="retryParahAyahs(${juzNumber})" class="primary-btn" style="padding: 9px 20px;"><span>↻ Try Again</span></button>
       </div>`;
@@ -4062,6 +4066,10 @@ async function loadParahAyahs(juzNumber) {
   activeParahReader.rendered = 0;
   list.innerHTML = "";
   renderNextParahBatch();
+  if (parahPlayer.wantPlay && activeParahReader.juzNumber === juzNumber) {
+    parahPlayer.wantPlay = false;
+    playParahAyah(0);
+  }
 }
 
 function retryParahAyahs(juzNumber) {
@@ -4069,7 +4077,10 @@ function retryParahAyahs(juzNumber) {
   loadParahAyahs(juzNumber);
 }
 
-function openParahModal(juzNumber) {
+function openParahModal(juzNumber, autoPlay) {
+  // Opening a Parah always starts its recitation from the beginning.
+  stopParahPlayback();
+  parahPlayer.wantPlay = !!autoPlay;
   currentModalContext = 'parah';
   updateModalBackButton('parah');
   pushModalHistoryState('parah');
@@ -4080,7 +4091,6 @@ function openParahModal(juzNumber) {
   const modal = document.getElementById("globalModal");
   const title = document.getElementById("modalTitle");
   const body = document.getElementById("modalBody");
-  const audioUrl = `https://server8.mp3quran.net/afs/${juzNumber.toString().padStart(3, '0')}.mp3`;
   const estimatedHasanat = (parah.ayahsCount || 200) * 45 * 10;
 
   beginReadingSession("parah", juzNumber, juzNumber, `Parah ${parah.juzNumber}: ${parah.title}`);
@@ -4130,11 +4140,15 @@ function openParahModal(juzNumber) {
       <div style="display: flex; align-items: center; gap: 12px;">
         <span style="font-size: 1.35rem;">🎧</span>
         <div>
-          <strong style="color: var(--gold-bright); font-size: 0.85rem; display: block;">Mishary Rashid Alafasy Recitation</strong>
-          <span style="color: var(--text-muted); font-size: 0.74rem;">Full Parah ${parah.juzNumber} Tilawat Audio</span>
+          <strong class="reciter-name" style="color: var(--gold-bright); font-size: 0.85rem; display: block;">${escapeHtml(getReciter().name)} Recitation</strong>
+          <span id="parahPlayStatus" style="color: var(--text-muted); font-size: 0.74rem;">Plays every Ayah of Parah ${parah.juzNumber} in order</span>
         </div>
       </div>
-      <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" src="${audioUrl}"></audio>
+      <div class="parah-play-controls">
+        <button type="button" id="parahPlayBtn" class="primary-btn parah-play-btn" onclick="toggleParahPlay()"><span>▶ Play Parah</span></button>
+        <button type="button" class="action-btn parah-stop-btn" onclick="stopParahPlayback()" aria-label="Stop">■ Stop</button>
+        ${reciterSelectHtml()}
+      </div>
     </div>
 
     <!-- Translation Language Selector Tabs -->
@@ -4968,8 +4982,136 @@ function renderDrawerSurahs(filterQuery = '') {
           </span>
           <span class="surah-row-arabic" lang="ar" dir="rtl">${s.arabic}</span>
         </button>
-        <button type="button" class="hd-icon-btn surah-row-listen" onclick="playDrawerSurahAudio('${s.audioUrl}', '${s.name.replace(/'/g, "\\'")}')" title="Listen to Tilawat" aria-label="Listen to Surah ${escapeHtml(s.name)}"><svg class="ico"><use href="#i-volume"/></svg></button>
+        <button type="button" class="hd-icon-btn surah-row-listen" onclick="playDrawerSurah(${Number(s.number)}, '${s.name.replace(/'/g, "\\'")}')" title="Listen to Tilawat" aria-label="Listen to Surah ${escapeHtml(s.name)}"><svg class="ico"><use href="#i-volume"/></svg></button>
       </div>`).join('');
+}
+
+// ================= RECITER (QARI) CHOICE =================
+// Free, verified sources, all Hafs 'an 'Asim, Murattal: EveryAyah (one file per Ayah) and
+// mp3quran.net (one file per Surah). The choice is saved on this device.
+const SUKUN_RECITERS = [
+  { id: "alafasy", name: "Mishary Rashid Alafasy", ayah: "Alafasy_128kbps", surah: "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/" },
+  { id: "basit", name: "Abdul Basit Abdus Samad", ayah: "Abdul_Basit_Murattal_192kbps", surah: "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/" },
+  { id: "sudais", name: "Abdur-Rahman As-Sudais", ayah: "Abdurrahmaan_As-Sudais_192kbps", surah: "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/" },
+  { id: "ghamdi", name: "Saad Al-Ghamdi", ayah: "Ghamadi_40kbps", surah: "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/" },
+  { id: "maher", name: "Maher Al-Muaiqly", ayah: "MaherAlMuaiqly128kbps", surah: "https://cdn.mp3quran.net/audio/maher-muaiqly/r1/" },
+  { id: "husary", name: "Mahmoud Khalil Al-Husary", ayah: "Husary_128kbps", surah: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/" },
+  { id: "minshawi", name: "Muhammad Siddiq Al-Minshawi", ayah: "Minshawy_Murattal_128kbps", surah: "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/" }
+];
+const RECITER_KEY = "sukun_reciter_v1";
+
+function getReciter() {
+  let id = "";
+  try { id = localStorage.getItem(RECITER_KEY) || ""; } catch (e) {}
+  return SUKUN_RECITERS.find(r => r.id === id) || SUKUN_RECITERS[0];
+}
+
+function surahAudioUrl(surahNum, reciter) {
+  return (reciter || getReciter()).surah + String(Number(surahNum)).padStart(3, "0") + ".mp3";
+}
+
+function ayahAudioUrl(surahNum, ayahNum, reciter) {
+  const pad = n => String(Number(n)).padStart(3, "0");
+  return `https://everyayah.com/data/${(reciter || getReciter()).ayah}/${pad(surahNum)}${pad(ayahNum)}.mp3`;
+}
+
+function reciterSelectHtml() {
+  const cur = getReciter();
+  return `<select class="reciter-select" onchange="setReciter(this.value)" aria-label="Choose a reciter (Qari)">${SUKUN_RECITERS.map(r =>
+    `<option value="${r.id}"${r.id === cur.id ? " selected" : ""}>${escapeHtml(r.name)}</option>`).join("")}</select>`;
+}
+
+function setReciter(id) {
+  const r = SUKUN_RECITERS.find(x => x.id === id);
+  if (!r) return;
+  try { localStorage.setItem(RECITER_KEY, r.id); } catch (e) {}
+  document.querySelectorAll(".reciter-select").forEach(s => { s.value = r.id; });
+  document.querySelectorAll(".reciter-name").forEach(el => { el.textContent = r.name + " Recitation"; });
+  document.querySelectorAll("audio[data-surah-audio]").forEach(au => {
+    au.pause();
+    au.src = surahAudioUrl(au.dataset.surahAudio, r);
+  });
+  // A Parah that is playing carries on from the same Ayah with the new reciter.
+  if (parahPlayer.playing) playParahAyah(parahPlayer.idx);
+  showToast(`Reciter: ${r.name}`);
+}
+
+// ---- Whole-Parah recitation: plays every Ayah of the Juz in order (EveryAyah files),
+// following along in the reader. (mp3quran.net has one file per Surah, not per Juz.)
+const parahPlayer = { audio: null, idx: 0, juz: 0, playing: false, wantPlay: false };
+
+function updateParahPlayerUi(text) {
+  const btn = document.getElementById("parahPlayBtn");
+  if (btn) btn.innerHTML = parahPlayer.playing ? "<span>⏸ Pause</span>" : `<span>▶ ${parahPlayer.idx > 0 ? "Resume" : "Play Parah"}</span>`;
+  const st = document.getElementById("parahPlayStatus");
+  if (st && text !== undefined) st.textContent = text;
+}
+
+function toggleParahPlay() {
+  const reader = activeParahReader;
+  if (!reader || !reader.data) {
+    parahPlayer.wantPlay = true;
+    showToast("The Parah is still loading. It will start playing in a moment.");
+    return;
+  }
+  if (parahPlayer.playing) {
+    if (parahPlayer.audio) parahPlayer.audio.pause();
+    parahPlayer.playing = false;
+    updateParahPlayerUi("Paused");
+    return;
+  }
+  if (parahPlayer.juz !== reader.juzNumber) parahPlayer.idx = 0;
+  if (parahPlayer.audio && parahPlayer.audio.src && parahPlayer.juz === reader.juzNumber && parahPlayer.idx > 0) {
+    parahPlayer.playing = true;
+    parahPlayer.audio.play().catch(() => {});
+    updateParahPlayerUi();
+  } else {
+    playParahAyah(parahPlayer.idx);
+  }
+}
+
+function stopParahPlayback(message) {
+  if (parahPlayer.audio) parahPlayer.audio.pause();
+  parahPlayer.playing = false;
+  parahPlayer.idx = 0;
+  document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing"));
+  updateParahPlayerUi(message || "Plays every Ayah of this Parah in order");
+}
+
+function playParahAyah(i) {
+  const reader = activeParahReader;
+  if (!reader || !reader.data) return;
+  const list = reader.data.arabic;
+  if (i >= list.length) { stopParahPlayback("Finished. May Allah accept it from you."); return; }
+  const a = list[i];
+  if (currentAyahAudioObj) { currentAyahAudioObj.pause(); currentAyahAudioObj = null; }
+  parahPlayer.idx = i;
+  parahPlayer.juz = reader.juzNumber;
+  parahPlayer.playing = true;
+  if (!parahPlayer.audio) parahPlayer.audio = new Audio();
+  const au = parahPlayer.audio;
+  au.onended = () => { if (parahPlayer.playing) playParahAyah(i + 1); };
+  au.onerror = () => {
+    if (!parahPlayer.playing) return;
+    parahPlayer.playing = false;
+    updateParahPlayerUi("The recitation could not be loaded. Please check your internet connection and press Resume.");
+  };
+  au.src = ayahAudioUrl(a.surah.number, a.numberInSurah);
+  au.play().catch(() => {});
+  // Make sure the Ayah is on the page, then follow it.
+  while (reader.rendered <= i && reader.rendered < list.length) renderNextParahBatch();
+  document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing"));
+  const btn = document.getElementById("readBtn_" + a.number);
+  const card = btn && btn.closest(".quran-ayah-card");
+  if (card) {
+    card.classList.add("is-playing");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  updateParahPlayerUi(`Playing ${a.surah.englishName} ${a.surah.number}:${a.numberInSurah} (${i + 1} of ${list.length})`);
+}
+
+function playDrawerSurah(surahNum, surahName) {
+  playDrawerSurahAudio(surahAudioUrl(surahNum), surahName);
 }
 
 function playDrawerSurahAudio(audioUrl, surahName) {
@@ -4980,8 +5122,8 @@ function playDrawerSurahAudio(audioUrl, surahName) {
     document.body.appendChild(drawerAudio);
   }
   drawerAudio.src = audioUrl;
-  drawerAudio.play();
-  showToast(`Playing Tilawat of ${surahName} (Mishary Rashid Alafasy)...`);
+  drawerAudio.play().catch(() => {});
+  showToast(`Playing Tilawat of ${surahName} (${getReciter().name})...`);
 }
 
 function renderDrawerParahs(filterQuery = '') {
@@ -5014,7 +5156,6 @@ function renderDrawerParahs(filterQuery = '') {
 
   container.innerHTML = filtered.map(p => {
     const hasanatApprox = (p.ayahsCount || 200) * 45 * 10;
-    const audioUrl = `https://server8.mp3quran.net/afs/${p.juzNumber.toString().padStart(3, '0')}.mp3`;
     return `
       <div class="drawer-item-card">
         <div class="drawer-item-left">
@@ -5026,7 +5167,7 @@ function renderDrawerParahs(filterQuery = '') {
         </div>
         <div class="drawer-item-actions">
           <span class="drawer-item-arabic">${p.arabic}</span>
-          <button onclick="playDrawerSurahAudio('${audioUrl}', 'Juz ${p.juzNumber} - ${p.title}')" class="drawer-action-btn" title="Listen Tilawat">
+          <button onclick="closeQuranDrawer(); openParahModal(${p.juzNumber}, true)" class="drawer-action-btn" title="Listen to the whole Parah">
             <span>🔊 Tilawat</span>
           </button>
           <button onclick="closeQuranDrawer(); openParahModal(${p.juzNumber})" class="drawer-action-btn" style="background: var(--gold-primary); color: #ffffff; font-weight: 600;">

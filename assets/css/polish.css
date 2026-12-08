@@ -1225,3 +1225,15 @@ a.quick-card { text-decoration: none; color: inherit; }
 }
 .saved-ayah-note:focus { outline: 2px solid var(--gold-primary); outline-offset: 1px; border-color: transparent; }
 .saved-ayah-status { display: block; min-height: 1em; font-size: 0.74rem; color: var(--gold-muted); margin-top: 4px; }
+
+/* ---- Reciter (Qari) choice + whole-Parah player ---- */
+.surah-audio-bar { flex-wrap: wrap; gap: 12px; }
+.reciter-select {
+  font: inherit; font-size: 0.8rem; color: var(--text-ivory); background: #f7fbfd;
+  border: 1px solid var(--border-navy); border-radius: 999px; padding: 7px 12px; max-width: 100%; cursor: pointer;
+}
+.reciter-select:focus-visible { outline: 2px solid var(--gold-primary); outline-offset: 2px; }
+.parah-play-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.parah-play-controls .parah-play-btn { padding: 8px 16px; font-size: 0.82rem; }
+.parah-play-controls .parah-stop-btn { padding: 7px 12px; font-size: 0.78rem; }
+.quran-ayah-card.is-playing { outline: 2px solid var(--gold-primary); outline-offset: 2px; background: rgba(14, 116, 144, 0.06); }
