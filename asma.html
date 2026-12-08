@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#087f8c">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/polish.css?v=13">
+  <link rel="stylesheet" href="assets/css/polish.css?v=14">
 </head>
 <body class="doc-body asma-body">
   <header class="doc-header">
@@ -31,9 +31,14 @@
       <label class="sr-only" for="asmaSearch">Search the Names</label>
       <input id="asmaSearch" class="prayer-input" type="search" placeholder="Search by name, number or meaning — e.g. Rahman, 33, Merciful" autocomplete="off">
       <div class="prayer-chips asma-chips" id="asmaChips" aria-label="Filter by meaning"></div>
+      <div class="asma-view" id="asmaView" role="group" aria-label="View">
+        <button type="button" data-view="3d" aria-pressed="false">3D</button>
+        <button type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
       <p class="asma-count" id="asmaCount" role="status"></p>
     </div>
 
+    <div class="asma-3d" id="asma3d" hidden></div>
     <div class="asma-grid" id="asmaGrid"></div>
 
     <p class="prayer-note">The Names follow the list in Jami' at-Tirmidhi 3507. Meanings are given to help understanding; a Quran reference is shown only where that Ayah contains the Name. Tap a Name for more.</p>
@@ -48,6 +53,6 @@
     © 2026 Sukun · <a href="./">Home</a> · <a href="azkar.html">Azkar</a> · <a href="prayer.html">Prayer Times</a> · <a href="privacy.html">Privacy</a>
   </footer>
   <script src="assets/js/asma-data.js?v=1" defer></script>
-  <script src="assets/js/asma.js?v=1" defer></script>
+  <script src="assets/js/asma.js?v=2" defer></script>
 </body>
 </html>

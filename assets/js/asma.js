@@ -29,6 +29,7 @@
   }
 
   window.SukunAsma = { bareArabic, simplify, matches, filterNames };
+  const api = window.SukunAsma;
 
   if (typeof document === "undefined" || !document.getElementById("asmaApp")) return;
 
@@ -43,6 +44,54 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let cat = "all";
 
+  // ---------- 3D / List view ----------
+  // 3D is the default on wider screens; phones start with the List (cards on a globe are small
+  // there) and have a 3D button. The 3D code is downloaded only when the 3D view is opened.
+  const VIEW_KEY = "sukun_asma_view_v1";
+  const viewBox = $("asmaView"), host3d = $("asma3d");
+  let view = "list", engine = null, loading3d = null;
+  function savedView() { try { return localStorage.getItem(VIEW_KEY); } catch (e) { return null; } }
+  function load3d() {
+    if (window.SukunAsma3D && window.SukunAsma3D.mount) return Promise.resolve();
+    if (!loading3d) {
+      loading3d = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "assets/js/asma3d.js?v=1";
+        s.onload = resolve;
+        s.onerror = () => { loading3d = null; reject(new Error("3D could not load")); };
+        document.head.appendChild(s);
+      });
+    }
+    return loading3d;
+  }
+  function setView(v, remember) {
+    view = v === "3d" ? "3d" : "list";
+    if (remember) { try { localStorage.setItem(VIEW_KEY, view); } catch (e) {} }
+    viewBox.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"));
+    grid.hidden = view === "3d";
+    host3d.hidden = view !== "3d";
+    if (view === "3d" && !engine) {
+      host3d.innerHTML = '<p class="asma3d-hint">Loading the 3D view…</p>';
+      load3d().then(() => {
+        if (engine) return;
+        engine = window.SukunAsma3D.mount(host3d, { names: data.names, esc, open });
+        applyFilter3d();
+      }).catch(() => {
+        host3d.innerHTML = '<p class="azkar-error">The 3D view could not be loaded. Showing the list instead.</p>';
+        grid.hidden = false;
+      });
+    }
+  }
+  function applyFilter3d() {
+    if (!engine) return;
+    const list = filterNames(data.names, search.value, cat);
+    engine.filter(new Set(list.map(n => n.n)), !!search.value.trim() || cat !== "all");
+  }
+  viewBox.addEventListener("click", e => {
+    const b = e.target.closest("[data-view]");
+    if (b) setView(b.dataset.view, true);
+  });
+
   chips.innerHTML = [["all", "All 99"], ...Object.entries(data.categories)]
     .map(([k, v]) => `<button type="button" data-cat="${k}" class="${k === "all" ? "is-active" : ""}" aria-pressed="${k === "all"}">${esc(v)}</button>`).join("");
 
@@ -56,6 +105,7 @@
   <span class="asma-en">${esc(n.en)}</span>
   <span class="asma-ur" lang="ur" dir="rtl">${esc(n.ur)}</span>
 </button>`).join("") : '<p class="asma-empty">No Name matches your search.</p>';
+    applyFilter3d();
   }
 
   // Arabic pronunciation uses the device's own Arabic voice. Without one, no button is shown,
@@ -136,6 +186,9 @@
   }
   window.addEventListener("hashchange", openFromHash);
 
+  api.setView = v => setView(v, true);
+  api.open = n => open(n);
   render();
+  setView(savedView() || (window.innerWidth >= 768 ? "3d" : "list"), false);
   openFromHash();
 })();
