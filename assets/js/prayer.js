@@ -11,6 +11,7 @@
   const SETTINGS_KEY = "sukun_prayer_settings_v1";
   const MONTH_PREFIX = "sukun_prayer_month_v1_";
   const API = "https://api.aladhan.com/v1/";
+  const LOADING = "Loading prayer times…";
   const DAY_PRAYERS = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
   const SALAH = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   const ARABIC = { Fajr: "الفجر", Sunrise: "الشروق", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
@@ -234,7 +235,7 @@
     const run = ++runId;
     els.empty.hidden = true; els.hero.hidden = false;
     els.place.textContent = settings.label || settings.address || "Your location";
-    setStatus("Loading prayer times…");
+    setStatus(LOADING);
     try {
       // The month is fetched for the location's date; first guess with this device's clock.
       let now = zonedParts(tz || undefined);
@@ -258,7 +259,7 @@
       els.date.textContent = g.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       els.hijri.textContent = today.hijri;
       els.nextName.textContent = "";
-      setStatus("");
+      if (els.status.textContent === LOADING) setStatus(""); // never clear a newer message
       tick();
       timer = setInterval(tick, 1000);
     } catch (e) {
