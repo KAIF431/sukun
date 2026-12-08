@@ -1296,3 +1296,5 @@ body:not(.has-ur-voice) .tts-ur { display: none !important; }
   .asma3d-world.is-anim .asma3d-card { transition-duration: 0.01s; }
 }
 .asma3d-ar.is-long { font-size: 1.05rem; white-space: normal; text-align: center; line-height: 1.5; }
+/* Keep the note below the fold until the Names are drawn (no layout shift). */
+.asma-grid:empty { min-height: 120vh; }
