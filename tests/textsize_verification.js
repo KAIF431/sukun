@@ -20,3 +20,9 @@ check("UI words are plain English", /"Normal", "Large", "Larger", "Largest"/.tes
 check("nothing is sent anywhere (no fetch)", !/fetch\(|XMLHttpRequest/.test(js));
 console.log(`\n${fail ? "TEXT SIZE CHECK FAILED" : "ALL TEXT SIZE CHECKS PASSED"} (${pass}/${pass + fail})`);
 process.exitCode = fail ? 1 : 0;
+for (const p of ["about.html", "asma.html", "azkar.html", "khatam.html", "prayer.html", "privacy.html", "qibla.html"]) {
+  const s = fs.readFileSync(path.join(root, p), "utf8");
+  const ok = /<header class="doc-header">[\s\S]*?<div class="doc-header-actions"><button type="button" class="ts-btn ts-doc"[\s\S]*?class="doc-back"/.test(s);
+  console.log(`${ok ? "PASS" : "FAIL"}  ${p}: Aa button is in the page header from the start (no layout jump)`);
+  if (!ok) process.exitCode = 1;
+}

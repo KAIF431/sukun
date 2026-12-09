@@ -29,13 +29,16 @@
     const t = document.getElementById("tsToast");
     if (t) { t.textContent = `Text size: ${NAMES[v]}`; t.classList.add("is-on"); clearTimeout(set.timer); set.timer = setTimeout(() => t.classList.remove("is-on"), 1400); }
   }
+  function bind(b) {
+    b.addEventListener("click", () => set((get() + 1) % NAMES.length));
+    return b;
+  }
   function button(extra) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "ts-btn " + (extra || "");
     b.innerHTML = '<span class="ts-aa" aria-hidden="true">A<small>a</small></span><span class="ts-dots" aria-hidden="true"></span>';
-    b.addEventListener("click", () => set((get() + 1) % NAMES.length));
-    return b;
+    return bind(b);
   }
 
   window.SukunTextSize = { get, set, NAMES, KEY };
@@ -46,7 +49,9 @@
     const modalRow = document.querySelector("#globalModal .modal-nav-header-row");
     if (modalRow) modalRow.insertBefore(button("ts-in-modal"), modalRow.querySelector(".modal-close"));
     const doc = document.querySelector(".doc-header");
-    if (doc) {
+    const fixed = doc && doc.querySelector(".ts-btn");
+    if (fixed) bind(fixed);
+    else if (doc) {
       const wrap = document.createElement("div");
       wrap.className = "doc-header-actions";
       const back = doc.querySelector(".doc-back");
