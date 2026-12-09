@@ -2,6 +2,10 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 15): footer v3
+
+- **Footer, every page:** a deeper teal band with a fine line tracing the arch and a softer star pattern; four short link groups (Read, Daily, Learn, Sukun; the menu still lists every page); the Hijri date as a small pill with a crescent; a thin divider with a small mehrab; the founder's intention beside Ar-Ra'd 13:28, which now sits in a mehrab-shaped frame; and a quiet bottom bar: "Made with sincerity as Sadaqah Jariyah · Free forever, no ads". Phones keep the accordions and the footer is shorter than before.
+
 ## 2026-12-09 (batch 14): accessibility pass 2, canonical links, site health test
 
 - **Prayer Times, Qibla, Azkar, 99 Names:** clear focus rings on every control; text that was too light now passes WCAG AA (passed prayer rows, Qibla labels, Azkar links and counters, the 99 Names heart and the Mercy colour). Screen readers hear the next prayer, the Qibla direction (only when it changes, never per frame), each Azkar count and the 99 Names actions. Azkar tabs switch with the arrow keys; the 99 Names dialog keeps focus on Previous / Next. The new styles live in the shared polish.css, not inside the pages.
