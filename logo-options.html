@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Logo options (preview) — Sukun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- All fonts here are free under the SIL Open Font License (OFL). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+  <style>
+    :root { --teal: #087f8c; --deep: #0d5c75; --ink: #0b3d4c; --muted: #5b7883; --line: #dcebf2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); background: #eef6f8; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 1.7rem; margin: 0 0 6px; }
+    .lead { margin: 0 0 28px; color: var(--muted); line-height: 1.6; max-width: 720px; }
+    .opt { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 26px; margin-bottom: 28px; box-shadow: 0 10px 30px rgba(13,92,117,.06); }
+    .opt-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px; }
+    .badge { width: 44px; height: 44px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 800; font-size: 1.3rem; display: inline-flex; align-items: center; justify-content: center; flex: none; align-self: center; }
+    .opt h2 { margin: 0; font-size: 1.25rem; }
+    .opt p.desc { margin: 4px 0 18px 58px; color: var(--muted); line-height: 1.55; font-size: .93rem; }
+    .label { font-size: .72rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+    /* Mock headers */
+    .hdr { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 22px; box-shadow: 0 4px 18px rgba(8,127,140,.06); }
+    .hdr-nav { display: flex; gap: 22px; font-size: .78rem; font-weight: 700; letter-spacing: 1.4px; color: var(--teal); }
+    .hdr-btn { border: 1px solid rgba(8,127,140,.28); border-radius: 999px; padding: 8px 14px; font-size: .78rem; font-weight: 700; color: var(--teal); }
+    .row { display: grid; grid-template-columns: 390px 1fr; gap: 24px; align-items: start; }
+    .phone-hdr { width: 390px; max-width: 100%; display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+    .burger { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(8,127,140,.28); background: rgba(8,127,140,.08); display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; }
+    .burger i { display: block; width: 20px; height: 2px; background: var(--teal); border-radius: 2px; }
+    /* Home screen */
+    .home { border-radius: 26px; padding: 22px 18px 18px; background: linear-gradient(160deg, #2b3a55, #1d2a3d 55%, #3a2f4f); display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; width: 390px; max-width: 100%; }
+    .app { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: .7rem; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+    .app .ic { width: 62px; height: 62px; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+    .app .ic svg { width: 100%; height: 100%; display: block; }
+    .g1 { background: linear-gradient(135deg,#f5f5f5,#d9d9d9); } .g2 { background: linear-gradient(135deg,#4cd964,#2fb24c); } .g3 { background: linear-gradient(135deg,#5ac8fa,#2c7be5); } .g4 { background: linear-gradient(135deg,#ffcc00,#ff9500); } .g5 { background: linear-gradient(135deg,#ff6b6b,#e03a3a); } .g6 { background: linear-gradient(135deg,#8e8e93,#5f5f66); } .g7 { background: linear-gradient(135deg,#af52de,#7a2fb0); }
+    /* Tabs + favicon */
+    .tabs { display: flex; gap: 6px; background: #dfe6ea; border-radius: 12px 12px 0 0; padding: 8px 8px 0; width: 390px; max-width: 100%; }
+    .tab { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 10px 10px 0 0; padding: 8px 12px; font-size: .78rem; color: #333; }
+    .tab.dim { background: transparent; color: #666; }
+    .fav-sizes { display: flex; align-items: end; gap: 18px; margin-top: 12px; }
+    .fav-sizes span { font-size: .7rem; color: var(--muted); display: block; text-align: center; margin-top: 4px; }
+    .og { width: 100%; max-width: 600px; aspect-ratio: 1200/630; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+    .og svg { width: 100%; height: 100%; display: block; }
+    .note { font-size: .85rem; color: var(--muted); margin-top: 26px; line-height: 1.6; }
+    @media (max-width: 860px) { .row { grid-template-columns: 1fr; } .hdr-nav { display: none; } .opt p.desc { margin-left: 0; } }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d5c75"/><stop offset=".6" stop-color="#087f8c"/><stop offset="1" stop-color="#0a9aa3"/></linearGradient>
+    <!-- A: refined mehrab arch with a small crescent -->
+    <symbol id="markA" viewBox="0 0 48 56"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 54V27C7 15 15.5 7 24 2.5 32.5 7 41 15 41 27v27" stroke-width="3"/><path d="M14.5 54V29c0-7.6 4.2-13.2 9.5-16.6 5.3 3.4 9.5 9 9.5 16.6v25" stroke-width="1.6" opacity=".55"/></g><path d="M27.6 25.4a6.4 6.4 0 1 1-6.9-6.3 5 5 0 1 0 6.9 6.3z" fill="currentColor"/></symbol>
+    <!-- C: rounded square, white arch with a crescent in negative space -->
+    <symbol id="markC" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="url(#tealGrad)"/><path d="M27 84V50c0-16 10-27 23-34 13 7 23 18 23 34v34z" fill="#fff"/><circle cx="50" cy="55" r="13" fill="#087f8c"/><circle cx="56.5" cy="50" r="11.2" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <h1>Sukun logo: three options</h1>
+  <p class="lead">Preview only, not linked from the site. Each option is shown in the website header (desktop and phone), as a phone app icon, as a browser tab icon (favicon) and as the link preview image. All in Ocean Teal with free (OFL) fonts. Once you choose one, the final icon files are drawn as outlines, so they look the same on every device.</p>
+
+  <!-- ===================== A ===================== -->
+  <section class="opt" id="A">
+    <div class="opt-head"><span class="badge">A</span><h2>Arch mark + serif wordmark + Arabic</h2></div>
+    <p class="desc">The current arch, cleaned up and drawn with fewer lines, with a small crescent instead of the gear-like ornament. "Sukun" in a refined serif, a thin divider, then سُكُون in Amiri Quran. No brackets. Closest to today's look, more mature.</p>
+    <div class="label">Website header (desktop)</div>
+    <div class="hdr">
+      <span class="lockA" style="display:inline-flex;align-items:center;gap:12px;color:#087f8c">
+        <svg width="30" height="35"><use href="#markA"/></svg>
+        <span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2rem;color:#0b3d4c;line-height:1">Sukun</span>
+        <span style="width:1px;height:26px;background:#bcd7df"></span>
+        <span style="font-family:'Amiri Quran',serif;font-size:1.45rem;color:#087f8c;line-height:1;padding-top:4px" lang="ar" dir="rtl">سُكُون</span>
+      </span>
+      <span class="hdr-nav"><span>SEARCH DUAS</span><span>QURAN &amp; HADITH</span><span>DAILY DUA</span></span>
+      <span class="hdr-btn">Saved 0</span>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">Phone header (390px)</div>
+        <div class="phone-hdr">
+          <span style="display:inline-flex;align-items:center;gap:9px;color:#087f8c">
+            <svg width="24" height="28"><use href="#markA"/></svg>
+            <span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;color:#0b3d4c;line-height:1">Sukun</span>
+            <span style="width:1px;height:20px;background:#bcd7df"></span>
+            <span style="font-family:'Amiri Quran',serif;font-size:1.15rem;color:#087f8c;line-height:1;padding-top:3px" lang="ar" dir="rtl">سُكُون</span>
+          </span>
+          <span class="burger"><i></i><i></i><i></i></span>
+        </div>
+        <div class="label">App icon on a phone</div>
+        <div class="home">
+          <div class="app"><div class="ic g3"></div>Weather</div><div class="app"><div class="ic g1"></div>Clock</div><div class="app"><div class="ic g2"></div>Messages</div><div class="app"><div class="ic g4"></div>Notes</div>
+          <div class="app"><div class="ic"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#tealGrad)"/><svg x="27" y="20" width="46" height="56" viewBox="0 0 48 56" style="color:#fff"><use href="#markA"/></svg><text x="50" y="90" text-anchor="middle" font-family="Amiri Quran, serif" font-size="12" fill="#fff" opacity=".9">سُكُون</text></svg></div>Sukun</div>
+          <div class="app"><div class="ic g5"></div>Music</div><div class="app"><div class="ic g6"></div>Settings</div><div class="app"><div class="ic g7"></div>Podcasts</div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Browser tab (favicon)</div>
+        <div class="tabs"><span class="tab"><svg width="16" height="16" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><svg x="22" y="14" width="56" height="72" viewBox="0 0 48 56" style="color:#fff"><use href="#markA"/></svg></svg>Sukun</span><span class="tab dim">New tab</span></div>
+        <div class="fav-sizes">
+          <div><svg width="16" height="16" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><svg x="22" y="14" width="56" height="72" viewBox="0 0 48 56" style="color:#fff"><use href="#markA"/></svg></svg><span>16</span></div>
+          <div><svg width="32" height="32" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><svg x="22" y="14" width="56" height="72" viewBox="0 0 48 56" style="color:#fff"><use href="#markA"/></svg></svg><span>32</span></div>
+          <div><svg width="64" height="64" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><svg x="22" y="14" width="56" height="72" viewBox="0 0 48 56" style="color:#fff"><use href="#markA"/></svg></svg><span>64</span></div>
+        </div>
+        <div class="label">Link preview (WhatsApp, social)</div>
+        <div class="og"><svg viewBox="0 0 1200 630"><rect width="1200" height="630" fill="url(#tealGrad)"/><circle cx="160" cy="80" r="260" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><svg x="300" y="210" width="150" height="175" viewBox="0 0 48 56" style="color:#fff"><use href="#markA"/></svg><text x="490" y="330" font-family="Cormorant Garamond, serif" font-weight="700" font-size="112" fill="#fff">Sukun</text><line x1="800" y1="250" x2="800" y2="350" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><text x="960" y="335" text-anchor="middle" font-family="Amiri Quran, serif" font-size="78" fill="#fff" direction="rtl">سُكُون</text><text x="600" y="470" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" fill="#fff" fill-opacity=".9">Quran, Hadith and authentic Duas in one calm place</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== B ===================== -->
+  <section class="opt" id="B">
+    <div class="opt-head"><span class="badge">B</span><h2>Arabic calligraphy first, stacked</h2></div>
+    <p class="desc">سُكُون written large in a calligraphic Arabic style (Aref Ruqaa), with a small spaced "SUKUN" under it and the arch mark on the left. The most traditional and distinctly Islamic of the three. The app icon is the Arabic word itself.</p>
+    <div class="label">Website header (desktop)</div>
+    <div class="hdr">
+      <span style="display:inline-flex;align-items:center;gap:12px;color:#087f8c">
+        <svg width="28" height="33"><use href="#markA"/></svg>
+        <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1">
+          <span style="font-family:'Aref Ruqaa',serif;font-weight:700;font-size:2.1rem;color:#0b3d4c;line-height:1.05" lang="ar" dir="rtl">سُكُون</span>
+          <span style="font-size:.62rem;font-weight:700;letter-spacing:5px;color:#087f8c;margin-top:2px;padding-left:5px">SUKUN</span>
+        </span>
+      </span>
+      <span class="hdr-nav"><span>SEARCH DUAS</span><span>QURAN &amp; HADITH</span><span>DAILY DUA</span></span>
+      <span class="hdr-btn">Saved 0</span>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">Phone header (390px)</div>
+        <div class="phone-hdr">
+          <span style="display:inline-flex;align-items:center;gap:9px;color:#087f8c">
+            <svg width="22" height="26"><use href="#markA"/></svg>
+            <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1">
+              <span style="font-family:'Aref Ruqaa',serif;font-weight:700;font-size:1.7rem;color:#0b3d4c;line-height:1.05" lang="ar" dir="rtl">سُكُون</span>
+              <span style="font-size:.55rem;font-weight:700;letter-spacing:4px;color:#087f8c;margin-top:1px;padding-left:4px">SUKUN</span>
+            </span>
+          </span>
+          <span class="burger"><i></i><i></i><i></i></span>
+        </div>
+        <div class="label">App icon on a phone</div>
+        <div class="home">
+          <div class="app"><div class="ic g3"></div>Weather</div><div class="app"><div class="ic g1"></div>Clock</div><div class="app"><div class="ic g2"></div>Messages</div><div class="app"><div class="ic g4"></div>Notes</div>
+          <div class="app"><div class="ic"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#tealGrad)"/><text x="50" y="64" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="40" fill="#fff" direction="rtl">سُكُون</text></svg></div>Sukun</div>
+          <div class="app"><div class="ic g5"></div>Music</div><div class="app"><div class="ic g6"></div>Settings</div><div class="app"><div class="ic g7"></div>Podcasts</div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Browser tab (favicon)</div>
+        <div class="tabs"><span class="tab"><svg width="16" height="16" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><text x="50" y="74" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="78" fill="#fff">س</text></svg>Sukun</span><span class="tab dim">New tab</span></div>
+        <div class="fav-sizes">
+          <div><svg width="16" height="16" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><text x="50" y="74" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="78" fill="#fff">س</text></svg><span>16</span></div>
+          <div><svg width="32" height="32" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><text x="50" y="74" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="78" fill="#fff">س</text></svg><span>32</span></div>
+          <div><svg width="64" height="64" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><text x="50" y="74" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="78" fill="#fff">س</text></svg><span>64</span></div>
+        </div>
+        <p class="note" style="margin-top:8px">At tab size the full word is too small to read, so the favicon uses the first letter, س.</p>
+        <div class="label">Link preview (WhatsApp, social)</div>
+        <div class="og"><svg viewBox="0 0 1200 630"><rect width="1200" height="630" fill="url(#tealGrad)"/><circle cx="1050" cy="560" r="280" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><text x="600" y="330" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="190" fill="#fff" direction="rtl">سُكُون</text><text x="600" y="410" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="34" letter-spacing="16" fill="#fff" fill-opacity=".9">SUKUN</text><text x="600" y="500" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="28" fill="#fff" fill-opacity=".85">Quran, Hadith and authentic Duas in one calm place</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== C ===================== -->
+  <section class="opt" id="C">
+    <div class="opt-head"><span class="badge">C</span><h2>Minimal modern: teal tile + "sukun"</h2></div>
+    <p class="desc">A teal rounded-square tile with a white arch and a crescent cut into it, and "sukun" in a clean modern sans (Outfit). Looks like a modern app and reads clearly at every size. The tile is also the app icon and favicon, so the brand is the same everywhere.</p>
+    <div class="label">Website header (desktop)</div>
+    <div class="hdr">
+      <span style="display:inline-flex;align-items:center;gap:11px">
+        <svg width="36" height="36"><use href="#markC"/></svg>
+        <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:1.8rem;color:#0b3d4c;letter-spacing:-.5px;line-height:1">sukun</span>
+      </span>
+      <span class="hdr-nav"><span>SEARCH DUAS</span><span>QURAN &amp; HADITH</span><span>DAILY DUA</span></span>
+      <span class="hdr-btn">Saved 0</span>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">Phone header (390px)</div>
+        <div class="phone-hdr">
+          <span style="display:inline-flex;align-items:center;gap:9px">
+            <svg width="32" height="32"><use href="#markC"/></svg>
+            <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:1.55rem;color:#0b3d4c;letter-spacing:-.4px;line-height:1">sukun</span>
+          </span>
+          <span class="burger"><i></i><i></i><i></i></span>
+        </div>
+        <div class="label">App icon on a phone</div>
+        <div class="home">
+          <div class="app"><div class="ic g3"></div>Weather</div><div class="app"><div class="ic g1"></div>Clock</div><div class="app"><div class="ic g2"></div>Messages</div><div class="app"><div class="ic g4"></div>Notes</div>
+          <div class="app"><div class="ic"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#tealGrad)"/><path d="M29 82V51c0-15 9.5-25.5 21-32 11.5 6.5 21 17 21 32v31z" fill="#fff"/><circle cx="50" cy="55" r="12" fill="#087f8c"/><circle cx="56" cy="50.5" r="10.3" fill="#fff"/></svg></div>Sukun</div>
+          <div class="app"><div class="ic g5"></div>Music</div><div class="app"><div class="ic g6"></div>Settings</div><div class="app"><div class="ic g7"></div>Podcasts</div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Browser tab (favicon)</div>
+        <div class="tabs"><span class="tab"><svg width="16" height="16"><use href="#markC"/></svg>Sukun</span><span class="tab dim">New tab</span></div>
+        <div class="fav-sizes">
+          <div><svg width="16" height="16"><use href="#markC"/></svg><span>16</span></div>
+          <div><svg width="32" height="32"><use href="#markC"/></svg><span>32</span></div>
+          <div><svg width="64" height="64"><use href="#markC"/></svg><span>64</span></div>
+        </div>
+        <div class="label">Link preview (WhatsApp, social)</div>
+        <div class="og"><svg viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f2fafb"/><svg x="330" y="225" width="150" height="150"><use href="#markC"/></svg><text x="510" y="335" font-family="Outfit, sans-serif" font-weight="600" font-size="130" letter-spacing="-3" fill="#0b3d4c">sukun</text><text x="600" y="480" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" fill="#33505b">Quran, Hadith and authentic Duas in one calm place</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Fonts: Cormorant Garamond, Amiri Quran, Aref Ruqaa, Outfit and Plus Jakarta Sans, all free under the SIL Open Font License. Colours: Ocean Teal #087f8c and deep teal #0d5c75, no gold.</p>
+</div>
+</body>
+</html>
