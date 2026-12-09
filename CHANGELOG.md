@@ -2,6 +2,30 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 8): How to pray, Ramadan, Zakat, Tafsir, Quran search, Hajj & Umrah, Daily routine
+
+Built by Antigravity on seven branches, then audited, corrected and wired in here.
+
+**New pages (each on the shared header, footer, menu and link-preview image)**
+- **How to pray** (namaz.html): Wudu to Salam in 10 steps, each recitation in Arabic, Roman Urdu and English with its source, plus a Hanafi rakats table.
+- **Ramadan** (ramadan.html): today's Sehri and Iftar for your city with a countdown, the 30-day timetable, verified Iftar and Laylatul Qadr Duas, and a fasting tracker saved on your device. The home ribbon shows "Ramadan begins in N days" (only in the 90 days before) and "Ramadan, day N" during the month. On phones the ribbon keeps the date, so it stays one line.
+- **Zakat calculator** (zakat.html): 2.5% with the Silver or Gold Nisab (612.36 g / 87.48 g). Private: nothing leaves the device.
+- **Hajj & Umrah** (hajj.html): Umrah in 5 steps and Hajj day by day (8 to 13 Dhul Hijjah), with a checklist.
+- **Daily routine** (routine.html): 14 Sunnah moments from waking to sleep, each with its Dua taken from the same verified list as the Duas page, and an "Open in Duas" link.
+
+**In the Quran readers**
+- **Tafsir Ibn Kathir** (English and Urdu) on every Ayah, in the Surah, any-Surah and Parah readers. Text from spa5k/tafsir_api (MIT), pinned to release v1.2.3. Opened Ayahs also work offline.
+- **Search in Quran** tab in the Quran drawer: find a word in the English (Saheeh International) or Urdu (Jalandhry) translation, highlighted, 50 per page. A tap opens that Ayah.
+
+**Corrections made in the audit**
+- Iftar Dua: graded Hasan (Sunan Abi Dawood 2357). Wudu Dua: Sahih Muslim 234 numbering clarified.
+- Hajj: Halq now shows the Prophet's dua for those who shave (Bukhari 1728) instead of Al-Fatihah 1:2. Stoning cites Bukhari 1751 (Takbir with each pebble) instead of 789. Farewell Tawaf cites Bukhari 1755 with the Tawaf Dua (2:201) instead of 2:158. Grades added (Tirmidhi 3585, Abu Dawood 1892: Hasan). Qasr in Mina follows the Hanafi traveller rule.
+- Daily routine: notes trimmed to practices with clear sources.
+
+**Site**
+- Menu: Read adds How to pray and Hajj & Umrah; Daily adds Daily routine, Ramadan and Zakat. Every footer lists them too.
+- New sitemap.xml. Offline app shell v31 includes all new pages.
+
 ## 2026-12-09 (batch 7): New logo, new menu, Settings, image share, install, footer v2
 
 **New logo (G1, chosen from the preview rounds)**

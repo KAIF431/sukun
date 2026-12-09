@@ -18,7 +18,7 @@
       arabic: "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
       roman: "Labbayk Allaahumma labbayk, labbayka laa shareeka laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, laa shareeka lak.",
       english:
-        "I respond to Your call, O Allah, I respond to Your call, and I am obedient to Your orders, You have no partner, I respond to Your call. All the praises and blessings are for You, all the sovereignty is for You, and You have no partner.",
+        "Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Verily all praise, grace and sovereignty belong to You; You have no partner.",
       reference: "Sahih al-Bukhari 1549"
     },
     {
@@ -43,7 +43,7 @@
       roman: "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adhaaban-naar.",
       english:
         "Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.",
-      reference: "Surah Al-Baqarah 2:201 • Sunan Abi Dawood 1892"
+      reference: "Surah Al-Baqarah 2:201 • Sunan Abi Dawood 1892 (Hasan)"
     },
     {
       id: "umrah-sai",
@@ -62,11 +62,11 @@
       badge: "Step 5 · Completing Umrah",
       title: "Halq or Taqsir (Shaving / Trimming Hair)",
       instruction:
-        "Men shave the entire head (Halq, preferred) or trim at least a fingertip's length evenly around the head (Taqsir, Hanafi method). Women trim a fingertip's length from the ends of their hair. Ihram restrictions now end.",
-      arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
-      roman: "Al-hamdu lillaahi Rabbil-'aalameen.",
-      english: "All praise is due to Allah, Lord of the worlds.",
-      reference: "Surah Al-Fatihah 1:2"
+        "Men shave the entire head (Halq, preferred) or trim at least a fingertip's length evenly around the head (Taqsir, Hanafi method). Women trim a fingertip's length from the ends of their hair. Ihram restrictions now end. The Prophet ﷺ made this dua three times for those who shave, and then for those who trim:",
+      arabic: "اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ",
+      roman: "Allaahummagh-fir lil-muhalliqeen.",
+      english: "O Allah, forgive those who shave their heads.",
+      reference: "Sahih al-Bukhari 1728"
     }
   ];
 
@@ -76,11 +76,11 @@
       badge: "8 Dhul Hijjah · Day of Tarwiyah",
       title: "Enter Ihram & Travel to Mina",
       instruction:
-        "For Hajj al-Tamattu' (Hanafi pilgrim norm after prior Umrah), enter Ihram from your Makkah residence, recite the Talbiyah abundantly, and proceed to Mina. Pray Dhuhr, Asr, Maghrib, Isha, and Fajr of the 9th in Mina (shortening 4-rakat Fard prayers to 2 rakats).",
+        "For Hajj al-Tamattu' (Hanafi pilgrim norm after prior Umrah), enter Ihram from your Makkah residence, recite the Talbiyah abundantly, and proceed to Mina. Pray Dhuhr, Asr, Maghrib, Isha, and Fajr of the 9th in Mina (Hanafi: shorten 4-rakat Fard prayers to 2 only if you count as a traveller, i.e. your stay in Makkah is under 15 days; ask your group's scholar).",
       arabic: "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
       roman: "Labbayk Allaahumma labbayk, labbayka laa shareeka laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, laa shareeka lak.",
       english:
-        "I respond to Your call, O Allah, I respond to Your call, You have no partner; all praise, grace and sovereignty are Yours.",
+        "Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Verily all praise, grace and sovereignty belong to You; You have no partner.",
       reference: "Sahih al-Bukhari 1549"
     },
     {
@@ -93,14 +93,14 @@
       roman: "Laa ilaaha illallaahu wahdahoo laa shareeka lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli shay'in qadeer.",
       english:
         "None has the right to be worshipped but Allah, Alone, without partner, to Him belongs all that exists, and to Him belongs the Praise, and He is powerful over all things.",
-      reference: "Jami' at-Tirmidhi 3585"
+      reference: "Jami' at-Tirmidhi 3585 (Hasan)"
     },
     {
       id: "hajj-day10",
       badge: "10 Dhul Hijjah · Yawm an-Nahr",
       title: "Rami (Aqabah), Hady, Halq/Taqsir & Tawaf al-Ifadah",
       instruction:
-        "Pray Fajr early at Muzdalifah, collect small pebbles, and head to Mina. Perform four rites in order (Hanafi method — ask your scholar if order differs): (1) Stone Jamrah al-Aqabah with 7 pebbles saying Allahu Akbar with each throw; (2) Offer Hady (sacrifice for Tamattu'/Qiran); (3) Halq or Taqsir (most Ihram rules end); (4) Tawaf al-Ifadah (with Hajj Sa'i).",
+        "Pray Fajr early at Muzdalifah, collect small pebbles, and head to Mina. Perform four rites in order (Hanafi method — ask your scholar if order differs): (1) Stone Jamrah al-Aqabah with 7 pebbles saying Allahu Akbar with each throw (Sahih al-Bukhari 1751); (2) Offer Hady (sacrifice for Tamattu'/Qiran); (3) Halq or Taqsir (most Ihram rules end); (4) Tawaf al-Ifadah (with Hajj Sa'i).",
       arabic: "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
       roman: "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adhaaban-naar.",
       english:
@@ -116,7 +116,7 @@
       arabic: "اللَّهُ أَكْبَرُ",
       roman: "Allaahu Akbar.",
       english: "Allah is the Greatest.",
-      reference: "Sahih al-Bukhari 789 • Tawaf/Rami Takbir practice"
+      reference: "Sahih al-Bukhari 1751"
     },
     {
       id: "hajj-day12",
@@ -135,12 +135,12 @@
       badge: "13 Dhul Hijjah · Tashreeq Day 3 & Departure",
       title: "Final Stoning (if staying) & Farewell Tawaf (Wada)",
       instruction:
-        "If still in Mina at dawn on the 13th, stone all three Jamarat after Zawal (Hanafi method: obligatory to stone if present after Subh Sadiq). Before leaving Makkah for home, perform the 7-circuit Farewell Tawaf (Tawaf al-Wada — Wajib for non-residents in Hanafi fiqh).",
-      arabic: "إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ ۖ فَمَنْ حَجَّ ٱلْبَيْتَ أَوِ ٱعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا",
-      roman: "Innas-Safaa wal-Marwata min sha'aa'irillaah, faman hajjal-Bayta awi'tamara falaa junaaha 'alayhi an yattawwafa bihimaa.",
+        "If still in Mina at dawn on the 13th, stone all three Jamarat after Zawal (Hanafi method: obligatory to stone if present after Subh Sadiq). Before leaving Makkah for home, perform the 7-circuit Farewell Tawaf (Tawaf al-Wada — Wajib for non-residents in Hanafi fiqh). The Prophet ﷺ told pilgrims to make the Ka'bah their last stop, excusing women in menses (Sahih al-Bukhari 1755). Recite between the Yemeni corner and the Black Stone:",
+      arabic: "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
+      roman: "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adhaaban-naar.",
       english:
-        "Indeed, as-Safa and al-Marwah are among the symbols of Allah. So whoever makes Hajj to the House or performs 'umrah - there is no blame upon him for walking between them.",
-      reference: "Surah Al-Baqarah 2:158"
+        "Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.",
+      reference: "Surah Al-Baqarah 2:201 • Sunan Abi Dawood 1892 (Hasan)"
     }
   ];
 

@@ -34,6 +34,8 @@ const SHELL_FILES = [
   "namaz.html",
   "ramadan.html",
   "zakat.html",
+  "hajj.html",
+  "routine.html",
   "duas.html",
   "assets/css/style.css",
   "assets/css/polish.css",
@@ -75,6 +77,12 @@ const SHELL_FILES = [
   "assets/css/ramadan.css",
   "assets/js/zakat.js",
   "assets/css/zakat.css",
+  "assets/js/hajj.js",
+  "assets/css/hajj.css",
+  "assets/js/routine.js",
+  "assets/css/routine.css",
+  "assets/js/quran-search.js",
+  "assets/css/quran-search.css",
   "assets/icons/icon-512.png?v=3"
 ];
 

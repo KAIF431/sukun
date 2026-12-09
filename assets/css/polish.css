@@ -1144,10 +1144,6 @@ a.quick-card { text-decoration: none; color: inherit; }
   .top-ribbon { white-space: nowrap; }
   .ribbon-hijri { margin-left: 8px; padding-left: 8px; }
 }
-/* Phones: while the Ramadan countdown shows, it takes the date's place so the ribbon stays one calm line. */
-@media (max-width: 560px) {
-  .top-ribbon:has(.ribbon-ramadan) .ribbon-hijri:not(.ribbon-ramadan) { display: none; }
-}
 
 /* ---------- Saved Ayahs + notes (Saved modal, Quran reader) ---------- */
 .ayah-save-btn.is-saved { background: var(--gold-soft-tint); border-color: var(--gold-primary); color: var(--gold-bright); }
@@ -1707,3 +1703,11 @@ html.sk-simple .hotd-en, html.sk-simple .dua-en, html.sk-simple .azkar-en, html.
   .sk-totop { justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .sk-footer-col summary::after, .sk-foot-btn { transition: none; } }
+
+/* ---------- Ayah action buttons (Tafsir added): wrap instead of overflowing on phones ---------- */
+:has(> .ayah-tafsir-btn) { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+:has(> :has(> .ayah-tafsir-btn)) { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 560px) {
+  /* Phones keep the Hijri date in the ribbon; the Ramadan countdown is on the Ramadan page and in the menu. */
+  .ribbon-ramadan { display: none; }
+}

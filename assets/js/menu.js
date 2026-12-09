@@ -16,12 +16,14 @@
       ["Parahs", "30 Juz", "parah", "./#parahs"],
       ["Hadith", "Bukhari, Muslim, Tirmidhi, Abu Dawood", "hadith", "./#hadith"],
       ["99 Names", "Asma-ul-Husna", "star", "asma.html"],
-      ["How to pray", "Wudu to Salam, step by step", "mehrab", "namaz.html"]
+      ["How to pray", "Wudu to Salam, step by step", "mehrab", "namaz.html"],
+      ["Hajj & Umrah", "Step by step, day by day", "kaaba", "hajj.html"]
     ]],
     ["Daily", [
       ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
       ["Azkar", "Morning & evening", "sun", "azkar.html"],
       ["Duas for every occasion", "Waking, eating, travel and more", "hands", "duas.html"],
+      ["Daily routine", "Sunnah from waking to sleep", "route", "routine.html"],
       ["Qibla", "Degrees & live compass", "compass", "qibla.html"],
       ["Khatam", "Daily reading plan", "calcheck", "khatam.html"],
       ["Ramadan", "Sehri, Iftar and timetable", "moon", "ramadan.html"],
@@ -42,6 +44,8 @@
     quran: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
     parah: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
     hadith: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+    kaaba: '<path d="M4 8.5 12 5l8 3.5v10L12 22l-8-3.5z"/><path d="M4 8.5 12 12l8-3.5M12 12v10"/><path d="m4 12.5 8 3.5 8-3.5"/>',
+    route: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h8.5a3.5 3.5 0 0 1 0 7h-9a3.5 3.5 0 0 0 0 7H16"/>',
     mehrab: '<path d="M5 21V11c0-4 3.1-7 7-9 3.9 2 7 5 7 9v10"/><path d="M9 21v-7.5c0-2 1.3-3.6 3-4.5 1.7.9 3 2.5 3 4.5V21"/>',
     moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
     coins: '<ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><path d="M9 16.5c-3.3 0-6-1.1-6-2.5v4c0 1.4 2.7 2.5 6 2.5 1.6 0 3-.3 4.1-.7"/><ellipse cx="17" cy="15" rx="4" ry="1.8"/><path d="M13 15v3.5c0 1 1.8 1.8 4 1.8s4-.8 4-1.8V15"/>',

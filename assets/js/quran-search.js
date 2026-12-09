@@ -64,7 +64,9 @@
     if (total === 0) {
       const p = document.createElement("p");
       p.className = "qs-status";
-      p.textContent = `No Ayahs found matching "${state.query}".`;
+      p.textContent = state.edition === "en.sahih"
+        ? `No Ayahs found for "${state.query}". Search uses the English and Urdu translations, so try an English word (like mercy or patience) or type in Urdu.`
+        : `No Ayahs found for "${state.query}".`;
       box.appendChild(p);
       return;
     }
