@@ -21,7 +21,11 @@
     <p class="today-dua-ar" lang="ar" dir="rtl">${esc(dua.arabic)}</p>
     <p class="today-dua-tr">${esc(dua.roman)}</p>
     <p class="today-dua-en">${esc(dua.en)}</p>
-    <p class="today-dua-ref">${esc(dua.reference)}</p>`;
+    <div class="today-dua-foot"><p class="today-dua-ref">${esc(dua.reference)}</p><button type="button" class="today-dua-share">Share</button></div>`;
+  box.querySelector(".today-dua-share").addEventListener("click", () => {
+    const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "duas.html#" + dua.id;
+    if (window.SukunShare) window.SukunShare.open({ type: "dua", title: `${dua.title} (${dua.ur})`, arabic: dua.arabic, translation: dua.en, transliteration: dua.roman, reference: dua.reference, url });
+  });
   box.hidden = false;
   window.SukunTodayDua = dua;
 })();

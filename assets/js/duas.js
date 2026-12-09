@@ -105,6 +105,11 @@
     if (!d) return;
     const text = shareText(d);
     if (b.dataset.act === "copy") { toast(await copy(text) ? "Dua copied." : "Could not copy on this device."); return; }
+    const ur = list.dataset.lang === "ur";
+    if (window.SukunShare && window.SukunShare.open) {
+      window.SukunShare.open({ type: "dua", title: `${d.title} (${d.ur})`, arabic: d.arabic, translation: ur ? d.urdu : d.en, transliteration: d.roman, reference: d.reference, url: `${location.origin}${location.pathname}#${d.id}` });
+      return;
+    }
     if (navigator.share) { try { await navigator.share({ title: d.title, text }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   });

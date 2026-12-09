@@ -19,6 +19,8 @@
 
   let deferredPrompt = null;
   let installed = false;
+  // The page head catches an early beforeinstallprompt (before this deferred script runs).
+  if (window.__skBIP) { deferredPrompt = window.__skBIP; window.__skBIP = null; }
   let lastTriggerEl = null;
 
   function isStandalone() {

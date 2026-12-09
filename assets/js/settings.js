@@ -1,0 +1,150 @@
+/* ==========================================================================
+   SUKUN — Settings sheet (opened from the menu): Simple mode and Reminders.
+   Simple mode: bigger text, bigger buttons, no moving decoration. Saved on the device.
+   Reminders: Sukun has no server, so reminders are added to the phone's own
+   calendar (an .ics file with daily or weekly repeats and an alert). They then
+   work even when Sukun is closed or offline. Loaded only when Settings is opened.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.SukunSettings) return;
+  const SIMPLE_KEY = "sukun_simple_v1";
+  const REM_KEY = "sukun_reminders_v1";
+  const SITE = "https://kaif431.github.io/sukun/";
+
+  // [id, title, default time, repeat, page, description]
+  const REMINDERS = [
+    ["azkar-morning", "Morning Azkar", "06:30", "DAILY", "azkar.html", "Time for the morning Azkar. Open Sukun: " + SITE + "azkar.html"],
+    ["azkar-evening", "Evening Azkar", "17:30", "DAILY", "azkar.html", "Time for the evening Azkar. Open Sukun: " + SITE + "azkar.html"],
+    ["quran-daily", "Daily Quran reading", "21:00", "DAILY", "khatam.html", "Read today's portion of the Quran. Open Sukun: " + SITE + "khatam.html"],
+    ["kahf-friday", "Surah Al-Kahf (Friday)", "10:00", "WEEKLY;BYDAY=FR", "./#quran", "It is Friday: read Surah Al-Kahf. Open Sukun: " + SITE + "#read=18:1"]
+  ];
+
+  function isSimple() { try { return localStorage.getItem(SIMPLE_KEY) === "1"; } catch (e) { return false; } }
+  function setSimple(on) {
+    document.documentElement.classList.toggle("sk-simple", on);
+    try { on ? localStorage.setItem(SIMPLE_KEY, "1") : localStorage.removeItem(SIMPLE_KEY); } catch (e) {}
+  }
+  function loadRem() {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem(REM_KEY) || "{}") || {}; } catch (e) {}
+    const out = {};
+    for (const [id, , t] of REMINDERS) {
+      const v = s[id] || {};
+      out[id] = { on: s[id] ? !!v.on : true, time: /^\d{2}:\d{2}$/.test(v.time || "") ? v.time : t };
+    }
+    return out;
+  }
+  function saveRem(r) { try { localStorage.setItem(REM_KEY, JSON.stringify(r)); } catch (e) {} }
+
+  // ---------- Calendar file ----------
+  const pad = n => String(n).padStart(2, "0");
+  function icsText(rem, now) {
+    now = now || new Date();
+    const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sukun//Reminders//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Sukun reminders"];
+    for (const [id, title, , rule, , desc] of REMINDERS) {
+      const r = rem[id];
+      if (!r || !r.on) continue;
+      const [hh, mm] = r.time.split(":").map(Number);
+      // First occurrence: today, or the next Friday for the weekly one (floating local time).
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (rule.includes("BYDAY=FR")) while (d.getDay() !== 5) d.setDate(d.getDate() + 1);
+      const start = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(hh)}${pad(mm)}00`;
+      const end = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(hh)}${pad(Math.min(mm + 15, 59))}00`;
+      lines.push("BEGIN:VEVENT", `UID:sukun-${id}@kaif431.github.io`, `DTSTAMP:${stamp}`, `DTSTART:${start}`, `DTEND:${end}`,
+        `RRULE:FREQ=${rule}`, `SUMMARY:${title} · Sukun`, `DESCRIPTION:${desc.replace(/,/g, "\\,").replace(/;/g, "\\;")}`,
+        "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
+    }
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n") + "\r\n";
+  }
+  function downloadIcs(rem) {
+    const blob = new Blob([icsText(rem)], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "sukun-reminders.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  // ---------- Sheet ----------
+  let root = null, lastFocus = null;
+  function build() {
+    const rem = loadRem();
+    root = document.createElement("div");
+    root.className = "sk-menu sk-settings"; root.id = "skSettings"; root.hidden = true;
+    root.innerHTML = `
+      <div class="sk-menu-backdrop" data-close></div>
+      <div class="sk-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="skSettingsTitle">
+        <div class="sk-menu-head">
+          <h2 class="sk-settings-title" id="skSettingsTitle">Settings</h2>
+          <button type="button" class="sk-menu-close" data-close aria-label="Close settings"><svg class="sk-menu-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="sk-menu-body">
+          <section class="sk-set-block">
+            <label class="sk-switch-row">
+              <span><strong>Simple mode</strong><small>Bigger text and buttons, no moving decoration. Easier to read.</small></span>
+              <input type="checkbox" id="skSimple" role="switch" ${isSimple() ? "checked" : ""}>
+            </label>
+          </section>
+          <section class="sk-set-block">
+            <h3 class="sk-menu-group">Reminders</h3>
+            <p class="sk-set-note">Choose your reminders and times, then add them to your phone's calendar. The calendar alerts you every day, even when Sukun is closed or offline.</p>
+            <ul class="sk-rem-list">
+              ${REMINDERS.map(([id, title, , rule]) => `
+                <li class="sk-rem-row">
+                  <label class="sk-rem-check"><input type="checkbox" data-rem="${id}" ${rem[id].on ? "checked" : ""}> <span>${title}<small>${rule.startsWith("WEEKLY") ? "Every Friday" : "Every day"}</small></span></label>
+                  <input type="time" class="sk-rem-time" data-time="${id}" value="${rem[id].time}" aria-label="${title} time">
+                </li>`).join("")}
+            </ul>
+            <button type="button" class="sk-set-btn" id="skAddCal">Add to my calendar</button>
+            <p class="sk-set-note sk-set-small" id="skCalMsg" role="status"></p>
+          </section>
+        </div>
+      </div>`;
+    document.body.appendChild(root);
+    root.addEventListener("click", e => { if (e.target.closest("[data-close]")) close(); });
+    root.querySelector("#skSimple").addEventListener("change", e => setSimple(e.target.checked));
+    const read = () => {
+      const r = {};
+      root.querySelectorAll("[data-rem]").forEach(c => { r[c.dataset.rem] = { on: c.checked, time: root.querySelector(`[data-time="${c.dataset.rem}"]`).value || "06:30" }; });
+      return r;
+    };
+    root.addEventListener("change", e => { if (e.target.matches("[data-rem], [data-time]")) saveRem(read()); });
+    root.querySelector("#skAddCal").addEventListener("click", () => {
+      const r = read(); saveRem(r);
+      const n = Object.values(r).filter(x => x.on).length;
+      const msg = root.querySelector("#skCalMsg");
+      if (!n) { msg.textContent = "Please choose at least one reminder."; return; }
+      downloadIcs(r);
+      msg.textContent = `Your ${n === 1 ? "reminder is" : n + " reminders are"} saved as "sukun-reminders.ics". Open it and tap "Add" to put ${n === 1 ? "it" : "them"} in your calendar.`;
+    });
+    document.addEventListener("keydown", e => {
+      if (!root || root.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab") return;
+      const f = [...root.querySelectorAll("button, input, a[href]")].filter(x => !x.disabled);
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+  }
+  let scrollY = 0;
+  function open() {
+    if (!root) build();
+    if (!root.hidden) return;
+    lastFocus = document.activeElement; scrollY = window.scrollY;
+    root.hidden = false;
+    document.documentElement.classList.add("sk-menu-open"); document.body.style.top = `-${scrollY}px`;
+    requestAnimationFrame(() => { root.classList.add("is-open"); root.querySelector("#skSimple").focus({ preventScroll: true }); });
+  }
+  function close() {
+    if (!root || root.hidden) return;
+    root.classList.remove("is-open");
+    document.documentElement.classList.remove("sk-menu-open"); document.body.style.top = ""; window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+    setTimeout(() => { root.hidden = true; }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240);
+    const t = lastFocus && lastFocus !== document.body && document.contains(lastFocus) ? lastFocus : document.getElementById("mobileMenuBtn");
+    if (t && t.focus) t.focus({ preventScroll: true });
+  }
+
+  window.SukunSettings = { open, close, icsText, isSimple, setSimple, REMINDERS };
+})();

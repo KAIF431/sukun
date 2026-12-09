@@ -2,6 +2,48 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 7): New logo, new menu, Settings, image share, install, footer v2
+
+**New logo (G1, chosen from the preview rounds)**
+- Every page header now shows the teal tile with a white mehrab and crescent, then "Sukun", a thin divider, and سُكُون in Aref Ruqaa calligraphy. The brackets are gone.
+- New favicon (SVG, 16 and 32 px), iPhone icon, app icons (192, 512) and separate maskable icons for Android.
+- The logo preview page (logo-options.html) is removed from the live site.
+
+**Link previews (WhatsApp, Facebook, X)**
+- Every page has complete, page-specific preview tags: title, one-line description, absolute URL, a 1200×630 image with its size and alt text, and a large-image card.
+- Each inner page has its own preview image (logo, page name and a one-line tagline, about 50 KB). The home page and 404 use the main logo image.
+
+**Mobile menu**
+- A full-height side sheet in three groups (Read, Daily, Sukun) with clean subtitles, the current page highlighted, 54 px rows, a dim backdrop, and the page behind locked.
+- Closes with the X, the backdrop or Esc. Keyboard focus stays inside while it is open and returns to the menu button afterwards. On every page, including the inner pages, which had no menu before.
+
+**Settings (new, from the menu and every footer)**
+- **Simple mode:** bigger text and buttons, no moving decoration. Applied before the page draws, so there is no flash.
+- **Reminders:** Morning Azkar, Evening Azkar, Daily Quran reading and Surah Al-Kahf on Friday, each with its own time. "Add to my calendar" downloads one calendar file. The phone's calendar then alerts every day, even when Sukun is closed or offline. No server and no sign-up.
+
+**Share as an image (by Antigravity, reviewed)**
+- Share on any Ayah card (Surah and Parah readers), the Daily Dua, every Dua, the Hadith of the day and Today's Dua now creates a 1080×1350 image card (Ocean Teal, Arabic shaped right-to-left, long text wrapped and auto-fitted). It opens the phone's share sheet, or downloads the image on desktop.
+- The text on the card is exactly the text on the page. The card code loads only when Share is tapped. If it cannot load (offline), Sukun shares plain text as before.
+- The card labels say "Hadith" and "Dua" (not "Sahih Hadith"), so the card never claims more than its source.
+
+**Install Sukun app (by Antigravity, reviewed)**
+- Android and desktop Chrome: the footer button opens the browser's own install prompt. iPhone Safari: a small sheet explains Share, then "Add to Home Screen". The button stays hidden when the app is already installed or cannot be installed.
+
+**Footer v2 (every page)**
+- Brand column: the new logo, today's Hijri date, "Install Sukun app", and "Share Sukun with family" ("Every share is Sadaqah Jariyah").
+- Link columns are equal height with thin dividers. Links slide in an underline and brighten on hover. On phones they fold into accordions, and the buttons go full width.
+- A quieter star pattern, and a soft glow behind Ayah 13:28. The Arabic is larger, the translation sits on its own line, and the reference is a small pill.
+- "Our intention" has the logo mark on the left, a comfortable line length, and a signature row: Mohammad Kaif, Founder, Sukun.
+- The bottom bar has three parts: © 2026 Sukun · Sadaqah Jariyah, free with no ads · Back to top.
+
+**Faster first load**
+- Fonts now load from a `<link>` with early connections to Google Fonts instead of a CSS `@import`, so text appears sooner. The calligraphy font loads only the five letters of سُكُون.
+
+**Notes**
+- The service worker is version 6.1.0 (shell cache v30), so installed apps pick up the new files.
+- Android may keep the old home-screen icon until the app is removed and added again.
+- WhatsApp caches link previews, so an old link may show the old preview for a while. A new link (or adding `?v=2`) shows the new one.
+
 ## 2026-12-09 (batch 6): Duas for every occasion, Hadith of the day, Today's Dua
 
 **New**

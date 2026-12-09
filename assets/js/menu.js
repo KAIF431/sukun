@@ -1,0 +1,191 @@
+/* ==========================================================================
+   SUKUN — Shared menu sheet (every page). One list, grouped like the footer.
+   Full-height sheet with a dim backdrop; body scroll locked while open;
+   closes on backdrop tap, Esc or the X; focus is kept inside and restored.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.SukunMenu) return;
+  const onHome = !!document.getElementById("find-solution");
+  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+  // [title, subtitle, icon, href]; "./#x" links open that part of the home page.
+  const GROUPS = [
+    ["Read", [
+      ["Quran", "114 Surahs", "quran", "./#quran"],
+      ["Parahs", "30 Juz", "parah", "./#parahs"],
+      ["Hadith", "Bukhari, Muslim, Tirmidhi, Abu Dawood", "hadith", "./#hadith"],
+      ["99 Names", "Asma-ul-Husna", "star", "asma.html"]
+    ]],
+    ["Daily", [
+      ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
+      ["Azkar", "Morning & evening", "sun", "azkar.html"],
+      ["Duas for every occasion", "Waking, eating, travel and more", "hands", "duas.html"],
+      ["Qibla", "Degrees & live compass", "compass", "qibla.html"],
+      ["Khatam", "Daily reading plan", "calcheck", "khatam.html"],
+      ["Tasbih", "Dhikr counter", "tasbih", "./#tasbih"]
+    ]],
+    ["Sukun", [
+      ["Saved", "Your saved Duas", "bookmark", "./#saved"],
+      ["Settings", "Simple mode, text and reminders", "gear", "#settings"],
+      ["About", "", "info", "about.html"],
+      ["Privacy", "", "shield", "privacy.html"],
+      ["Contact", "", "mail", "./#contact"]
+    ]]
+  ];
+
+  // Line icons (same stroke style as the rest of Sukun), so the menu works on every page.
+  const P = {
+    quran: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
+    parah: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    hadith: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    hands: '<path d="M7 21v-4.5L3.6 12a2 2 0 0 1 .3-2.6l.2-.2 3.4 3.6"/><path d="M7.5 12.8 6 4.8a1.4 1.4 0 0 1 2.8-.5L10.5 11"/><path d="M17 21v-4.5l3.4-4.5a2 2 0 0 0-.3-2.6l-.2-.2-3.4 3.6"/><path d="M16.5 12.8 18 4.8a1.4 1.4 0 0 0-2.8-.5L13.5 11"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    calcheck: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+    tasbih: '<circle cx="12" cy="5" r="2"/><circle cx="6.5" cy="9" r="2"/><circle cx="17.5" cy="9" r="2"/><circle cx="8.5" cy="15" r="2"/><circle cx="15.5" cy="15" r="2"/><path d="M12 17v4"/>',
+    bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  const icon = k => `<svg class="sk-menu-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k] || ""}</svg>`;
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const homeHref = h => (onHome && h.startsWith("./#") ? h.slice(2) : h);
+
+  function isCurrent(href) {
+    if (href.startsWith("./#") || href.startsWith("#")) return false;
+    return href.toLowerCase() === page;
+  }
+
+  // ---------- Build the sheet ----------
+  const root = document.createElement("div");
+  root.className = "sk-menu";
+  root.id = "skMenu";
+  root.hidden = true;
+  root.innerHTML = `
+    <div class="sk-menu-backdrop" data-close></div>
+    <div class="sk-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="skMenuTitle">
+      <div class="sk-menu-head">
+        <a class="sk-menu-brand" href="./" id="skMenuTitle" aria-label="Sukun home"><img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="32" height="32" alt="">Sukun<span class="sk-logo-div" aria-hidden="true"></span><span lang="ar" dir="rtl">سُكُون</span></a>
+        <button type="button" class="sk-menu-close" data-close aria-label="Close menu">${icon("close")}</button>
+      </div>
+      <nav class="sk-menu-body" aria-label="Main">
+        ${GROUPS.map(([g, items]) => `
+          <h2 class="sk-menu-group">${esc(g)}</h2>
+          <ul>${items.map(([t, sub, ic, href]) => `
+            <li><a class="sk-menu-row${isCurrent(href) ? " is-current" : ""}" href="${esc(homeHref(href))}"${isCurrent(href) ? ' aria-current="page"' : ""}>
+              <span class="sk-menu-icon">${icon(ic)}</span>
+              <span class="sk-menu-text"><span class="sk-menu-title">${esc(t)}</span>${sub ? `<span class="sk-menu-sub">${esc(sub)}</span>` : ""}</span>
+            </a></li>`).join("")}
+          </ul>`).join("")}
+      </nav>
+    </div>`;
+  document.body.appendChild(root);
+  const sheet = root.querySelector(".sk-menu-sheet");
+
+  // ---------- Menu button ----------
+  let btn = document.getElementById("mobileMenuBtn");
+  if (!btn) {
+    const header = document.querySelector(".doc-header");
+    if (header) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "mobileMenuBtn";
+      btn.className = "sk-menu-btn";
+      btn.innerHTML = `<span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="sr-only">Menu</span>`;
+      header.appendChild(btn);
+    }
+  } else {
+    btn.removeAttribute("onclick");
+  }
+  if (btn) {
+    btn.setAttribute("aria-label", "Open menu");
+    btn.setAttribute("aria-controls", "skMenu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", e => { e.preventDefault(); toggle(); });
+  }
+
+  // ---------- Open / close ----------
+  let lastFocus = null, scrollY = 0;
+  const reduce = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function open() {
+    if (!root.hidden) return;
+    lastFocus = document.activeElement;
+    scrollY = window.scrollY;
+    root.hidden = false;
+    document.documentElement.classList.add("sk-menu-open");
+    document.body.style.top = `-${scrollY}px`;
+    if (btn) { btn.setAttribute("aria-expanded", "true"); btn.classList.add("active"); }
+    requestAnimationFrame(() => {
+      root.classList.add("is-open");
+      const cur = root.querySelector(".is-current") || root.querySelector(".sk-menu-close");
+      cur.focus({ preventScroll: true });
+      if (cur.classList.contains("is-current")) cur.scrollIntoView({ block: "center" });
+    });
+  }
+  function close(restore) {
+    if (root.hidden) return;
+    root.classList.remove("is-open");
+    document.documentElement.classList.remove("sk-menu-open");
+    document.body.style.top = "";
+    window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+    if (btn) { btn.setAttribute("aria-expanded", "false"); btn.classList.remove("active"); }
+    const done = () => { root.hidden = true; };
+    if (reduce()) done(); else setTimeout(done, 240);
+    if (restore !== false) { const t = lastFocus && lastFocus !== document.body && document.contains(lastFocus) ? lastFocus : btn; if (t && t.focus) t.focus({ preventScroll: true }); }
+  }
+  function toggle() { root.hidden ? open() : close(); }
+
+  root.addEventListener("click", e => {
+    if (e.target.closest("[data-close]")) { close(); return; }
+    const a = e.target.closest("a.sk-menu-row");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (href === "#settings") { e.preventDefault(); close(false); window.sukunOpenSettings(); return; }
+    if (onHome && href.startsWith("#")) {
+      e.preventDefault();
+      close(false);
+      if (href === "#saved" && typeof window.openModal === "function") { window.openModal("saved"); return; }
+      try { history.replaceState(null, "", href); } catch (err) {}
+      if (typeof window.openFromHomeHash === "function") window.openFromHomeHash();
+      return;
+    }
+    close(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (root.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab") return;
+    const f = [...sheet.querySelectorAll("a[href], button:not([disabled])")];
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // ---------- Settings sheet, loaded on first use ----------
+  const loaded = {};
+  function loadScript(src) {
+    if (!loaded[src]) loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete loaded[src]; rej(new Error('load ' + src)); }; document.head.appendChild(s); });
+    return loaded[src];
+  }
+  window.sukunOpenSettings = async () => { await loadScript('assets/js/settings.js?v=1'); window.SukunSettings.open(); };
+
+  // Footer "Settings" link on every page.
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-settings]");
+    if (!a) return;
+    e.preventDefault();
+    window.sukunOpenSettings();
+  });
+  if (location.hash === "#settings") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} window.sukunOpenSettings(); }
+
+  window.SukunMenu = { open, close, toggle, GROUPS };
+  // Older inline handlers on the home page.
+  window.toggleMobileMenu = toggle;
+  window.closeMobileMenu = () => close(false);
+})();

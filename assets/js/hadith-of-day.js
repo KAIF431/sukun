@@ -61,6 +61,11 @@
         try { await navigator.clipboard.writeText(text); toast("Hadith copied."); } catch (err) { toast("Could not copy on this device."); }
         return;
       }
+      if (b.dataset.act === "share" && window.SukunShare && window.SukunShare.open) {
+        const ur = card.dataset.lang === "ur";
+        window.SukunShare.open({ type: "hadith", title: "Hadith of the day: " + h.topic, arabic: "", translation: ur ? h.urdu : h.english, reference: h.reference + " · Sahih", url: location.origin + location.pathname + "#hadith-of-the-day" });
+        return;
+      }
       if (b.dataset.act === "share") {
         if (navigator.share) { try { await navigator.share({ title: "Hadith of the day", text }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
         window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");

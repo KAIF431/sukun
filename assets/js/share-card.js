@@ -32,8 +32,8 @@
 
   const TYPE_LABELS = {
     ayah: "Quran Ayah",
-    dua: "Masnoon Dua",
-    hadith: "Sahih Hadith"
+    dua: "Dua",
+    hadith: "Hadith"
   };
 
   const STYLE_PRESETS = [

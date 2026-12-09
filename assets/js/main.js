@@ -3227,6 +3227,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
                 <span>✓ Read</span>
               </button>
               <button onclick="copySingleAyah(${a.ayahNumber})" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
+              <button onclick="shareAyahCard(this, ${surah.number}, ${a.ayahNumber})" class="action-btn ayah-share-btn" style="padding: 4px 10px; font-size: 0.7rem;">Share</button>
               ${ayahSaveButtonHtml(surah.number, a.ayahNumber)}
             </div>
           </div>
@@ -3295,6 +3296,27 @@ function switchSurahView(view) {
 function toArabicIndic(num) {
   const arabicDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   return num.toString().split('').map(d => arabicDigits[d] || d).join('');
+}
+
+// Share one Ayah through the shared hook (assets/js/share-stub.js): the text shown on the card.
+function shareAyahCard(btn, surahNum, ayahNum) {
+  const card = btn && btn.closest(".quran-ayah-card");
+  if (!card || !window.SukunShare) return;
+  const txt = sel => { const el = card.querySelector(sel); return el && el.offsetParent !== null ? el.textContent.trim() : ""; };
+  const any = sel => { const el = card.querySelector(sel); return el ? el.textContent.trim() : ""; };
+  const translation = txt(".ayah-english-text") || txt(".ayah-urdu-text") || any(".ayah-english-text");
+  const s = (window.SukunAllSurahsIndex || []).find(x => x.number === Number(surahNum));
+  const reference = `Surah ${s ? s.name : surahNum} ${surahNum}:${ayahNum}`;
+  const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  window.SukunShare.open({ type: "ayah", title: reference, arabic: any(".ayah-arabic-text"), translation, reference, url: `${base}#read=${surahNum}:${ayahNum}` });
+}
+
+// Home "Daily Masnoon Dua" Share.
+function shareDailyDua() {
+  const d = currentDailyDua;
+  if (!d || !window.SukunShare) return;
+  const reference = String(d.reference).replace(/s*[https?:[^]]*]/g, "").replace(/s*(https?:[^)]*)/g, "").trim();
+  window.SukunShare.open({ type: "dua", title: d.title, arabic: d.arabic, translation: d.translationEnglish, transliteration: d.roman, reference, url: location.origin + location.pathname + "#daily-dua" });
 }
 
 function copySingleAyah(num) {
@@ -4092,6 +4114,7 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
             <span>✓ Read</span>
           </button>
           <button onclick="copySingleAyahText('${key}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
+          <button onclick="shareAyahCard(this, ${surahNum}, ${a.numberInSurah})" class="action-btn ayah-share-btn" style="padding: 4px 10px; font-size: 0.7rem;">Share</button>
           ${ayahSaveButtonHtml(surahNum, a.numberInSurah)}
         </div>
       </div>
@@ -5745,7 +5768,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 window.addEventListener("hashchange", () => openFromHomeHash());
 function openFromHomeHash() {
-  if (location.hash === "#contact" && typeof openModal === "function") openModal("contact");
+  if (location.hash === "#contact" && typeof openModal === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openModal("contact"); }
+  if (location.hash === "#saved" && typeof openModal === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openModal("saved"); }
   const open = { "#quran": "surahs", "#parahs": "parahs", "#hadith": "hadith" }[location.hash];
   if (open && typeof openQuranDrawer === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openQuranDrawer(open, true); }
   if (location.hash === "#tasbih" && typeof openTasbihModal === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openTasbihModal(); }

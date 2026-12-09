@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "5.9.0";
-const SHELL_CACHE = "sukun-shell-v28";
+const SW_VERSION = "6.1.0";
+const SHELL_CACHE = "sukun-shell-v30";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -55,9 +55,16 @@ const SHELL_FILES = [
   "assets/js/hadith-of-day.js",
   "assets/js/daily-hadith-data.js",
   "assets/js/today-dua.js",
+  "assets/js/menu.js",
+  "assets/js/share-stub.js",
+  "assets/js/share-card.js",
+  "assets/js/install-prompt.js",
+  "assets/js/settings.js",
   "manifest.webmanifest",
-  "assets/icons/icon-192.png",
-  "assets/icons/icon-512.png"
+  "assets/icons/icon-192.png?v=3",
+  "assets/icons/logo-tile.svg?v=1",
+  "assets/js/footer.js",
+  "assets/icons/icon-512.png?v=3"
 ];
 
 const SCOPE_URL = new URL("./", self.location.href);

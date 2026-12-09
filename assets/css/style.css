@@ -6,7 +6,7 @@
    Note: the legacy --gold-* variable names are kept, but now hold teal values.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+/* Fonts are linked from each page <head> with preconnect (faster than a CSS import). */
 
 :root {
   /* Soft Ice-Blue & Pure White Sanctuary System (Matching reference image) */

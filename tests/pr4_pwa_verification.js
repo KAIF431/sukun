@@ -145,13 +145,13 @@ check("manifest start_url and scope are relative (→ /sukun/)", manifest.start_
 check("manifest display is standalone", manifest.display === "standalone");
 ["192x192", "512x512"].forEach(size => {
   const icon = manifest.icons.find(i => i.sizes === size && i.purpose === "any");
-  const file = icon && path.join(root, icon.src);
+  const file = icon && path.join(root, icon.src.split("?")[0]);
   check(`manifest has a ${size} PNG icon on disk`, !!icon && fs.existsSync(file) && fs.readFileSync(file).slice(1, 4).toString() === "PNG");
 });
 check("main.js registers sw.js with scope './'", /serviceWorker\.register\("sw\.js", \{ scope: "\.\/" \}\)/.test(mainJs));
 check("index.html cache-busts main.js (?v=)", /assets\/js\/main\.js\?v=\d/.test(indexHtml));
 const shellFiles = (swJs.match(/const SHELL_FILES = \[([\s\S]*?)\];/) || [, ""])[1].match(/"([^"]+)"/g).map(s => s.slice(1, -1));
-check("every pre-cached shell file exists", shellFiles.every(f => f === "./" || fs.existsSync(path.join(root, f))), shellFiles.join(", "));
+check("every pre-cached shell file exists", shellFiles.every(f => f === "./" || fs.existsSync(path.join(root, f.split("?")[0]))), shellFiles.join(", "));
 
 console.log(`\n${failed === 0 ? "ALL PR 4 CHECKS PASSED" : "PR 4 CHECKS FAILED"} — ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);
