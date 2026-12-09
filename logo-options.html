@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Logo options (preview) — Sukun</title>
+  <title>Logo options, round 2 (preview) — Sukun</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- All fonts here are free under the SIL Open Font License (OFL). -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Amiri+Quran&family=Lora:wght@600&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
   <style>
     :root { --teal: #087f8c; --deep: #0d5c75; --ink: #0b3d4c; --muted: #5b7883; --line: #dcebf2; }
     * { box-sizing: border-box; }
@@ -60,8 +60,73 @@
 </svg>
 
 <div class="wrap">
-  <h1>Sukun logo: three options</h1>
-  <p class="lead">Preview only, not linked from the site. Each option is shown in the website header (desktop and phone), as a phone app icon, as a browser tab icon (favicon) and as the link preview image. All in Ocean Teal with free (OFL) fonts. Once you choose one, the final icon files are drawn as outlines, so they look the same on every device.</p>
+  <h1>Sukun logo: Round 2</h1>
+  <p class="lead">Three new, simpler marks, built on clean geometry so they stay sharp at 16px and on an app tile. Round 1 (A, B, C) is further down for comparison. Preview only, not linked from the site.</p>
+
+  <!-- Round 2 marks (pure geometry, no fonts inside the marks) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- D: the sukun sign (a small ring) resting above a calm arch -->
+      <symbol id="markD" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6"><path d="M13 60V33C13 20 22 10.5 32 4c10 6.5 19 16 19 29v27"/><circle cx="32" cy="36" r="6"/></g></symbol>
+      <!-- E: softened 8-point star (two squares at 45°), still circle in the centre -->
+      <symbol id="markE" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-width="2.6"><rect x="12" y="12" width="40" height="40" rx="1"/><rect x="12" y="12" width="40" height="40" rx="1" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="3.4" fill="currentColor"/></symbol>
+      <symbol id="markEbold" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-width="4.4"><rect x="13" y="13" width="38" height="38" rx="1"/><rect x="13" y="13" width="38" height="38" rx="1" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="4.2" fill="currentColor"/></symbol>
+      <!-- F: a drawn س (seen): three teeth and an open bowl, with the sukun ring above -->
+      <symbol id="markF" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6"><path d="M57 22v11a5.5 5.5 0 0 1-11 0V24v9a5.5 5.5 0 0 1-11 0V24v11a13 13 0 0 1-26 0v-6"/><circle cx="46" cy="9.5" r="4.6"/></g></symbol>
+    </defs>
+  </svg>
+
+  <div id="round2"></div>
+  <script>
+  (function () {
+    const O = [
+      { id: "D", name: "The sukun sign in an arch", rec: true, mark: "markD", markSmall: "markD",
+        desc: "In Arabic, the sukun is the small circle placed over a letter (ْ): it means rest, stillness. Here that circle rests inside a tall, calm arch, like a mihrab with a still point of light. One idea, two shapes, and it reads at any size. Wordmark in Lora, a refined, warm serif.",
+        word: '<span style="font-family:Lora,serif;font-weight:600;font-size:{s}rem;color:#0b3d4c;letter-spacing:.3px;line-height:1">Sukun</span>' },
+      { id: "E", name: "Calm star", mark: "markE", markSmall: "markEbold",
+        desc: "A softened eight-point star (the Rub el Hizb geometry found in Islamic art and in the Quran's own section marks), drawn as one fine, sharp line, with one small still point at the centre. Quiet and premium, with a lot of space. Wordmark in Plus Jakarta Sans, lightly spaced.",
+        word: '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:600;font-size:{s}rem;color:#0b3d4c;letter-spacing:1.5px;line-height:1">Sukun</span>' },
+      { id: "F", name: "Arabic monogram: س with the sukun", mark: "markF", markSmall: "markF",
+        desc: "A drawn letter س (seen, the first letter of سُكُون): three gentle teeth flowing into an open bowl, with the sukun circle above it. Arabic at heart, simple enough to be an icon. Wordmark in Lora with سُكُون in Amiri.",
+        word: '<span style="display:inline-flex;align-items:baseline;gap:10px;line-height:1"><span style="font-family:Lora,serif;font-weight:600;font-size:{s}rem;color:#0b3d4c">Sukun</span><span lang="ar" dir="rtl" style="font-family:Amiri,serif;font-size:calc({s}rem * .72);color:#087f8c">سُكُون</span></span>' }
+    ];
+    const tile = (o, size, rad) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><rect width="100" height="100" rx="${rad}" fill="url(#tealGrad)"/><svg x="20" y="18" width="60" height="60" viewBox="0 0 64 64" style="color:#fff"><use href="#${size <= 32 ? o.markSmall : o.mark}"/></svg></svg>`;
+    const html = O.map(o => `
+    <section class="opt" id="${o.id}">
+      <div class="opt-head"><span class="badge">${o.id}</span><h2>${o.name}${o.rec ? ' <small style="font-size:.75rem;color:#087f8c;font-weight:700;margin-left:6px">(recommended)</small>' : ''}</h2></div>
+      <p class="desc">${o.desc}</p>
+      <div class="label">Website header (desktop)</div>
+      <div class="hdr">
+        <span style="display:inline-flex;align-items:center;gap:12px;color:#087f8c"><svg width="38" height="38"><use href="#${o.mark}"/></svg>${o.word.replace(/\{s\}/g, "1.9")}</span>
+        <span class="hdr-nav"><span>SEARCH DUAS</span><span>QURAN &amp; HADITH</span><span>DAILY DUA</span></span>
+        <span class="hdr-btn">Saved 0</span>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label">Phone header (390px)</div>
+          <div class="phone-hdr"><span style="display:inline-flex;align-items:center;gap:10px;color:#087f8c"><svg width="32" height="32"><use href="#${o.mark}"/></svg>${o.word.replace(/\{s\}/g, "1.55")}</span><span class="burger"><i></i><i></i><i></i></span></div>
+          <div class="label">App icon on a phone</div>
+          <div class="home">
+            <div class="app"><div class="ic g3"></div>Weather</div><div class="app"><div class="ic g1"></div>Clock</div><div class="app"><div class="ic g2"></div>Messages</div><div class="app"><div class="ic g4"></div>Notes</div>
+            <div class="app"><div class="ic">${tile(o, 62, 0)}</div>Sukun</div>
+            <div class="app"><div class="ic g5"></div>Music</div><div class="app"><div class="ic g6"></div>Settings</div><div class="app"><div class="ic g7"></div>Podcasts</div>
+          </div>
+        </div>
+        <div>
+          <div class="label">Browser tab (favicon)</div>
+          <div class="tabs"><span class="tab">${tile(o, 16, 22)}Sukun</span><span class="tab dim">New tab</span></div>
+          <div class="fav-sizes"><div>${tile(o, 16, 22)}<span>16</span></div><div>${tile(o, 32, 22)}<span>32</span></div><div>${tile(o, 64, 22)}<span>64</span></div><div style="color:#087f8c"><svg width="64" height="64"><use href="#${o.mark}"/></svg><span>mark</span></div></div>
+          <div class="label">Link preview (WhatsApp, social)</div>
+          <div class="og"><svg viewBox="0 0 1200 630"><rect width="1200" height="630" fill="url(#tealGrad)"/><svg x="525" y="120" width="150" height="150" viewBox="0 0 64 64" style="color:#fff"><use href="#${o.mark}"/></svg><text x="600" y="380" text-anchor="middle" font-family="${o.id === 'E' ? 'Plus Jakarta Sans, sans-serif' : 'Lora, serif'}" font-weight="600" font-size="96" letter-spacing="${o.id === 'E' ? 6 : 1}" fill="#fff">Sukun</text><text x="600" y="470" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" fill="#fff" fill-opacity=".88">Quran, Hadith and authentic Duas in one calm place</text></svg></div>
+        </div>
+      </div>
+    </section>`).join("");
+    document.getElementById("round2").innerHTML = html;
+  })();
+  </script>
+
+  <h1 style="margin-top:48px">Round 1 (for comparison)</h1>
+  <p class="lead">The first three ideas.</p>
 
   <!-- ===================== A ===================== -->
   <section class="opt" id="A">
