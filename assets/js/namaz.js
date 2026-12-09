@@ -292,54 +292,56 @@
     const tbody = document.getElementById("namazRakatBody");
     if (!list || !tbody) return;
 
-    if (nav) {
-      nav.innerHTML = STEPS.map(
-        s => `<a class="namaz-jump" href="#step-${esc(s.id)}">${s.num}. ${esc(s.title.split(":")[0].split("(")[0].trim())}</a>`
-      ).join("") + `<a class="namaz-jump" href="#rakat-table">Rakats Table</a>`;
+    if (list.dataset.ssr !== "1" || list.children.length === 0) {
+      if (nav) {
+        nav.innerHTML = STEPS.map(
+          s => `<a class="namaz-jump" href="#step-${esc(s.id)}">${s.num}. ${esc(s.title.split(":")[0].split("(")[0].trim())}</a>`
+        ).join("") + `<a class="namaz-jump" href="#rakat-table">Rakats Table</a>`;
+      }
+
+      list.innerHTML = STEPS.map(s => {
+        const recHtml = s.recitations
+          .map(
+            (r, idx) => `
+            <div class="namaz-recite">
+              <div class="namaz-recite-top">
+                <span class="namaz-recite-label">${esc(r.label)}</span>
+                <button type="button" class="namaz-listen-btn" data-step="${esc(s.id)}" data-idx="${idx}" aria-label="Listen to ${esc(r.label)}">🔊 Listen</button>
+              </div>
+              <p class="namaz-ar" lang="ar" dir="rtl">${esc(r.arabic)}</p>
+              <p class="namaz-roman">${esc(r.roman)}</p>
+              <p class="namaz-en">${esc(r.english)}</p>
+              <p class="namaz-ref">Source: ${esc(r.reference)}</p>
+            </div>`
+          )
+          .join("");
+
+        return `
+          <article class="namaz-step" id="step-${esc(s.id)}">
+            <div class="namaz-step-head">
+              <span class="namaz-posture">${POSE_SVG[s.pose] || POSE_SVG.qiyam}</span>
+              <div class="namaz-step-meta">
+                <p class="namaz-step-num">Step ${s.num} of ${STEPS.length}</p>
+                <h2 class="namaz-step-title">${esc(s.title)}</h2>
+              </div>
+            </div>
+            <p class="namaz-step-inst">${esc(s.instruction)}</p>
+            <div class="namaz-recitations">${recHtml}</div>
+          </article>`;
+      }).join("");
+
+      tbody.innerHTML = RAKATS.map(
+        r => `
+        <tr>
+          <td><strong>${esc(r.name)}</strong></td>
+          <td>${esc(r.before)}</td>
+          <td>${esc(r.fard)}</td>
+          <td>${esc(r.after)}</td>
+          <td>${esc(r.witr)}</td>
+          <td><strong>${esc(r.total)}</strong></td>
+        </tr>`
+      ).join("");
     }
-
-    list.innerHTML = STEPS.map(s => {
-      const recHtml = s.recitations
-        .map(
-          (r, idx) => `
-          <div class="namaz-recite">
-            <div class="namaz-recite-top">
-              <span class="namaz-recite-label">${esc(r.label)}</span>
-              <button type="button" class="namaz-listen-btn" data-step="${esc(s.id)}" data-idx="${idx}" aria-label="Listen to ${esc(r.label)}">🔊 Listen</button>
-            </div>
-            <p class="namaz-ar" lang="ar" dir="rtl">${esc(r.arabic)}</p>
-            <p class="namaz-roman">${esc(r.roman)}</p>
-            <p class="namaz-en">${esc(r.english)}</p>
-            <p class="namaz-ref">Source: ${esc(r.reference)}</p>
-          </div>`
-        )
-        .join("");
-
-      return `
-        <article class="namaz-step" id="step-${esc(s.id)}">
-          <div class="namaz-step-head">
-            <span class="namaz-posture">${POSE_SVG[s.pose] || POSE_SVG.qiyam}</span>
-            <div class="namaz-step-meta">
-              <p class="namaz-step-num">Step ${s.num} of ${STEPS.length}</p>
-              <h2 class="namaz-step-title">${esc(s.title)}</h2>
-            </div>
-          </div>
-          <p class="namaz-step-inst">${esc(s.instruction)}</p>
-          <div class="namaz-recitations">${recHtml}</div>
-        </article>`;
-    }).join("");
-
-    tbody.innerHTML = RAKATS.map(
-      r => `
-      <tr>
-        <td><strong>${esc(r.name)}</strong></td>
-        <td>${esc(r.before)}</td>
-        <td>${esc(r.fard)}</td>
-        <td>${esc(r.after)}</td>
-        <td>${esc(r.witr)}</td>
-        <td><strong>${esc(r.total)}</strong></td>
-      </tr>`
-    ).join("");
 
     list.addEventListener("click", function (e) {
       const btn = e.target.closest(".namaz-listen-btn");
@@ -349,7 +351,11 @@
       if (rec) speakArabic(rec.arabic, btn);
     });
 
-    updateVoiceSupport();
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(updateVoiceSupport, { timeout: 500 });
+    } else {
+      setTimeout(updateVoiceSupport, 60);
+    }
     if ("speechSynthesis" in window && speechSynthesis.addEventListener) {
       speechSynthesis.addEventListener("voiceschanged", updateVoiceSupport);
     }
