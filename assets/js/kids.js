@@ -168,7 +168,11 @@
         const btn = e.target.closest(".kids-letter-card");
         if (!btn) return;
         const l = LETTERS[Number(btn.dataset.idx)];
-        if (l) speakLetter(l.speak, btn);
+        if (l) {
+          const live = document.getElementById("kidsLiveStatus");
+          if (live) live.textContent = "Pronouncing " + l.name + ".";
+          speakLetter(l.speak, btn);
+        }
       });
     }
 
