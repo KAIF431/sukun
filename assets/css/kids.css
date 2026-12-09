@@ -1,0 +1,187 @@
+/* ==========================================================================
+   SUKUN — Kids Corner (kids.html)
+   Dignified, elder/kid-friendly Ocean Teal cards, larger text, zero gold,
+   zero cartoons of people/animals, 390px & 1440px, WCAG AA.
+   ========================================================================== */
+.kids-body { background: var(--bg-deep, #f0f7fb); color: var(--text-primary, #0d2c3f); overflow-x: hidden; }
+.kids-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.kids-hero {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-top: 4px solid #087f8c;
+  border-radius: 22px;
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(13, 92, 117, 0.06);
+}
+.kids-kicker {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.kids-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, 'Cinzel', serif);
+  font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+  color: #0d2c3f;
+}
+.kids-sub { margin: 0 0 12px; font-size: 1rem; line-height: 1.65; color: #1e354a; }
+.kids-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e8f4f8;
+  color: #0d5c75;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.kids-sec { margin-bottom: 28px; }
+.kids-sec-title { margin: 0 0 6px; font-size: 1.3rem; color: #0d2c3f; }
+.kids-sec-sub { margin: 0 0 14px; font-size: 0.94rem; line-height: 1.55; color: #1e354a; }
+
+.kids-alpha-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+.kids-letter-card {
+  min-height: 88px;
+  padding: 10px 6px;
+  border-radius: 18px;
+  border: 1.5px solid #d1e3ed;
+  background: #ffffff;
+  color: #0d2c3f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(13, 92, 117, 0.05);
+}
+.kids-letter-card:hover { background: #f0f7fb; border-color: #087f8c; }
+.kids-letter-card:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.kids-letter-card.is-speaking { background: #0d5c75; border-color: #0d5c75; color: #ffffff; }
+.kids-letter-ar {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-weight: 400;
+  font-size: 2.25rem;
+  line-height: 1.35;
+}
+.kids-letter-name { font-size: 0.86rem; font-weight: 700; color: inherit; }
+.kids-letter-hear { font-size: 0.72rem; font-weight: 600; color: #0d5c75; }
+.kids-letter-card.is-speaking .kids-letter-hear { color: #ffffff; }
+.kids-no-voice .kids-letter-hear { display: none; }
+.kids-no-voice .kids-letter-card { cursor: default; }
+
+.kids-kalima-note {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #e8f4f8;
+  border-left: 4px solid #087f8c;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #0d2c3f;
+}
+.kids-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.kids-card {
+  background: #ffffff;
+  border: 1.5px solid #d1e3ed;
+  border-radius: 20px;
+  padding: 18px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.kids-card-tag {
+  margin: 0 0 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.kids-card h3 { margin: 0 0 10px; font-size: 1.12rem; color: #0d2c3f; }
+.kids-ar {
+  margin: 6px 0 10px;
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-weight: 400;
+  font-size: clamp(1.38rem, 3vw, 1.75rem);
+  line-height: 2.05;
+  color: #0d2c3f;
+  text-align: right;
+  direction: rtl;
+}
+.kids-roman { margin: 0 0 6px; font-size: 0.94rem; font-style: italic; color: #0d5c75; }
+.kids-en { margin: 0 0 8px; font-size: 0.96rem; line-height: 1.6; color: #1e354a; }
+.kids-ref { margin: 0; font-size: 0.8rem; font-weight: 600; color: #0d5c75; }
+
+.kids-surah-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.kids-surah-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 84px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1.5px solid #d1e3ed;
+  background: #ffffff;
+  color: #0d2c3f;
+  text-decoration: none;
+}
+.kids-surah-link:hover { background: #e8f4f8; border-color: #087f8c; }
+.kids-surah-link:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.kids-surah-name { font-size: 1.06rem; font-weight: 700; color: #0d2c3f; }
+.kids-surah-meta { font-size: 0.85rem; color: #0d5c75; font-weight: 600; }
+
+.kids-dua-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.kids-dua-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #e8f4f8;
+  color: #0d5c75;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.kids-dua-link:hover { background: #d5ebf3; }
+
+@media (max-width: 780px) {
+  .kids-alpha-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kids-grid-2, .kids-surah-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kids-letter-card, .kids-surah-link, .kids-dua-link { transition: none; }
+}
