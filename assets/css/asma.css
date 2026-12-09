@@ -1,0 +1,235 @@
+/* ==========================================================================
+   SUKUN — 99 Names page (asma.html only). Same light Ocean Teal look as the rest of Sukun.
+   ========================================================================== */
+
+/* Category colours (each passes AA on white) */
+.cat-mercy { --cat: #15803d; --cat-soft: rgba(21, 128, 61, 0.1); }
+.cat-majesty { --cat: #be123c; --cat-soft: rgba(190, 18, 60, 0.09); }
+.cat-creator { --cat: #0f766e; --cat-soft: rgba(15, 118, 110, 0.1); }
+.cat-wisdom { --cat: #7c3aed; --cat-soft: rgba(124, 58, 237, 0.1); }
+.cat-forgiveness { --cat: #0e7490; --cat-soft: rgba(14, 116, 144, 0.1); }
+.cat-protection { --cat: #1d4ed8; --cat-soft: rgba(29, 78, 216, 0.09); }
+.asma-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--gold-primary)); flex: 0 0 auto; }
+
+/* Page background: soft teal light with a very faint eight-point star pattern */
+.asma-body {
+  background:
+    radial-gradient(900px 520px at 50% -80px, rgba(8, 127, 140, 0.13), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23087f8c' fill-opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f2fafb 0%, #eaf5f7 100%);
+  background-attachment: scroll;
+}
+
+.asma-page {
+  flex: 1; max-width: 1120px; width: calc(100% - 32px); margin: 0 auto 36px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+
+/* Heading block */
+.asma-hero {
+  position: relative; overflow: hidden; text-align: center; color: #ffffff;
+  padding: 30px 22px 26px; border-radius: 24px;
+  background:
+    radial-gradient(420px 220px at 50% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(135deg, #0d5c75 0%, #087f8c 55%, #0aa0a8 100%);
+  box-shadow: 0 18px 40px rgba(13, 92, 117, 0.2);
+}
+.asma-hero::before, .asma-hero::after {
+  content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16); pointer-events: none;
+}
+.asma-hero::before { top: -110px; left: -70px; }
+.asma-hero::after { bottom: -120px; right: -60px; width: 260px; height: 260px; }
+.asma-hero-ar { font-family: var(--font-arabic); font-size: 1.75rem; line-height: 1.9; margin: 0 0 4px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.15); }
+.asma-hero h1 { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1.1; margin: 0 0 8px; color: #ffffff; }
+.asma-hero-kicker {
+  margin-top: 6px;
+  display: block; font-family: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 4px;
+  text-transform: uppercase; opacity: 0.85; margin-bottom: 4px;
+}
+.asma-hero-sub { margin: 0 auto; max-width: 620px; font-style: italic; opacity: 0.92; font-size: 0.93rem; line-height: 1.6; }
+.asma-today {
+  position: relative; z-index: 1; margin-top: 16px; display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 16px; border-radius: 999px; cursor: pointer; font: inherit; color: #0d4f5c;
+  background: #ffffff; border: 0; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.asma-today:hover, .asma-today:focus-visible { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16); outline: 2px solid #ffffff; outline-offset: 2px; }
+.asma-today-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.asma-today-name { font-weight: 700; font-size: 0.9rem; background: rgba(8, 127, 140, 0.1); color: #075e68; padding: 5px 12px; border-radius: 999px; }
+.asma-today-name:empty { display: none; }
+
+/* Search, chips, view switch */
+.asma-tools { display: flex; flex-direction: column; gap: 12px; }
+.asma-tools .prayer-input { background: #ffffff; border-radius: 14px; box-shadow: 0 4px 14px rgba(8, 127, 140, 0.06); }
+.asma-chips button { display: inline-flex; align-items: center; gap: 7px; }
+.asma-chips button.is-active { background: var(--gold-primary); border-color: var(--gold-primary); color: #ffffff; }
+.asma-chips button.is-active .asma-dot { background: #ffffff; }
+.asma-saved-chip span[aria-hidden] { color: #be123c; }
+.asma-chips .asma-saved-chip.is-active span[aria-hidden] { color: #ffffff; }
+.asma-count { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
+.asma-count:empty { display: none; }
+.asma-view { display: inline-flex; align-self: flex-start; border: 1px solid var(--border-navy); border-radius: 999px; padding: 3px; background: #ffffff; }
+.asma-view button { border: none; background: transparent; font: inherit; font-size: 0.84rem; font-weight: 700; color: var(--text-muted); padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+.asma-view button[aria-pressed="true"] { background: var(--gold-primary); color: #ffffff; }
+.asma-3d[hidden], .asma-grid[hidden] { display: none; }
+
+/* List cards */
+.asma-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.asma-grid:empty { min-height: 120vh; } /* keeps the note below the fold until the Names are drawn */
+.asma-card {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  background: #ffffff; border: 1px solid rgba(8, 127, 140, 0.16); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(8, 127, 140, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.asma-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--cat); opacity: 0.85; }
+.asma-card:hover, .asma-card:focus-within { transform: translateY(-3px); border-color: var(--cat); box-shadow: 0 14px 30px rgba(8, 127, 140, 0.14); }
+.asma-card-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 12px 0 14px; }
+.asma-no { font-size: 0.72rem; font-weight: 700; color: var(--cat); background: var(--cat-soft); padding: 2px 9px; border-radius: 999px; }
+.asma-heart {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-subtle); background: #ffffff;
+  color: #9aaab4; font-size: 0.95rem; line-height: 1; cursor: pointer; transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.asma-heart:hover { color: #be123c; }
+.asma-heart.is-on { color: #ffffff; background: #be123c; border-color: #be123c; }
+.asma-heart:active { transform: scale(0.9); }
+.asma-open {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 6px 14px 10px;
+}
+.asma-open:focus-visible { outline: 2px solid var(--gold-primary); outline-offset: -4px; border-radius: 14px; }
+.asma-ar { font-family: var(--font-arabic); font-size: 2.15rem; line-height: 1.7; color: var(--gold-bright); }
+.asma-tr { font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem; color: var(--text-cream); letter-spacing: 0.3px; }
+.asma-ur { font-family: var(--font-urdu); font-size: 0.88rem; line-height: 2.1; color: var(--text-ivory); }
+.asma-en { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+.asma-card > .asma-cat { margin: auto 14px 14px; align-self: center; }
+.asma-cat {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--cat); background: var(--cat-soft); padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
+}
+.asma-empty { grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 30px 0; }
+
+/* The sphere */
+.asma3d-stage {
+  position: relative; height: min(74vh, 700px); min-height: 440px; overflow: hidden; border-radius: 24px;
+  perspective: 1500px; perspective-origin: 50% 45%; cursor: grab; touch-action: pan-y; user-select: none;
+  background:
+    radial-gradient(ellipse 46% 50% at 50% 46%, rgba(255, 255, 255, 0.95) 0%, rgba(232, 246, 248, 0.6) 55%, transparent 80%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='6' cy='8' r='1' fill='%23087f8c' fill-opacity='0.18'/%3E%3Ccircle cx='32' cy='30' r='0.8' fill='%23087f8c' fill-opacity='0.14'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #e3f3f6 0%, #d2ebf0 100%);
+  border: 1px solid rgba(8, 127, 140, 0.16);
+  box-shadow: inset 0 0 80px rgba(8, 127, 140, 0.08), 0 14px 34px rgba(8, 127, 140, 0.08);
+}
+.asma3d-stage:active { cursor: grabbing; }
+.asma3d-glow {
+  position: absolute; left: 50%; top: 46%; width: 560px; height: 560px; transform: translate(-50%, -50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(10, 160, 168, 0.16) 0%, rgba(10, 160, 168, 0.06) 45%, transparent 70%);
+}
+.asma3d-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.asma3d-card {
+  position: absolute; left: -59px; top: -70px; width: 118px; height: 140px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 6px 8px;
+  border: 1px solid rgba(8, 127, 140, 0.22); border-top: 3px solid var(--cat); border-radius: 14px; cursor: pointer; font: inherit;
+  background: linear-gradient(170deg, #ffffff 0%, #f1fafb 100%);
+  box-shadow: 0 8px 20px rgba(8, 127, 140, 0.14);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.asma3d-world.is-anim .asma3d-card { transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease; }
+.asma3d-card:hover, .asma3d-card:focus-visible { border-color: var(--cat); box-shadow: 0 0 0 2px var(--cat-soft), 0 10px 26px rgba(8, 127, 140, 0.25); outline: none; }
+.asma3d-top { position: absolute; top: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: center; }
+.asma3d-no { font-size: 0.62rem; font-weight: 700; color: var(--cat); background: var(--cat-soft); border-radius: 999px; padding: 1px 7px; line-height: 1.5; }
+.asma3d-heart { font-size: 0.7rem; color: #be123c; visibility: hidden; }
+.asma3d-card.is-saved .asma3d-heart { visibility: visible; }
+.asma3d-ar { font-family: var(--font-arabic); font-size: 1.6rem; color: var(--gold-bright); white-space: nowrap; margin-top: 8px; line-height: 1.4; }
+.asma3d-ar.is-long { font-size: 1.05rem; white-space: normal; text-align: center; line-height: 1.5; }
+.asma3d-tr { margin-top: 3px; font-family: var(--font-serif); font-size: 0.86rem; font-weight: 700; color: var(--text-cream); text-align: center; line-height: 1.15; }
+.asma3d-dot { width: 18px; height: 3px; border-radius: 3px; background: var(--cat); margin-top: 5px; opacity: 0.7; }
+.asma3d-card.is-dim { opacity: 0.12; pointer-events: none; }
+.asma3d-card.is-hit { border-color: var(--cat); box-shadow: 0 0 0 2px var(--cat), 0 0 22px rgba(8, 127, 140, 0.35); }
+.asma3d-spin {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2; border: 1px solid var(--border-navy); background: rgba(255, 255, 255, 0.92);
+  color: var(--text-ivory); font: inherit; font-size: 0.8rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(8, 127, 140, 0.12);
+}
+.asma3d-spin[aria-pressed="true"] { background: var(--gold-primary); border-color: var(--gold-primary); color: #ffffff; }
+.asma3d-hint { margin: 8px 0 0; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+
+/* Detail popup */
+.asma-dialog {
+  position: fixed; inset: 0; margin: auto; height: fit-content;
+  width: min(580px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
+  border: 1px solid rgba(8, 127, 140, 0.18); border-radius: 24px; padding: 22px 22px 20px; color: var(--text-cream);
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbfc 100%);
+  box-shadow: 0 30px 70px rgba(13, 44, 63, 0.3);
+}
+.asma-dialog::backdrop { background: rgba(13, 44, 63, 0.45); backdrop-filter: blur(3px); }
+.asma-close {
+  position: absolute; top: 12px; right: 12px; z-index: 1; width: 36px; height: 36px; border-radius: 50%;
+  font-size: 1.5rem; line-height: 1; color: var(--text-muted); background: #eef6f8; border: 0; cursor: pointer;
+}
+.asma-close:hover { background: #e0eff2; color: var(--text-cream); }
+#asmaDialogBody { text-align: center; }
+#asmaDialogBody p { margin: 0 0 8px; }
+.asma-d-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 2px 40px 6px; }
+.asma-d-no {
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: #075e68; background: rgba(8, 127, 140, 0.1); padding: 4px 11px; border-radius: 999px;
+}
+.asma-d-ar {
+  font-family: var(--font-arabic); font-size: 3.6rem; line-height: 1.7; color: var(--gold-bright);
+  text-shadow: 0 0 22px rgba(10, 160, 168, 0.35), 0 0 2px rgba(10, 160, 168, 0.2);
+  padding: 6px 0 0; position: relative;
+}
+.asma-d-ar::before {
+  content: ""; position: absolute; left: 50%; top: 55%; width: 240px; height: 120px; transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(10, 160, 168, 0.14), transparent 70%); z-index: -1; pointer-events: none;
+}
+.asma-d-tr { font-family: var(--font-serif); font-size: 1.9rem; margin: 0 0 10px; }
+.asma-d-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.asma-d-btn {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  color: var(--gold-primary); background: #ffffff; border: 1px solid rgba(8, 127, 140, 0.35); padding: 8px 15px; border-radius: 999px;
+}
+.asma-d-btn:hover { background: rgba(8, 127, 140, 0.06); }
+.asma-d-btn.asma-heart { width: auto; height: auto; color: #be123c; border-color: rgba(190, 18, 60, 0.35); }
+.asma-d-btn.asma-heart.is-on { background: #be123c; color: #ffffff; border-color: #be123c; }
+.asma-d-box {
+  text-align: left; background: #ffffff; border: 1px solid rgba(8, 127, 140, 0.14); border-left: 3px solid var(--cat, var(--gold-primary));
+  border-radius: 14px; padding: 12px 15px; margin: 0 0 10px;
+}
+.asma-d-box h3 { margin: 0 0 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); }
+.asma-d-box p { line-height: 1.6; color: var(--text-ivory); }
+#asmaDialogBody .asma-d-box p:last-child { margin-bottom: 0; }
+.asma-d-box p[lang="ur"] { font-family: var(--font-urdu); line-height: 2.2; text-align: right; }
+.asma-d-ur { font-size: 1.08rem; }
+.asma-d-en { font-weight: 600; }
+.asma-d-src { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px !important; }
+.asma-d-nav { display: flex; justify-content: space-between; margin-top: 12px; }
+
+@media (max-width: 600px) {
+  .asma3d-stage { height: 66vh; min-height: 400px; border-radius: 18px; }
+  .asma3d-glow { width: 380px; height: 380px; }
+  .asma3d-spin { right: 10px; bottom: 10px; }
+}
+@media (max-width: 560px) {
+  .asma-hero { padding: 24px 16px 22px; border-radius: 20px; }
+  .asma-hero h1 { font-size: 1.9rem; }
+  .asma-hero-ar { font-size: 1.4rem; }
+  .asma-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .asma-card-top { padding: 10px 10px 0 10px; }
+  .asma-heart { width: 30px; height: 30px; }
+  .asma-open { padding: 4px 8px 8px; }
+  .asma-ar { font-size: 1.75rem; }
+  .asma-tr { font-size: 1.02rem; }
+  .asma-en { font-size: 0.78rem; }
+  .asma-card > .asma-cat { margin: auto 8px 10px; font-size: 0.64rem; padding: 3px 8px; }
+  .asma-dialog { padding: 18px 14px 16px; }
+  .asma-d-ar { font-size: 2.8rem; }
+  .asma-d-tr { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asma3d-world.is-anim .asma3d-card { transition-duration: 0.01s; }
+  .asma-card, .asma-today, .asma-heart { transition: none; }
+}

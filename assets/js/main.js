@@ -1811,7 +1811,23 @@ function renderDailyDua() {
   if (engElem) engElem.innerText = currentDailyDua.translationEnglish;
   const refElem = document.getElementById("dailyDuaRef");
   if (refElem) refElem.innerText = currentDailyDua.reference;
+  const dailyPill = document.getElementById("dailyDuaPillText");
+  if (dailyPill) dailyPill.textContent = sourceKindLabel(currentDailyDua.reference);
   updateDailyBookmarkUI();
+}
+
+// The badge next to a Dua's source says what kind of source it is: a Quran Ayah is never
+// called a Hadith. A source naming a Hadith book is a Hadith; one naming a Surah or giving
+// only an Ayah number is the Quran; anything else is just "Verified Source".
+function sourceKindLabel(reference) {
+  const r = String(reference || "");
+  if (/^traditional|note:/i.test(r)) return "Verified Source";
+  const hadith = /bukhari|muslim|tirmidhi|dawood|dawud|daud|nasa'?i|ibn majah|ahmad|muwatta|malik|hadith|riyad|adab al-mufrad|hisn|mishkat|bayhaqi|darimi|hakim|tabarani|ibn hibban/i.test(r);
+  const quran = /surah|quran|qur'an/i.test(r) || (!hadith && /\b\d{1,3}:\d{1,3}\b/.test(r));
+  if (quran && hadith) return "Quran & Hadith Reference";
+  if (hadith) return "Authentic Hadith Reference";
+  if (quran) return "Quran Reference";
+  return "Verified Source";
 }
 
 // 6. SMART REACTIVE MULTI-TIER SEARCH ENGINE (Accurate Phrase & Natural Language)
@@ -2561,6 +2577,8 @@ function displaySearchResult(item, shouldScroll = true) {
 
   const refElem = document.getElementById("resultRef");
   if (refElem) refElem.innerText = item.reference;
+  const resultPill = document.getElementById("resultPillText");
+  if (resultPill) resultPill.textContent = sourceKindLabel(item.reference);
 
   updateResultBookmarkUI();
 
@@ -3223,7 +3241,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
 
           <!-- 2. Urdu Script Block -->
           <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-            <div class="ayah-urdu-text">${a.urdu}</div>
+            <div class="ayah-urdu-text">${a.urdu}</div>${urduSayBtnHtml()}
           </div>
 
           <!-- 3. English Translation Block -->
@@ -3910,7 +3928,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
 
               <!-- 2. Urdu Script Block -->
               <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-                ${urduText ? `<div class="ayah-urdu-text">${urduText}</div>` : ''}
+                ${urduText ? `<div class="ayah-urdu-text">${urduText}</div>${urduSayBtnHtml()}` : ''}
               </div>
 
               <!-- 3. English Translation Block -->
@@ -4028,7 +4046,7 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
         </div>
       </div>
       <div class="translation-block block-urdu ${showUrdu ? '' : 'hidden'}" style="display:${showUrdu ? 'block' : 'none'};">
-        ${urduText ? `<div class="ayah-urdu-text">${escapeHtml(urduText)}</div>` : ''}
+        ${urduText ? `<div class="ayah-urdu-text">${escapeHtml(urduText)}</div>${urduSayBtnHtml()}` : ''}
       </div>
       <div class="translation-block block-english ${showEnglish ? '' : 'hidden'}" style="display:${showEnglish ? 'block' : 'none'};">
         ${enText ? `<div class="ayah-english-text">${escapeHtml(enText)}</div>` : ''}
@@ -4868,6 +4886,21 @@ function playHadithAudio(elemId, btn) {
   if (!speakInVoice(elem.textContent, "ar", btn)) showToast("Your device has no Arabic voice, so this Hadith cannot be read aloud here.");
 }
 
+// "Listen in Urdu" under an Urdu translation (Quran Ayah or Dua). Hidden when the device has
+// no Urdu voice (body.has-ur-voice), so Urdu is never read by an English or Hindi voice.
+function urduSayBtnHtml() {
+  return '<button type="button" class="ur-say-btn tts-ur" onclick="sayUrduNear(this)" title="Listen in Urdu" aria-label="Listen to the Urdu translation"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen in Urdu</span></button>';
+}
+
+function sayUrduNear(btn) {
+  const box = btn ? btn.closest(".translation-block, .translation-urdu-card") : null;
+  const el = box ? box.querySelector(".ayah-urdu-text, .translation-urdu") : null;
+  const text = el ? el.textContent.trim() : "";
+  if (!text) { showToast("There is no Urdu translation here."); return; }
+  if (hifzPlayer.playing) { clearTimeout(hifzPlayer.timer); hifzPlayer.audio.pause(); hifzPlayer.playing = false; hifzUi("Paused", false); }
+  if (!speakInVoice(text, "ur", btn)) showToast("Your device has no Urdu voice, so the Urdu cannot be read aloud here.");
+}
+
 // The Urdu translation is read only by an Urdu voice (never an English one).
 function playHadithUrdu(num, btn) {
   const item = btn ? btn.closest(".hd-item") : document.getElementById("hadith_" + num);
@@ -5614,13 +5647,21 @@ document.addEventListener("DOMContentLoaded", () => {
 // Links like about.html → "./#contact" open the contact form directly.
 // Links like "./#read=2:142" (from the Khatam planner) open that Surah at that Ayah.
 document.addEventListener("DOMContentLoaded", () => {
+  try { localStorage.removeItem("sukun_text_size_v1"); } catch (e) {} // the text size button was removed
+  openFromHomeHash();
+});
+window.addEventListener("hashchange", () => openFromHomeHash());
+function openFromHomeHash() {
   if (location.hash === "#contact" && typeof openModal === "function") openModal("contact");
+  const open = { "#quran": "surahs", "#parahs": "parahs", "#hadith": "hadith" }[location.hash];
+  if (open && typeof openQuranDrawer === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openQuranDrawer(open); }
+  if (location.hash === "#tasbih" && typeof openTasbihModal === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openTasbihModal(); }
   const m = /^#read=(\d{1,3}):(\d{1,3})$/.exec(location.hash);
   if (m && +m[1] >= 1 && +m[1] <= 114) {
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     openSavedAyah(+m[1], +m[2]);
   }
-});
+}
 
 // ================= OFFLINE PWA: SERVICE WORKER =================
 // sw.js sits next to index.html, so scope "./" is /sukun/ on GitHub Pages.

@@ -70,7 +70,7 @@ check('bad input is kept in range', K.newPlan('2026-12-08', 0, 900).fromPage ===
 
 // Wiring
 const html = read('khatam.html'), home = read('index.html'), sw = read('sw.js'), main = read('assets/js/main.js'), js = read('assets/js/khatam.js');
-check('khatam.html loads only its own two scripts (plus the shared text size button)', (html.match(/<script src=/g) || []).length === 3 && /textsize\.js\?v=\d+" defer/.test(html) && /khatam-data\.js\?v=\d+" defer/.test(html) && /khatam\.js\?v=\d+" defer/.test(html));
+check('khatam.html loads only its own two scripts', (html.match(/<script /g) || []).length === 2 && /khatam-data\.js\?v=\d+" defer/.test(html) && /khatam\.js\?v=\d+" defer/.test(html));
 check('home links to the Khatam planner (card, menu, footer)', (home.match(/href="khatam\.html"/g) || []).length === 3 && !/khatam\.js/.test(home));
 check('kept for offline use', /"khatam\.html"/.test(sw) && /"assets\/js\/khatam\.js"/.test(sw) && /"assets\/js\/khatam-data\.js"/.test(sw));
 check('"Read now" opens the Surah at the Ayah on the home page', /href = `\.\/#read=\$\{a\[0\]\}:\$\{a\[1\]\}`/.test(js) && /\^#read=\(\\d\{1,3\}\):\(\\d\{1,3\}\)\$/.test(main));

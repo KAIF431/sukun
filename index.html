@@ -30,11 +30,10 @@
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=19">
+  <link rel="stylesheet" href="assets/css/polish.css?v=22">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script>try{var s=localStorage.getItem("sukun_text_size_v1");if(s>0)document.documentElement.setAttribute("data-ts",s)}catch(e){}</script>
 </head>
 <body>
 
@@ -386,6 +385,7 @@
                     <span class="lang-tag">اردو ترجمہ (Urdu)</span>
                   </div>
                   <p id="resultUrdu" class="translation-urdu"></p>
+            <button type="button" class="ur-say-btn tts-ur" onclick="sayUrduNear(this)" title="Listen in Urdu" aria-label="Listen to the Urdu translation"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen in Urdu</span></button>
                 </div>
 
                 <div class="translation-english-card">
@@ -401,8 +401,8 @@
                   <svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg>
                   <span id="resultRef">Reference</span>
                 </div>
-                <div class="verification-pill">
-                  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Verified Source
+                <div class="verification-pill" id="resultPill">
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span id="resultPillText">Verified Source</span>
                 </div>
               </div>
             </div>
@@ -530,6 +530,7 @@
             <p id="dailyDuaUrdu" class="translation-urdu">
               اے اللہ! تیری ہی توفیق سے ہم نے صبح کی، تیری ہی توفیق سے شام کی، تیرے ہی حکم سے ہم جیتے ہیں اور مرتے ہیں، اور تیری ہی طرف دوبارہ جی اٹھنا ہے۔
             </p>
+            <button type="button" class="ur-say-btn tts-ur" onclick="sayUrduNear(this)" title="Listen in Urdu" aria-label="Listen to the Urdu translation"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen in Urdu</span></button>
           </div>
 
           <div class="translation-english-card">
@@ -548,8 +549,8 @@
             <svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg>
             <span id="dailyDuaRef">Sunan at-Tirmidhi (3391) • Sahih</span>
           </div>
-          <div class="verification-pill">
-            <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Authentic Hadith Reference
+          <div class="verification-pill" id="dailyDuaPill">
+            <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span id="dailyDuaPillText">Authentic Hadith Reference</span>
           </div>
         </div>
       </div>
@@ -558,21 +559,55 @@
   </main>
 
   <!-- 5. MASTER EDITORIAL FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div>
-        <div class="footer-brand">Sukun (سُكُون)</div>
-        <p class="footer-desc">
-          A calm place to read the Quran and Hadith, find authentic Duas, and find comfort in hard times. Built as Sadaqah Jariyah — free for everyone, with no ads.
-        </p>
+  <footer class="sk-footer">
+    <div class="sk-footer-inner">
+      <div class="sk-footer-brand">
+        <a href="./" class="sk-footer-logo" aria-label="Sukun home">
+          <svg class="sk-footer-arch" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 46V22C4 12 12 4 20 2c8 2 16 10 16 20v24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 46V25c0-6 4-11 9-13 5 2 9 7 9 13v21" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.7"/><circle cx="20" cy="30" r="2.4" fill="currentColor"/></svg>
+          <span class="sk-footer-name">Sukun <span lang="ar" dir="rtl">(سُكُون)</span></span>
+        </a>
+        <p class="sk-footer-tag">A calm place to read the Quran and Hadith, find authentic Duas, and find comfort in hard times.</p>
       </div>
-
+      <nav class="sk-footer-cols" aria-label="Footer">
+        <div class="sk-footer-col">
+          <h2>Read</h2>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="openQuranDrawer('surahs')">Quran</a></li>
+            <li><a href="javascript:void(0)" onclick="openQuranDrawer('parahs')">Parahs</a></li>
+            <li><a href="javascript:void(0)" onclick="openQuranDrawer('hadith')">Hadith</a></li>
+            <li><a href="asma.html">99 Names</a></li>
+          </ul>
+        </div>
+        <div class="sk-footer-col">
+          <h2>Daily</h2>
+          <ul>
+            <li><a href="prayer.html">Prayer Times</a></li>
+            <li><a href="azkar.html">Azkar</a></li>
+            <li><a href="qibla.html">Qibla</a></li>
+            <li><a href="khatam.html">Khatam</a></li>
+            <li><a href="javascript:void(0)" onclick="openTasbihModal()">Tasbih</a></li>
+          </ul>
+        </div>
+        <div class="sk-footer-col">
+          <h2>Sukun</h2>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-
-    <div class="footer-bottom-bar footer-bottom-simple">
-      <div>© 2026 Sukun</div>
-      <div><a href="prayer.html">Prayer Times</a> · <a href="qibla.html">Qibla</a> · <a href="khatam.html">Khatam</a> · <a href="azkar.html">Azkar</a> · <a href="asma.html">99 Names</a> · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="javascript:void(0)" onclick="openModal('contact')">Contact</a></div>
+    <div class="sk-footer-note">
+      <h2>Our intention</h2>
+      <p>Sukun was started by <strong>Mohammad Kaif</strong> with one intention: to bring everything a Muslim needs from the Quran and Sunnah into one calm, trustworthy place. Every Ayah, Hadith and Dua here comes from verified sources. Sukun is free, has no ads, and is built as Sadaqah Jariyah. Please remember us in your Duas.</p>
+      <p class="sk-footer-sign">— Mohammad Kaif, founder of Sukun</p>
     </div>
+    <div class="sk-footer-ayah">
+      <p lang="ar" dir="rtl">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+      <p class="sk-footer-ayah-en">"Verily, in the remembrance of Allah do hearts find rest." <span>Surah Ar-Ra'd 13:28</span></p>
+    </div>
+    <div class="sk-footer-bottom">© 2026 Sukun · Sadaqah Jariyah · Free, with no ads</div>
   </footer>
 
   <!-- GLOBAL READER & CONTACT MODAL -->
@@ -722,7 +757,6 @@
   <!-- Core Scripts -->
   <script src="assets/js/surah-registry.js?v=3.5"></script>
   <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=4.7"></script>
-  <script src="assets/js/textsize.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=4.9"></script>
 </body>
 </html>

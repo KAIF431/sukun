@@ -28,7 +28,15 @@
     return names.filter(n => (!cat || cat === "all" || n.cat === cat) && matches(n, query));
   }
 
-  window.SukunAsma = { bareArabic, simplify, matches, filterNames };
+
+  // Name of the day: the same Name for everyone on a given calendar day, 1 to 99 in turn.
+  function nameOfDay(date) {
+    const d = date || new Date();
+    const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    return ((day % 99) + 99) % 99 + 1;
+  }
+
+  window.SukunAsma = { bareArabic, simplify, matches, filterNames, nameOfDay };
   const api = window.SukunAsma;
 
   if (typeof document === "undefined" || !document.getElementById("asmaApp")) return;
@@ -44,8 +52,26 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let cat = "all";
 
+  // ---------- Saved Names (this device only) ----------
+  const SAVED_KEY = "sukun_asma_saved_v1";
+  function readJson(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } }
+  function writeJson(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  let saved = new Set(readJson(SAVED_KEY, []).filter(n => n >= 1 && n <= 99));
+  const isSaved = n => saved.has(n);
+  function toggleSaved(n) {
+    if (saved.has(n)) saved.delete(n); else saved.add(n);
+    writeJson(SAVED_KEY, [...saved].sort((a, b) => a - b));
+    updateSavedChip();
+    if (engine) engine.markSaved();
+  }
+
+  function currentList() {
+    if (cat === "saved") return filterNames(data.names, search.value, "all").filter(n => saved.has(n.n));
+    return filterNames(data.names, search.value, cat);
+  }
+
   // ---------- 3D / List view ----------
-  // 3D is the default on wider screens; phones start with the List (cards on a globe are small
+  // 3D is the default on wider screens; phones start with the List (cards on a sphere are small
   // there) and have a 3D button. The 3D code is downloaded only when the 3D view is opened.
   const VIEW_KEY = "sukun_asma_view_v1";
   const viewBox = $("asmaView"), host3d = $("asma3d");
@@ -56,7 +82,7 @@
     if (!loading3d) {
       loading3d = new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "assets/js/asma3d.js?v=1";
+        s.src = "assets/js/asma3d.js?v=2";
         s.onload = resolve;
         s.onerror = () => { loading3d = null; reject(new Error("3D could not load")); };
         document.head.appendChild(s);
@@ -74,7 +100,7 @@
       host3d.innerHTML = '<p class="asma3d-hint">Loading the 3D view…</p>';
       load3d().then(() => {
         if (engine) return;
-        engine = window.SukunAsma3D.mount(host3d, { names: data.names, esc, open });
+        engine = window.SukunAsma3D.mount(host3d, { names: data.names, esc, open, isSaved });
         applyFilter3d();
       }).catch(() => {
         host3d.innerHTML = '<p class="azkar-error">The 3D view could not be loaded. Showing the list instead.</p>';
@@ -84,7 +110,7 @@
   }
   function applyFilter3d() {
     if (!engine) return;
-    const list = filterNames(data.names, search.value, cat);
+    const list = currentList();
     engine.filter(new Set(list.map(n => n.n)), !!search.value.trim() || cat !== "all");
   }
   viewBox.addEventListener("click", e => {
@@ -92,19 +118,42 @@
     if (b) setView(b.dataset.view, true);
   });
 
+  // ---------- Filter chips ----------
   chips.innerHTML = [["all", "All 99"], ...Object.entries(data.categories)]
-    .map(([k, v]) => `<button type="button" data-cat="${k}" class="${k === "all" ? "is-active" : ""}" aria-pressed="${k === "all"}">${esc(v)}</button>`).join("");
+    .map(([k, v]) => `<button type="button" data-cat="${k}" class="cat-${k}${k === "all" ? " is-active" : ""}" aria-pressed="${k === "all"}">${k === "all" ? "" : '<span class="asma-dot" aria-hidden="true"></span>'}${esc(v)}</button>`).join("")
+    + `<button type="button" data-cat="saved" class="asma-saved-chip" aria-pressed="false"><span aria-hidden="true">♥</span> Saved <span class="asma-saved-n" id="asmaSavedN"></span></button>`;
+  function updateSavedChip() {
+    const el = $("asmaSavedN");
+    if (el) el.textContent = saved.size ? `(${saved.size})` : "";
+    if (cat === "saved") render();
+    grid.querySelectorAll(".asma-heart").forEach(h => {
+      const on = saved.has(+h.dataset.heart);
+      h.classList.toggle("is-on", on);
+      h.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function heartHtml(n) {
+    const on = saved.has(n.n);
+    return `<button type="button" class="asma-heart${on ? " is-on" : ""}" data-heart="${n.n}" aria-pressed="${on}" aria-label="Save ${esc(n.tr)}">♥</button>`;
+  }
 
   function render() {
-    const list = filterNames(data.names, search.value, cat);
+    const list = currentList();
     count.textContent = list.length === 99 ? "" : `${list.length} of 99 Names`;
-    grid.innerHTML = list.length ? list.map(n => `<button type="button" class="asma-card" data-n="${n.n}" aria-label="${n.n}. ${esc(n.tr)} — ${esc(n.en)}">
-  <span class="asma-no">${n.n}</span>
-  <span class="asma-ar" lang="ar" dir="rtl">${esc(n.ar)}</span>
-  <span class="asma-tr">${esc(n.tr)}</span>
-  <span class="asma-en">${esc(n.en)}</span>
-  <span class="asma-ur" lang="ur" dir="rtl">${esc(n.ur)}</span>
-</button>`).join("") : '<p class="asma-empty">No Name matches your search.</p>';
+    const empty = cat === "saved" && !search.value.trim()
+      ? '<p class="asma-empty">No saved Names yet. Tap the ♥ on a Name to keep it here.</p>'
+      : '<p class="asma-empty">No Name matches your search.</p>';
+    grid.innerHTML = list.length ? list.map(n => `<article class="asma-card cat-${esc(n.cat)}">
+  <div class="asma-card-top"><span class="asma-no">#${n.n}</span>${heartHtml(n)}</div>
+  <button type="button" class="asma-open" data-n="${n.n}" aria-label="${n.n}. ${esc(n.tr)} — ${esc(n.en)}">
+    <span class="asma-ar" lang="ar" dir="rtl">${esc(n.ar)}</span>
+    <span class="asma-tr">${esc(n.tr)}</span>
+    <span class="asma-ur" lang="ur" dir="rtl">${esc(n.ur)}</span>
+    <span class="asma-en">${esc(n.en)}</span>
+  </button>
+  <span class="asma-cat"><span class="asma-dot" aria-hidden="true"></span>${esc(data.categories[n.cat] || "")}</span>
+</article>`).join("") : empty;
     applyFilter3d();
   }
 
@@ -115,34 +164,60 @@
     return speechSynthesis.getVoices().find(v => /^ar([-_]|$)/i.test(v.lang)) || null;
   }
 
-  function open(nNum) {
+  function open(nNum, label) {
     const n = data.names.find(x => x.n === nNum);
     if (!n) return;
-    const voice = arabicVoice();
-    body.innerHTML = `<p class="asma-d-no">Name ${n.n} of 99 · ${esc(data.categories[n.cat])}</p>
+    const voice = arabicVoice(), on = saved.has(n.n);
+    body.className = "cat-" + n.cat;
+    body.innerHTML = `<div class="asma-d-head">
+    <span class="asma-d-no">${label ? esc(label) + " · " : ""}#${n.n} of 99</span>
+    <span class="asma-cat"><span class="asma-dot" aria-hidden="true"></span>${esc(data.categories[n.cat] || "")}</span>
+  </div>
   <p class="asma-d-ar" lang="ar" dir="rtl">${esc(n.ar)}</p>
   <h2 class="asma-d-tr" id="asmaDialogTitle">${esc(n.tr)}</h2>
-  <p class="asma-d-en">${esc(n.en)}</p>
-  <p class="asma-d-ur" lang="ur" dir="rtl">${esc(n.ur)}</p>
-  ${voice ? `<button type="button" class="prayer-geo asma-listen" data-say="${n.n}">Listen (Arabic)</button>` : ""}
-  <div class="asma-d-ex"><p>${esc(n.exEn)}</p><p lang="ur" dir="rtl">${esc(n.exUr)}</p></div>
-  ${n.refs.length ? `<p class="asma-d-refs"><strong>In the Quran:</strong> ${n.refs.map(r => esc(r.label)).join(" · ")}</p>` : ""}
+  <div class="asma-d-actions">
+    <button type="button" class="asma-d-btn asma-heart${on ? " is-on" : ""}" data-heart="${n.n}" aria-pressed="${on}"><span aria-hidden="true">♥</span> ${on ? "Saved" : "Save"}</button>
+    ${voice ? `<button type="button" class="asma-d-btn asma-listen" data-say="${n.n}">Listen (Arabic)</button>` : ""}
+  </div>
+  <section class="asma-d-box">
+    <h3>Meaning</h3>
+    <p class="asma-d-ur" lang="ur" dir="rtl">${esc(n.ur)}</p>
+    <p class="asma-d-en">${esc(n.en)}</p>
+  </section>
+  <section class="asma-d-box asma-d-ex">
+    <h3>Explanation</h3>
+    <p>${esc(n.exEn)}</p>
+    <p lang="ur" dir="rtl">${esc(n.exUr)}</p>
+  </section>
+  ${n.refs.length ? `<section class="asma-d-box asma-d-refs"><h3>In the Quran</h3><p>${n.refs.map(r => esc(r.label)).join(" · ")}</p></section>` : ""}
   <p class="asma-d-src">From the list of 99 Names in Jami' at-Tirmidhi 3507.</p>
   <div class="asma-d-nav">
-    <button type="button" class="azkar-reset" data-go="${n.n === 1 ? 99 : n.n - 1}">← Previous</button>
-    <button type="button" class="azkar-reset" data-go="${n.n === 99 ? 1 : n.n + 1}">Next →</button>
+    <button type="button" class="asma-d-btn" data-go="${n.n === 1 ? 99 : n.n - 1}">← Previous</button>
+    <button type="button" class="asma-d-btn" data-go="${n.n === 99 ? 1 : n.n + 1}">Next →</button>
   </div>`;
     if (!dialog.open) dialog.showModal();
     history.replaceState(null, "", "#" + n.n);
   }
 
   grid.addEventListener("click", e => {
-    const c = e.target.closest(".asma-card");
+    const h = e.target.closest("[data-heart]");
+    if (h) { toggleSaved(+h.dataset.heart); return; }
+    const c = e.target.closest(".asma-open");
     if (c) open(+c.dataset.n);
   });
   body.addEventListener("click", e => {
     const go = e.target.closest("[data-go]");
     if (go) { open(+go.dataset.go); return; }
+    const h = e.target.closest("[data-heart]");
+    if (h) {
+      const n = +h.dataset.heart;
+      toggleSaved(n);
+      const on = saved.has(n);
+      h.classList.toggle("is-on", on);
+      h.setAttribute("aria-pressed", on ? "true" : "false");
+      h.innerHTML = `<span aria-hidden="true">♥</span> ${on ? "Saved" : "Save"}`;
+      return;
+    }
     const say = e.target.closest("[data-say]");
     if (say) {
       const n = data.names.find(x => x.n === +say.dataset.say), voice = arabicVoice();
@@ -171,11 +246,18 @@
     });
     render();
   });
+  const today = $("asmaToday");
+  if (today) {
+    const n = data.names.find(x => x.n === nameOfDay());
+    const lbl = today.querySelector("[data-today-name]");
+    if (lbl && n) lbl.textContent = n.tr;
+    today.addEventListener("click", () => open(nameOfDay(), "Name of the day"));
+  }
   // Voices load late on some browsers; refresh an open card once they arrive.
   if ("speechSynthesis" in window && speechSynthesis.addEventListener) {
     speechSynthesis.addEventListener("voiceschanged", () => {
       const m = /^#(\d+)$/.exec(location.hash);
-      if (dialog.open && m) open(+m[1]);
+      if (dialog.open && m && !body.querySelector(".asma-listen")) open(+m[1]);
     });
   }
 
@@ -189,6 +271,7 @@
   api.setView = v => setView(v, true);
   api.open = n => open(n);
   render();
+  updateSavedChip();
   setView(savedView() || (window.innerWidth >= 768 ? "3d" : "list"), false);
   openFromHash();
 })();
