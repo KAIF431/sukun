@@ -675,6 +675,9 @@
       <button id="drawerTabHadith" onclick="switchDrawerTab('hadith')" class="drawer-tab-btn">
         <span><svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg> 4 Hadith Books</span>
       </button>
+      <button id="drawerTabQsearch" onclick="switchDrawerTab('qsearch')" class="drawer-tab-btn">
+        <span><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> Search in Quran</span>
+      </button>
     </div>
 
     <!-- Quick Filter Search Box inside Drawer -->
@@ -719,6 +722,14 @@
         <div id="drawerHadithGrid" class="drawer-items-list">
           <!-- Populated dynamically via JS -->
         </div>
+      </div>
+
+      <!-- 4. Search in Quran View -->
+      <div id="drawerQsearchView" class="drawer-tab-content" style="display: none;">
+        <div class="drawer-view-info">
+          <span>Search Quran translations by English or Urdu word (Saheeh International / Jalandhry)</span>
+        </div>
+        <div id="drawerQsearchResults" class="drawer-items-list"></div>
       </div>
     </div>
   </aside>

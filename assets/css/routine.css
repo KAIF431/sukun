@@ -1,0 +1,185 @@
+/* ==========================================================================
+   SUKUN — Masnoon Daily Routine Timeline (routine.html)
+   Ocean Teal (#087f8c / #0d5c75) on Ice-Blue/White, zero gold, 390px & 1440px.
+   ========================================================================== */
+.routine-body { background: var(--bg-deep, #f0f7fb); color: var(--text-primary, #0d2c3f); overflow-x: hidden; }
+.routine-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.routine-hero {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-top: 4px solid #087f8c;
+  border-radius: 20px;
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(13, 92, 117, 0.06);
+}
+.routine-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.routine-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, 'Cinzel', serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  color: #0d2c3f;
+}
+.routine-sub { margin: 0 0 14px; font-size: 0.96rem; line-height: 1.6; color: #1e354a; }
+.routine-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f0f7fb;
+  border: 1px solid #d1e3ed;
+}
+.routine-count { font-size: 0.94rem; font-weight: 700; color: #0d5c75; margin: 0; }
+.routine-reset {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1e3ed;
+  background: #ffffff;
+  color: #0d5c75;
+  font: 700 0.84rem/1 inherit;
+  cursor: pointer;
+}
+.routine-reset:hover { background: #e8f4f8; border-color: #087f8c; }
+.routine-reset:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.routine-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-left: 24px;
+}
+.routine-timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: #b7d7e4;
+}
+.routine-item {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 18px;
+  padding: 18px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.routine-item::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #087f8c;
+}
+.routine-item.is-done { background: #fafdff; border-left: 4px solid #087f8c; }
+.routine-item.is-done::before { background: #0d5c75; border-color: #0d5c75; }
+
+.routine-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.routine-moment {
+  margin: 0 0 2px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.routine-item-title { margin: 0; font-size: 1.12rem; color: #0d2c3f; }
+.routine-tick {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #d1e3ed;
+  background: #f7fafc;
+  color: #0d2c3f;
+  font: 700 0.84rem/1 inherit;
+  cursor: pointer;
+}
+.routine-tick[aria-pressed="true"] {
+  background: #0d5c75;
+  border-color: #0d5c75;
+  color: #ffffff;
+}
+.routine-tick:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.routine-note { margin: 0 0 12px; font-size: 0.94rem; line-height: 1.55; color: #1e354a; }
+.routine-dua {
+  background: #f7fafc;
+  border: 1px solid #d1e3ed;
+  border-radius: 14px;
+  padding: 14px;
+}
+.routine-ar {
+  margin: 0 0 8px;
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.8vw, 1.58rem);
+  line-height: 2;
+  color: #0d2c3f;
+  text-align: right;
+  direction: rtl;
+}
+.routine-roman { margin: 0 0 6px; font-size: 0.88rem; font-style: italic; color: #0d5c75; }
+.routine-en { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.55; color: #1e354a; }
+.routine-dua-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.routine-ref { margin: 0; font-size: 0.8rem; font-weight: 600; color: #0d5c75; }
+.routine-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #e8f4f8;
+  color: #0d5c75;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.routine-link:hover { background: #d6ecf4; }
+.routine-link:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .routine-timeline { padding-left: 18px; }
+  .routine-item::before { left: -15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routine-tick, .routine-reset, .routine-link { transition: none; }
+}
