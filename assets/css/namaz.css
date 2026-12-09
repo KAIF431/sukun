@@ -274,3 +274,5 @@
 @media (prefers-reduced-motion: reduce) {
   .namaz-jump { transition: none; }
 }
+
+.namaz-recitations:empty { display: none; }

@@ -38,7 +38,7 @@
       badge: "Step 3 · Around the Ka'bah",
       title: "Tawaf (7 Circuits) & Two Rakat",
       instruction:
-        "Start at the Black Stone (Hajr al-Aswad) with Wudu, keeping the Ka'bah on your left. Men perform Idtiba (uncovering the right shoulder) and Raml in the first three circuits (Hanafi method). Complete 7 circuits, recite Rabbana atina between Rukn al-Yamani and Hajr al-Aswad, then pray two Rakat near Maqam Ibrahim (or anywhere in the Haram).",
+        "Start at the Black Stone (Hajr al-Aswad) with Wudu, keeping the Ka'bah on your left. Men perform Idtiba (uncovering the right shoulder) and Raml in the first three circuits (Hanafi method). Complete 7 circuits, recite Rabbana atina between Rukn al-Yamani and Hajr al-Aswad, then pray the two Rakat of Tawaf, which are Wajib (Hanafi), near Maqam Ibrahim (or anywhere in the Haram).",
       arabic: "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
       roman: "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adhaaban-naar.",
       english:

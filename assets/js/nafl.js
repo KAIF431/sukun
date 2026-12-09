@@ -26,7 +26,7 @@
       howto: "Perform two brief rakats after the sun rises well above the horizon (Ishraq), or 2 to 8 rakats during the forenoon (Duha).",
       schoolNote: "",
       quote: "\"...and two rak'ahs which one prays in the forenoon [Duha] will suffice [as charity from every joint].\" Also: \"Whoever prays Fajr in congregation, then sits remembering Allah until the sun has risen, then he prays two rak'ah, then for him is the reward like that of a Hajj and Umrah.\"",
-      reference: "Sahih Muslim 720 • Sahih al-Bukhari 1178 • Jami' at-Tirmidhi 586 (Graded Hasan by Al-Albani and Ahmad Shakir; Da'if by Zubair Ali Zai)"
+      reference: "Sahih Muslim 720 • Sahih al-Bukhari 1178 • Jami' at-Tirmidhi 586 (Hasan)"
     },
     {
       id: "istikhara",

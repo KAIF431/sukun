@@ -11,7 +11,7 @@
     {
       id: "ghusl",
       title: "Take a Friday bath (Ghusl)",
-      desc: "Wash thoroughly before leaving for the Friday prayer.",
+      desc: "Wash thoroughly before leaving for the Friday prayer. In Hanafi fiqh, the Friday Ghusl is Sunnah Mu'akkadah.",
       quote: "Allah's Messenger (ﷺ) said, \"Anyone of you attending the Friday (prayers) should take a bath.\"",
       reference: "Sahih al-Bukhari 877"
     },

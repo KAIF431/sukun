@@ -14,12 +14,12 @@
       reference: "Surah Al-Baqarah 2:156 (Saheeh International)"
     },
     sana: {
-      title: "1st Takbir: Sana",
-      arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ",
-      roman: "Subhaanakallaahumma wa bihamdika wa tabaarakasmuka wa ta'aalaa jadduka wa laa ilaaha ghayruk.",
+      title: "1st Takbir: Sana (Hanafi practice)",
+      arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَجَلَّ ثَنَاؤُكَ وَلَا إِلَهَ غَيْرُكَ",
+      roman: "Subhaanakallaahumma wa bihamdika wa tabaarakasmuka wa ta'aalaa jadduka wa jalla thanaa'uka wa laa ilaaha ghayruk.",
       english:
-        "Glorious You are O Allah, and with Your praise, and blessed is Your Name, and exalted is Your majesty, and none has the right to be worshipped but You.",
-      reference: "Sunan Abi Dawood 775 • Jami' at-Tirmidhi 243. In Janaza, Hanafi books add \u201cwa jalla thanaa'uka\u201d after \u201cjadduka\u201d; it is not in these Hadith."
+        "Glorious You are O Allah, and with Your praise, and blessed is Your Name, and exalted is Your majesty, and great is Your praise, and none has the right to be worshipped but You.",
+      reference: "Hanafi practice. Based on the Sana in Sunan Abi Dawood 775 and Jami' at-Tirmidhi 243; the words “wa jalla thanaa'uka” are added for Janaza in Hanafi books (al-Hidayah) and are not in these Hadith."
     },
     durood: {
       title: "2nd Takbir: Durood Ibrahim",

@@ -2,6 +2,15 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 16): Hanafi fixes, faster fonts on three pages
+
+- **Janaza:** the note now says only Hanafi method. The Sana is the Hanafi Janaza Sana with "wa jalla thanaa'uka", labelled Hanafi practice, based on the Sana of Abu Dawood 775 / Tirmidhi 243, with a plain note that the added words come from Hanafi books (al-Hidayah) and are not in those Hadith.
+- **How to pray, Jalsa:** sit calmly with tuma'ninah; "Rabbighfir li" is no longer a Fard step, only a short note that it may be said in Nafl prayers (Abu Dawood 874).
+- **Hajj:** the two Rakat after Tawaf are marked Wajib (Hanafi).
+- **Jumu'ah:** "In Hanafi fiqh, the Friday Ghusl is Sunnah Mu'akkadah."
+- **Nafl:** Tirmidhi 586 is graded simply Hasan.
+- **Fonts:** About, Duas and Tajweed load their fonts without blocking the page. Other pages stay as they are, because there it made the layout jump.
+
 ## 2026-12-09 (batch 15): footer v3
 
 - **Footer, every page:** a deeper teal band with a fine line tracing the arch and a softer star pattern; four short link groups (Read, Daily, Learn, Sukun; the menu still lists every page); the Hijri date as a small pill with a crescent; a thin divider with a small mehrab; the founder's intention beside Ar-Ra'd 13:28, which now sits in a mehrab-shaped frame; and a quiet bottom bar: "Made with sincerity as Sadaqah Jariyah · Free forever, no ads". Phones keep the accordions and the footer is shorter than before.

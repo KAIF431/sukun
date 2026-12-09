@@ -144,16 +144,8 @@
       title: "Jalsa (Sitting Between Prostrations)",
       pose: "sit",
       instruction:
-        "Say Allahu Akbar and sit upright calmly between the two prostrations, resting on your left foot with the right foot upright and toes toward the Qibla (Iftirash — Hanafi method; hands placed on thighs near the knees). Recite Rabbighfir li, then say Allahu Akbar and perform the second Sujood.",
-      recitations: [
-        {
-          label: "Supplication in Jalsa",
-          arabic: "رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي",
-          roman: "Rabbighfir lee, Rabbighfir lee.",
-          english: "O my Lord, forgive me; O my Lord, forgive me.",
-          reference: "Sunan Abi Dawood 874"
-        }
-      ]
+        "Say Allahu Akbar and sit upright calmly between the two prostrations, resting on your left foot with the right foot upright and toes toward the Qibla (Iftirash — Hanafi method; hands placed on thighs near the knees). Stay still for a moment (tuma'ninah), then say Allahu Akbar and perform the second Sujood. (In Nafl prayers, 'Rabbighfir li' may be recited here: Sunan Abi Dawood 874.)",
+      recitations: []
     },
     {
       id: "tashahhud",
