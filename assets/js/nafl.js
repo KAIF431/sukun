@@ -10,11 +10,11 @@
       id: "tahajjud",
       tag: "Night Prayer (Qiyam al-Layl)",
       title: "Tahajjud",
-      rakats: "2 to 8+ rakats prayed in sets of 2, followed by Witr if not prayed earlier",
+      rakats: "2 to 8 rakats prayed in sets of 2, then Witr if not prayed after Isha (Hanafi: Witr is 3 rakats with one Salam, Dua-e-Qunut in the 3rd rakat before Ruku)",
       time: "After Isha until Fajr — best in the last third of the night",
       howto: "Pray two rakats at a time with quiet, unhurried recitation and make sincere Dua after completing your sets.",
       schoolNote: "",
-      quote: "\"The Prophet (ﷺ) used to pray at night two rak'at followed by two and so on...\" And: \"Our Lord... descends every night when the last third of the night remains, saying: 'Is there anyone to invoke Me, so that I may respond to invocation?'\"",
+      quote: "\"The Prophet (ﷺ) used to pray at night two rak`at followed by two and so on...\" And: \"Our Lord, the Blessed, the Superior, comes every night down on the nearest Heaven to us when the last third of the night remains, saying: 'Is there anyone to invoke Me, so that I may respond to invocation?...'\"",
       reference: "Surah Al-Isra 17:79 • Sahih al-Bukhari 995 & 1145"
     },
     {
@@ -26,7 +26,7 @@
       howto: "Perform two brief rakats after the sun rises well above the horizon (Ishraq), or 2 to 8 rakats during the forenoon (Duha).",
       schoolNote: "",
       quote: "\"...and two rak'ahs which one prays in the forenoon [Duha] will suffice [as charity from every joint].\" Also: \"Whoever prays Fajr in congregation, then sits remembering Allah until the sun has risen, then he prays two rak'ah, then for him is the reward like that of a Hajj and Umrah.\"",
-      reference: "Sahih Muslim 1671 • Sahih al-Bukhari 1178 • Jami' at-Tirmidhi 586 (Hasan by Al-Albani & Ahmad Shakir; graded Da'if by Zubair Ali Zai)"
+      reference: "Sahih Muslim 720 • Sahih al-Bukhari 1178 • Jami' at-Tirmidhi 586 (Graded Hasan by Al-Albani and Ahmad Shakir; Da'if by Zubair Ali Zai)"
     },
     {
       id: "istikhara",
@@ -46,7 +46,7 @@
       rakats: "Hanafi practice: 20 rakats (ten sets of 2 rakats)",
       time: "Nights of Ramadan after Isha and before Witr",
       howto: "Stand with the congregation (or individually at home), praying two rakats at a time with calm recitation and short pauses between sets of four.",
-      schoolNote: "Hanafi practice: 20 rakats in Ramadan. Other schools may differ (e.g., 8 or 20 rakats).",
+      schoolNote: "Hanafi practice: 20 rakats, then Witr in congregation.",
       quote: "\"Whoever prayed at night the whole month of Ramadan out of sincere Faith and hoping for a reward from Allah, then all his previous sins will be forgiven.\" And 'Umar ibn al-Khattab gathered the companions behind Ubayy ibn Ka'b.",
       reference: "Sahih al-Bukhari 2009 & 2010"
     },
@@ -57,9 +57,9 @@
       rakats: "2 rakats in congregation (Wajib in Hanafi fiqh), followed by the Khutbah",
       time: "After the sun rises high (~20 mins post-sunrise) until Dhuhr begins (Zawwal)",
       howto: "Hanafi method: in the 1st rakat say Takbir-e-Tahrima, recite Sana, add 3 extra Takbeers raising and dropping hands (fold on 3rd), then recite Surah Al-Fatiha and a Surah; in the 2nd rakat add 3 extra Takbeers after Qira'ah before Ruku.",
-      schoolNote: "Hanafi method: 3 extra Takbeers per rakat. Other schools may differ (e.g., 7 Takbeers in the 1st rakat and 5 in the 2nd before recitation, as narrated in Abi Dawood 1149).",
+      schoolNote: "Hanafi method: 3 extra Takbeers in each rakat (6 in all). Basis: Abu Musa al-Ash'ari said the Prophet (ﷺ) said four Takbeers in the Eid prayer, as at funerals (Sunan Abi Dawood 1153, graded Hasan Sahih by Al-Albani).",
       quote: "\"The Messenger of Allah (ﷺ) used to offer the prayer of 'Id-ul-Adha and 'Id-ul-Fitr and then deliver the Khutba after the prayer.\" And before Eid al-Fitr prayer, he ate an odd number of dates.",
-      reference: "Sahih al-Bukhari 957 & 953 • Sunan Abi Dawood 1149 (Graded Sahih by Al-Albani)"
+      reference: "Sahih al-Bukhari 957 & 953 • Sunan Abi Dawood 1153"
     }
   ];
 

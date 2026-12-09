@@ -100,7 +100,7 @@
       badge: "10 Dhul Hijjah · Yawm an-Nahr",
       title: "Rami (Aqabah), Hady, Halq/Taqsir & Tawaf al-Ifadah",
       instruction:
-        "Pray Fajr early at Muzdalifah, collect small pebbles, and head to Mina. Perform four rites in order (Hanafi method — ask your scholar if order differs): (1) Stone Jamrah al-Aqabah with 7 pebbles saying Allahu Akbar with each throw (Sahih al-Bukhari 1751); (2) Offer Hady (sacrifice for Tamattu'/Qiran); (3) Halq or Taqsir (most Ihram rules end); (4) Tawaf al-Ifadah (with Hajj Sa'i).",
+        "Pray Fajr early at Muzdalifah, collect small pebbles, and head to Mina. Perform four rites in order (Hanafi method): (1) Stone Jamrah al-Aqabah with 7 pebbles saying Allahu Akbar with each throw (Sahih al-Bukhari 1751); (2) Offer Hady (sacrifice for Tamattu'/Qiran); (3) Halq or Taqsir (most Ihram rules end); (4) Tawaf al-Ifadah (with Hajj Sa'i).",
       arabic: "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
       roman: "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adhaaban-naar.",
       english:

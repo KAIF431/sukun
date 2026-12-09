@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.6.0";
-const SHELL_CACHE = "sukun-shell-v35";
+const SW_VERSION = "6.7.0";
+const SHELL_CACHE = "sukun-shell-v36";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -40,6 +40,9 @@ const SHELL_FILES = [
   "kids.html",
   "calendar.html",
   "names-quiz.html",
+  "jumuah.html",
+  "nafl.html",
+  "tajweed.html",
   "duas.html",
   "assets/css/style.css",
   "assets/css/polish.css",
@@ -94,6 +97,12 @@ const SHELL_FILES = [
   "assets/css/calendar.css",
   "assets/js/names-quiz.js",
   "assets/css/names-quiz.css",
+  "assets/js/jumuah.js",
+  "assets/css/jumuah.css",
+  "assets/js/nafl.js",
+  "assets/css/nafl.css",
+  "assets/js/tajweed.js",
+  "assets/css/tajweed.css",
   "assets/js/quran-search.js",
   "assets/css/quran-search.css",
   "assets/icons/icon-512.png?v=3"

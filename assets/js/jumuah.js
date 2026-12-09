@@ -19,7 +19,7 @@
       id: "clothes",
       title: "Wear clean, best clothes",
       desc: "Put on your cleanest, best permissible attire for the congregation.",
-      quote: "The Messenger of Allah (ﷺ) said: \"If anyone takes a bath on Friday, puts on his best clothes, applies a touch of perfume if he has any, then goes to congregational prayer...\"",
+      quote: "The Messenger of Allah (ﷺ) said: \"If anyone takes a bath on Friday, puts on his best clothes, applies a touch of perfume if has any, then goes to congregational prayer (in the mosque)...\"",
       reference: "Sunan Abi Dawood 343 (Graded Hasan by Al-Albani & Shuaib Al Arnaut) • Sahih al-Bukhari 883"
     },
     {
@@ -46,9 +46,9 @@
     {
       id: "kahf",
       title: "Recite Surah Al-Kahf",
-      desc: "Open Surah Al-Kahf in Sukun's Quran reader and reflect on its verses.",
-      quote: "\"A man recited Surat-al-Kahf (in his prayer)... behold! A mist or a cloud hovered over him.\" Also: \"If anyone memorizes ten verses from the beginning of Surat al-Kahf, he will be protected from the trial of Dajjal.\"",
-      reference: "Sahih al-Bukhari 3614 • Sunan Abi Dawood 4323 (Graded Sahih by Al-Albani; Sahih Muslim 809)",
+      desc: "Reading Surah Al-Kahf on Friday is a well-known Sunnah. Open it in Sukun's Quran reader.",
+      quote: "",
+      reference: "Reported by al-Hakim (al-Mustadrak) and al-Bayhaqi; graded Sahih by al-Albani (Sahih al-Jami' 6470)",
       actionLabel: "Read Surah Al-Kahf →",
       actionHref: "./#read=18:1"
     },
@@ -57,14 +57,14 @@
       title: "Send plentiful Durood on the Prophet ﷺ",
       desc: "Increase Salawat (blessings) upon the Messenger of Allah ﷺ throughout Friday.",
       quote: "The Prophet (ﷺ) said: \"Among the most excellent of your days is Friday... so invoke more blessings on me that day, for your blessings will be submitted to me.\"",
-      reference: "Sunan Abi Dawood 1047 (Graded Sahih by Al-Albani) • Sunan an-Nasa'i 1374 (Sahih)"
+      reference: "Sunan Abi Dawood 1047 (Graded Sahih by Al-Albani) • Sunan an-Nasa'i 1374 (Graded Sahih by Al-Albani)"
     },
     {
       id: "dua-hour",
       title: "Make Dua between Asr and Maghrib",
       desc: "Devote the final hour after Asr to sincere supplication.",
       quote: "The Prophet (ﷺ) said: \"Friday is divided into twelve hours. Amongst them there is an hour in which a Muslim does not ask Allah for anything but He gives it to him. So seek it in the last hour after the afternoon prayer.\"",
-      reference: "Sunan Abi Dawood 1048 (Graded Sahih by Al-Albani) • Sunan an-Nasa'i 1389 (Sahih) • Sahih al-Bukhari 935"
+      reference: "Sunan Abi Dawood 1048 (Graded Sahih by Al-Albani) • Sunan an-Nasa'i 1389 (Graded Sahih by Al-Albani) • On the hour of acceptance on Friday: Sahih al-Bukhari 935"
     }
   ];
 
@@ -129,7 +129,7 @@
               <p class="jum-item-desc">${esc(it.desc)}</p>
             </div>
           </label>
-          <blockquote class="jum-quote">${esc(it.quote)}</blockquote>
+          ${it.quote ? `<blockquote class="jum-quote">${esc(it.quote)}</blockquote>` : ""}
           <p class="jum-ref">Source: ${esc(it.reference)}</p>
           ${it.actionHref ? `<a class="jum-inline-link" href="${esc(it.actionHref)}">${esc(it.actionLabel)}</a>` : ""}
         </article>`;

@@ -6129,12 +6129,12 @@ document.addEventListener("DOMContentLoaded", () => {
     r.title = "Ramadan timetable, Sehri & Iftar";
     ribbon.appendChild(r);
   }
-  // Fridays only: a short line that opens Surah Al-Kahf.
+  // Fridays only: a short line that opens the Jumu'ah checklist (Surah Al-Kahf is on it).
   if (sukunIsFriday()) {
     const j = document.createElement("a");
     j.className = "ribbon-hijri ribbon-jumuah";
-    j.href = "./#read=18:1";
-    j.textContent = "Today is Jumu'ah: read Surah Al-Kahf";
+    j.href = "jumuah.html";
+    j.textContent = "Today is Jumu'ah: open the Friday checklist";
     ribbon.appendChild(j);
   }
 });

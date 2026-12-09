@@ -28,6 +28,7 @@ function check(name, ok, detail) {
 const syn = spawnSync(process.execPath, ["--check", path.join(root, "assets/js/jumuah.js")], { encoding: "utf8" });
 check("assets/js/jumuah.js syntax valid", syn.status === 0, syn.stderr);
 check("full OG/canonical meta tags on jumuah.html", /property="og:title"/.test(html) && /rel="canonical"/.test(html) && /name="twitter:card"/.test(html));
+check("Kahf item cites only the Friday narration (no 3614 / 4323)", !js.includes("3614") && !js.includes("4323") && js.includes("Sahih al-Jami' 6470"));
 check("Surah Al-Kahf button links to ./#read=18:1", html.includes('href="./#read=18:1"') && html.includes("Read Surah Al-Kahf"));
 check("Ocean Teal, zero gold, no Hindi, no secrets, no new CDN",
   css.includes("#087f8c") &&

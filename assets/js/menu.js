@@ -20,11 +20,14 @@
       ["How to pray", "Wudu to Salam, step by step", "mehrab", "namaz.html"],
       ["Hajj & Umrah", "Step by step, day by day", "kaaba", "hajj.html"],
       ["Janaza guide", "Ghusl, Kafan and the Janaza prayer", "lamp", "janaza.html"],
-      ["Kids corner", "Letters, Kalimas, short Surahs", "blocks", "kids.html"]
+      ["Kids corner", "Letters, Kalimas, short Surahs", "blocks", "kids.html"],
+      ["Tajweed basics", "Simple rules with Quran examples", "quran", "tajweed.html"]
     ]],
     ["Daily", [
       ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
       ["Islamic calendar", "Hijri dates and key days", "calendar", "calendar.html"],
+      ["Jumu'ah checklist", "Friday Sunnahs, week by week", "calcheck", "jumuah.html"],
+      ["Nafl prayers", "Tahajjud, Duha, Tarawih, Eid", "mehrab", "nafl.html"],
       ["Azkar", "Morning & evening", "sun", "azkar.html"],
       ["Duas for every occasion", "Waking, eating, travel and more", "hands", "duas.html"],
       ["Daily routine", "Sunnah from waking to sleep", "route", "routine.html"],

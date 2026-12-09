@@ -50,7 +50,7 @@
       id: "madd",
       group: "Elongation",
       title: "Madd (Lengthening a Vowel)",
-      explain: "A vowel followed by a quiet Alif, Ya, or Waw is held for 2 natural counts (Madd Asli). When a Hamza or Shaddah follows, hold it longer (4–5 counts) as shown by the wavy Madd mark (ٓ).",
+      explain: "A vowel followed by a quiet Alif, Ya, or Waw is held for 2 natural counts (Madd Asli). When a Hamza follows, hold it for 4–5 counts; when a Shaddah or Sukoon follows, hold it for 6 counts. The wavy Madd mark (ٓ) shows where to lengthen.",
       letters: "Letters: ا · و · ي (marked with ٓ when extended)",
       surah: 18,
       ayah: 1,

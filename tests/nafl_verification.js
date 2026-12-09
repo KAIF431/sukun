@@ -22,7 +22,7 @@ function check(name, ok, detail) {
 const syn = spawnSync(process.execPath, ["--check", path.join(root, "assets/js/nafl.js")], { encoding: "utf8" });
 check("assets/js/nafl.js syntax valid", syn.status === 0, syn.stderr);
 check("full OG/canonical meta tags on nafl.html", /property="og:title"/.test(html) && /rel="canonical"/.test(html) && /name="twitter:card"/.test(html));
-check("notes Hanafi practice & Other schools may differ", html.includes("Hanafi") && js.includes("Other schools may differ"));
+check("Hanafi method only, no other-school alternatives, Eid basis Abu Dawood 1153", html.includes("Hanafi") && !/other schools/i.test(html + js) && !js.includes("1149") && js.includes("Abi Dawood 1153") && js.includes("Muslim 720"));
 check("reuses Istikhara Dua (Bukhari 1166) dynamically from duas-data.js without retyping Arabic",
   html.includes("duas-data.js") && js.includes('reuseDuaId: "dua-guidance"') && !/[\u0600-\u06FF]/.test(js)
 );

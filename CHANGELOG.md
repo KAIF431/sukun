@@ -2,6 +2,16 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 13): Jumu'ah, Nafl and Tajweed guides, faster pages, accessibility, Hanafi only
+
+- **Jumu'ah checklist** (jumuah.html): Ghusl, best clothes, Miswak, perfume, going early, Surah Al-Kahf, Durood and the Dua hour, each with its Hadith reference; ticks reset every Friday. The Surah Al-Kahf item cites only the Friday narration (al-Hakim and al-Bayhaqi, Sahih al-Jami' 6470) and quotes no wording; the unrelated Bukhari 3614 and Abu Dawood 4323 were removed. The home Friday line now opens this checklist.
+- **Nafl prayers** (nafl.html): Tahajjud, Duha and Ishraq, Istikhara (the Dua reused from the Duas page), Tarawih (20 rakats) and Eid (3 extra Takbeers in each rakat, basis Abu Dawood 1153). Witr: 3 rakats, one Salam, Qunut before Ruku. Duha's Muslim reference corrected to 720; quotes match the source wording.
+- **Tajweed basics** (tajweed.html): Harakat, Madd, Izhar, Idgham, Iqlab, Ikhfa, Qalqalah and heavy letters, each with a Quran example loaded from the Quran data and audio. Madd lengths corrected (4-5 counts before Hamza, 6 before Shaddah or Sukoon).
+- All three are in the menu, the footer, the sitemap and the offline cache, with their own share images.
+- **Faster Hajj, Zakat and How to pray:** fonts load without blocking the page and the first steps are in the HTML, so text shows at once; the script then redraws them from its data. They keep the shared site styles (no copied CSS).
+- **Accessibility:** clearer focus rings, focus returns correctly in the 99 Names quiz, and the calendar, quiz and Kids corner announce changes to screen readers.
+- **Hanafi only:** the "other schools may differ" notes were removed from the Nafl, How to pray and Hajj pages.
+
 ## 2026-12-09 (batch 12): continuous audio, Hifz tools, Report a mistake, Backup
 
 - **Quran audio carries on:** tap Listen on any Ayah (Surah or Parah) and the next Ayahs play one after another until the end of the Surah or Parah, with the current Ayah highlighted and followed. A bar at the bottom has Pause / Resume, Stop and a **sleep timer** (15, 30, 60 minutes or end of the Surah). One audio element is reused, so it keeps going with the screen locked, and the lock screen shows the Ayah with play / pause / next / previous (Media Session) where the browser allows. Each Ayah still counts its Hasanat once. Hifz repeat keeps its own player.
