@@ -5,7 +5,7 @@
  * 2. Payload size cap (Max 10 KB, read from stream)
  * 3. Rate limiting (In-memory isolate burst counter + KV hourly buckets)
  * 4. Model lock (Server-side gemini-3.7-flash / gemini-3.5-flash-lite)
- * 5. Empathy-first Crisis Interceptor ([CRISIS_TRIGGERED] marker replacement)
+ * 5. Empathy first: gentle answers to deep pain (no crisis card)
  * 6. Scripture Quarantine (Redacts out-of-context Quran & Hadith citations)
  * 7. Hadith Reverse Proxy with 30-Day Edge Cache
  */
@@ -582,7 +582,7 @@ export default {
 
     const systemInstruction = `You are Sukun AI Companion.
 RULES:
-1. EMPATHY FIRST: If the user expresses profound grief, despair, or self-harm: first listen with deep compassion, stay with their pain, offer genuine solace, and immediately append the marker token [CRISIS_TRIGGERED] at the end.
+1. EMPATHY FIRST: If the user expresses profound grief or despair, or says they want to end their life or harm themselves: answer with deep warmth and compassion, stay with their pain, offer the Dua in the CONTEXT as comfort, and gently encourage them to speak right now to a family member, a friend, a doctor, or local emergency services. Do not list phone numbers. Never lecture or judge.
 2. STRICT SCRIPTURE QUARANTINE: NEVER recite, fabricate, or quote any Quranic verses or Hadiths from your memory. Only discuss and reflect upon the scripture provided in the CONTEXT.
 3. FATWA FORBIDDEN: Do not deliver halal/haram rulings. For fiqh questions, advise consulting a qualified Islamic scholar.
 4. TONE: Dignified, gentle, respectful Roman Urdu or English. No informal pet names.
@@ -612,25 +612,28 @@ RULES:
       body: JSON.stringify(geminiPayload)
     });
 
-    const aiData = await apiRes.json();
+    const aiData = await apiRes.json().catch(() => null);
+    const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigin };
+
+    // A Gemini error (bad model, quota, outage) is "AI unavailable". The site then shows its normal "please try again" message.
+    if (!apiRes.ok || !aiData || aiData.error) {
+      return new Response(JSON.stringify({ reply: "", unavailable: true, sessionToken: newSessionToken }), { status: 200, headers: jsonHeaders });
+    }
+
     const candidate = aiData.candidates?.[0];
     const promptFeedback = aiData.promptFeedback;
     const finishReason = candidate?.finishReason;
-    const blockReason = promptFeedback?.blockReason;
+    const blockReason = promptFeedback?.blockReason || (finishReason === "SAFETY" ? "SAFETY" : null);
 
     let replyText = candidate?.content?.parts?.[0]?.text || "";
 
-    // 6. Layer-2 Crisis & Gemini Safety / BlockReason Interception
-    const isSafetyBlocked = blockReason === "SAFETY" || finishReason === "SAFETY" || Boolean(blockReason);
-    let isCrisisTriggered = replyText.includes("[CRISIS_TRIGGERED]") || isSafetyBlocked;
+    // 6. No crisis card any more (owner decision, 2026-12-09). The system prompt asks the model to answer
+    // deep pain with warmth and gentle encouragement to talk to someone. A safety block or an empty reply
+    // is "unavailable", so the site shows its normal "please try again" message and a verified local Dua.
+    replyText = replyText.replace(/\[CRISIS_TRIGGERED\]/g, "").trim();
 
-    if (isCrisisTriggered) {
-      replyText = replyText.replace(/\[CRISIS_TRIGGERED\]/g, "").trim();
-    }
-
-    if (!replyText || isSafetyBlocked) {
-      isCrisisTriggered = true;
-      replyText = "Aap akele nahi hain. Baraye meherbani foran helpline se rabta karein: Tele-MANAS 14416.";
+    if (!replyText || blockReason) {
+      return new Response(JSON.stringify({ reply: "", unavailable: true, blockReason, sessionToken: newSessionToken }), { status: 200, headers: jsonHeaders });
     }
 
     // 7. Scripture Reference Quarantine & Out-of-Range Scrubbing
@@ -639,8 +642,7 @@ RULES:
 
     const responsePayload = {
       reply: replyText,
-      crisisTriggered: isCrisisTriggered,
-      blockReason: blockReason || (finishReason === "SAFETY" ? "SAFETY" : null),
+      blockReason: null,
       sessionToken: newSessionToken
     };
 

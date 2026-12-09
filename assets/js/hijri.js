@@ -51,14 +51,24 @@
     return out;
   }
 
+  // Until the reader chooses, South Asia starts one day behind Makkah (where the moon is
+  // usually seen a day later); everywhere else starts the same as Makkah.
+  const BEHIND_ZONES = ["Asia/Kolkata", "Asia/Calcutta", "Asia/Karachi", "Asia/Dhaka", "Asia/Colombo", "Asia/Kathmandu", "Asia/Katmandu", "Asia/Thimphu"];
+  function regionOffset(timeZone) { return BEHIND_ZONES.includes(String(timeZone || "")) ? -1 : 0; }
+  function deviceZone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } }
+  function isAutoOffset() { try { return localStorage.getItem(OFFSET_KEY) === null; } catch (e) { return true; } }
   function getOffset() {
-    try { const v = +localStorage.getItem(OFFSET_KEY); return v === 1 || v === -1 ? v : 0; } catch (e) { return 0; }
+    try {
+      const raw = localStorage.getItem(OFFSET_KEY);
+      if (raw === null) return regionOffset(deviceZone());
+      const v = +raw; return v === 1 || v === -1 ? v : 0;
+    } catch (e) { return 0; }
   }
   function setOffset(v) {
     try { localStorage.setItem(OFFSET_KEY, String(v === 1 || v === -1 ? v : 0)); } catch (e) {}
   }
 
-  window.SukunHijri = { MONTHS, EVENTS, hijriParts, hijriFor, format, upcoming, getOffset, setOffset, OFFSET_KEY };
+  window.SukunHijri = { MONTHS, EVENTS, hijriParts, hijriFor, format, upcoming, getOffset, setOffset, OFFSET_KEY, regionOffset, isAutoOffset };
 
   if (typeof document === "undefined" || !document.getElementById("hijriEvents")) return;
 
@@ -71,6 +81,8 @@
     const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate(), off = getOffset();
     today.textContent = format(hijriFor(y, m, d, off));
     select.value = String(off);
+    const auto = document.getElementById("hijriAuto");
+    if (auto) auto.hidden = !isAutoOffset();
     list.innerHTML = upcoming(y, m, d, off, 6).map(e => {
       const when = e.date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       const left = e.days === 0 ? "Today" : e.days === 1 ? "Tomorrow" : `In ${e.days} days`;

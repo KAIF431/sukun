@@ -35,7 +35,9 @@ check('every event has a name and Hijri note', H.EVENTS.every(e => e.name && e.n
 check('today counts as day 0', H.upcoming(2027, 2, 8, 0, 1)[0].days === 0);
 
 // Offset storage
-check('offset defaults to 0', H.getOffset() === 0);
+check('until chosen, the offset follows the region (this device: ' + Intl.DateTimeFormat().resolvedOptions().timeZone + ')', H.isAutoOffset() && H.getOffset() === H.regionOffset(Intl.DateTimeFormat().resolvedOptions().timeZone));
+check('India starts 1 day behind Makkah', H.regionOffset('Asia/Kolkata') === -1 && H.regionOffset('Asia/Calcutta') === -1);
+check('Gulf, Europe and America start the same as Makkah', ['Asia/Riyadh', 'Asia/Dubai', 'Europe/London', 'America/New_York', ''].every(z => H.regionOffset(z) === 0));
 H.setOffset(-1);
 check('offset -1 is saved', H.getOffset() === -1 && store.sukun_hijri_offset_v1 === '-1');
 H.setOffset(5);

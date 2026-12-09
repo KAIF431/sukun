@@ -1355,3 +1355,58 @@ body:not(.has-ur-voice) .tts-ur { display: none !important; }
 /* About: Our intention */
 .about-intention { border-left: 3px solid var(--gold-primary); }
 .about-sign { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--gold-bright); margin-top: 4px; }
+
+/* ---- Prayer: calculation settings disclosure and hints ---- */
+.prayer-advanced { margin-top: 14px; border: 1px solid rgba(8, 127, 140, 0.18); border-radius: 14px; background: #f7fbfc; }
+.prayer-advanced > summary {
+  list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; cursor: pointer;
+  padding: 12px 14px; font-size: 0.88rem; border-radius: 14px;
+}
+.prayer-advanced > summary::-webkit-details-marker { display: none; }
+.prayer-advanced > summary:focus-visible { outline: 2px solid var(--gold-primary); outline-offset: 2px; }
+.prayer-adv-title { font-weight: 700; color: var(--text-cream); }
+.prayer-adv-summary { color: var(--text-muted); flex: 1 1 auto; }
+.prayer-adv-change { font-weight: 700; color: var(--gold-primary); font-size: 0.82rem; }
+.prayer-adv-change::after { content: " ▾"; }
+.prayer-advanced[open] .prayer-adv-change::after { content: " ▴"; }
+.prayer-advanced[open] > summary { border-bottom: 1px solid rgba(8, 127, 140, 0.12); border-radius: 14px 14px 0 0; }
+.prayer-advanced .prayer-options { padding: 12px 14px 4px; }
+.prayer-advanced > .prayer-hint { padding: 0 14px 12px; }
+.prayer-hint { display: block; margin: 2px 0 0; font-size: 0.78rem; font-weight: 500; line-height: 1.5; color: var(--text-muted); }
+.prayer-school small { color: var(--text-muted); font-weight: 500; }
+
+/* ---- Explore cards: balanced 3 × 3 on wide screens, icon beside the text ---- */
+.quick-access-grid { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 901px) {
+  .quick-card {
+    display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px;
+    align-items: center; padding: 20px 22px;
+  }
+  .quick-card .quick-card-icon { grid-row: 1 / span 2; margin: 0; }
+  .quick-card .quick-card-title { align-self: end; }
+  .quick-card .quick-card-sub { align-self: start; }
+}
+@media (max-width: 900px) {
+  .quick-access-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-access-grid > .quick-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* Drawer opened from an Explore card shows only that section, without the tab bar. */
+.quran-slide-drawer.is-focus .drawer-tabs-row { display: none; }
+.prayer-school label { flex-wrap: wrap; row-gap: 0; }
+.prayer-school label small { flex-basis: 100%; padding-left: 24px; font-size: 0.76rem; margin-top: -2px; }
+@media (min-width: 901px) { .quick-access-grid { grid-auto-rows: 1fr; } }
+
+/* ---- Search: local welcome for greetings ("hi", "salam", "thanks") ---- */
+.sk-welcome { padding: 6px 2px 2px; text-align: left; }
+.sk-welcome-title { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.6; font-weight: 600; color: var(--text-cream); }
+.sk-welcome-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sk-welcome-btn {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  background: #f4fafb; border: 1px solid rgba(8, 127, 140, 0.18); color: var(--text-cream);
+  font: 600 0.9rem/1.3 var(--font-sans); text-decoration: none; text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.sk-welcome-btn .ico { width: 20px; height: 20px; color: var(--gold-primary); flex: none; }
+.sk-welcome-btn:hover, .sk-welcome-btn:focus-visible { border-color: var(--gold-primary); background: #ffffff; transform: translateY(-1px); outline: none; }
+.sk-welcome-hint { margin: 12px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+@media (max-width: 480px) { .sk-welcome-grid { grid-template-columns: 1fr; } }

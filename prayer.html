@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="preconnect" href="https://api.aladhan.com" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/polish.css?v=22">
+  <link rel="stylesheet" href="assets/css/polish.css?v=23">
 </head>
 <body class="doc-body prayer-body">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -56,12 +56,13 @@
       <label class="prayer-option hijri-adjust">
         <span>Moon sighting in your area</span>
         <select id="hijriOffset" class="prayer-select">
-          <option value="-1">1 day behind Makkah (Umm al-Qura)</option>
-          <option value="0">Same as Makkah (Umm al-Qura)</option>
-          <option value="1">1 day ahead of Makkah (Umm al-Qura)</option>
+          <option value="-1">1 day behind Makkah (India)</option>
+          <option value="0">Same as Makkah</option>
+          <option value="1">1 day ahead of Makkah</option>
         </select>
       </label>
-      <p class="prayer-note">Hijri dates follow the Umm al-Qura calendar. The real start of each month depends on the moon being seen, so please confirm Ramadan and Eid with your local masjid. In India and Pakistan the date is often one day behind Makkah.</p>
+      <p class="prayer-hint" id="hijriAuto" hidden>Chosen for your region. Change it if your masjid follows a different date.</p>
+      <p class="prayer-note">Ramadan and Eid dates depend on local moon sighting. Please confirm with your local masjid. Hijri dates follow the Umm al-Qura calendar of Makkah, shifted by the setting above.</p>
     </section>
 
     <section class="prayer-settings" aria-label="Prayer time settings">
@@ -76,24 +77,33 @@
         <button type="button" data-city="Mumbai, India">Mumbai</button>
         <button type="button" data-city="Delhi, India">Delhi</button>
         <button type="button" data-city="Hyderabad, India">Hyderabad</button>
-        <button type="button" data-city="Karachi, Pakistan">Karachi</button>
-        <button type="button" data-city="Lahore, Pakistan">Lahore</button>
-        <button type="button" data-city="Dhaka, Bangladesh">Dhaka</button>
+        <button type="button" data-city="Lucknow, India">Lucknow</button>
+        <button type="button" data-city="Kolkata, India">Kolkata</button>
+        <button type="button" data-city="Bengaluru, India">Bengaluru</button>
         <button type="button" data-city="Dubai, UAE">Dubai</button>
-        <button type="button" data-city="London, United Kingdom">London</button>
+        <button type="button" data-city="Makkah, Saudi Arabia">Makkah</button>
       </div>
 
-      <div class="prayer-options">
-        <label class="prayer-option">
-          <span>Calculation method</span>
-          <select id="prayerMethod" class="prayer-select"></select>
-        </label>
-        <fieldset class="prayer-option prayer-school">
-          <legend>Asr time</legend>
-          <label><input type="radio" name="prayerSchool" id="prayerSchoolHanafi" value="1" checked> Hanafi</label>
-          <label><input type="radio" name="prayerSchool" id="prayerSchoolShafi" value="0"> Shafi'i, Maliki, Hanbali</label>
-        </fieldset>
-      </div>
+      <details class="prayer-advanced" id="prayerAdvanced">
+        <summary>
+          <span class="prayer-adv-title">Calculation settings</span>
+          <span class="prayer-adv-summary" id="prayerAdvSummary"></span>
+          <span class="prayer-adv-change" aria-hidden="true">Change</span>
+        </summary>
+        <div class="prayer-options">
+          <label class="prayer-option">
+            <span>Calculation method</span>
+            <select id="prayerMethod" class="prayer-select"></select>
+            <small class="prayer-hint" id="prayerMethodHint"></small>
+          </label>
+          <fieldset class="prayer-option prayer-school">
+            <legend>Asr time</legend>
+            <label><input type="radio" name="prayerSchool" id="prayerSchoolHanafi" value="1" checked> Hanafi <small>(most of India)</small></label>
+            <label><input type="radio" name="prayerSchool" id="prayerSchoolShafi" value="0"> Shafi'i, Maliki, Hanbali <small>(Kerala, Konkan, Arab countries)</small></label>
+          </fieldset>
+        </div>
+        <p class="prayer-hint" id="prayerAutoHint" hidden>Chosen for your region. You can change it to match your masjid.</p>
+      </details>
 
       <p class="prayer-note">Times are calculated by <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan.com</a>. They can differ by a few minutes from your local masjid, so please follow your masjid's timetable for Jama'ah. Your location stays on this device and is sent only to AlAdhan to calculate the times.</p>
     </section>
@@ -149,7 +159,7 @@
     </div>
     <div class="sk-footer-bottom">© 2026 Sukun · Sadaqah Jariyah · Free, with no ads</div>
   </footer>
-  <script src="assets/js/hijri.js?v=1" defer></script>
-  <script src="assets/js/prayer.js?v=3" defer></script>
+  <script src="assets/js/hijri.js?v=2" defer></script>
+  <script src="assets/js/prayer.js?v=4" defer></script>
 </body>
 </html>

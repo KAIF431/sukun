@@ -2,6 +2,35 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 4): Greetings fix, no crisis card, Prayer settings for India, Explore cards
+
+**Fixed**
+- **Typing "Hii" showed the red crisis card.** The cause was the AI Worker: it turned any empty reply, Gemini safety block or Gemini error into a "crisis". Now these count as "AI unavailable", and the site shows its normal message with a verified Dua.
+
+**New**
+- **Greetings are answered on the device.** "hi", "hello", "salam", "Assalamu Alaikum", "kaise ho", "thanks", "shukriya" and similar get a short warm welcome. It links to the Quran, a Dua for peace, Prayer times and Azkar. Greetings are never sent to the AI. In the follow-up chat they get a one-line welcome.
+- **Prayer Times chooses for India by itself.** Until the reader chooses, the device's time zone picks the settings:
+  - In India: "India (standard method)" with Hanafi Asr, and moon sighting "1 day behind Makkah (India)".
+  - In Saudi Arabia: Umm al-Qura with Shafi'i Asr.
+  - Gulf, Europe and North America: their usual methods.
+  - A saved choice always wins.
+- **Prayer calculation settings sit behind "Calculation settings"**, with a one-line summary such as "India (standard method) · Hanafi Asr". Each method has a short explanation, and the Asr options have region hints.
+- **Explore cards open only their own section.**
+  - Quran opens "Quran · 114 Surahs" with no tab bar; Parahs and Hadith work the same way.
+  - The header's "Quran & Hadith" button still opens the full library with all three tabs.
+
+**Changed**
+- **Crisis card and helpline list removed (owner's decision).** The AI is still asked to answer deep pain with warmth, offer a Dua, and gently encourage the person to talk to family, a friend, a doctor or local emergency services. It lists no phone numbers. The About and Privacy pages were updated to match.
+- **Plainer labels with no country names.**
+  - Methods: "India (standard method)", "Muslim World League (Europe, Far East)", "Umm al-Qura (Saudi Arabia)", "ISNA (North America)", "Egypt", "Gulf Region (UAE, Qatar, Kuwait)".
+  - Moon sighting: "1 day behind Makkah (India)", "Same as Makkah", "1 day ahead of Makkah".
+  - The page no longer names Pakistan anywhere.
+- **City chips on Prayer and Qibla:** Mumbai, Delhi, Hyderabad, Lucknow, Kolkata, Bengaluru, Dubai, Makkah. Typing any city still works.
+- **Explore grid:**
+  - Desktop: a balanced 3 × 3 grid with the icon beside the text and equal card heights.
+  - Mobile: 2 columns, and 99 Names spans the full last row.
+  - Khatam has its own calendar-check icon; before, it shared the Parahs icon.
+
 ## 2026-12-09 — Footer, 99 Names redesign, Listen in Urdu
 
 **New**

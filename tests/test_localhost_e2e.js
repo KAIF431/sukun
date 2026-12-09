@@ -72,28 +72,12 @@ async function runTests() {
   }
 
   // ---------------------------------------------------------------------------
-  // TEST 3: Gemini Safety Block / Empty Reply -> Frontend Helpline Card
+  // TEST 3: Gemini Safety Block / Empty Reply -> normal "try again" banner (no crisis card)
   // ---------------------------------------------------------------------------
-  console.log("\n[TEST 3] Gemini Safety Block / Empty Reply Interception:");
+  console.log("\n[TEST 3] Gemini Safety Block / Empty Reply -> normal offline message:");
   const mainJs = fs.readFileSync(require('path').join(__dirname, '..', 'assets/js/main.js'), 'utf8');
-  eval(mainJs.match(/function getCrisisHelpCardHtml[\s\S]*?^}/m)[0]);
-  
-  // Simulate safety blocked payload from worker
-  const blockedPayload = {
-    reply: "Aap akele nahi hain. Baraye meherbani foran helpline se rabta karein: Tele-MANAS 14416.",
-    crisisTriggered: true,
-    blockReason: "SAFETY"
-  };
-
-  const isHelplineTriggered = blockedPayload.crisisTriggered === true || blockedPayload.blockReason === "SAFETY";
-  const helplineHtml = getCrisisHelpCardHtml(false);
-  const hasTeleManas = helplineHtml.includes("Tele-MANAS");
-  const has14416 = helplineHtml.includes("14416");
-  const pass3 = isHelplineTriggered && hasTeleManas && has14416;
-
-  console.log(`Safety Block Detected: ${isHelplineTriggered}`);
-  console.log(`Helpline Card Rendered: ${hasTeleManas && has14416 ? "Tele-MANAS 14416 card generated" : "FAIL"}`);
-  console.log(`Result: ${pass3 ? "PASS (Frontend displays crisis support card on Gemini safety block)" : "FAIL"}`);
+  const pass3 = !/getCrisisHelpCardHtml|crisis-support-card/.test(mainJs) && /rawData\.blockReason \|\| rawData\.unavailable/.test(mainJs);
+  console.log(`Result: ${pass3 ? "PASS (safety block and empty reply are treated as AI unavailable)" : "FAIL"}`);
 
   // ---------------------------------------------------------------------------
   // TEST 4: HTTP 429 / Quota Exhausted Graceful Fallback

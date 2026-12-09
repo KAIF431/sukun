@@ -30,7 +30,7 @@
   <!-- Master Stylesheet (Royal Midnight & 24k Gold Palette) -->
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=22">
+  <link rel="stylesheet" href="assets/css/polish.css?v=23">
 
   <!-- Cloudflare Turnstile Verification API -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -56,6 +56,7 @@
       <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
       <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6z"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 9.4 22 9.7 16.2 14.3 18.2 21.5 12 17.3 5.8 21.5 7.8 14.3 2 9.7 9.4 9.4z"/></symbol>
+      <symbol id="i-calcheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m8.5 15 2.5 2.5 4.5-4.5"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     </defs>
   </svg>
@@ -333,7 +334,7 @@
                 </button>
               </div>
               <p class="ai-disclaimer-note">
-                AI guidance, not a fatwa. Please verify with a qualified scholar. Feeling unsafe? Call Tele-MANAS <a href="tel:14416">14416</a> (24x7, free).
+                AI guidance, not a fatwa. Please verify with a qualified scholar.
               </p>
             </div>
 
@@ -418,17 +419,17 @@
       <!-- Filled by main.js from progress saved on this device -->
       <div id="continueReadingCard" class="continue-card" hidden></div>
       <div class="quick-access-grid">
-        <button type="button" class="quick-card" onclick="openQuranDrawer('surahs')">
+        <button type="button" class="quick-card" onclick="openQuranDrawer('surahs', true)">
           <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg></span>
           <span class="quick-card-title">Quran</span>
           <span class="quick-card-sub">114 Surahs</span>
         </button>
-        <button type="button" class="quick-card" onclick="openQuranDrawer('parahs')">
+        <button type="button" class="quick-card" onclick="openQuranDrawer('parahs', true)">
           <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
           <span class="quick-card-title">Parahs</span>
           <span class="quick-card-sub">30 Juz</span>
         </button>
-        <button type="button" class="quick-card" onclick="openQuranDrawer('hadith')">
+        <button type="button" class="quick-card" onclick="openQuranDrawer('hadith', true)">
           <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg></span>
           <span class="quick-card-title">Hadith</span>
           <span class="quick-card-sub">4 Books</span>
@@ -454,7 +455,7 @@
           <span class="quick-card-sub">Direction to Makkah</span>
         </a>
         <a class="quick-card" href="khatam.html">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
+          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-calcheck"/></svg></span>
           <span class="quick-card-title">Khatam</span>
           <span class="quick-card-sub">Daily reading plan</span>
         </a>
@@ -572,9 +573,9 @@
         <div class="sk-footer-col">
           <h2>Read</h2>
           <ul>
-            <li><a href="javascript:void(0)" onclick="openQuranDrawer('surahs')">Quran</a></li>
-            <li><a href="javascript:void(0)" onclick="openQuranDrawer('parahs')">Parahs</a></li>
-            <li><a href="javascript:void(0)" onclick="openQuranDrawer('hadith')">Hadith</a></li>
+            <li><a href="javascript:void(0)" onclick="openQuranDrawer('surahs', true)">Quran</a></li>
+            <li><a href="javascript:void(0)" onclick="openQuranDrawer('parahs', true)">Parahs</a></li>
+            <li><a href="javascript:void(0)" onclick="openQuranDrawer('hadith', true)">Hadith</a></li>
             <li><a href="asma.html">99 Names</a></li>
           </ul>
         </div>
@@ -757,6 +758,6 @@
   <!-- Core Scripts -->
   <script src="assets/js/surah-registry.js?v=3.5"></script>
   <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=4.9"></script>
+  <script src="assets/js/main.js?v=5.0"></script>
 </body>
 </html>

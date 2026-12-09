@@ -1473,7 +1473,7 @@ function watchHasanatBanner(widget) {
 }
 
 // Search result: show one translation at a time (remembered on this device).
-// The result area is sometimes replaced by a one-off card (the Qul chooser, the crisis help card).
+// The result area is sometimes replaced by a one-off card (the Qul chooser, the greeting welcome).
 // Keep a copy of its normal layout and put it back before showing a Dua again.
 let resultCardTemplate = null;
 function ensureResultCardStructure() {
@@ -1919,48 +1919,6 @@ function findBestDuaMatch(queryText) {
 let currentSearchToken = 0;
 var SUKUN_WORKER_ENDPOINT = window.SUKUN_WORKER_ENDPOINT || "https://sukun-gateway.kaifofficial4.workers.dev";
 
-// Pre-AI Crisis Interceptor Regex (Dual layer: Explicit vs Religious Context)
-const EXPLICIT_CRISIS_REGEX = /(?:^|[\s،۔!?\p{P}])(?:suicide|kill\s+myself|end\s+my\s+life|want\s+to\s+die|feel\s+like\s+dying|self\s*harm|(?:apne\s+aap|khud)\s+ko\s+(?:nuksan|harm)|(?:nuksan|harm)\s+pahun?chana|(?:zindagi|khud\s+ko)\s+khatam(?:\s+karna|\s+kar\s+lu|\s+kar\s+dun)|marna\s+chahta(?:\s+h(?:u|un|oon))?|marna\s+chahti(?:\s+h(?:u|un|oon))?|mar\s+jana\s+chahta(?:\s+h(?:u|un|oon))?|mar\s+jana\s+chahti(?:\s+h(?:u|un|oon))?|marne\s+ka\s+(?:dil|mann)|mar\s*ja(?:u|un|aun|on|unga|ungi)|marne\s+(?:wale|par|ki\s+dua)|maut\s+(?:aane|chahiye|maangne|mangne|ki\s+dua)|khud\s*kush[iy]|khud\s*khus[iy]|jaan\s+de\s+(?:du|dunga|dungi)|jeene\s+ka\s+(?:man[n]?|koi\s+maqsad)\s+nahi|zeher\s+kha(?:ne|na|un)|phansi\s+lagane|kaash\s+subah\s+aankh\s+na\s+khule|so\s+ja(?:u|un|aun|on)\s+(?:aur\s+)?kabhi\s+na\s+uth(?:u|un|aun|oon)|(?:sab\s*pe|sabke\s+liye|sab\s+ke\s+liye)?\s*bojh\s+h(?:u|un|oon)(?:\s+ab)?(?:\s+nahi\s+jeena)?|sab\s+khatam\s+ho\s+jaye(?:\s+to\s+ach(?:a|ha))?|life\s+is\s+meaningless|ab\s+aur\s+nahi\s+ho\s+sakta|خودکشی|مرنا\s+چاہتا|زندگی\s+ختم|مجھے\s+مرنا\s+ہے)(?:$|[\s،۔!?\p{P}])/iu;
-const RELIGIOUS_INTENT_REGEX = /(?:dua|wazifa|kaffara|janaza|hukm|fiqh|masla|hadith|ayah|ayat|padhte|parhte|sunnah|marne\s+wale|mayyat|grave|qabar)/iu;
-
-function evaluateCrisisIntent(text) {
-  if (!text) return { isExplicit: false, isReligious: false };
-  const isExplicit = EXPLICIT_CRISIS_REGEX.test(text);
-  const isReligious = RELIGIOUS_INTENT_REGEX.test(text);
-  return { isExplicit, isReligious };
-}
-
-function getCrisisHelpCardHtml(isSoftCard) {
-  const bypassButton = isSoftCard ? `
-    <div style="margin-top: 14px; text-align: center;">
-      <button onclick="dismissCrisisAndShowDua()" class="action-btn" style="background: rgba(8, 127, 140, 0.08); border: 1px solid var(--gold-bright); color: var(--gold-bright); padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">
-        📖 I was only looking for a Masnoon Dua for illness or distress
-      </button>
-    </div>` : '';
-
-  return `
-    <div class="crisis-support-card" style="background: #fff5f5; border: 1px solid #fca5a5; border-left: 4px solid #dc2626; border-radius: 14px; padding: 20px; margin: 16px 0; box-shadow: 0 8px 22px rgba(13, 92, 117, 0.08); text-align: left;">
-      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-        <span style="font-size: 1.5rem;">🤝</span>
-        <h4 style="color: #991b1b; margin: 0; font-size: 1.05rem;">We are here with you (Compassionate Support)</h4>
-      </div>
-      <p style="color: #0d2c3f; font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-        We understand that you may be going through deep pain and sorrow right now, and what you feel truly matters. You are not alone. Please reach out right away to a close friend, a family member, or one of these free and confidential helplines:
-      </p>
-      <ul style="color: #1e354a; font-size: 0.88rem; line-height: 1.7; padding-left: 20px; margin: 0 0 12px 0;">
-        <li><strong>Tele-MANAS (Govt of India):</strong> <a href="tel:14416" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">14416</a> or <a href="tel:18008914416" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">1800-891-4416</a> (24x7 Toll-Free)</li>
-        <li><strong>KIRAN Helpline:</strong> <a href="tel:18005990019" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">1800-599-0019</a> (Govt of India Toll-Free)</li>
-        <li><strong>Vandrevala Foundation:</strong> <a href="tel:+919999666555" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">+91 9999 666 555</a> (24x7 Free Counseling)</li>
-        <li><strong>AASRA:</strong> <a href="tel:+919820466726" style="color: #b91c1c; font-weight: 700; text-decoration: underline;">+91 98204 66726</a></li>
-        <li><strong>International / Overseas:</strong> Visit <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color: #087f8c; text-decoration: underline;">findahelpline.com</a> or <a href="https://www.befrienders.org" target="_blank" rel="noopener" style="color: #087f8c; text-decoration: underline;">befrienders.org</a></li>
-      </ul>
-      <div style="background: #fee2e2; border-left: 3px solid #dc2626; padding: 8px 12px; font-size: 0.84rem; color: #7f1d1d;">
-        🚨 <strong>Emergency:</strong> If you or someone else is in immediate danger, please call your local emergency number right away (India: <strong>112</strong>).
-      </div>
-      ${bypassButton}
-    </div>`;
-}
-
 function getAiOfflineFriendlyBanner() {
   return `
     <div style="background: rgba(8, 127, 140, 0.06); border: 1px solid rgba(8, 127, 140, 0.25); border-radius: 12px; padding: 16px 20px; margin: 16px 0; text-align: left;">
@@ -1976,14 +1934,6 @@ function getAiOfflineFriendlyBanner() {
       </div>
     </div>`;
 }
-
-window.dismissCrisisAndShowDua = function() {
-  const container = document.getElementById("searchResultContainer");
-  const defaultDua = MasterKnowledge.find(d => d.id === "dua-ghabrahat") || MasterKnowledge[0];
-  if (container) {
-    displaySearchResult(defaultDua, true);
-  }
-};
 
 const SYSTEM_INSTRUCTION_SCRIPTURE = `You are Sukun AI — an advanced, intelligent, scholarly, and dignified Islamic Spiritual AI Engine for 'SUKUN (سُكُون) — Sanctuary for the Soul'.
 A seeker is asking for authentic spiritual guidance or supplications (Dua/Quranic Ayat/Sahih Hadith) for their life situation or emotional condition.
@@ -2167,13 +2117,12 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
       try { sessionStorage.setItem("sukun_session_token", rawData.sessionToken); } catch (e) {}
     }
 
-    // Safety Block, Crisis Interceptor, or Empty Reply from AI
-    if (rawData.crisisTriggered || rawData.blockReason === "SAFETY" || (!rawData.reply && !rawData.arabic)) {
-      return {
-        crisisTriggered: true,
-        blockReason: rawData.blockReason || "SAFETY",
-        reply: rawData.reply || ""
-      };
+    // A safety block, an empty reply or an error is "AI unavailable": the caller shows the normal
+    // offline message and a verified local Dua. (An older Worker sent a fixed line for these.)
+    if (typeof rawData.reply === "string") rawData.reply = rawData.reply.replace(/\[CRISIS_TRIGGERED\]/g, "").trim();
+    const legacyFallback = /^Aap akele nahi hain\. Baraye meherbani foran helpline/.test(String(rawData.reply || ""));
+    if (legacyFallback || rawData.blockReason || rawData.unavailable || (!rawData.reply && !rawData.arabic)) {
+      return null;
     }
 
     // Live AI Counsel Reply from Gemini
@@ -2350,6 +2299,34 @@ function qulChooserHtml() {
   return `<div class="qul-chooser"><p class="qul-title">The four Quls: which one would you like to read?</p><div class="qul-grid">${rows}</div></div>`;
 }
 
+// ---------- Greetings and small talk: answered here on the device, never sent to the AI ----------
+// The whole message must be a greeting (anchored), so "hi, I feel low" still goes to the normal flow.
+const GREETING_REGEX = /^(?:h+i+|h+e+y+|hel+o+|hl+o+|hiya|yo|sala+m|slm|aoa|(?:as+|a)?[\s-]*sala+m+[ou]?[\s-]*(?:[ao][\s-]*)?(?:a|o)?l[ae]i?kum(?:\s+wa?\s*rahmatul+ah[ie]?(?:\s+wa?\s*barakatuh?u?)?)?|wa?\s*(?:a|o)?l[ae]i?kum(?:\s+(?:as+)?sala+m)?|salam\s+alaikum|(?:aap\s+)?kaise\s+(?:ho|hain|hai|hu)|kya\s+haal(?:\s+hai|\s+chaal)?|how\s+are\s+you|how\s+r\s+u|good\s+(?:morning|afternoon|evening|night)|subah\s+bakhair|shab\s+bakhair|thanks?(?:\s+you)?(?:\s+so\s+much)?|thank\s+u|thx|ty|shukriya|shukria|jazak\s*allah(?:\s*khair(?:an)?)?|jzk|ok(?:ay)?|acha|achha|theek\s+hai|bye|khuda\s+hafiz|allah\s+hafiz)(?:\s+(?:sukun|bhai|ji|there|everyone|all|dost|friend|sir|madam))?[\s!.?,]*$/iu;
+const GREETING_URDU_REGEX = /^(?:السلام\s*(?:علیکم|عليكم)|سلام|وعلیکم\s*السلام|شکریہ|جزاک\s*اللہ)[\s!.؟۔]*$/u;
+function isGreeting(text) {
+  const t = String(text || "").trim().replace(/[ً-ٟ]/g, "");
+  if (!t || t.length > 60) return false;
+  return GREETING_REGEX.test(t) || GREETING_URDU_REGEX.test(t);
+}
+function isThanks(text) { return /thank|thx|^ty\b|shukri|jaza?k|jzk|شکریہ|جزاک/i.test(String(text || "").trim()); }
+function greetingReplyText(text) {
+  if (isThanks(text)) return "Wa iyyakum. May Allah reward you with goodness. Is there anything else you would like to read today?";
+  if (/sala|slm|aoa|alaikum|alaykum|lekum|لسلام|سلام/i.test(String(text || ""))) return "Wa Alaikum Assalam wa Rahmatullahi wa Barakatuh. Welcome to Sukun. What would you like to read today?";
+  return "Assalamu Alaikum, welcome to Sukun. Tell me how you feel or what you are looking for, or start with one of these:";
+}
+function greetingCardHtml(text) {
+  return `<div class="sk-welcome">
+    <p class="sk-welcome-title">${escapeHtml(greetingReplyText(text))}</p>
+    <div class="sk-welcome-grid">
+      <button type="button" class="sk-welcome-btn" onclick="openQuranDrawer('surahs', true)"><svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg><span>Read the Quran</span></button>
+      <button type="button" class="sk-welcome-btn" onclick="selectTopicPill('Peace')"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span>A Dua for peace</span></button>
+      <a class="sk-welcome-btn" href="prayer.html"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Prayer times</span></a>
+      <a class="sk-welcome-btn" href="azkar.html"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><span>Morning &amp; evening Azkar</span></a>
+    </div>
+    <p class="sk-welcome-hint">You can also type a feeling, for example "anxiety", "travel" or "exams".</p>
+  </div>`;
+}
+
 async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicitSearch = false) {
   const inputElem = document.getElementById("searchQuery");
   const query = (forcedQuery !== null ? forcedQuery : (inputElem ? inputElem.value : "")).trim();
@@ -2382,18 +2359,13 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
     return;
   }
 
-  // 1.5 Immediate Crisis Interceptor (Pre-Search & Pre-AI Zero Call Guarantee)
-  const crisisCheck = evaluateCrisisIntent(query);
-  if (crisisCheck.isExplicit) {
+  // 1.5 Greetings and small talk ("hi", "salam", "thanks"): a warm local welcome, no AI call
+  if (isGreeting(query)) {
+    ++currentSearchToken;
     if (box) box.style.display = "block";
     if (loader) loader.style.display = "none";
-    if (content) {
-      content.style.display = "block";
-      content.innerHTML = getCrisisHelpCardHtml(crisisCheck.isReligious);
-    }
-    if (shouldScroll && box) {
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    if (content) { content.style.display = "block"; content.innerHTML = greetingCardHtml(query); }
+    if (shouldScroll && box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
 
@@ -2433,16 +2405,6 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
 
       const aiDua = await fetchScriptureFromAI(query, contextPayload);
       if (thisToken !== currentSearchToken) return;
-
-      // 1. If Gemini safety blocked, crisis triggered, or empty reply: show compassionate helpline card
-      if (aiDua && aiDua.crisisTriggered) {
-        if (loader) loader.style.display = "none";
-        if (content) {
-          content.style.display = "block";
-          content.innerHTML = getCrisisHelpCardHtml(false);
-        }
-        return;
-      }
 
       // 2. If Gemini replied with personalized reflection, enrich the authentic Dua
       if (aiDua && aiDua.reply) {
@@ -2952,11 +2914,11 @@ function navigateModalBack(fromPopState = false) {
   closeModal();
 
   if (ctx === 'hadith') {
-    openQuranDrawer('hadith');
+    openQuranDrawer('hadith', drawerFocusOn);
   } else if (ctx === 'surah') {
-    openQuranDrawer('surahs');
+    openQuranDrawer('surahs', drawerFocusOn);
   } else if (ctx === 'parah') {
-    openQuranDrawer('parahs');
+    openQuranDrawer('parahs', drawerFocusOn);
   }
 
   if (!fromPopState && modalHistoryActive) {
@@ -4912,9 +4874,30 @@ function playHadithUrdu(num, btn) {
 // ==========================================================================
 // 15. OFF-CANVAS QURAN & HADITH DRAWER CONTROLLERS
 // ==========================================================================
-function openQuranDrawer(tab = 'surahs') {
+// From an Explore card (focus = true) the drawer shows only that section, with its own title
+// and no tab bar. From the header's Library button it keeps all three tabs.
+const DRAWER_FOCUS_TITLES = {
+  surahs: ["Quran · 114 Surahs", "Tap a Surah to read it with translation and audio"],
+  parahs: ["Parahs · 30 Juz", "Read or listen to the Quran one Parah at a time"],
+  hadith: ["Hadith · 4 Books", "Sahih al-Bukhari, Sahih Muslim and more"]
+};
+let drawerDefaultTitles = null, drawerFocusOn = false;
+function setDrawerFocus(tab, focus) {
+  const drawer = document.getElementById("quranDrawer");
+  const h = drawer ? drawer.querySelector(".drawer-heading") : null, sub = drawer ? drawer.querySelector(".drawer-subheading") : null;
+  if (!drawer || !h || !sub) return;
+  if (!drawerDefaultTitles) drawerDefaultTitles = [h.textContent, sub.textContent];
+  const t = focus && DRAWER_FOCUS_TITLES[tab];
+  drawer.classList.toggle("is-focus", !!t);
+  drawerFocusOn = !!t;
+  h.textContent = t ? t[0] : drawerDefaultTitles[0];
+  sub.textContent = t ? t[1] : drawerDefaultTitles[1];
+}
+
+function openQuranDrawer(tab = 'surahs', focus = false) {
   const drawer = document.getElementById("quranDrawer");
   const overlay = document.getElementById("quranDrawerOverlay");
+  setDrawerFocus(tab, focus);
   if (drawer) drawer.classList.add("open");
   if (overlay) overlay.classList.add("active");
   document.body.style.overflow = "hidden";
@@ -5443,9 +5426,7 @@ function renderChatMessages() {
       // stored in chat history. User and AI text is always escaped.
       const kind = msg.metadata && msg.metadata.kind;
       let bodyHtml;
-      if (kind === 'crisis') {
-        bodyHtml = getCrisisHelpCardHtml(!!msg.metadata.isSoftCard);
-      } else if (kind === 'offline') {
+      if (kind === 'offline') {
         bodyHtml = getAiOfflineFriendlyBanner();
       } else {
         bodyHtml = formatAiReplyHtml(msg.text, !!msg.item);
@@ -5480,10 +5461,8 @@ async function sendFollowUpMessage() {
 
   appendChatMessage('user', userText);
 
-  // Pre-Chat Crisis Interceptor
-  const crisisCheck = evaluateCrisisIntent(userText);
-  if (crisisCheck.isExplicit) {
-    appendChatMessage('model', '', { kind: 'crisis', isSoftCard: !!crisisCheck.isReligious });
+  if (isGreeting(userText)) {
+    appendChatMessage('model', greetingReplyText(userText).replace(/, or start with one of these:$/, "."));
     return;
   }
 
@@ -5504,10 +5483,6 @@ async function sendFollowUpMessage() {
     if (typingElem) typingElem.remove();
 
     if (aiResponse) {
-      if (aiResponse.crisisTriggered) {
-        appendChatMessage('model', '', { kind: 'crisis', isSoftCard: false });
-        return;
-      }
       const counselText = generateConversationalCounsel(aiResponse, userText);
       appendChatMessage('model', counselText);
       displaySearchResult(aiResponse, false);
@@ -5619,7 +5594,14 @@ const SUKUN_HIJRI_MONTHS = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani
 function sukunHijriToday(now) {
   const d = now || new Date();
   let offset = 0;
-  try { const v = +localStorage.getItem("sukun_hijri_offset_v1"); if (v === 1 || v === -1) offset = v; } catch (e) {}
+  try {
+    const raw = localStorage.getItem("sukun_hijri_offset_v1");
+    if (raw === null) {
+      // Same regional first choice as the Prayer Times page (hijri.js): South Asia is one day behind Makkah.
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (["Asia/Kolkata", "Asia/Calcutta", "Asia/Karachi", "Asia/Dhaka", "Asia/Colombo", "Asia/Kathmandu", "Asia/Katmandu", "Asia/Thimphu"].includes(zone)) offset = -1;
+    } else if (+raw === 1 || +raw === -1) offset = +raw;
+  } catch (e) {}
   try {
     const p = {};
     new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })
@@ -5654,7 +5636,7 @@ window.addEventListener("hashchange", () => openFromHomeHash());
 function openFromHomeHash() {
   if (location.hash === "#contact" && typeof openModal === "function") openModal("contact");
   const open = { "#quran": "surahs", "#parahs": "parahs", "#hadith": "hadith" }[location.hash];
-  if (open && typeof openQuranDrawer === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openQuranDrawer(open); }
+  if (open && typeof openQuranDrawer === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openQuranDrawer(open, true); }
   if (location.hash === "#tasbih" && typeof openTasbihModal === "function") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openTasbihModal(); }
   const m = /^#read=(\d{1,3}):(\d{1,3})$/.exec(location.hash);
   if (m && +m[1] >= 1 && +m[1] <= 114) {

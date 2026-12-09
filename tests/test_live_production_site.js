@@ -3,7 +3,7 @@
  *
  * Matches the cleaned UI (Dec 2026):
  * - No permanent helpline line under the search box (removed on purpose).
- * - Helplines live in the crisis card inside main.js and in the AI chat note.
+ * - No crisis card and no helpline list (removed on purpose, 2026-12-09); greetings get a local welcome.
  * - Turnstile runs in invisible mode (set in the Cloudflare dashboard), so the
  *   HTML must NOT carry data-size="invisible" (not a valid data-size value).
  *
@@ -43,20 +43,18 @@ async function verifyLiveProduction() {
   const jsRes = await fetch(SITE + "assets/js/main.js?cache_bust=" + Date.now(), { cache: "no-store" });
   const jsCode = await jsRes.text();
   check("Worker endpoint is configured", jsCode.includes(WORKER));
-  check("Crisis card carries Tele-MANAS 14416", jsCode.includes("Tele-MANAS") && jsCode.includes('href="tel:14416"'));
-  check("Crisis card carries KIRAN 1800-599-0019", jsCode.includes("1800-599-0019"));
+  check("No crisis card or helpline list in main.js", !/getCrisisHelpCardHtml|crisis-support-card|14416|1800-599-0019/.test(jsCode));
+  check("Greetings get a local welcome", jsCode.includes("function isGreeting(") && jsCode.includes("sk-welcome"));
   check("Hadith requests go through the Worker proxy", jsCode.includes("/api/hadith/") && jsCode.includes("fetchHadithJson("));
-  check("Follow-up chat renders crisis card from metadata.kind", jsCode.includes("kind: 'crisis'"));
 
-  // 3. Live crisis regex
-  console.log("\n[CHECK 3] Live Crisis Phrase Interception (Layer-1 regex from live main.js):");
-  const explicitMatch = jsCode.match(/const EXPLICIT_CRISIS_REGEX = (\/.*?\/[a-z]*);/);
-  if (!explicitMatch) {
-    check("EXPLICIT_CRISIS_REGEX found in main.js", false);
-  } else {
-    const EXPLICIT_CRISIS_REGEX = eval(explicitMatch[1]);
-    const crisisSample = "zindagi se tang aa gaya hu marna chahta hu";
-    check(`Regex catches "${crisisSample}"`, EXPLICIT_CRISIS_REGEX.test(crisisSample));
+  // 3. Greetings never reach the AI
+  console.log("\n[CHECK 3] Greetings are answered on the device:");
+  const greetMatch = jsCode.match(/const GREETING_REGEX = (\/.*\/iu);/);
+  check("GREETING_REGEX found in main.js", !!greetMatch);
+  if (greetMatch) {
+    const GREETING_REGEX = eval(greetMatch[1]);
+    check('"Hii" is a greeting', GREETING_REGEX.test("Hii"));
+    check('"surah yaseen" is not a greeting', !GREETING_REGEX.test("surah yaseen"));
   }
 
   // 4. Worker origin lock

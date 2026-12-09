@@ -90,5 +90,23 @@ const js = fs.readFileSync(path.join(root, 'assets/js/prayer.js'), 'utf8');
 check('no Devanagari in prayer page', !/[ऀ-ॿ]/.test(html + js));
 check('location is rounded before it is sent', /Math\.round\(pos\.coords\.latitude \* 100\) \/ 100/.test(js));
 
+// Clear choices for normal users
+check('first method is "India (standard method)" (AlAdhan method 1, unchanged maths)', P.METHODS[0][0] === 1 && P.METHODS[0][1] === 'India (standard method)' && /most Indian masjids/.test(P.METHODS[0][2]));
+check('every method has a region hint and a short explanation', P.METHODS.length === 6 && P.METHODS.every(m => m[1] && m[2]));
+check('India: India method + Hanafi Asr', JSON.stringify(P.regionDefaults('Asia/Kolkata')) === '{"method":1,"school":1}');
+check('Saudi Arabia: Umm al-Qura + Shafi\'i Asr', JSON.stringify(P.regionDefaults('Asia/Riyadh')) === '{"method":4,"school":0}');
+check('UAE: Gulf Region', P.regionDefaults('Asia/Dubai').method === 8);
+check('North America: ISNA; Europe: Muslim World League', P.regionDefaults('America/Chicago').method === 2 && P.regionDefaults('Europe/London').method === 3);
+check('unknown time zone falls back to the India method', P.regionDefaults('').method === 1);
+check('summary line reads well', P.settingsSummary(1, 1) === 'India (standard method) · Hanafi Asr' && P.settingsSummary(4, 0) === "Umm al-Qura · Shafi'i Asr", P.settingsSummary(1, 1));
+const phtml = fs.readFileSync(path.join(root, 'prayer.html'), 'utf8'), qhtml = fs.readFileSync(path.join(root, 'qibla.html'), 'utf8');
+check('Asr options carry region hints', /Hanafi <small>\(most of India\)<\/small>/.test(phtml) && /\(Kerala, Konkan, Arab countries\)/.test(phtml));
+check('settings sit in a "Calculation settings" disclosure with a summary', /<details class="prayer-advanced"/.test(phtml) && /id="prayerAdvSummary"/.test(phtml));
+check('moon sighting labels', /1 day behind Makkah \(India\)/.test(phtml) && />Same as Makkah</.test(phtml) && /Ramadan and Eid dates depend on local moon sighting\. Please confirm with your local masjid\./.test(phtml));
+const chips = h => [...h.matchAll(/data-city="([^"]+)">([^<]+)</g)].map(m => m[2]).join(',');
+check('Prayer city chips: Mumbai … Makkah', chips(phtml) === 'Mumbai,Delhi,Hyderabad,Lucknow,Kolkata,Bengaluru,Dubai,Makkah', chips(phtml));
+check('Qibla city chips match', chips(qhtml) === 'Mumbai,Delhi,Hyderabad,Lucknow,Kolkata,Bengaluru,Dubai,Makkah', chips(qhtml));
+check('no "Pakistan" in the page text', ![phtml, qhtml, js].some(s => /pakistan/i.test(s.replace(/Asia\/Karachi/g, ''))));
+
 console.log(`\n${fail ? 'PRAYER CHECKS FAILED' : 'ALL PRAYER CHECKS PASSED'} — ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

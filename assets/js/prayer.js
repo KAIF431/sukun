@@ -15,14 +15,37 @@
   const DAY_PRAYERS = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
   const SALAH = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   const ARABIC = { Fajr: "الفجر", Sunrise: "الشروق", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
+  // [AlAdhan method id, label, short hint]
   const METHODS = [
-    [1, "University of Islamic Sciences, Karachi"],
-    [3, "Muslim World League"],
-    [4, "Umm al-Qura, Makkah"],
-    [2, "Islamic Society of North America"],
-    [5, "Egyptian General Authority of Survey"],
-    [8, "Gulf Region"]
+    [1, "India (standard method)", "Hanafi standard used by most Indian masjids (Fajr and Isha at 18°)."],
+    [3, "Muslim World League (Europe, Far East)", "Fajr at 18°, Isha at 17°."],
+    [4, "Umm al-Qura (Saudi Arabia)", "The method used in Makkah: Isha 90 minutes after Maghrib."],
+    [2, "ISNA (North America)", "Fajr and Isha at 15°."],
+    [5, "Egypt", "Fajr at 19.5°, Isha at 17.5°."],
+    [8, "Gulf Region (UAE, Qatar, Kuwait)", "Fajr at 19.5°, Isha 90 minutes after Maghrib."]
   ];
+  const SCHOOL_LABEL = { 1: "Hanafi Asr", 0: "Shafi'i Asr" };
+
+  // Sensible first choice from the device's time zone; a saved choice always wins.
+  const SOUTH_ASIA = ["Asia/Kolkata", "Asia/Calcutta", "Asia/Karachi", "Asia/Dhaka", "Asia/Colombo", "Asia/Kathmandu", "Asia/Katmandu", "Asia/Thimphu"];
+  function regionDefaults(timeZone) {
+    const z = String(timeZone || "");
+    if (SOUTH_ASIA.includes(z)) return { method: 1, school: 1 };
+    if (z === "Asia/Riyadh") return { method: 4, school: 0 };
+    if (["Asia/Dubai", "Asia/Qatar", "Asia/Kuwait", "Asia/Bahrain", "Asia/Muscat"].includes(z)) return { method: 8, school: 0 };
+    if (z === "Africa/Cairo") return { method: 5, school: 0 };
+    if (z.startsWith("America/")) return { method: 2, school: 1 };
+    if (z.startsWith("Europe/")) return { method: 3, school: 1 };
+    if (["Asia/Kuala_Lumpur", "Asia/Jakarta", "Asia/Singapore", "Asia/Brunei"].includes(z)) return { method: 3, school: 0 };
+    return { method: 1, school: 1 };
+  }
+  function deviceZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; }
+  }
+  function settingsSummary(method, school) {
+    const m = METHODS.find(x => x[0] === method) || METHODS[0];
+    return `${m[1].replace(/ \((?!standard).*\)$/, "")} · ${SCHOOL_LABEL[school === 0 ? 0 : 1]}`;
+  }
 
   // ---------- Pure helpers (also used by tests/prayer_verification.js) ----------
 
@@ -117,15 +140,16 @@
     return `${where}|${s.method}|${s.school}`;
   }
 
-  window.SukunPrayer = { parseTime, to12h, zonedParts, dayKey, addDays, nextPrayer, formatCountdown, monthUrl, slimMonth, settingsSignature, SALAH };
+  window.SukunPrayer = { parseTime, to12h, zonedParts, dayKey, addDays, nextPrayer, formatCountdown, monthUrl, slimMonth, settingsSignature, SALAH, METHODS, regionDefaults, settingsSummary };
 
   if (typeof document === "undefined" || !document.getElementById("prayerApp")) return;
 
   // ---------- Storage ----------
+  const REGION = regionDefaults(deviceZone());
   function loadSettings() {
     try {
       const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-      if (s && (s.address || s.lat != null)) return { method: 1, school: 1, ...s };
+      if (s && (s.address || s.lat != null)) return { ...REGION, ...s };
     } catch (e) {}
     return null;
   }
@@ -171,12 +195,15 @@
     nextName: $("prayerNextName"), nextAt: $("prayerNextAt"), countdown: $("prayerCountdown"),
     list: $("prayerList"), status: $("prayerStatus"), form: $("prayerForm"), city: $("prayerCity"),
     geo: $("prayerGeoBtn"), method: $("prayerMethod"), schoolHanafi: $("prayerSchoolHanafi"),
+    methodHint: $("prayerMethodHint"), advSummary: $("prayerAdvSummary"), autoHint: $("prayerAutoHint"),
     schoolShafi: $("prayerSchoolShafi"), hero: $("prayerHero"), empty: $("prayerEmpty"), chips: $("prayerChips")
   };
 
   let settings = loadSettings();
   let today = null, tomorrow = null, tz = "", shownKey = "", timer = 0, runId = 0;
 
+  // Older saved settings have no "custom" flag: treat them as chosen when they differ from the region default.
+  let customChosen = !!settings && (typeof settings.custom === "boolean" ? settings.custom : (settings.method !== REGION.method || settings.school !== REGION.school));
   METHODS.forEach(([id, label]) => {
     const o = document.createElement("option");
     o.value = id; o.textContent = label;
@@ -189,11 +216,20 @@
   }
 
   function syncControls() {
-    const s = settings || { method: 1, school: 1 };
+    const s = settings || REGION;
     els.method.value = String(s.method);
     els.schoolHanafi.checked = s.school !== 0;
     els.schoolShafi.checked = s.school === 0;
+    showChoice();
     if (s.address && document.activeElement !== els.city) els.city.value = s.address;
+  }
+
+  function showChoice() {
+    const method = +els.method.value || 1, school = els.schoolShafi.checked ? 0 : 1;
+    const m = METHODS.find(x => x[0] === method);
+    if (els.methodHint) els.methodHint.textContent = m ? m[2] : "";
+    if (els.advSummary) els.advSummary.textContent = settingsSummary(method, school);
+    if (els.autoHint) els.autoHint.hidden = customChosen;
   }
 
   function renderList(nowSec, next) {
@@ -276,7 +312,7 @@
   }
 
   function applySettings(next) {
-    settings = { ...(settings || {}), method: +els.method.value || 1, school: els.schoolShafi.checked ? 0 : 1, ...next };
+    settings = { ...(settings || {}), method: +els.method.value || 1, school: els.schoolShafi.checked ? 0 : 1, custom: customChosen, ...next };
     saveSettings(settings);
     tz = "";
     refresh();
@@ -312,8 +348,9 @@
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
   });
 
-  els.method.addEventListener("change", () => { if (settings) applySettings({}); });
-  [els.schoolHanafi, els.schoolShafi].forEach(r => r.addEventListener("change", () => { if (settings) applySettings({}); }));
+  function onChoice() { customChosen = true; showChoice(); if (settings) applySettings({}); }
+  els.method.addEventListener("change", onChoice);
+  [els.schoolHanafi, els.schoolShafi].forEach(r => r.addEventListener("change", onChoice));
 
   // The Hijri date follows the reader's moon-sighting setting (hijri.js) when it is loaded.
   let lastNow = null;
