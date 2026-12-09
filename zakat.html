@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakat Calculator (2.5% &amp; Nisab) — Sukun</title>
+  <meta name="description" content="Private, offline Zakat calculator for cash, gold, silver, business stock, receivables and debts. Silver (612.36 g) or Gold (87.48 g) Nisab, INR default.">
+  <link rel="canonical" href="https://kaif431.github.io/sukun/zakat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sukun">
+  <meta property="og:title" content="Zakat Calculator — Sukun">
+  <meta property="og:description" content="Calculate annual 2.5% Zakat privately on your device using silver (612.36 g) or gold (87.48 g) Nisab.">
+  <meta property="og:url" content="https://kaif431.github.io/sukun/zakat.html">
+  <meta property="og:image" content="https://kaif431.github.io/sukun/assets/icons/og-image.png?v=2">
+  <meta property="og:image:alt" content="Sukun — Zakat Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#087f8c">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/polish.css?v=27">
+  <link rel="stylesheet" href="assets/css/zakat.css?v=1">
+</head>
+<body class="doc-body zakat-body">
+  <header class="doc-header">
+    <a href="./" class="brand-logo sk-logo" aria-label="Sukun home">
+      <img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="40" height="40" alt="">
+      <span class="brand-name">Sukun</span>
+      <span class="sk-logo-div" aria-hidden="true"></span>
+      <span class="brand-arabic" lang="ar" dir="rtl">سُكُون</span>
+    </a>
+    <a href="./" class="doc-back">← Back to Sukun</a>
+  </header>
+
+  <main class="zakat-page" id="zakatApp">
+    <section class="zakat-hero">
+      <p class="zakat-kicker">2.5% Annual Obligation</p>
+      <h1 class="zakat-title">Zakat Calculator</h1>
+      <p class="zakat-sub">Private on-device calculation — nothing is sent anywhere. Values are saved only in your browser.</p>
+      <div class="zakat-ayah">
+        <p class="zakat-ar" lang="ar" dir="rtl">وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱرْكَعُوا۟ مَعَ ٱلرَّٰكِعِينَ</p>
+        <p class="zakat-ayah-en">"And establish prayer and give zakah and bow with those who bow [in worship and obedience]."</p>
+        <p class="zakat-ayah-ref">Surah Al-Baqarah 2:43 (Saheeh International)</p>
+      </div>
+    </section>
+
+    <div class="zakat-grid">
+      <section class="zakat-card" aria-labelledby="zkInputsTitle">
+        <h2 id="zkInputsTitle">Your Assets &amp; Debts</h2>
+
+        <div class="zakat-field">
+          <label for="zk-currency">Currency</label>
+          <select id="zk-currency" class="zakat-select">
+            <option value="INR" selected>INR (₹)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+          </select>
+        </div>
+
+        <p class="zakat-hint" style="margin-bottom:6px;font-weight:600;color:#0d2c3f;">Nisab threshold (Hanafi method)</p>
+        <div class="zakat-nisab-group" role="group" aria-label="Nisab standard">
+          <button type="button" class="zakat-nisab-btn" data-nisab="silver" aria-pressed="true">Silver (612.36 g · Default)</button>
+          <button type="button" class="zakat-nisab-btn" data-nisab="gold" aria-pressed="false">Gold (87.48 g)</button>
+        </div>
+
+        <div class="zakat-field">
+          <label for="zk-cash">Cash &amp; Bank balances</label>
+          <input id="zk-cash" class="zakat-input" type="number" min="0" step="any" placeholder="0">
+        </div>
+
+        <div class="zakat-row">
+          <div class="zakat-field">
+            <label for="zk-goldGrams">Gold held (grams)</label>
+            <input id="zk-goldGrams" class="zakat-input" type="number" min="0" step="any" placeholder="0">
+          </div>
+          <div class="zakat-field">
+            <label for="zk-goldPrice">Today's gold price / gram</label>
+            <input id="zk-goldPrice" class="zakat-input" type="number" min="0" step="any" placeholder="e.g. 7500">
+          </div>
+        </div>
+
+        <div class="zakat-row">
+          <div class="zakat-field">
+            <label for="zk-silverGrams">Silver held (grams)</label>
+            <input id="zk-silverGrams" class="zakat-input" type="number" min="0" step="any" placeholder="0">
+          </div>
+          <div class="zakat-field">
+            <label for="zk-silverPrice">Today's silver price / gram</label>
+            <input id="zk-silverPrice" class="zakat-input" type="number" min="0" step="any" placeholder="e.g. 95">
+          </div>
+        </div>
+
+        <div class="zakat-field">
+          <label for="zk-stock">Business stock / goods for sale</label>
+          <input id="zk-stock" class="zakat-input" type="number" min="0" step="any" placeholder="0">
+        </div>
+
+        <div class="zakat-field">
+          <label for="zk-owed">Money owed to you (expected back)</label>
+          <input id="zk-owed" class="zakat-input" type="number" min="0" step="any" placeholder="0">
+        </div>
+
+        <div class="zakat-field">
+          <label for="zk-debts">Short-term debts due (deducted)</label>
+          <input id="zk-debts" class="zakat-input" type="number" min="0" step="any" placeholder="0">
+        </div>
+      </section>
+
+      <aside class="zakat-summary" aria-label="Zakat calculation result" aria-live="polite">
+        <h2>Summary</h2>
+        <div class="zakat-stat">
+          <span>Gross zakatable assets</span>
+          <strong id="zkOutGross">₹0.00</strong>
+        </div>
+        <div class="zakat-stat">
+          <span>Debts due</span>
+          <strong id="zkOutDebts">− ₹0.00</strong>
+        </div>
+        <div class="zakat-stat">
+          <span>Net zakatable wealth</span>
+          <strong id="zkOutNet">₹0.00</strong>
+        </div>
+        <div class="zakat-stat">
+          <span>Nisab threshold</span>
+          <strong id="zkOutNisab">Enter silver price per gram</strong>
+        </div>
+        <div class="zakat-stat zakat-stat-due">
+          <span>Zakat due (2.5%)</span>
+          <strong id="zkOutDue">₹0.00</strong>
+        </div>
+        <p class="zakat-elig" id="zkEligibility"></p>
+        <button type="button" class="zakat-reset" id="zkReset">Clear all figures</button>
+      </aside>
+    </div>
+
+    <p class="zakat-note"><strong>This is a guide; ask a scholar for your case.</strong> Default Nisab uses the Hanafi method (612.36 g silver or 87.48 g gold held for one lunar year). Ask your local scholar for details.</p>
+  </main>
+
+  <footer class="sk-footer">
+    <div class="sk-footer-inner">
+      <div class="sk-footer-brand">
+        <a href="./" class="sk-footer-logo" aria-label="Sukun home">
+          <svg class="sk-footer-arch" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 46V22C4 12 12 4 20 2c8 2 16 10 16 20v24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 46V25c0-6 4-11 9-13 5 2 9 7 9 13v21" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.7"/><circle cx="20" cy="30" r="2.4" fill="currentColor"/></svg>
+          <span class="sk-footer-name">Sukun <span lang="ar" dir="rtl">(سُكُون)</span></span>
+        </a>
+        <p class="sk-footer-tag">A calm place to read the Quran and Hadith, find authentic Duas, and find comfort in hard times.</p>
+      </div>
+    </div>
+    <div class="sk-footer-bottom"><div class="sk-footer-bottom-in"><span>© 2026 Sukun · Free, with no ads</span></div></div>
+  </footer>
+  <script src="assets/js/zakat.js?v=1" defer></script>
+</body>
+</html>
