@@ -1,0 +1,90 @@
+/* ==========================================================================
+   SUKUN — Search in Quran (lazy-loaded module inside Quran drawer)
+   Ocean Teal (#087f8c / #0d5c75), zero gold, 390px & 1440px, WCAG AA.
+   ========================================================================== */
+.qs-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 2px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0d5c75;
+}
+.qs-list {
+  display: grid;
+  gap: 10px;
+}
+.qs-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #d1e3ed;
+  background: #ffffff;
+  color: #0d2c3f;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.qs-item:hover { background: #f0f7fb; border-color: #087f8c; }
+.qs-item:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.qs-item-ref {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0d5c75;
+  margin-bottom: 5px;
+}
+.qs-item-text {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #1e354a;
+}
+.qs-item-text.is-urdu {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Nastaliq Urdu", "Amiri", serif;
+  line-height: 2;
+}
+.qs-mark {
+  background: #d9eef5;
+  color: #0d2c3f;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+.qs-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #d1e3ed;
+}
+.qs-pager-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid #0d5c75;
+  background: #0d5c75;
+  color: #ffffff;
+  font: 700 0.86rem/1 inherit;
+  cursor: pointer;
+}
+.qs-pager-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.qs-pager-btn:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.qs-status {
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: #1e354a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-item, .qs-pager-btn { transition: none; }
+}

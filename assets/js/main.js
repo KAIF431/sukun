@@ -5040,7 +5040,7 @@ function closeQuranDrawer() {
 }
 
 function switchDrawerTab(tab) {
-  const tabs = ['surahs', 'parahs', 'hadith'];
+  const tabs = ['surahs', 'parahs', 'hadith', 'qsearch'];
   tabs.forEach(t => {
     const btn = document.getElementById('drawerTab' + t.charAt(0).toUpperCase() + t.slice(1));
     const view = document.getElementById('drawer' + t.charAt(0).toUpperCase() + t.slice(1) + 'View');
@@ -5051,11 +5051,53 @@ function switchDrawerTab(tab) {
   });
 
   const filterInput = document.getElementById("drawerFilterInput");
+  if (filterInput) {
+    filterInput.placeholder = tab === 'qsearch'
+      ? "Type a word to search the Quran (e.g. mercy, patience, رحمت)..."
+      : "Filter by name, number, or keyword...";
+  }
   const query = filterInput ? filterInput.value.trim() : "";
 
   if (tab === 'surahs') renderDrawerSurahs(query);
   else if (tab === 'parahs') renderDrawerParahs(query);
   else if (tab === 'hadith') renderDrawerHadith(query);
+  else if (tab === 'qsearch') openQuranWordSearch(query);
+}
+
+let _qsearchLoadPromise = null;
+async function openQuranWordSearch(query) {
+  if (!window.SukunQuranSearch) {
+    if (!_qsearchLoadPromise) {
+      _qsearchLoadPromise = new Promise((resolve, reject) => {
+        if (!document.getElementById("skQsearchCss")) {
+          const link = document.createElement("link");
+          link.id = "skQsearchCss";
+          link.rel = "stylesheet";
+          link.href = "assets/css/quran-search.css?v=1";
+          document.head.appendChild(link);
+        }
+        const s = document.createElement("script");
+        s.src = "assets/js/quran-search.js?v=1";
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          _qsearchLoadPromise = null;
+          reject(new Error("Could not load Quran search module."));
+        };
+        document.head.appendChild(s);
+      });
+    }
+    try {
+      await _qsearchLoadPromise;
+    } catch (e) {
+      const box = document.getElementById("drawerQsearchResults");
+      if (box) box.textContent = "Could not load Quran search right now.";
+      return;
+    }
+  }
+  if (window.SukunQuranSearch && typeof window.SukunQuranSearch.onQuery === "function") {
+    window.SukunQuranSearch.onQuery(query);
+  }
 }
 
 function filterDrawerContent(q) {
@@ -5064,6 +5106,7 @@ function filterDrawerContent(q) {
     if (activeTabBtn.id === "drawerTabSurahs") renderDrawerSurahs(q);
     else if (activeTabBtn.id === "drawerTabParahs") renderDrawerParahs(q);
     else if (activeTabBtn.id === "drawerTabHadith") renderDrawerHadith(q);
+    else if (activeTabBtn.id === "drawerTabQsearch") openQuranWordSearch(q);
   }
 }
 
