@@ -242,7 +242,7 @@
     panel.innerHTML = `
       <div class="nq-hud">
         <span>Card ${flashIndex + 1} of ${flashList.length}</span>
-        <span>${esc(item.cat)}</span>
+        <span>${esc((window.SukunAsmaData.categories || {})[item.cat] || "")}</span>
       </div>
       <div class="nq-prompt-box">
         <span class="nq-num-pill">Name #${item.n}</span>

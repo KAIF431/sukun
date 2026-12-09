@@ -71,8 +71,8 @@
   }
 
   // ---------- 3D / List view ----------
-  // 3D is the default on wider screens; phones start with the List (cards on a sphere are small
-  // there) and have a 3D button. The 3D code is downloaded only when the 3D view is opened.
+  // The sphere (3D) is the default on every screen; the List button stays for anyone who prefers it
+  // (the choice is remembered). The 3D code is downloaded only when the 3D view is opened.
   const VIEW_KEY = "sukun_asma_view_v1";
   const viewBox = $("asmaView"), host3d = $("asma3d");
   let view = "list", engine = null, loading3d = null;
@@ -82,7 +82,7 @@
     if (!loading3d) {
       loading3d = new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "assets/js/asma3d.js?v=2";
+        s.src = "assets/js/asma3d.js?v=3";
         s.onload = resolve;
         s.onerror = () => { loading3d = null; reject(new Error("3D could not load")); };
         document.head.appendChild(s);
@@ -272,6 +272,6 @@
   api.open = n => open(n);
   render();
   updateSavedChip();
-  setView(savedView() || (window.innerWidth >= 768 ? "3d" : "list"), false);
+  setView(savedView() || "3d", false);
   openFromHash();
 })();

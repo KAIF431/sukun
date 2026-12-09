@@ -68,9 +68,9 @@
 
     function fit() {
       const w = stage.clientWidth, h = stage.clientHeight;
-      // Small screens: keep the cards readable (the sphere is larger than the screen; drag to see the rest).
-      const base = w < 600 ? 0.78 : Math.min(w, h * 1.25) / 1050;
-      return Math.max(0.5, Math.min(1.15, base));
+      // Phones: shrink the sphere so the whole ball fits the screen (tap a Name to read it in full).
+      if (w < 600) return Math.max(0.42, Math.min(0.62, w / 700));
+      return Math.max(0.5, Math.min(1.15, Math.min(w, h * 1.25) / 1050));
     }
     function paint() {
       const k = fit();

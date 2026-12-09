@@ -39,7 +39,7 @@ check('asma.js loads the 3D code only when 3D is opened', /s\.src = "assets\/js\
 check('home page never mentions the 3D code or the 99 Names styles', !/asma3d|asma\.css/.test(home));
 check('asma.css is loaded only by asma.html', /assets\/css\/asma\.css\?v=\d+/.test(html) && ['about.html', 'privacy.html', 'prayer.html', 'azkar.html', 'qibla.html', 'khatam.html', '404.html'].every(p => !/asma\.css/.test(read(p))));
 check('3D code and styles are kept for offline use', /"assets\/js\/asma3d\.js"/.test(sw) && /"assets\/css\/asma\.css"/.test(sw));
-check('phones start with the List', /window\.innerWidth >= 768 \? "3d" : "list"/.test(js));
+check('every screen, phones too, starts with the sphere', /setView\(savedView\(\) \|\| "3d", false\)/.test(js));
 check('reduced motion turns off the spin', /prefers-reduced-motion: reduce/.test(read('assets/js/asma3d.js')) && /prefers-reduced-motion: reduce/.test(css));
 check('same light Sukun theme: no gold, no dark navy or night background', !/#(d4af37|c9a227|ffd700|0b1426|030712|04161f|0a2a36)/i.test(css) && !/gold(?!-)/i.test(css.replace(/var\(--gold-[a-z-]+\)/g, '')));
 check('UI text is Latin script only (no Devanagari)', !/[ऀ-ॿ]/.test(read('assets/js/asma3d.js') + js));

@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 11): 99 Names practice, and the sphere on phones
+
+- **99 Names practice** (names-quiz.html), built by Antigravity, audited and wired in here. Quiz: an Arabic Name with 4 meanings to choose from (rounds of 10, 25 or all 99), score, best score kept on the device, and "Retry wrong ones". Flashcards: Previous / Show meaning / Next / Shuffle. Every Name, meaning and explanation comes from the same data file as the 99 Names page; nothing new was written. Listen uses the phone's own Arabic voice and hides when there is none.
+- Audit fixes: buttons were falling back to the system font (an invalid `font: … inherit` rule); flashcards showed the raw group key ("mercy") instead of its label ("Mercy"). The page now uses the shared header, menu and footer.
+- **99 Names sphere on phones:** phones used to open the List, so the sphere was only one tap away and easy to miss. Every screen now opens the sphere (List stays one tap away and is remembered). On phones the sphere is scaled so the whole ball fits the screen; drag to turn it, tap a Name to read it in full.
+- The 99 Names page links to the practice page; the menu (Read) and every footer list it after 99 Names. Sitemap, link-preview image, offline app shell v34.
+
 ## 2026-12-09 (batch 10): Islamic calendar
 
 Built by Antigravity, audited and wired in here.

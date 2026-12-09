@@ -209,7 +209,7 @@
 .asma-d-nav { display: flex; justify-content: space-between; margin-top: 12px; }
 
 @media (max-width: 600px) {
-  .asma3d-stage { height: 66vh; min-height: 400px; border-radius: 18px; }
+  .asma3d-stage { height: 480px; min-height: 0; border-radius: 18px; }
   .asma3d-glow { width: 380px; height: 380px; }
   .asma3d-spin { right: 10px; bottom: 10px; }
 }
@@ -233,3 +233,10 @@
   .asma3d-world.is-anim .asma3d-card { transition-duration: 0.01s; }
   .asma-card, .asma-today, .asma-heart { transition: none; }
 }
+
+/* Link to the Names practice page, under "Name of the day" */
+.asma-practice {
+  position: relative; z-index: 1; display: table; margin: 14px auto 0; font-size: 0.92rem; font-weight: 700; color: #ffffff;
+  text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.55); text-underline-offset: 4px;
+}
+.asma-practice:hover, .asma-practice:focus-visible { text-decoration-color: #ffffff; outline: 2px solid #ffffff; outline-offset: 3px; border-radius: 4px; }
