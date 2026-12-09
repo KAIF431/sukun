@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "5.8.0";
-const SHELL_CACHE = "sukun-shell-v27";
+const SW_VERSION = "5.9.0";
+const SHELL_CACHE = "sukun-shell-v28";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -31,6 +31,7 @@ const SHELL_FILES = [
   "asma.html",
   "qibla.html",
   "khatam.html",
+  "duas.html",
   "assets/css/style.css",
   "assets/css/polish.css",
   "assets/js/surah-registry.js",
@@ -48,6 +49,12 @@ const SHELL_FILES = [
   "assets/js/qibla.js",
   "assets/js/khatam.js",
   "assets/js/khatam-data.js",
+  "assets/js/duas.js",
+  "assets/js/duas-data.js",
+  "assets/css/duas.css",
+  "assets/js/hadith-of-day.js",
+  "assets/js/daily-hadith-data.js",
+  "assets/js/today-dua.js",
   "manifest.webmanifest",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png"

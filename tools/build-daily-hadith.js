@@ -1,0 +1,93 @@
+/**
+ * Builds assets/js/daily-hadith-data.js: the "Hadith of the day" list.
+ * Each Hadith is a hand-picked, short Sahih Hadith from Sahih al-Bukhari or Sahih Muslim.
+ * The Arabic, English and Urdu texts are copied unchanged from the same open source the Sukun
+ * Hadith reader uses (fawazahmed0/hadith-api). Nothing is written by hand except the short topic.
+ *
+ * Run (needs internet):  node tools/build-daily-hadith.js
+ */
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const BASE = 'https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/';
+
+// [book, number in hadith-api, expected in-book reference "book:hadith", topic, words the English must contain]
+const PICKS = [
+  ['bukhari', 1, '1:1', 'Intentions', 'intentions'],
+  ['bukhari', 13, '2:6', 'Wish good for others', 'what he likes for himself'],
+  ['bukhari', 10, '2:3', 'Guard your tongue and hands', 'tongue and hands'],
+  ['bukhari', 15, '2:8', 'Love for the Prophet ﷺ', 'loves me more'],
+  ['bukhari', 16, '2:9', 'The sweetness of faith', 'sweetness'],
+  ['bukhari', 39, '2:32', 'The religion is easy', 'Religion is very easy'],
+  ['bukhari', 71, '3:13', 'Understanding the religion', 'comprehend the religion'],
+  ['bukhari', 2442, '46:3', 'Help your brother', 'brother of another Muslim'],
+  ['bukhari', 2707, '53:17', 'Charity every day', 'every joint'],
+  ['bukhari', 5027, '66:49', 'Learn and teach the Quran', 'learn the Qur\'an and teach it'],
+  ['bukhari', 5376, '70:4', 'Manners of eating', 'Mention the Name of Allah'],
+  ['bukhari', 5986, '78:17', 'Ties of kinship', 'Kith and kin'],
+  ['bukhari', 6011, '78:42', 'Believers are one body', 'one body'],
+  ['bukhari', 6013, '78:44', 'Show mercy', 'not merciful to others'],
+  ['bukhari', 6018, '78:49', 'Neighbours, guests and good words', 'neighbor'],
+  ['bukhari', 6035, '78:65', 'Good character', 'best in character'],
+  ['bukhari', 6094, '78:121', 'Truthfulness', 'Truthfulness leads to righteousness'],
+  ['bukhari', 6114, '78:141', 'True strength', 'controls himself while in anger'],
+  ['bukhari', 6116, '78:143', 'Do not get angry', 'Do not become angry'],
+  ['bukhari', 6125, '78:152', 'Make things easy', 'Make things easy'],
+  ['bukhari', 6307, '80:4', 'Seeking forgiveness', 'more than seventy times'],
+  ['bukhari', 6406, '80:101', 'Two light words', 'heavy in the balance'],
+  ['bukhari', 6407, '80:102', 'Remembering Allah', 'living creature'],
+  ['bukhari', 6412, '81:1', 'Health and free time', 'health and free time'],
+  ['bukhari', 6416, '81:5', 'Like a traveller', 'stranger or a traveler'],
+  ['bukhari', 6464, '81:53', 'Small, regular deeds', 'most regular and constant'],
+  ['bukhari', 5671, '75:31', 'Patience in hardship', 'Keep me alive'],
+  ['muslim', 196, '1:103', 'The religion is sincerity', 'sincerity'],
+  ['muslim', 534, '2:1', 'Purity and praise', 'Cleanliness is half of faith'],
+  ['muslim', 4223, '25:20', 'Deeds that continue', 'recurring charity'],
+  ['muslim', 6592, '45:90', 'Charity and humility', 'Charity does not decrease wealth'],
+  ['muslim', 7500, '55:82', 'The believer\'s affairs', 'good in every affair']
+];
+
+const BOOK = { bukhari: 'Sahih al-Bukhari', muslim: 'Sahih Muslim' };
+const SLUG = { bukhari: 'bukhari', muslim: 'muslim' };
+
+// Same small source fix the Hadith reader applies (main.js cleanHadithUrdu).
+function cleanUrdu(text) {
+  if (!text || typeof text !== 'string') return '';
+  return text.replace(/^\s*(کو|سے)\s+(?=\S+\s+(?:\S+\s+){0,3}نے\s)/, 'ہم $1 ');
+}
+const tidy = s => String(s || '').replace(/\s+/g, ' ').trim();
+
+async function one(lang, book, n) {
+  const r = await fetch(`${BASE}${lang}-${SLUG[book]}/${n}.json`);
+  if (!r.ok) throw new Error(`${lang}-${book} ${n}: HTTP ${r.status}`);
+  const j = await r.json();
+  return j.hadiths[0];
+}
+
+async function build() {
+  const out = [];
+  for (const [book, n, ref, topic, must] of PICKS) {
+    const [ar, en, ur] = await Promise.all([one('ara', book, n), one('eng', book, n), one('urd', book, n)]);
+    const inBook = `${en.reference.book}:${en.reference.hadith}`;
+    if (inBook !== ref) throw new Error(`${book} ${n}: reference ${inBook}, expected ${ref}`);
+    if (!en.text.includes(must)) throw new Error(`${book} ${n}: English does not contain "${must}"`);
+    if (!ar.text || !ur.text) throw new Error(`${book} ${n}: Arabic or Urdu missing`);
+    out.push({
+      id: `${book}-${n}`, book: BOOK[book], num: n, topic,
+      // Bukhari numbers match the common numbering; for Muslim the in-book reference is shown.
+      reference: book === 'bukhari' ? `Sahih al-Bukhari ${n}` : `Sahih Muslim, Book ${en.reference.book}, Hadith ${en.reference.hadith}`,
+      arabic: tidy(ar.text), english: tidy(en.text), urdu: tidy(cleanUrdu(ur.text))
+    });
+  }
+  return out;
+}
+
+if (require.main === module) {
+  build().then(list => {
+    const file = path.join(root, 'assets/js/daily-hadith-data.js');
+    fs.writeFileSync(file, '/* Generated by tools/build-daily-hadith.js from fawazahmed0/hadith-api (the source of the Sukun Hadith reader). Do not edit by hand. */\n' +
+      'window.SukunDailyHadith = ' + JSON.stringify(list, null, 1) + ';\n');
+    console.log('Wrote', list.length, 'Hadith to', file);
+  }).catch(e => { console.error(e.message); process.exit(1); });
+}
+module.exports = { PICKS };

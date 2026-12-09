@@ -1375,26 +1375,18 @@ body:not(.has-ur-voice) .tts-ur { display: none !important; }
 .prayer-hint { display: block; margin: 2px 0 0; font-size: 0.78rem; font-weight: 500; line-height: 1.5; color: var(--text-muted); }
 .prayer-school small { color: var(--text-muted); font-weight: 500; }
 
-/* ---- Explore cards: balanced 3 × 3 on wide screens, icon beside the text ---- */
-.quick-access-grid { grid-template-columns: repeat(3, 1fr); }
-@media (min-width: 901px) {
-  .quick-card {
-    display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px;
-    align-items: center; padding: 20px 22px;
-  }
-  .quick-card .quick-card-icon { grid-row: 1 / span 2; margin: 0; }
-  .quick-card .quick-card-title { align-self: end; }
-  .quick-card .quick-card-sub { align-self: start; }
-}
+/* ---- Explore cards: 10 cards = two balanced rows of 5 on wide screens, 2 columns on phones ---- */
+.quick-access-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+/* Button cards (Quran, Parahs, Hadith, Tasbih) use the same type as link cards. */
+button.quick-card { font: inherit; line-height: inherit; text-align: left; }
 @media (max-width: 900px) {
-  .quick-access-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quick-access-grid > .quick-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 /* Drawer opened from an Explore card shows only that section, without the tab bar. */
 .quran-slide-drawer.is-focus .drawer-tabs-row { display: none; }
 .prayer-school label { flex-wrap: wrap; row-gap: 0; }
 .prayer-school label small { flex-basis: 100%; padding-left: 24px; font-size: 0.76rem; margin-top: -2px; }
-@media (min-width: 901px) { .quick-access-grid { grid-auto-rows: 1fr; } }
 
 /* ---- Search: local welcome for greetings ("hi", "salam", "thanks") ---- */
 .sk-welcome { padding: 6px 2px 2px; text-align: left; }
@@ -1444,3 +1436,65 @@ body:not(.has-ur-voice) .tts-ur { display: none !important; }
   .floating-hasanat-widget { border-radius: 16px; }
   .floating-hasanat-total { font-size: 0.68rem; }
 }
+
+/* ---- Hadith of the day (home) ---- */
+.hotd-card {
+  background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 22px; padding: 24px 28px 18px;
+  box-shadow: 0 10px 30px rgba(13, 92, 117, 0.07); min-height: 260px;
+}
+.hotd-card[data-state="loading"] { display: flex; flex-direction: column; gap: 12px; }
+.hotd-skel { height: 14px; border-radius: 8px; background: linear-gradient(90deg, #eef6f8, #f6fbfc, #eef6f8); }
+.hotd-skel:nth-child(1) { width: 30%; }
+.hotd-skel:nth-child(4) { width: 70%; }
+.hotd-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.hotd-topic {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-bright);
+  background: var(--gold-soft-tint); padding: 5px 12px; border-radius: 999px;
+}
+.hotd-lang { display: inline-flex; gap: 6px; }
+.hotd-lang button {
+  padding: 5px 12px; border-radius: 999px; cursor: pointer; border: 1px solid var(--border-subtle); background: #ffffff;
+  font: 600 0.8rem/1.2 var(--font-sans); color: var(--text-ivory);
+}
+.hotd-lang button[aria-pressed="true"] { background: #e6f4f5; border-color: var(--gold-primary); color: var(--gold-bright); }
+.hotd-text { margin: 0 0 12px; color: var(--text-cream); }
+.hotd-en { font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.65; }
+.hotd-ur { font-family: var(--font-urdu); font-size: 1.15rem; line-height: 2.2; text-align: right; }
+.hotd-card[data-lang="en"] .hotd-ur, .hotd-card[data-lang="ur"] .hotd-en { display: none; }
+.hotd-ar { margin: 0 0 6px; }
+.hotd-ar summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--gold-bright); width: max-content; }
+.hotd-ar p { margin: 10px 0 0; font-family: var(--font-arabic); font-size: 1.3rem; line-height: 2.1; color: var(--text-cream); text-align: right; }
+.hotd-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+.hotd-ref { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); }
+.hotd-ref .ico { width: 16px; height: 16px; color: var(--gold-primary); }
+.hotd-actions { display: flex; gap: 8px; }
+.hotd-btn {
+  padding: 7px 16px; border-radius: 999px; cursor: pointer; border: 1px solid var(--border-gold); background: #ffffff;
+  font: 700 0.82rem/1.2 var(--font-sans); color: var(--gold-bright);
+}
+.hotd-btn:hover, .hotd-btn:focus-visible { background: var(--gold-primary); color: #ffffff; outline: none; }
+.hotd-btn-share { background: var(--gold-primary); border-color: var(--gold-primary); color: #ffffff; }
+.hotd-btn-share:hover, .hotd-btn-share:focus-visible { background: #0d5c75; }
+.hotd-error { margin: 0; color: var(--text-muted); }
+@media (max-width: 640px) {
+  .hotd-card { padding: 18px 18px 14px; border-radius: 18px; }
+  .hotd-en { font-size: 1.08rem; }
+}
+
+/* ---- Today's Dua (Azkar page) ---- */
+.today-dua {
+  background: #ffffff; border: 1px solid var(--border-gold); border-left: 4px solid var(--gold-primary); border-radius: 18px;
+  padding: 18px 20px 14px; box-shadow: 0 8px 24px rgba(13, 92, 117, 0.07);
+}
+.today-dua-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.today-dua-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); }
+.today-dua-more { font-size: 0.84rem; font-weight: 700; color: var(--gold-bright); text-decoration: none; }
+.today-dua-more:hover, .today-dua-more:focus-visible { text-decoration: underline; }
+.today-dua-title { margin: 0 0 6px; font-family: var(--font-sans); font-size: 1.08rem; font-weight: 700; color: var(--text-cream); }
+.today-dua-title span { display: block; font-size: 0.85rem; font-weight: 500; font-style: italic; color: var(--text-muted); }
+.today-dua-ar { margin: 4px 0 8px; font-family: var(--font-arabic); font-size: 1.5rem; line-height: 2.05; color: var(--text-cream); text-align: right; }
+.today-dua-tr { margin: 0 0 6px; font-style: italic; color: var(--gold-bright); line-height: 1.6; }
+.today-dua-en { margin: 0 0 6px; color: var(--text-ivory); line-height: 1.65; }
+.today-dua-ref { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.hotd-en { max-width: 72ch; }
+.hotd-lang button[lang="ur"] { font-family: var(--font-arabic); font-size: 0.95rem; line-height: 1; }

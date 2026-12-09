@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#087f8c">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="stylesheet" href="assets/css/style.css?v=3.6">
-  <link rel="stylesheet" href="assets/css/polish.css?v=24">
+  <link rel="stylesheet" href="assets/css/polish.css?v=26">
 </head>
 <body class="doc-body azkar-body">
   <header class="doc-header">
@@ -23,6 +23,8 @@
   <main class="azkar-page" id="azkarApp">
     <h1 class="prayer-title">Morning &amp; Evening Azkar</h1>
     <p class="azkar-intro">Read the morning Azkar after Fajr and the evening Azkar after Asr. Tap the counter after each recitation; your count is kept on this device for today.</p>
+
+    <section class="today-dua" id="todayDua" aria-label="Today's Dua" hidden></section>
 
     <div class="azkar-tabs" role="tablist" aria-label="Morning or evening">
       <button type="button" class="azkar-tab" role="tab" data-tab="morning" aria-selected="false">Morning</button>
@@ -72,6 +74,7 @@
           <ul>
             <li><a href="prayer.html">Prayer Times</a></li>
             <li><a href="azkar.html">Azkar</a></li>
+            <li><a href="duas.html">Duas</a></li>
             <li><a href="qibla.html">Qibla</a></li>
             <li><a href="khatam.html">Khatam</a></li>
             <li><a href="./#tasbih">Tasbih</a></li>
@@ -100,5 +103,7 @@
   </footer>
   <script src="assets/js/azkar-data.js?v=1" defer></script>
   <script src="assets/js/azkar.js?v=1" defer></script>
+  <script src="assets/js/duas-data.js?v=1" defer></script>
+  <script src="assets/js/today-dua.js?v=1" defer></script>
 </body>
 </html>
