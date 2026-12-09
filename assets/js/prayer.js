@@ -193,6 +193,7 @@
   const els = {
     place: $("prayerPlace"), date: $("prayerDate"), hijri: $("prayerHijri"),
     nextName: $("prayerNextName"), nextAt: $("prayerNextAt"), countdown: $("prayerCountdown"),
+    nextLive: $("prayerNextLive"),
     list: $("prayerList"), status: $("prayerStatus"), form: $("prayerForm"), city: $("prayerCity"),
     geo: $("prayerGeoBtn"), method: $("prayerMethod"), schoolHanafi: $("prayerSchoolHanafi"),
     methodHint: $("prayerMethodHint"), advSummary: $("prayerAdvSummary"), autoHint: $("prayerAutoHint"),
@@ -256,6 +257,9 @@
     if (els.nextName.textContent !== label) {
       els.nextName.textContent = label;
       els.nextAt.textContent = "at " + to12h(next.minutes);
+      if (els.nextLive) {
+        els.nextLive.textContent = `Next prayer for ${els.place.textContent || "your location"}: ${label} at ${to12h(next.minutes)}.`;
+      }
       renderList(now.sec, next);
     }
     els.countdown.textContent = formatCountdown(next.secondsLeft);
