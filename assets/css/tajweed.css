@@ -1,0 +1,151 @@
+/* ==========================================================================
+   SUKUN — Basic Tajweed Guide (tajweed.html)
+   Ocean Teal (#087f8c / #0d5c75) on Ice-Blue/White, zero gold.
+   ========================================================================== */
+.taj-body { background: var(--bg-deep, #f0f7fb); color: var(--text-primary, #0d2c3f); overflow-x: hidden; }
+.taj-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.taj-hero {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(13, 92, 117, 0.06);
+}
+.taj-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.taj-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, 'Cinzel', serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  color: #0d2c3f;
+}
+.taj-sub { margin: 0 0 12px; font-size: 0.98rem; line-height: 1.6; color: #1e354a; }
+.taj-pill {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #e8f4f8;
+  color: #0d5c75;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.taj-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.taj-card {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.taj-card-tag {
+  margin: 0 0 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.taj-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: #0d2c3f;
+}
+.taj-explain {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #1e354a;
+}
+.taj-letters {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0d5c75;
+}
+.taj-example {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7fafc;
+  border: 1px solid #d1e3ed;
+}
+.taj-ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.taj-ex-ref {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0d5c75;
+  text-decoration: none;
+}
+.taj-ex-ref:hover { text-decoration: underline; }
+.taj-listen-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #0d5c75;
+  background: #ffffff;
+  color: #0d5c75;
+  font: 700 0.86rem/1 inherit;
+  cursor: pointer;
+}
+.taj-listen-btn:hover { background: #e8f4f8; }
+.taj-listen-btn.is-playing { background: #0d5c75; color: #ffffff; }
+.taj-ar {
+  margin: 4px 0 8px;
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  line-height: 2;
+  color: #0d2c3f;
+  text-align: right;
+  direction: rtl;
+  overflow-wrap: anywhere;
+}
+.taj-en {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #1e354a;
+}
+.taj-focus-note {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0d5c75;
+}
+.taj-body a:focus-visible,
+.taj-body button:focus-visible {
+  outline: 3px solid #087f8c;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .taj-page { padding: 14px 12px 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .taj-listen-btn { transition: none; }
+}
