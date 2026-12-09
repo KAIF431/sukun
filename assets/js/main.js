@@ -3054,6 +3054,7 @@ function closeModal() {
   const audioElem = modal ? modal.querySelector("audio") : null;
   if (audioElem) audioElem.pause();
   if (parahPlayer.audio) stopParahPlayback();
+  if (hifzPlayer.audio) stopHifz();
   if (currentAyahAudioObj) {
     currentAyahAudioObj.pause();
     currentAyahAudioObj = null;
@@ -3144,6 +3145,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
       <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" data-surah-audio="${surah.number}" src="${surahAudioUrl(surah.number)}"></audio>
       ${reciterSelectHtml()}
     </div>
+    ${hifzBoxHtml(surah.number, surah.ayahs.length)}
 
     <!-- Mode Selector Tabs -->
     <div class="surah-tabs-bar">
@@ -3702,6 +3704,7 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
   const aPad = String(ayahNum).padStart(3, '0');
   const audioUrl = ayahAudioUrl(sPad, aPad);
   if (parahPlayer.playing) { parahPlayer.audio.pause(); parahPlayer.playing = false; updateParahPlayerUi("Paused"); }
+  if (hifzPlayer.playing) { clearTimeout(hifzPlayer.timer); hifzPlayer.audio.pause(); hifzPlayer.playing = false; hifzUi("Paused", false); }
 
   const audio = new Audio(audioUrl);
   currentAyahAudioObj = audio;
@@ -3803,6 +3806,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
       <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" data-surah-audio="${s.number}" src="${surahAudioUrl(s.number)}"></audio>
       ${reciterSelectHtml()}
     </div>
+    ${hifzBoxHtml(s.number, s.ayahs)}
 
     <!-- Bismillah Calligraphy (Except Surah 9) -->
     ${s.number !== 9 && s.number !== 1 ? `
@@ -5051,6 +5055,7 @@ function setReciter(id) {
   });
   // A Parah that is playing carries on from the same Ayah with the new reciter.
   if (parahPlayer.playing) playParahAyah(parahPlayer.idx);
+  if (hifzPlayer.playing) { clearTimeout(hifzPlayer.timer); playHifzStep(); }
   showToast(`Reciter: ${r.name}`);
 }
 
@@ -5127,6 +5132,108 @@ function playParahAyah(i) {
   }
   updateParahPlayerUi(`Playing ${a.surah.englishName} ${a.surah.number}:${a.numberInSurah} (${i + 1} of ${list.length})`);
 }
+
+// ---- Hifz: repeat one Ayah or a range, as many times as you like (EveryAyah files of the chosen Qari) ----
+const hifzPlayer = { audio: null, surah: 0, list: [], i: 0, rep: 0, times: 3, mode: "each", playing: false, timer: 0 };
+
+function hifzBoxHtml(surahNum, count) {
+  const n = Math.max(1, Number(count) || 1);
+  const opts = [1, 3, 5, 7, 10, 20].map(v => `<option value="${v}"${v === 3 ? " selected" : ""}>${v} ${v === 1 ? "time" : "times"}</option>`).join("") + `<option value="0">Until I stop</option>`;
+  return `<details class="hifz-box" data-hifz-surah="${Number(surahNum)}">
+      <summary>Repeat for memorising (Hifz)</summary>
+      <div class="hifz-row">
+        <label>From Ayah <input type="number" class="hifz-from" min="1" max="${n}" value="1" inputmode="numeric"></label>
+        <label>To Ayah <input type="number" class="hifz-to" min="1" max="${n}" value="1" inputmode="numeric"></label>
+        <label>Repeat <select class="hifz-times">${opts}</select></label>
+        <label>How <select class="hifz-mode"><option value="each">Each Ayah, then the next</option><option value="range">The whole range together</option></select></label>
+      </div>
+      <div class="hifz-row">
+        <button type="button" class="primary-btn hifz-play" onclick="toggleHifz(this, ${Number(surahNum)}, ${n})"><span>▶ Start</span></button>
+        <button type="button" class="action-btn" onclick="stopHifz()">■ Stop</button>
+        <span class="hifz-status" role="status">Choose the Ayahs, then press Start.</span>
+      </div>
+    </details>`;
+}
+
+// The order of plays: [[ayah, repetition], ...] ("each" = 1,1,1,2,2,2; "range" = 1,2,1,2,1,2).
+function hifzSequence(from, to, times, mode) {
+  const a = Math.min(from, to), b = Math.max(from, to), out = [];
+  const t = times > 0 ? times : 1;
+  if (mode === "range") { for (let r = 1; r <= t; r++) for (let x = a; x <= b; x++) out.push([x, r]); }
+  else { for (let x = a; x <= b; x++) for (let r = 1; r <= t; r++) out.push([x, r]); }
+  return out;
+}
+
+function hifzUi(text, playing) {
+  document.querySelectorAll(".hifz-box").forEach(box => {
+    const st = box.querySelector(".hifz-status"), btn = box.querySelector(".hifz-play");
+    if (st && text !== undefined) st.textContent = text;
+    if (btn) btn.innerHTML = playing ? "<span>⏸ Pause</span>" : `<span>▶ ${hifzPlayer.list.length && hifzPlayer.i > 0 ? "Resume" : "Start"}</span>`;
+  });
+}
+
+function stopHifz(message) {
+  clearTimeout(hifzPlayer.timer);
+  if (hifzPlayer.audio) hifzPlayer.audio.pause();
+  hifzPlayer.playing = false;
+  hifzPlayer.list = [];
+  hifzPlayer.i = 0;
+  document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing"));
+  hifzUi(message || "Choose the Ayahs, then press Start.", false);
+}
+
+function toggleHifz(btn, surahNum, count) {
+  if (hifzPlayer.playing) {
+    clearTimeout(hifzPlayer.timer);
+    if (hifzPlayer.audio) hifzPlayer.audio.pause();
+    hifzPlayer.playing = false;
+    hifzUi("Paused", false);
+    return;
+  }
+  if (hifzPlayer.list.length && hifzPlayer.surah === surahNum && hifzPlayer.i > 0) { hifzPlayer.playing = true; playHifzStep(); return; }
+  const box = btn.closest(".hifz-box");
+  const clamp = v => Math.max(1, Math.min(count, Math.round(Number(v)) || 1));
+  const from = clamp(box.querySelector(".hifz-from").value), to = clamp(box.querySelector(".hifz-to").value);
+  box.querySelector(".hifz-from").value = Math.min(from, to);
+  box.querySelector(".hifz-to").value = Math.max(from, to);
+  const times = Number(box.querySelector(".hifz-times").value);
+  const mode = box.querySelector(".hifz-mode").value === "range" ? "range" : "each";
+  // Only one recitation at a time.
+  document.querySelectorAll("audio[data-surah-audio]").forEach(a => a.pause());
+  if (currentAyahAudioObj) { currentAyahAudioObj.pause(); currentAyahAudioObj = null; }
+  Object.assign(hifzPlayer, { surah: surahNum, list: hifzSequence(from, to, times, mode), i: 0, times, mode, playing: true });
+  playHifzStep();
+}
+
+function playHifzStep() {
+  const h = hifzPlayer;
+  if (!h.playing) return;
+  if (h.i >= h.list.length) {
+    if (h.times === 0) { h.i = 0; } // "Until I stop": go round again
+    else { stopHifz("Done. May Allah make it firm in your heart."); return; }
+  }
+  const [ayah, rep] = h.list[h.i];
+  if (!h.audio) h.audio = new Audio();
+  const au = h.audio;
+  au.onended = () => { if (!h.playing) return; h.i++; h.timer = setTimeout(playHifzStep, 700); };
+  au.onerror = () => { if (!h.playing) return; h.playing = false; hifzUi("The recitation could not be loaded. Please check your internet connection and press Resume.", false); };
+  au.src = ayahAudioUrl(h.surah, ayah);
+  au.play().catch(() => {});
+  document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing"));
+  const save = document.querySelector(`.ayah-save-btn[data-ayah-id="${h.surah}:${ayah}"]`);
+  const card = save && save.closest(".quran-ayah-card");
+  if (card) { card.classList.add("is-playing"); card.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  const total = h.times === 0 ? "" : ` of ${h.times}`;
+  hifzUi(`Ayah ${ayah} · time ${rep}${total}`, true);
+}
+
+
+// Starting the full-Surah player pauses the Hifz repeat.
+document.addEventListener("play", e => {
+  if (hifzPlayer.playing && e.target && e.target.matches && e.target.matches("audio[data-surah-audio]")) {
+    clearTimeout(hifzPlayer.timer); hifzPlayer.audio.pause(); hifzPlayer.playing = false; hifzUi("Paused", false);
+  }
+}, true);
 
 function playDrawerSurah(surahNum, surahName) {
   playDrawerSurahAudio(surahAudioUrl(surahNum), surahName);
