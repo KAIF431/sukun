@@ -196,6 +196,24 @@
     }).join("");
   }
 
+  function syncChecklistDom() {
+    const listEl = document.getElementById("hajjList");
+    const progEl = document.getElementById("hajjProgressText");
+    if (!listEl) return;
+    const items = activeTab === "hajj" ? HAJJ_DAYS : UMRAH_STEPS;
+    const checked = new Set(loadChecked());
+    const doneInTab = items.filter(x => checked.has(x.id)).length;
+    if (progEl) progEl.textContent = `${doneInTab} / ${items.length} steps ticked`;
+    listEl.querySelectorAll(".hajj-card").forEach(card => {
+      const btn = card.querySelector(".hajj-check-btn");
+      if (!btn) return;
+      const done = checked.has(btn.dataset.id);
+      card.classList.toggle("is-done", done);
+      btn.setAttribute("aria-pressed", String(done));
+      btn.textContent = done ? "✓ Done" : "Mark done";
+    });
+  }
+
   function init() {
     document.querySelectorAll(".hajj-tab").forEach(btn => {
       btn.addEventListener("click", function () {
@@ -216,7 +234,7 @@
         if (set.has(b.dataset.id)) set.delete(b.dataset.id);
         else set.add(b.dataset.id);
         saveChecked(Array.from(set));
-        render();
+        syncChecklistDom();
       });
     }
 
@@ -226,10 +244,12 @@
         const items = activeTab === "hajj" ? HAJJ_DAYS : UMRAH_STEPS;
         const removeIds = new Set(items.map(x => x.id));
         saveChecked(loadChecked().filter(id => !removeIds.has(id)));
-        render();
+        syncChecklistDom();
       });
     }
 
+    // The Umrah steps in the HTML are pre-rendered for a fast first paint; render() replaces them from
+    // the data here, so the page can never show stale text.
     render();
   }
 
