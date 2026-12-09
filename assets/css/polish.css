@@ -1377,3 +1377,27 @@ body:not(.has-ur-voice) .tts-ur { display: none !important; }
 .hifz-row .hifz-play { padding: 8px 16px; font-size: 0.82rem; }
 .hifz-row .action-btn { padding: 7px 12px; font-size: 0.78rem; }
 .hifz-status { font-size: 0.82rem; color: var(--text-ivory); font-weight: 600; align-self: center; }
+
+/* ---- Text size ("Aa") ---- */
+.ts-btn { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; font: inherit; }
+.ts-aa { font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem; line-height: 1; color: inherit; }
+.ts-aa small { font-size: 0.75em; }
+.ts-dots { font-size: 0.55rem; letter-spacing: 1px; line-height: 1; color: var(--gold-primary); min-width: 0.6em; }
+.ts-in-modal, .ts-doc {
+  margin-left: auto; margin-right: 8px; height: 36px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--border-navy); background: #ffffff; color: var(--text-ivory);
+}
+.ts-in-modal:hover, .ts-doc:hover { border-color: var(--gold-primary); color: var(--gold-primary); }
+.doc-header-actions { display: inline-flex; align-items: center; gap: 4px; }
+.doc-header-actions .ts-doc { margin: 0 8px 0 0; }
+.doc-header-actions .doc-back { white-space: nowrap; }
+.ts-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); z-index: 10050;
+  background: #0d2c3f; color: #ffffff; font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 999px;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.ts-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+html[data-ts="1"] :is(.ayah-arabic-text, .translation-block, .hd-arabic, .hd-trans, .azkar-pre, .azkar-ar, .azkar-tr, .azkar-en, .asma-d-ar, .asma-d-tr, .asma-d-en, .asma-d-ur, .asma-d-ex, .arabic-display, .roman-pronunciation, .translation-hinglish, .translation-urdu, .translation-english, .saved-ayah-ar, .saved-ayah-tr) { zoom: 1.15; }
+html[data-ts="2"] :is(.ayah-arabic-text, .translation-block, .hd-arabic, .hd-trans, .azkar-pre, .azkar-ar, .azkar-tr, .azkar-en, .asma-d-ar, .asma-d-tr, .asma-d-en, .asma-d-ur, .asma-d-ex, .arabic-display, .roman-pronunciation, .translation-hinglish, .translation-urdu, .translation-english, .saved-ayah-ar, .saved-ayah-tr) { zoom: 1.3; }
+html[data-ts="3"] :is(.ayah-arabic-text, .translation-block, .hd-arabic, .hd-trans, .azkar-pre, .azkar-ar, .azkar-tr, .azkar-en, .asma-d-ar, .asma-d-tr, .asma-d-en, .asma-d-ur, .asma-d-ex, .arabic-display, .roman-pronunciation, .translation-hinglish, .translation-urdu, .translation-english, .saved-ayah-ar, .saved-ayah-tr) { zoom: 1.5; }
+@media (prefers-reduced-motion: reduce) { .ts-toast { transition: none; } }

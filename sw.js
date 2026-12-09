@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "5.2.0";
-const SHELL_CACHE = "sukun-shell-v21";
+const SW_VERSION = "5.3.0";
+const SHELL_CACHE = "sukun-shell-v22";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -46,6 +46,7 @@ const SHELL_FILES = [
   "assets/js/asma3d.js",
   "assets/js/qibla.js",
   "assets/js/khatam.js",
+  "assets/js/textsize.js",
   "assets/js/khatam-data.js",
   "manifest.webmanifest",
   "assets/icons/icon-192.png",
