@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Logo options, round 2 (preview) — Sukun</title>
+  <title>Logo options, round 3 (preview) — Sukun</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- All fonts here are free under the SIL Open Font License (OFL). -->
@@ -60,7 +60,68 @@
 </svg>
 
 <div class="wrap">
-  <h1>Sukun logo: Round 2</h1>
+  <h1>Sukun logo: Round 3 (A + B + C mixed)</h1>
+  <p class="lead">Two versions that combine the three: the mehrab mark with the small crescent from A, the calligraphic سُكُون (Aref Ruqaa) from B, and the Ocean Teal tile from C. G1 sits in one line; G2 stacks the two names. Round 2 and Round 1 are further down.</p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Mehrab + crescent from A, drawn a little bolder so it holds up white on the tile -->
+      <symbol id="markG" viewBox="0 0 48 56"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 54V27C7 15 15.5 7 24 2.5 32.5 7 41 15 41 27v27" stroke-width="3.6"/><path d="M14.5 54V29c0-7.6 4.2-13.2 9.5-16.6 5.3 3.4 9.5 9 9.5 16.6v25" stroke-width="2" opacity=".6"/></g><path d="M28 26.2a6.8 6.8 0 1 1-7.3-6.7 5.3 5.3 0 1 0 7.3 6.7z" fill="currentColor"/></symbol>
+      <!-- Small sizes (16-32px): outer arch and crescent only -->
+      <symbol id="markGsmall" viewBox="0 0 48 56"><path d="M7 54V27C7 15 15.5 7 24 2.5 32.5 7 41 15 41 27v27" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 27.5a8 8 0 1 1-8.6-7.9 6.2 6.2 0 1 0 8.6 7.9z" fill="currentColor"/></symbol>
+      <!-- The teal tile from C with the white mehrab -->
+      <symbol id="tileG" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="url(#tealGrad)"/><svg x="26" y="18" width="48" height="58" viewBox="0 0 48 56" style="color:#fff"><use href="#markG"/></svg></symbol>
+      <symbol id="tileGsmall" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="url(#tealGrad)"/><svg x="22" y="14" width="56" height="68" viewBox="0 0 48 56" style="color:#fff"><use href="#markGsmall"/></svg></symbol>
+    </defs>
+  </svg>
+
+  <div id="round3"></div>
+  <script>
+  (function () {
+    const wordEn = s => `<span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:${s}rem;color:#0b3d4c;line-height:1">Sukun</span>`;
+    const wordAr = s => `<span lang="ar" dir="rtl" style="font-family:'Aref Ruqaa',serif;font-weight:700;font-size:${s}rem;color:#087f8c;line-height:1">سُكُون</span>`;
+    const G = [
+      { id: "G1", name: "One line: tile · Sukun | سُكُون", rec: true,
+        desc: "The teal tile with the white mehrab and crescent, then \"Sukun\" in the refined serif from A, a thin divider, and سُكُون in the calligraphic Ruqaa style from B. No brackets. Fits any header and reads well on phones.",
+        lock: k => `<span style="display:inline-flex;align-items:center;gap:${k * 7}px"><svg width="${k * 22}" height="${k * 22}"><use href="#tileG"/></svg>${wordEn(k * 1.2)}<span style="width:1px;height:${k * 16}px;background:#bcd7df"></span>${wordAr(k * 1.05)}</span>` },
+      { id: "G2", name: "Stacked: tile + Sukun over سُكُون",
+        desc: "The same tile, with \"Sukun\" on top and the calligraphic سُكُون right under it, centred on each other. More compact and a little more classic. Best where there is height to spare.",
+        lock: k => `<span style="display:inline-flex;align-items:center;gap:${k * 7}px"><svg width="${k * 24}" height="${k * 24}"><use href="#tileG"/></svg><span style="display:inline-flex;flex-direction:column;align-items:center;gap:${k * 7}px">${wordEn(k * 1.0)}${wordAr(k * 0.78)}</span></span>` }
+    ];
+    const tile = size => `<svg width="${size}" height="${size}"><use href="#${size <= 32 ? 'tileGsmall' : 'tileG'}"/></svg>`;
+    const html = G.map(o => `
+    <section class="opt" id="${o.id}">
+      <div class="opt-head"><span class="badge" style="width:54px">${o.id}</span><h2>${o.name}${o.rec ? ' <small style="font-size:.75rem;color:#087f8c;font-weight:700;margin-left:6px">(recommended)</small>' : ''}</h2></div>
+      <p class="desc">${o.desc}</p>
+      <div class="label">Website header (desktop)</div>
+      <div class="hdr">${o.lock(1.6)}<span class="hdr-nav"><span>SEARCH DUAS</span><span>QURAN &amp; HADITH</span><span>DAILY DUA</span></span><span class="hdr-btn">Saved 0</span></div>
+      <div class="row">
+        <div>
+          <div class="label">Phone header (390px)</div>
+          <div class="phone-hdr">${o.lock(1.3)}<span class="burger"><i></i><i></i><i></i></span></div>
+          <div class="label">App icon on a phone</div>
+          <div class="home">
+            <div class="app"><div class="ic g3"></div>Weather</div><div class="app"><div class="ic g1"></div>Clock</div><div class="app"><div class="ic g2"></div>Messages</div><div class="app"><div class="ic g4"></div>Notes</div>
+            <div class="app"><div class="ic"><svg viewBox="0 0 100 100" width="62" height="62"><rect width="100" height="100" fill="url(#tealGrad)"/><svg x="26" y="18" width="48" height="58" viewBox="0 0 48 56" style="color:#fff"><use href="#markG"/></svg></svg></div>Sukun</div>
+            <div class="app"><div class="ic g5"></div>Music</div><div class="app"><div class="ic g6"></div>Settings</div><div class="app"><div class="ic g7"></div>Podcasts</div>
+          </div>
+        </div>
+        <div>
+          <div class="label">Browser tab (favicon)</div>
+          <div class="tabs"><span class="tab">${tile(16)}Sukun</span><span class="tab dim">New tab</span></div>
+          <div class="fav-sizes"><div>${tile(16)}<span>16</span></div><div>${tile(32)}<span>32</span></div><div>${tile(64)}<span>64</span></div></div>
+          <div class="label">Link preview (WhatsApp, social)</div>
+          <div class="og"><svg viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f2fafb"/><circle cx="1080" cy="560" r="260" fill="none" stroke="#087f8c" stroke-opacity=".12" stroke-width="2"/>${o.id === 'G1'
+            ? `<svg x="250" y="230" width="140" height="140"><use href="#tileG"/></svg><text x="420" y="335" font-family="Cormorant Garamond, serif" font-weight="700" font-size="104" fill="#0b3d4c">Sukun</text><line x1="720" y1="250" x2="720" y2="350" stroke="#bcd7df" stroke-width="3"/><text x="860" y="330" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="96" fill="#087f8c">سُكُون</text>`
+            : `<svg x="370" y="215" width="160" height="160"><use href="#tileG"/></svg><text x="700" y="282" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="96" fill="#0b3d4c">Sukun</text><text x="700" y="392" text-anchor="middle" font-family="Aref Ruqaa, serif" font-weight="700" font-size="70" fill="#087f8c">سُكُون</text>`}<text x="600" y="500" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" fill="#33505b">Quran, Hadith and authentic Duas in one calm place</text></svg></div>
+        </div>
+      </div>
+    </section>`).join("");
+    document.getElementById("round3").innerHTML = html;
+  })();
+  </script>
+
+  <h1 style="margin-top:48px">Round 2</h1>
   <p class="lead">Three new, simpler marks, built on clean geometry so they stay sharp at 16px and on an app tile. Round 1 (A, B, C) is further down for comparison. Preview only, not linked from the site.</p>
 
   <!-- Round 2 marks (pure geometry, no fonts inside the marks) -->
