@@ -1,0 +1,271 @@
+/* ==========================================================================
+   SUKUN — Step-by-step Salah Guide (namaz.html)
+   Ocean Teal (#087f8c / #0d5c75) on Ice-Blue/White, zero gold, 390px & 1440px.
+   ========================================================================== */
+.namaz-body { background: var(--bg-deep, #f0f7fb); color: var(--text-primary, #0d2c3f); overflow-x: hidden; }
+.namaz-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.namaz-hero {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-top: 4px solid #087f8c;
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(13, 92, 117, 0.06);
+}
+.namaz-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.namaz-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, 'Cinzel', serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  color: #0d2c3f;
+}
+.namaz-sub {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1e354a;
+}
+.namaz-fiqh-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e8f4f8;
+  color: #0d5c75;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.namaz-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.namaz-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  color: #0d5c75;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.namaz-jump:hover { background: #e8f4f8; border-color: #087f8c; }
+.namaz-jump:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.namaz-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.namaz-step {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(13, 92, 117, 0.05);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.namaz-step-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.namaz-posture {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: #f0f7fb;
+  border: 1px solid #d1e3ed;
+  color: #087f8c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.namaz-posture svg { width: 42px; height: 42px; display: block; }
+.namaz-step-meta { flex: 1 1 auto; min-width: 0; }
+.namaz-step-num {
+  margin: 0 0 2px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.namaz-step-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #0d2c3f;
+}
+.namaz-step-inst {
+  margin: 0 0 14px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #1e354a;
+}
+
+.namaz-recitations {
+  display: grid;
+  gap: 12px;
+}
+.namaz-recite {
+  background: #f7fafc;
+  border: 1px solid #d1e3ed;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.namaz-recite-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.namaz-recite-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0d5c75;
+}
+.namaz-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #0d5c75;
+  background: #0d5c75;
+  color: #ffffff;
+  font: 600 0.82rem/1 inherit;
+  cursor: pointer;
+}
+.namaz-listen-btn:hover { background: #087f8c; border-color: #087f8c; }
+.namaz-listen-btn:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.namaz-listen-btn.is-speaking { background: #006d7e; }
+.namaz-no-voice .namaz-listen-btn { display: none; }
+
+.namaz-ar {
+  margin: 4px 0 10px;
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 2.05;
+  color: #0d2c3f;
+  text-align: right;
+  direction: rtl;
+}
+.namaz-roman {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: #0d5c75;
+}
+.namaz-en {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #1e354a;
+}
+.namaz-ref {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0d5c75;
+}
+
+.namaz-rakat-card {
+  margin-top: 26px;
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.namaz-rakat-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: #0d2c3f;
+}
+.namaz-rakat-sub {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: #1e354a;
+}
+.namaz-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.namaz-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.namaz-table th,
+.namaz-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #d1e3ed;
+  text-align: left;
+  color: #0d2c3f;
+}
+.namaz-table th {
+  background: #f0f7fb;
+  color: #0d5c75;
+  font-weight: 700;
+}
+.namaz-scholar-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f0f7fb;
+  border-left: 4px solid #087f8c;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #1e354a;
+}
+.namaz-voice-note {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: #0d5c75;
+}
+
+@media (max-width: 560px) {
+  .namaz-page { padding: 16px 12px 44px; }
+  .namaz-step { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .namaz-jump { transition: none; }
+}
