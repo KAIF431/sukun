@@ -2,6 +2,12 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 14): accessibility pass 2, canonical links, site health test
+
+- **Prayer Times, Qibla, Azkar, 99 Names:** clear focus rings on every control; text that was too light now passes WCAG AA (passed prayer rows, Qibla labels, Azkar links and counters, the 99 Names heart and the Mercy colour). Screen readers hear the next prayer, the Qibla direction (only when it changes, never per frame), each Azkar count and the 99 Names actions. Azkar tabs switch with the arrow keys; the 99 Names dialog keeps focus on Previous / Next. The new styles live in the shared polish.css, not inside the pages.
+- **Canonical links** added to Prayer Times, Duas, Azkar, Qibla, Khatam, 99 Names, About and Privacy, so every page in the sitemap now has one.
+- **Site health test** (tests/site_health_verification.js): every page in the sitemap is opened and checked for broken links and files, title, description, share tags, canonical link, image alt text and page errors.
+
 ## 2026-12-09 (batch 13): Jumu'ah, Nafl and Tajweed guides, faster pages, accessibility, Hanafi only
 
 - **Jumu'ah checklist** (jumuah.html): Ghusl, best clothes, Miswak, perfume, going early, Surah Al-Kahf, Durood and the Dua hour, each with its Hadith reference; ticks reset every Friday. The Surah Al-Kahf item cites only the Friday narration (al-Hakim and al-Bayhaqi, Sahih al-Jami' 6470) and quotes no wording; the unrelated Bukhari 3614 and Abu Dawood 4323 were removed. The home Friday line now opens this checklist.
