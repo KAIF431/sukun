@@ -1,0 +1,235 @@
+/* ==========================================================================
+   SUKUN — Ramadan Timetable, Sehri/Iftar Countdown & Fasting Tracker
+   Ocean Teal (#087f8c / #0d5c75) on Ice-Blue/White, zero gold, 390px & 1440px.
+   ========================================================================== */
+.ram-body { background: var(--bg-deep, #f0f7fb); color: var(--text-primary, #0d2c3f); overflow-x: hidden; }
+.ram-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.ram-hero {
+  background: linear-gradient(135deg, #0d5c75 0%, #087f8c 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 26px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 30px rgba(13, 92, 117, 0.18);
+}
+.ram-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8f4f8;
+}
+.ram-title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading, 'Cinzel', serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  color: #ffffff;
+}
+.ram-status {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.ram-times-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ram-stat {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.ram-stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: #e8f4f8;
+  margin-bottom: 4px;
+}
+.ram-stat-val {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ram-card {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ram-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: #0d2c3f;
+}
+.ram-sub {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #1e354a;
+}
+.ram-city-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ram-input {
+  flex: 1 1 210px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1e3ed;
+  background: #f7fafc;
+  color: #0d2c3f;
+  font: inherit;
+}
+.ram-input:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.ram-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 0;
+  background: #0d5c75;
+  color: #ffffff;
+  font: 700 0.9rem/1 inherit;
+  cursor: pointer;
+}
+.ram-btn:hover { background: #087f8c; }
+.ram-btn:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.ram-btn-ghost {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1e3ed;
+  background: #ffffff;
+  color: #0d5c75;
+  font: 600 0.86rem/1 inherit;
+  cursor: pointer;
+}
+.ram-btn-ghost:hover { background: #e8f4f8; border-color: #087f8c; }
+.ram-btn-ghost:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.ram-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ram-chips button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1e3ed;
+  background: #f7fafc;
+  color: #0d5c75;
+  font: 600 0.84rem/1 inherit;
+  cursor: pointer;
+}
+.ram-chips button:hover { background: #e8f4f8; border-color: #087f8c; }
+
+.ram-duas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.ram-dua-card {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 18px;
+  padding: 18px;
+  min-width: 0;
+}
+.ram-dua-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  color: #0d5c75;
+}
+.ram-ar {
+  margin: 6px 0 10px;
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+  line-height: 2;
+  color: #0d2c3f;
+  text-align: right;
+  direction: rtl;
+}
+.ram-roman { margin: 0 0 6px; font-size: 0.9rem; font-style: italic; color: #0d5c75; }
+.ram-en { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.55; color: #1e354a; }
+.ram-ref { margin: 0 0 10px; font-size: 0.8rem; font-weight: 600; color: #0d5c75; }
+
+.ram-tracker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ram-tracker-count { font-weight: 700; color: #0d5c75; font-size: 0.95rem; }
+.ram-tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.ram-day-btn {
+  min-height: 44px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1.5px solid #d1e3ed;
+  background: #f7fafc;
+  color: #0d2c3f;
+  font: 700 0.88rem/1.1 inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.ram-day-btn[aria-pressed="true"] {
+  background: #0d5c75;
+  border-color: #0d5c75;
+  color: #ffffff;
+}
+.ram-day-btn:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.ram-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ram-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ram-table th, .ram-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #d1e3ed;
+  text-align: left;
+  color: #0d2c3f;
+}
+.ram-table th { background: #f0f7fb; color: #0d5c75; font-weight: 700; }
+.ram-table tr.is-today { background: #e8f4f8; font-weight: 700; }
+.ram-msg { margin: 8px 0 0; font-size: 0.88rem; color: #0d5c75; }
+
+@media (max-width: 720px) {
+  .ram-times-grid, .ram-duas-grid { grid-template-columns: minmax(0, 1fr); }
+  .ram-tracker-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ram-day-btn, .ram-btn { transition: none; }
+}

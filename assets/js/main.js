@@ -5748,16 +5748,59 @@ function sukunHijriToday(now) {
     return "";
   }
 }
+function sukunRamadanBannerText(now) {
+  const d = now || new Date();
+  let offset = 0;
+  try {
+    const raw = localStorage.getItem("sukun_hijri_offset_v1");
+    if (raw === null) {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (["Asia/Kolkata", "Asia/Calcutta", "Asia/Karachi", "Asia/Dhaka", "Asia/Colombo", "Asia/Kathmandu", "Asia/Katmandu", "Asia/Thimphu"].includes(zone)) offset = -1;
+    } else if (+raw === 1 || +raw === -1) offset = +raw;
+  } catch (e) {}
+  try {
+    const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
+    const DAY = 86400000;
+    const base = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + offset * DAY;
+    const parts = t => {
+      const p = {};
+      fmt.formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; });
+      return { m: +p.month, d: +p.day };
+    };
+    const cur = parts(base);
+    if (cur.m === 9) return `Ramadan Day ${cur.d} of 30`;
+    for (let i = 1; i <= 400; i++) {
+      const nxt = parts(base + i * DAY);
+      if (nxt.m === 9 && nxt.d === 1) {
+        return i === 1 ? "Ramadan begins in 1 day" : `Ramadan begins in ${i} days`;
+      }
+    }
+    return "";
+  } catch (e) {
+    return "";
+  }
+}
 document.addEventListener("DOMContentLoaded", () => {
   const ribbon = document.querySelector(".top-ribbon");
   const text = sukunHijriToday();
-  if (!ribbon || !text) return;
-  const a = document.createElement("a");
-  a.className = "ribbon-hijri";
-  a.href = "prayer.html#hijriTitle";
-  a.textContent = text;
-  a.title = "Islamic dates";
-  ribbon.appendChild(a);
+  if (!ribbon) return;
+  if (text) {
+    const a = document.createElement("a");
+    a.className = "ribbon-hijri";
+    a.href = "prayer.html#hijriTitle";
+    a.textContent = text;
+    a.title = "Islamic dates";
+    ribbon.appendChild(a);
+  }
+  const ram = sukunRamadanBannerText();
+  if (ram) {
+    const r = document.createElement("a");
+    r.className = "ribbon-hijri ribbon-ramadan";
+    r.href = "ramadan.html";
+    r.textContent = ram;
+    r.title = "Ramadan timetable, Sehri & Iftar";
+    ribbon.appendChild(r);
+  }
 });
 
 // Links like about.html → "./#contact" open the contact form directly.
