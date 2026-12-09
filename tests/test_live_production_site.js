@@ -36,7 +36,7 @@ async function verifyLiveProduction() {
   check("Old permanent helpline line under search is gone", !siteHtml.includes("Pareshan hain?"));
   check("Old Hinglish privacy line is gone", !siteHtml.includes("AI sawal Google AI ko bheja jata hai"));
   check("AI disclaimer note is inside the AI chat card", /class="ai-disclaimer-note"/.test(siteHtml) && siteHtml.includes("not a fatwa"));
-  check("Footer credits Google Gemini for AI responses", siteHtml.includes("processed by Google Gemini"));
+  check("Footer links to the Privacy page (Gemini use is explained there and on About)", siteHtml.includes("privacy.html"));
 
   // 2. Live main.js
   console.log("\n[CHECK 2] Live main.js:");
