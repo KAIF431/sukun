@@ -1,0 +1,229 @@
+/* ==========================================================================
+   SUKUN — Islamic Calendar (calendar.html)
+   Ocean Teal (#087f8c / #0d5c75) on Ice-Blue/White, zero gold, 390px & 1440px.
+   ========================================================================== */
+.cal-body { background: var(--bg-deep, #f0f7fb); color: var(--text-primary, #0d2c3f); overflow-x: hidden; }
+.cal-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.cal-hero {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-top: 4px solid #087f8c;
+  border-radius: 20px;
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(13, 92, 117, 0.06);
+}
+.cal-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d5c75;
+}
+.cal-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, 'Cinzel', serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  color: #0d2c3f;
+}
+.cal-today-line {
+  margin: 0;
+  font-size: 1rem;
+  color: #1e354a;
+  font-weight: 600;
+}
+.cal-today-line strong { color: #0d5c75; }
+
+.cal-card {
+  background: #ffffff;
+  border: 1px solid #d1e3ed;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.cal-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cal-month-meta h2 {
+  margin: 0 0 2px;
+  font-size: 1.25rem;
+  color: #0d2c3f;
+}
+.cal-hijri-span {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0d5c75;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cal-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #d1e3ed;
+  background: #ffffff;
+  color: #0d5c75;
+  font: 700 0.88rem/1 inherit;
+  cursor: pointer;
+}
+.cal-btn:hover { background: #e8f4f8; border-color: #087f8c; }
+.cal-btn-today {
+  background: #0d5c75;
+  border-color: #0d5c75;
+  color: #ffffff;
+}
+.cal-btn-today:hover { background: #087f8c; border-color: #087f8c; }
+.cal-btn:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.cal-weekdays,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.cal-weekdays {
+  margin-bottom: 6px;
+}
+.cal-wd {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0d5c75;
+  padding: 4px 0;
+}
+.cal-cell {
+  min-width: 0;
+  min-height: 74px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1px solid #d1e3ed;
+  background: #f7fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  box-sizing: border-box;
+}
+.cal-cell.is-empty {
+  background: transparent;
+  border-color: transparent;
+}
+.cal-cell.is-today {
+  background: #0d5c75;
+  border-color: #0d5c75;
+  color: #ffffff;
+}
+.cal-cell.is-key:not(.is-today) {
+  background: #e8f4f8;
+  border-color: #087f8c;
+}
+.cal-gday {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0d2c3f;
+}
+.cal-cell.is-today .cal-gday { color: #ffffff; }
+.cal-hday {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #0d5c75;
+  overflow-wrap: anywhere;
+}
+.cal-cell.is-today .cal-hday { color: #e8f4f8; }
+.cal-event-dot {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #087f8c;
+}
+.cal-cell.is-today .cal-event-dot { color: #ffffff; }
+
+.cal-events-list {
+  list-style: none;
+  margin: 10px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.cal-event-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f0f7fb;
+  border: 1px solid #d1e3ed;
+}
+.cal-event-name { font-weight: 700; color: #0d2c3f; }
+.cal-event-date { font-size: 0.88rem; font-weight: 600; color: #0d5c75; }
+
+.cal-offset-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #d1e3ed;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0d2c3f;
+}
+.cal-select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1e3ed;
+  background: #f7fafc;
+  color: #0d2c3f;
+  font: inherit;
+}
+.cal-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7fafc;
+  border-left: 4px solid #087f8c;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #1e354a;
+}
+
+@media (max-width: 560px) {
+  .cal-page { padding: 14px 10px 44px; }
+  .cal-card { padding: 12px; }
+  .cal-weekdays, .cal-grid { gap: 3px; }
+  .cal-cell { min-height: 60px; padding: 5px 3px; border-radius: 8px; }
+  .cal-gday { font-size: 0.98rem; }
+  .cal-hday { font-size: 0.62rem; line-height: 1.15; }
+  .cal-event-dot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cal-btn { transition: none; }
+}
