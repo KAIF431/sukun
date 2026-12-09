@@ -70,7 +70,18 @@
   const dial = $("qiblaDial"), arrow = $("qiblaArrow"), status = $("qiblaStatus");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let place = null, bearing = null, heading = null, listening = false, gotReading = false;
+  let lastLiveMsg = "", lastLiveTime = 0, lastFacing = null;
 
+  function announceQibla(msg, force) {
+    const el = $("qiblaLiveStatus");
+    if (!el || !msg) return;
+    const now = Date.now();
+    if (!force && msg === lastLiveMsg) return;
+    if (!force && now - lastLiveTime < 1800) return;
+    lastLiveMsg = msg;
+    lastLiveTime = now;
+    el.textContent = msg;
+  }
   function setStatus(t) { status.textContent = t || ""; }
   function savePlace(p) { try { localStorage.setItem(PLACE_KEY, JSON.stringify(p)); } catch (e) {} }
   function loadPlace() {
@@ -96,6 +107,7 @@
     $("qiblaEmpty").hidden = true;
     arrow.setAttribute("transform", `rotate(${bearing.toFixed(1)} 130 130)`);
     paint();
+    announceQibla(`Qibla for ${p.name}: ${Math.round(bearing)}° from North (${compassName(bearing)}), ${Math.round(distanceKm(p.lat, p.lng)).toLocaleString("en-US")} km to Makkah.`, true);
   }
 
   function paint() {
@@ -110,6 +122,12 @@
     const t = turnHint(heading, bearing);
     hint.textContent = t.text;
     hint.classList.toggle("is-facing", t.facing);
+    if (t.facing !== lastFacing) {
+      lastFacing = t.facing;
+      announceQibla(t.text, true);
+    } else {
+      announceQibla(t.text, false);
+    }
   }
 
   // ---------- Compass ----------

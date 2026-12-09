@@ -2,8 +2,8 @@
    SUKUN — 99 Names page (asma.html only). Same light Ocean Teal look as the rest of Sukun.
    ========================================================================== */
 
-/* Category colours (each passes AA on white) */
-.cat-mercy { --cat: #15803d; --cat-soft: rgba(21, 128, 61, 0.1); }
+/* Category colours (each passes AA on white and --cat-soft) */
+.cat-mercy { --cat: #166534; --cat-soft: rgba(22, 101, 52, 0.1); }
 .cat-majesty { --cat: #be123c; --cat-soft: rgba(190, 18, 60, 0.09); }
 .cat-creator { --cat: #0f766e; --cat-soft: rgba(15, 118, 110, 0.1); }
 .cat-wisdom { --cat: #7c3aed; --cat-soft: rgba(124, 58, 237, 0.1); }
@@ -88,8 +88,8 @@
 .asma-card-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 12px 0 14px; }
 .asma-no { font-size: 0.72rem; font-weight: 700; color: var(--cat); background: var(--cat-soft); padding: 2px 9px; border-radius: 999px; }
 .asma-heart {
-  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-subtle); background: #ffffff;
-  color: #9aaab4; font-size: 0.95rem; line-height: 1; cursor: pointer; transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid #7c9bab; background: #ffffff;
+  color: #52798e; font-size: 0.95rem; line-height: 1; cursor: pointer; transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 .asma-heart:hover { color: #be123c; }
 .asma-heart.is-on { color: #ffffff; background: #be123c; border-color: #be123c; }
@@ -238,5 +238,33 @@
 .asma-practice {
   position: relative; z-index: 1; display: table; margin: 14px auto 0; font-size: 0.92rem; font-weight: 700; color: #ffffff;
   text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.55); text-underline-offset: 4px;
+}
+.asma-body a:focus-visible,
+.asma-body button:focus-visible,
+.asma-body input:focus-visible,
+.asma-heart:focus-visible,
+.asma-view button:focus-visible,
+.asma-chips button:focus-visible,
+.asma-close:focus-visible,
+.asma-d-btn:focus-visible,
+.asma3d-spin:focus-visible {
+  outline: 3px solid #087f8c;
+  outline-offset: 2px;
+}
+.asma-hero .asma-practice:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+.asma-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 }
 .asma-practice:hover, .asma-practice:focus-visible { text-decoration-color: #ffffff; outline: 2px solid #ffffff; outline-offset: 3px; border-radius: 4px; }

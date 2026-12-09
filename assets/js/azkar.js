@@ -43,8 +43,12 @@
   const $ = id => document.getElementById(id);
   const els = {
     list: $("azkarList"), tabs: document.querySelectorAll(".azkar-tab"), progressText: $("azkarProgressText"),
-    bar: $("azkarProgressBar"), reset: $("azkarReset"), done: $("azkarDone"), showTr: $("azkarShowTr"), showEn: $("azkarShowEn")
+    bar: $("azkarProgressBar"), reset: $("azkarReset"), done: $("azkarDone"), showTr: $("azkarShowTr"), showEn: $("azkarShowEn"),
+    live: $("azkarLiveStatus")
   };
+  function announce(msg) {
+    if (els.live && msg) els.live.textContent = msg;
+  }
   if (!data || !Array.isArray(data.items)) {
     els.list.innerHTML = '<p class="azkar-error">The Azkar could not be loaded. Please reload the page.</p>';
     return;
@@ -128,9 +132,12 @@
       card.classList.add("is-done");
       card.querySelector(".azkar-count-label").textContent = "Completed";
       updateProgress();
+      announce(`Completed zikr ${now + 1} of ${item.count}. ${els.progressText.textContent}.`);
       // Bring the next unfinished one into view.
       const next = [...els.list.querySelectorAll(".azkar-card:not(.is-done)")].find(c => c.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_PRECEDING);
       if (next) setTimeout(() => next.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    } else {
+      announce(`${now + 1} of ${item.count}`);
     }
   }
 
@@ -138,16 +145,27 @@
     const btn = e.target.closest(".azkar-count");
     if (btn) count(+btn.dataset.id);
   });
-  els.tabs.forEach(b => b.addEventListener("click", () => {
-    tab = b.dataset.tab;
-    history.replaceState(null, "", "#" + tab);
-    render();
-  }));
+  const tabArr = [...els.tabs];
+  tabArr.forEach((b, idx) => {
+    b.addEventListener("click", () => {
+      tab = b.dataset.tab;
+      history.replaceState(null, "", "#" + tab);
+      render();
+      announce(`Showing ${tab} Azkar, ${itemsFor(data.items, tab).length} items.`);
+    });
+    b.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const nextTab = tabArr[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabArr.length) % tabArr.length];
+      if (nextTab) { nextTab.focus(); nextTab.click(); }
+    });
+  });
   els.reset.addEventListener("click", () => {
     if (!confirm(`Start the ${tab} Azkar again from zero?`)) return;
     state[tab] = {};
     write(STATE_KEY, state);
     render();
+    announce(`${tab} Azkar counter reset to zero.`);
   });
   els.showTr.addEventListener("change", () => { prefs.tr = els.showTr.checked; write(PREFS_KEY, prefs); applyPrefs(); });
   els.showEn.addEventListener("change", () => { prefs.en = els.showEn.checked; write(PREFS_KEY, prefs); applyPrefs(); });

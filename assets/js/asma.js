@@ -44,7 +44,9 @@
   const data = window.SukunAsmaData;
   const $ = id => document.getElementById(id);
   const grid = $("asmaGrid"), search = $("asmaSearch"), chips = $("asmaChips"), count = $("asmaCount");
+  const live = $("asmaLiveStatus");
   const dialog = $("asmaDialog"), body = $("asmaDialogBody");
+  function announce(msg) { if (live && msg) live.textContent = msg; }
   if (!data || !Array.isArray(data.names)) {
     grid.innerHTML = '<p class="azkar-error">The Names could not be loaded. Please reload the page.</p>';
     return;
@@ -63,6 +65,8 @@
     writeJson(SAVED_KEY, [...saved].sort((a, b) => a - b));
     updateSavedChip();
     if (engine) engine.markSaved();
+    const item = data.names.find(x => x.n === n);
+    if (item) announce(saved.has(n) ? `${item.tr} saved.` : `${item.tr} removed from Saved.`);
   }
 
   function currentList() {
@@ -115,7 +119,10 @@
   }
   viewBox.addEventListener("click", e => {
     const b = e.target.closest("[data-view]");
-    if (b) setView(b.dataset.view, true);
+    if (b) {
+      setView(b.dataset.view, true);
+      announce(b.dataset.view === "3d" ? "Showing 3D sphere view." : "Showing 99 Names list view.");
+    }
   });
 
   // ---------- Filter chips ----------
@@ -164,7 +171,7 @@
     return speechSynthesis.getVoices().find(v => /^ar([-_]|$)/i.test(v.lang)) || null;
   }
 
-  function open(nNum, label) {
+  function open(nNum, label, focusSelector) {
     const n = data.names.find(x => x.n === nNum);
     if (!n) return;
     const voice = arabicVoice(), on = saved.has(n.n);
@@ -192,10 +199,15 @@
   ${n.refs.length ? `<section class="asma-d-box asma-d-refs"><h3>In the Quran</h3><p>${n.refs.map(r => esc(r.label)).join(" · ")}</p></section>` : ""}
   <p class="asma-d-src">From the list of 99 Names in Jami' at-Tirmidhi 3507.</p>
   <div class="asma-d-nav">
-    <button type="button" class="asma-d-btn" data-go="${n.n === 1 ? 99 : n.n - 1}">← Previous</button>
-    <button type="button" class="asma-d-btn" data-go="${n.n === 99 ? 1 : n.n + 1}">Next →</button>
+    <button type="button" class="asma-d-btn" data-nav="prev" data-go="${n.n === 1 ? 99 : n.n - 1}">← Previous</button>
+    <button type="button" class="asma-d-btn" data-nav="next" data-go="${n.n === 99 ? 1 : n.n + 1}">Next →</button>
   </div>`;
     if (!dialog.open) dialog.showModal();
+    if (focusSelector) {
+      const f = body.querySelector(focusSelector);
+      if (f) f.focus({ preventScroll: true });
+    }
+    announce(`${n.tr}, number ${n.n} of 99: ${n.en}.`);
     history.replaceState(null, "", "#" + n.n);
   }
 
@@ -207,7 +219,7 @@
   });
   body.addEventListener("click", e => {
     const go = e.target.closest("[data-go]");
-    if (go) { open(+go.dataset.go); return; }
+    if (go) { open(+go.dataset.go, null, `[data-nav="${go.dataset.nav}"]`); return; }
     const h = e.target.closest("[data-heart]");
     if (h) {
       const n = +h.dataset.heart;
