@@ -373,11 +373,15 @@ async function fetchWbwUpstream(env, query) {
   } catch (e) {
     // fall through to the legacy API
   }
-  const legacy = await fetch(`${LEGACY_QURAN_BASE}/${query}`, { headers: { "Accept": "application/json" } });
-  if (!legacy.ok) return null;
-  const out = trimWbwPayload(await legacy.json());
-  out.source = "Quran.com API v4";
-  return out;
+  try {
+    const legacy = await fetch(`${LEGACY_QURAN_BASE}/${query}`, { headers: { "Accept": "application/json" } });
+    if (!legacy.ok) return null;
+    const out = trimWbwPayload(await legacy.json());
+    out.source = "Quran.com API v4";
+    return out;
+  } catch (e) {
+    return null;
+  }
 }
 
 async function handleWbwRequest(request, env, url, allowedOrigin, ctx) {
@@ -466,16 +470,29 @@ export default {
         });
       }
       const targetUrl = `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/${pathSuffix}`;
-      const cacheResponse = await fetch(targetUrl, {
-        headers: { "User-Agent": "Sukun-App" },
-        cf: { cacheTtl: 2592000, cacheEverything: true }
-      });
+      let cacheResponse;
+      try {
+        // Cache only successful answers for 30 days; never keep upstream errors at the edge.
+        cacheResponse = await fetch(targetUrl, {
+          headers: { "User-Agent": "Sukun-App" },
+          cf: { cacheTtlByStatus: { "200-299": 2592000, "404": 60, "500-599": 0 }, cacheEverything: true }
+        });
+      } catch (e) {
+        return new Response(JSON.stringify({ error: "Hadith data unavailable" }), {
+          status: 502,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Access-Control-Allow-Origin": allowedOrigin,
+            "Cache-Control": "no-store"
+          }
+        });
+      }
       return new Response(cacheResponse.body, {
         status: cacheResponse.status,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           "Access-Control-Allow-Origin": allowedOrigin,
-          "Cache-Control": "public, max-age=2592000, s-maxage=2592000"
+          "Cache-Control": cacheResponse.ok ? "public, max-age=2592000, s-maxage=2592000" : "no-store"
         }
       });
     }
@@ -494,13 +511,36 @@ export default {
       });
     }
 
-    // 3. Request Size Cap (Strict 10 KB Check on Stream Body)
-    const rawBody = await request.text();
-    if (rawBody.length > 10240) {
-      return new Response(JSON.stringify({ error: "Payload exceeds 10KB cap" }), {
-        status: 413,
-        headers: { "Access-Control-Allow-Origin": allowedOrigin }
-      });
+    // 3. Request Size Cap (Strict 10 KB Check: declared length first, then counted bytes on the stream)
+    const tooLarge = () => new Response(JSON.stringify({ error: "Payload exceeds 10KB cap" }), {
+      status: 413,
+      headers: { "Access-Control-Allow-Origin": allowedOrigin }
+    });
+    const declaredLength = Number(request.headers.get("Content-Length"));
+    if (declaredLength > 10240) return tooLarge();
+    let rawBody = "";
+    if (request.body) {
+      const reader = request.body.getReader();
+      const decoder = new TextDecoder();
+      let bytes = 0;
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          bytes += value.byteLength;
+          if (bytes > 10240) {
+            try { await reader.cancel(); } catch (e) {}
+            return tooLarge();
+          }
+          rawBody += decoder.decode(value, { stream: true });
+        }
+        rawBody += decoder.decode();
+      } catch (e) {
+        return new Response(JSON.stringify({ error: "Invalid JSON format" }), {
+          status: 400,
+          headers: { "Access-Control-Allow-Origin": allowedOrigin }
+        });
+      }
     }
 
     let parsedBody;
@@ -510,6 +550,14 @@ export default {
       return new Response(JSON.stringify({ error: "Invalid JSON format" }), {
         status: 400,
         headers: { "Access-Control-Allow-Origin": allowedOrigin }
+      });
+    }
+    // The body must be a plain object with a non-empty "message" string (bounded by the 10 KB cap above).
+    if (!parsedBody || typeof parsedBody !== "object" || Array.isArray(parsedBody) ||
+        typeof parsedBody.message !== "string" || !parsedBody.message.trim()) {
+      return new Response(JSON.stringify({ error: "Please send a message." }), {
+        status: 400,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigin }
       });
     }
 
@@ -545,13 +593,22 @@ export default {
           isSessionValid = true;
           newSessionToken = await createSessionToken(sessionSecret);
         } else {
-          const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: `secret=${encodeURIComponent(turnstileSecret)}&response=${encodeURIComponent(turnstileToken)}&remoteip=${encodeURIComponent(clientIp)}`
-          });
-          const turnstileOutcome = await verifyRes.json();
-          if (turnstileOutcome.success) {
+          let turnstileOutcome;
+          try {
+            const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: `secret=${encodeURIComponent(turnstileSecret)}&response=${encodeURIComponent(turnstileToken)}&remoteip=${encodeURIComponent(clientIp)}`
+            });
+            turnstileOutcome = await verifyRes.json();
+          } catch (e) {
+            // Verification service unreachable: "AI unavailable", so the site shows its normal "please try again" message.
+            return new Response(JSON.stringify({ reply: "", unavailable: true, sessionToken: null }), {
+              status: 200,
+              headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigin }
+            });
+          }
+          if (turnstileOutcome && turnstileOutcome.success) {
             isSessionValid = true;
             newSessionToken = await createSessionToken(sessionSecret);
           }
@@ -606,14 +663,19 @@ RULES:
     };
 
     const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${geminiKey}`;
-    const apiRes = await fetch(geminiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(geminiPayload)
-    });
+    const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigin };
+    let apiRes;
+    try {
+      apiRes = await fetch(geminiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(geminiPayload)
+      });
+    } catch (e) {
+      return new Response(JSON.stringify({ reply: "", unavailable: true, sessionToken: newSessionToken }), { status: 200, headers: jsonHeaders });
+    }
 
     const aiData = await apiRes.json().catch(() => null);
-    const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigin };
 
     // A Gemini error (bad model, quota, outage) is "AI unavailable". The site then shows its normal "please try again" message.
     if (!apiRes.ok || !aiData || aiData.error) {

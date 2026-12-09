@@ -132,9 +132,11 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !backdrop.hidden) {
         e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
         close();
       }
-    });
+    }, { capture: true });
 
     return backdrop;
   }

@@ -110,9 +110,14 @@
     announceQibla(`Qibla for ${p.name}: ${Math.round(bearing)}° from North (${compassName(bearing)}), ${Math.round(distanceKm(p.lat, p.lng)).toLocaleString("en-US")} km to Makkah.`, true);
   }
 
+  // The dial turns by the shortest way: going past North (359° → 1°) is a 2° step, not a full spin.
+  let dialAngle = 0, lastH = null;
   function paint() {
     const h = heading === null ? 0 : heading;
-    dial.style.transform = `rotate(${(-h).toFixed(1)}deg)`;
+    if (lastH === null) dialAngle = h;
+    else { let d = ((h - lastH) % 360 + 540) % 360 - 180; dialAngle += d; }
+    lastH = h;
+    dial.style.transform = `rotate(${(-dialAngle).toFixed(1)}deg)`;
     const hint = $("qiblaHint");
     if (heading === null || bearing === null) {
       hint.textContent = bearing === null ? "" : `Face ${Math.round(bearing)}° from North (${compassName(bearing)}).`;
@@ -163,25 +168,31 @@
 
   // ---------- Choosing a place ----------
   const results = $("qiblaResults");
+  let searchId = 0;
   async function searchCity(q) {
     const { name, country } = parseCityQuery(q);
+    const id = ++searchId;
     if (name.length < 2) { setStatus("Please type a city name."); return; }
     setStatus("Looking for " + name + "…");
     results.innerHTML = "";
     try {
       const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=8&language=en&format=json`);
       if (!r.ok) throw new Error("http " + r.status);
-      const list = placesFrom(await r.json(), country).slice(0, 5);
+      const json = await r.json();
+      if (id !== searchId) return; // a newer search has started
+      const list = placesFrom(json, country).slice(0, 5);
       if (!list.length) { setStatus("That city was not found. Please check the spelling, e.g. Hyderabad, India."); return; }
       setStatus("");
       if (list.length === 1) { choose(list[0]); return; }
       results.innerHTML = `<p class="qibla-pick">Which one do you mean?</p>` + list.map((p, i) => `<button type="button" data-i="${i}">${esc(p.name)}</button>`).join("");
       results.onclick = e => { const b = e.target.closest("[data-i]"); if (b) choose(list[+b.dataset.i]); };
     } catch (e) {
+      if (id !== searchId) return;
       setStatus("The city could not be looked up right now. Please check your internet connection, or use your location.");
     }
   }
   function choose(p) {
+    searchId++; // a place was picked (or the location was used): ignore any search still loading
     results.innerHTML = "";
     const saved = { name: p.name, lat: p.lat, lng: p.lng };
     savePlace(saved);

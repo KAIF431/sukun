@@ -26,6 +26,11 @@ const expect = (q, want) => {
 // Bundled Surahs (open from local data)
 ['surah kahaf', 'Surah Kahf', 'surah al kahf', 'Surah Al-Kahf', 'kahaf', 'kehf', 'surah kehf padhni hai', 'surah 18', 'Surah no. 18', '18 surah', 'سورۃ الکہف', 'سورة الكهف']
   .forEach(q => expect(q, 'surah-kahf'));
+// Every common spelling of the word Surah
+['sureh kahf', 'sure kahaf', 'sura al kahf', 'surat al-kahf', 'suratul kahf', 'Surah-e Kahf', 'soorat kahf', 'sorah kahf', 'sooreh kahf', 'سورت الکہف']
+  .forEach(q => expect(q, 'surah-kahf'));
+['sure mulk', 'SUREH YASEEN'].forEach((q, i) => expect(q, ['surah-mulk', 'surah-yaseen'][i]));
+expect('sure', null); expect('i am not sure', null);
 ['surah yaseen', 'Surah Yasin', 'yaseen', 'Ya-Sin', 'yaaseen', 'surah ya seen', 'surah 36', 'سورہ یس', 'Surah Yaseen']
   .forEach(q => expect(q, 'surah-yaseen'));
 ['surah rahman', 'surah rehman', 'Ar-Rahman', 'rehman', 'surah 55', 'سورۃ الرحمن'].forEach(q => expect(q, 'surah-rahman'));

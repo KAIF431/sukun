@@ -51,6 +51,12 @@ check('after missing 2 days the rest is spread out (583 pages / 27 days = 22)', 
 plan = K.setLastPage(plan, 150);
 s = K.planStatus(plan, '2026-12-11');
 check('reading ahead shows "ahead" and today starts after page 150', s.from === 151 && s.ahead > 0, JSON.stringify(s));
+{ // Saving "read up to page 10" on day 1 keeps today's portion (1-21), not 11-30
+  const p0 = K.newPlan('2026-12-08', 30, 1);
+  const p1 = K.setLastPage(p0, 10, '2026-12-08');
+  const s1 = K.planStatus(p1, '2026-12-08');
+  check("saving a page during the day does not move today's target", s1.from === 1 && s1.to === 21, JSON.stringify(s1));
+}
 check('the last page can not go beyond 604 or before the start', K.setLastPage(plan, 999).lastPage === 604 && K.setLastPage(plan, -5).lastPage === 0);
 // Past the end date
 s = K.planStatus(plan, '2027-01-20');

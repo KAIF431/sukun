@@ -132,6 +132,8 @@
     }
   }
 
+  let currentUtterance = null;
+
   function speakLetter(text, btn) {
     const voice = findArabicVoice();
     if (!voice || !("speechSynthesis" in window)) return false;
@@ -142,7 +144,10 @@
     u.lang = voice.lang || "ar-SA";
     u.rate = 0.8;
     btn.classList.add("is-speaking");
+    currentUtterance = u;
     u.onend = u.onerror = function () {
+      if (currentUtterance !== u) return; // a newer tap owns the highlight now
+      currentUtterance = null;
       btn.classList.remove("is-speaking");
     };
     window.speechSynthesis.speak(u);

@@ -34,7 +34,7 @@
       title: "Salatul Istikhara",
       rakats: "2 Nafl rakats (not at disliked makruh times)",
       time: "Any permissible time before deciding on a lawful matter",
-      howto: "Pray 2 rakats Nafl with the intention of Istikhara, give Salam, and then recite the Prophetic Istikhara Dua below asking Allah for what is best.",
+      howto: "Pray 2 rakats Nafl with the intention of Istikhara, give Salam, and then recite the Prophetic Istikhara Dua (its opening is shown below, with a link to the full text) asking Allah for what is best.",
       schoolNote: "",
       reuseDuaId: "dua-guidance",
       reference: "Sahih al-Bukhari 1166"
@@ -86,10 +86,11 @@
       const d = findDua(p.reuseDuaId);
       const duaHtml = d
         ? `<div class="nafl-dua-box" id="istikharaDuaBox">
+             <p class="nafl-dua-label">The Dua begins with:</p>
              <p class="nafl-ar" lang="ar" dir="rtl">${esc(d.arabic)}</p>
              <p class="nafl-roman">${esc(d.roman)}</p>
              <p class="nafl-en">${esc(d.en)}</p>
-             <p class="nafl-ref">Source: ${esc(d.reference)}</p>
+             <p class="nafl-ref">Source: ${esc(d.reference)}. This is the opening of the Dua. <a href="https://sunnah.com/bukhari:1166" target="_blank" rel="noopener">Read the full Istikhara Dua on sunnah.com</a>.</p>
            </div>`
         : "";
 

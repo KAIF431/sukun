@@ -36,6 +36,19 @@
     }
   }
 
+  // Offline support on every page: register the service worker at the site root, found from this script's own address.
+  const SCRIPT_SRC = (document.currentScript && document.currentScript.src) || "";
+  if ("serviceWorker" in navigator && SCRIPT_SRC) {
+    window.addEventListener("load", () => {
+      try {
+        const base = SCRIPT_SRC.replace(/assets\/js\/footer\.js.*$/, "");
+        if (base === SCRIPT_SRC) return;
+        const scope = new URL(base, location.href).pathname;
+        navigator.serviceWorker.register(scope + "sw.js", { scope }).catch(() => {});
+      } catch (e) {}
+    });
+  }
+
   function toast(footer, msg) {
     let t = footer.querySelector(".sk-foot-toast");
     if (!t) {
@@ -53,15 +66,23 @@
       text: "Sukun: the Quran, Hadith and authentic Duas in one calm place. Free, with no ads.",
       url: SITE_URL
     };
+    let shareFailed = false;
     if (navigator.share) {
       try { await navigator.share(data); return; }
-      catch (e) { if (e && e.name === "AbortError") return; }
+      catch (e) { if (e && e.name === "AbortError") return; shareFailed = true; }
     }
     try {
       await navigator.clipboard.writeText(SITE_URL);
-      toast(footer, "Link copied. Paste it in WhatsApp for your family.");
+      toast(footer, shareFailed ? "Sharing is not available here. Link copied." : "Link copied. Paste it in WhatsApp for your family.");
     } catch (e) {
-      window.open("https://wa.me/?text=" + encodeURIComponent(data.text + " " + SITE_URL), "_blank", "noopener");
+      // A pop-up opened after an await is blocked, so offer a link the reader can tap instead.
+      toast(footer, "Sharing is not available here. ");
+      const t = footer.querySelector(".sk-foot-toast");
+      const a = document.createElement("a");
+      a.href = "https://wa.me/?text=" + encodeURIComponent(data.text + " " + SITE_URL);
+      a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Share on WhatsApp";
+      if (t) t.appendChild(a);
     }
   }
 

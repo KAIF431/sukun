@@ -69,16 +69,25 @@
     });
   }
 
+  // The fasting tracker belongs to one Ramadan (by Hijri year), so last year's ticks do not carry over.
+  function trackerYear() {
+    try { return getRamadanStatus(new Date()).hijriYear || null; } catch (e) { return null; }
+  }
   function loadTracker() {
     try {
-      const arr = JSON.parse(localStorage.getItem(TRACKER_KEY) || "[]");
+      const raw = JSON.parse(localStorage.getItem(TRACKER_KEY) || "[]");
+      let arr = raw;
+      if (raw && !Array.isArray(raw)) {
+        const yr = trackerYear();
+        arr = raw.year && yr && raw.year !== yr ? [] : raw.days;
+      }
       return Array.isArray(arr) ? arr.filter(n => n >= 1 && n <= 30) : [];
     } catch (e) {
       return [];
     }
   }
   function saveTracker(days) {
-    try { localStorage.setItem(TRACKER_KEY, JSON.stringify(days)); } catch (e) {}
+    try { localStorage.setItem(TRACKER_KEY, JSON.stringify({ year: trackerYear(), days })); } catch (e) {}
   }
 
   function loadSettings() {
@@ -150,6 +159,8 @@
   let todayDay = null;
   let tomorrowDay = null;
   let timer = null;
+  let loadedKey = "";   // the city's date the Sehri/Iftar cards were built for
+  let runId = 0;        // newest refreshTimes() call; older ones stop after each await
 
   function setStatusText(msg) {
     const el = document.getElementById("ramCityStatus");
@@ -160,6 +171,8 @@
     const P = window.SukunPrayer;
     if (!P || !todayDay) return;
     const z = P.zonedParts(tz, new Date());
+    // Page left open past midnight: load the new day's times instead of counting down to yesterday's.
+    if (loadedKey && P.dayKey(z.y, z.m, z.d) !== loadedKey) { loadedKey = ""; refreshTimes(); return; }
     const c = computeCountdown(todayDay.t, tomorrowDay && tomorrowDay.t, z.sec);
     const nameEl = document.getElementById("ramNextEvent");
     const leftEl = document.getElementById("ramCountdown");
@@ -170,6 +183,7 @@
   async function refreshTimes() {
     const P = window.SukunPrayer;
     if (!P) return;
+    const run = ++runId;
     const status = getRamadanStatus(new Date());
     const statusEl = document.getElementById("ramStatusText");
     if (statusEl) statusEl.textContent = status.label + (status.hijriYear ? ` (${status.hijriYear} AH)` : "");
@@ -180,17 +194,27 @@
 
     try {
       const now = new Date();
-      const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
-      const curMonth = await loadMonth(settings, y, m);
+      let y = now.getFullYear(), m = now.getMonth() + 1;
+      let curMonth = await loadMonth(settings, y, m);
+      if (run !== runId) return;
       if (!curMonth) {
         setStatusText("Could not load prayer times for that city. Try another city name.");
         return;
       }
-      tz = curMonth.tz || "";
-      const zp = P.zonedParts(tz, now);
+      const cityTz = curMonth.tz || "";
+      const zp = P.zonedParts(cityTz, now);
+      // The city's date can be in another month than this device's date (e.g. London vs India near midnight).
+      if (zp.y !== y || zp.m !== m) {
+        y = zp.y; m = zp.m;
+        curMonth = (await loadMonth(settings, y, m)) || curMonth;
+        if (run !== runId) return;
+      }
       const tKey = P.dayKey(zp.y, zp.m, zp.d);
       const tom = P.addDays(zp.y, zp.m, zp.d, 1);
       const tomMonth = tom.m === m && tom.y === y ? curMonth : await loadMonth(settings, tom.y, tom.m);
+      if (run !== runId) return;
+      tz = cityTz;
+      loadedKey = tKey;
       todayDay = curMonth.days[tKey] || null;
       tomorrowDay = (tomMonth && tomMonth.days[P.dayKey(tom.y, tom.m, tom.d)]) || null;
 
@@ -214,6 +238,7 @@
           const mk = `${gy}-${gm}`;
           if (!monthsCache[mk]) {
             monthsCache[mk] = await loadMonth(settings, gy, gm).catch(() => null);
+            if (run !== runId) return;
           }
           const mObj = monthsCache[mk];
           const dayObj = mObj && mObj.days[P.dayKey(gy, gm, gd)];
@@ -227,6 +252,7 @@
       }
       setStatusText("Showing times for " + (settings.label || settings.address) + ".");
     } catch (err) {
+      if (run !== runId) return;
       setStatusText("Offline or network error — cached days are shown when available.");
     }
   }

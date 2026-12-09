@@ -34,7 +34,10 @@
     let from = plan.lastPage + 1, to = from - 1;
     if (!finished) {
       // Pages left divided by days left (today included); a missed day spreads over the rest.
-      const startOfToday = doneToday ? (plan.log["_before_" + todayKey] !== undefined ? plan.log["_before_" + todayKey] : plan.lastPage) : plan.lastPage;
+      // Today's portion is fixed by where the reader was when the day began, so saving "read up to page"
+      // during the day does not move today's target.
+      const before = plan.log["_before_" + todayKey];
+      const startOfToday = before !== undefined ? Math.min(before, plan.lastPage) : plan.lastPage;
       const perDay = Math.ceil((TOTAL - startOfToday) / remainingDays);
       from = startOfToday + 1;
       to = Math.min(TOTAL, startOfToday + perDay);
@@ -59,8 +62,9 @@
     return p;
   }
   // The reader can also correct the last page read (e.g. read more, or less, than planned).
-  function setLastPage(plan, page) {
+  function setLastPage(plan, page, todayKey) {
     const p = JSON.parse(JSON.stringify(plan));
+    if (todayKey && p.log["_before_" + todayKey] === undefined) p.log["_before_" + todayKey] = p.lastPage;
     p.lastPage = Math.max(p.fromPage - 1, Math.min(TOTAL, Math.round(page)));
     return p;
   }
@@ -175,7 +179,7 @@
     const v = +$("khatamUpTo").value;
     if (!(v >= 1 && v <= TOTAL)) { $("khatamUpToMsg").textContent = "Please enter a page between 1 and 604."; return; }
     $("khatamUpToMsg").textContent = "Saved.";
-    plan = setLastPage(plan, v);
+    plan = setLastPage(plan, v, todayKey());
     save(plan);
     render();
   });

@@ -132,10 +132,12 @@
   }
 
   // ---------- Open / close ----------
-  let lastFocus = null, scrollY = 0;
+  let lastFocus = null, scrollY = 0, isOpen = false, hideTimer = 0;
   const reduce = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function open() {
-    if (!root.hidden) return;
+    if (isOpen) return;
+    isOpen = true;
+    clearTimeout(hideTimer); hideTimer = 0;
     lastFocus = document.activeElement;
     scrollY = window.scrollY;
     root.hidden = false;
@@ -150,17 +152,19 @@
     });
   }
   function close(restore) {
-    if (root.hidden) return;
+    if (!isOpen) return;
+    isOpen = false;
     root.classList.remove("is-open");
     document.documentElement.classList.remove("sk-menu-open");
     document.body.style.top = "";
     window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
     if (btn) { btn.setAttribute("aria-expanded", "false"); btn.classList.remove("active"); }
-    const done = () => { root.hidden = true; };
-    if (reduce()) done(); else setTimeout(done, 240);
+    const done = () => { hideTimer = 0; if (!isOpen) root.hidden = true; };
+    clearTimeout(hideTimer);
+    if (reduce()) done(); else hideTimer = setTimeout(done, 240);
     if (restore !== false) { const t = lastFocus && lastFocus !== document.body && document.contains(lastFocus) ? lastFocus : btn; if (t && t.focus) t.focus({ preventScroll: true }); }
   }
-  function toggle() { root.hidden ? open() : close(); }
+  function toggle() { isOpen ? close() : open(); }
 
   root.addEventListener("click", e => {
     if (e.target.closest("[data-close]")) { close(); return; }
@@ -179,7 +183,7 @@
     close(false);
   });
   document.addEventListener("keydown", e => {
-    if (root.hidden) return;
+    if (!isOpen) return;
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
     if (e.key !== "Tab") return;
     const f = [...sheet.querySelectorAll("a[href], button:not([disabled])")];

@@ -140,7 +140,18 @@
     listEl.addEventListener("change", function (e) {
       const cb = e.target.closest(".jum-checkbox");
       if (!cb) return;
-      state = loadState();
+      const fresh = loadState();
+      if (fresh.fridayKey !== state.fridayKey) {
+        // Page was left open into a new week: redraw every tick from the fresh state first.
+        listEl.querySelectorAll(".jum-checkbox").forEach(other => {
+          if (other === cb) return;
+          const on = Boolean(fresh.done[other.dataset.id]);
+          other.checked = on;
+          const otherCard = other.closest(".jum-item");
+          if (otherCard) otherCard.classList.toggle("is-done", on);
+        });
+      }
+      state = fresh;
       state.done[cb.dataset.id] = cb.checked;
       saveState(state);
       const card = cb.closest(".jum-item");

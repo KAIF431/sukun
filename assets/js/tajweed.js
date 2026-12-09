@@ -198,16 +198,20 @@
     if (status) status.textContent = `Playing Ayah ${surah}:${ayah} (${rec.name})...`;
 
     audio.addEventListener("ended", () => {
+      if (currentAudio !== audio) return;
       stopAudio();
       if (status) status.textContent = "Finished Ayah recitation.";
     });
     audio.addEventListener("error", () => {
+      if (currentAudio !== audio) return;
       stopAudio();
       if (status) status.textContent = "Could not load audio offline or from EveryAyah right now.";
     });
     const p = audio.play();
     if (p && typeof p.catch === "function") {
-      p.catch(() => {
+      p.catch((err) => {
+        if (currentAudio !== audio) return;
+        if (err && err.name === "AbortError") return;
         stopAudio();
         if (status) status.textContent = "Audio playback requires network access to EveryAyah.";
       });

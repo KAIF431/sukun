@@ -58,7 +58,8 @@
   const SAVED_KEY = "sukun_asma_saved_v1";
   function readJson(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } }
   function writeJson(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
-  let saved = new Set(readJson(SAVED_KEY, []).filter(n => n >= 1 && n <= 99));
+  const savedRaw = readJson(SAVED_KEY, []);
+  let saved = new Set((Array.isArray(savedRaw) ? savedRaw : []).filter(n => n >= 1 && n <= 99));
   const isSaved = n => saved.has(n);
   function toggleSaved(n) {
     if (saved.has(n)) saved.delete(n); else saved.add(n);

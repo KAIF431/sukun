@@ -69,7 +69,7 @@ const questions = [
 const wrong = questions.filter(isGreeting);
 check(`${questions.length} everyday and difficult messages are NOT treated as greetings (need 40+)`, wrong.length === 0 && questions.length >= 40, wrong);
 
-check('search answers a greeting before any AI call', /if \(isGreeting\(query\)\) \{[\s\S]{0,400}return;\s*\}\s*const thisToken/.test(mainJs));
+check('search answers a greeting before any AI call', /if \(isGreeting\(query\)\) \{[\s\S]{0,400}return;\s*\}\s*\/\/ 2\. Cloudflare Worker AI Gateway trigger/.test(mainJs));
 check('follow-up chat answers a greeting without the AI', /if \(isGreeting\(userText\)\) \{\s*appendChatMessage\('model', greetingReplyText/.test(mainJs));
 check('welcome card offers Quran, a Dua, Prayer times and Azkar', /Read the Quran[\s\S]*A Dua for peace[\s\S]*Prayer times[\s\S]*Morning &amp; evening Azkar/.test(mainJs));
 

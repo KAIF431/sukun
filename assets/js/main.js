@@ -2146,8 +2146,19 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
     });
     clearTimeout(timeoutId);
 
+    // A Turnstile token is single-use: forget it and ask the widget for a fresh one.
+    if (turnstileToken) {
+      window._turnstileToken = "";
+      if (typeof window.turnstile !== "undefined" && typeof window.turnstile.reset === "function") {
+        try { window.turnstile.reset(); } catch (e) {}
+      }
+    }
+
     if (!res.ok) {
       console.warn("Worker AI Gateway status:", res.status);
+      if (res.status === 403) {
+        try { sessionStorage.removeItem("sukun_session_token"); } catch (e) {}
+      }
       window._turnstileToken = "";
       if (typeof window.turnstile !== "undefined" && typeof window.turnstile.reset === "function") {
         try { window.turnstile.reset(); } catch (e) {}
@@ -2176,7 +2187,7 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
       return rawData;
     }
 
-    const sanitized = sanitizeAIResponse(rawData);
+    const sanitized = sanitizeScriptureOutput(rawData);
 
     if (sanitized && sanitized.arabic && sanitized.reference) {
       try {
@@ -2280,11 +2291,14 @@ function detectSurahInQuery(q) {
   }
 
   const { latin, arabic, byNumber } = buildSurahNameIndex();
-  const keyword = /^(surah|surat|sura|soorah|soora|surha|suraah|surahh|سورۃ|سورة|سورہ|سوره)\b|^(surah|surat|sura|soorah|soora)\s/;
-  const hasKeyword = keyword.test(lower) || /\b(surah|surat|sura|soorah|soora)\b/.test(lower) || /سور[ۃةہه]/.test(raw);
+  // Every common way of writing "Surah": sureh, sura, surat, suratul, surah-e, soorah, sorah, sooreh, سورت …
+  // "sure" counts only as the first word ("sure yaseen"), so the English word "sure" is not taken for it.
+  const surahWord = /(^|\s)(suratul|surat-ul|surah-e|surah|surat|sureh|sura|soorah|soorat|soora|sooreh|sorah|surha|suraah|surahh)(?=\s|$)/g;
+  const hasKeyword = /(^|\s)(suratul|surat-ul|surah-e|surah|surat|sureh|sura|soorah|soorat|soora|sooreh|sorah|surha|suraah|surahh)(?=\s|$)/.test(lower) || /^sure\s/.test(lower) || /سور[ۃةہهت]/.test(raw);
   const rest = lower
-    .replace(/\b(surah|surat|sura|soorah|soora|surha|suraah|surahh)\b/g, " ")
-    .replace(/سور[ۃةہه]/g, " ")
+    .replace(surahWord, " ")
+    .replace(/^sure\s/, " ")
+    .replace(/سور[ۃةہهت]/g, " ")
     .replace(/\b(no|number|num|nr|padhna|padhni|parhna|parhni|read|open|sharif|shareef|recite|tilawat|ki|ka|ke|ko|the|please|pls|hai|he|karo|karna|karni|sunao|sunni|listen|audio|full|complete|puri|poori|mujhe|chahiye|dikhao)\b\.?/g, " ")
     .replace(/\s+/g, " ").trim();
   if (!rest) return null;
@@ -2377,6 +2391,9 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
   const loader = document.getElementById("aiLoadingIndicator");
   const content = document.getElementById("resultCardContent");
 
+  // Every new search (even an empty one) makes any pending AI answer stale.
+  const thisToken = ++currentSearchToken;
+
   if (!query) {
     if (box) box.style.display = "none";
     return;
@@ -2392,7 +2409,8 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
   }
 
   // 1. Instant Surah Detection (Directly opens full Surah Sanctuary for elders)
-  const matchedSurah = detectSurahInQuery(query);
+  // Only a deliberate search (Enter, Search button, voice) opens the reader; typing never does.
+  const matchedSurah = isExplicitSearch ? detectSurahInQuery(query) : null;
   if (matchedSurah && typeof openModal === "function") {
     openModal(matchedSurah);
     if (box) box.style.display = "none";
@@ -2404,7 +2422,6 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
 
   // 1.5 Greetings and small talk ("hi", "salam", "thanks"): a warm local welcome, no AI call
   if (isGreeting(query)) {
-    ++currentSearchToken;
     if (box) box.style.display = "block";
     if (loader) loader.style.display = "none";
     if (content) { content.style.display = "block"; content.innerHTML = greetingCardHtml(query); }
@@ -2412,10 +2429,8 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
     return;
   }
 
-  const thisToken = ++currentSearchToken;
-
-  // 2. Cloudflare Worker AI Gateway trigger
-  const hasAi = Boolean(SUKUN_WORKER_ENDPOINT);
+  // 2. Cloudflare Worker AI Gateway trigger (only on a deliberate search, never while typing)
+  const hasAi = Boolean(SUKUN_WORKER_ENDPOINT) && isExplicitSearch;
 
   const localResult = findBestDuaMatch(query);
 
@@ -2474,6 +2489,7 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
   }
 
   // 3. Fallback to best local match if AI offline
+  if (thisToken !== currentSearchToken) return;
   if (loader) loader.style.display = "none";
   if (content) content.style.display = "block";
 
@@ -2489,7 +2505,7 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
 function selectTopicPill(searchTerm) {
   const inputElem = document.getElementById("searchQuery");
   if (inputElem) inputElem.value = searchTerm;
-  executeSearch(searchTerm, true);
+  executeSearch(searchTerm, true, true);
 }
 
 // Conversational Spiritual Companion Engine (Intelligent, Dignified & Professional Islamic Guidance)
@@ -2741,7 +2757,8 @@ function loadTasbihFromStorage() {
       tasbihState.count = data.count || 0;
       tasbihState.target = data.target || 33;
       tasbihState.completedRounds = data.completedRounds || 0;
-      tasbihState.dhikrIndex = data.dhikrIndex || 0;
+      const savedIndex = Math.floor(Number(data.dhikrIndex)) || 0;
+      tasbihState.dhikrIndex = Math.max(0, Math.min(TasbihDhikrList.length - 1, savedIndex));
       tasbihState.soundEnabled = data.soundEnabled !== false;
       tasbihState.vibrateEnabled = data.vibrateEnabled !== false;
     }
@@ -2954,48 +2971,49 @@ function updateModalBackButton(ctx) {
 
 function navigateModalBack(fromPopState = false) {
   const ctx = currentModalContext;
+  // Remember whether the modal pushed a history entry; this function handles that entry
+  // itself, so closeModal() must not pop it as well.
+  const hadHistory = modalHistoryActive;
+  modalHistoryActive = false;
   closeModal();
 
-  if (ctx === 'hadith') {
-    openQuranDrawer('hadith', drawerFocusOn);
-  } else if (ctx === 'surah') {
-    openQuranDrawer('surahs', drawerFocusOn);
-  } else if (ctx === 'parah') {
-    openQuranDrawer('parahs', drawerFocusOn);
-  }
-
-  if (!fromPopState && modalHistoryActive) {
-    modalHistoryActive = false;
+  const drawerTab = ctx === 'hadith' ? 'hadith' : ctx === 'surah' ? 'surahs' : ctx === 'parah' ? 'parahs' : null;
+  if (!fromPopState && hadHistory) {
     try {
-      window.history.back();
+      // Going back to the library: the modal's entry becomes the drawer's entry (no popstate,
+      // which would close the drawer again). Otherwise pop the entry the modal pushed.
+      if (drawerTab) window.history.replaceState({ sukunDrawerOpen: true, tab: drawerTab }, '');
+      else window.history.back();
     } catch (e) {}
-  } else {
-    modalHistoryActive = false;
   }
+  if (drawerTab) openQuranDrawer(drawerTab, drawerFocusOn);
 }
 
 function openModal(type) {
   const modal = document.getElementById("globalModal");
   const title = document.getElementById("modalTitle");
   const body = document.getElementById("modalBody");
+  // A Parah that was waiting to auto-play must not start inside another reader.
+  parahPlayer.wantPlay = false;
+  activeParahReader = null;
 
   if (type === 'waqia' && currentSearchResult) {
     currentModalContext = 'waqia';
     updateModalBackButton('waqia');
     pushModalHistoryState('waqia');
-    title.innerText = currentSearchResult.title + " • Hadith Background & Story";
+    title.innerText = (currentSearchResult.title || "") + " • Hadith Background & Story";
     body.innerHTML = `
       <div style="margin-bottom: 24px;">
         <span style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-muted); display: block; margin-bottom: 8px;">Historical Background & Hadith Event:</span>
-        <p style="color: var(--text-cream); font-size: 0.95rem; line-height: 1.85;">${currentSearchResult.waqia || 'Authentic Prophetic tradition transmitted via Sahih narration.'}</p>
+        <p style="color: var(--text-cream); font-size: 0.95rem; line-height: 1.85;">${escapeHtml(currentSearchResult.waqia || 'Authentic Prophetic tradition transmitted via Sahih narration.')}</p>
       </div>
       <div style="background: var(--bg-card-inner); padding: 18px 20px; border-left: 2px solid var(--gold-primary); margin-bottom: 22px;">
         <span style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-muted); display: block; margin-bottom: 6px;">Authentic Reference:</span>
-        <strong style="color: var(--gold-bright); font-size: 0.95rem;">${currentSearchResult.reference}</strong>
+        <strong style="color: var(--gold-bright); font-size: 0.95rem;">${escapeHtml(currentSearchResult.reference)}</strong>
       </div>
       <div>
         <span style="font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-muted); display: block; margin-bottom: 8px;">Spiritual Lesson:</span>
-        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.75;">${currentSearchResult.lesson || 'Strengthens your connection with Allah through conscious remembrance.'}</p>
+        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.75;">${escapeHtml(currentSearchResult.lesson || 'Strengthens your connection with Allah through conscious remembrance.')}</p>
       </div>
     `;
   } else if (type === 'saved') {
@@ -3010,12 +3028,12 @@ function openModal(type) {
       body.innerHTML = ayahsHtml + (ayahsHtml ? `<h3 class="saved-section-title">Saved Duas (${savedDuas.length})</h3>` : "") + savedDuas.map(d => `
         <div style="border-bottom: 1px solid var(--border-subtle); padding: 20px 0;">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
-            <h4 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-bright);">${d.title}</h4>
-            <button onclick="removeSavedDua('${d.id}')" style="background: none; border: none; color: #dc2626; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer;">Remove</button>
+            <h4 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-bright);">${escapeHtml(d.title)}</h4>
+            <button type="button" data-remove-saved-dua="${escapeHtml(d.id)}" style="background: none; border: none; color: #dc2626; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer;">Remove</button>
           </div>
-          <p style="font-family: var(--font-arabic); font-size: 1.6rem; color: #0d2c3f; text-align: right; direction: rtl; line-height: 2.2; margin-bottom: 10px;">${d.arabic}</p>
-          <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">${d.translationEnglish || d.roman}</p>
-          <div style="font-size: 0.72rem; color: var(--gold-muted); margin-top: 8px;">${d.reference}</div>
+          <p style="font-family: var(--font-arabic); font-size: 1.6rem; color: #0d2c3f; text-align: right; direction: rtl; line-height: 2.2; margin-bottom: 10px;">${escapeHtml(d.arabic)}</p>
+          <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">${escapeHtml(d.translationEnglish || d.roman)}</p>
+          <div style="font-size: 0.72rem; color: var(--gold-muted); margin-top: 8px;">${escapeHtml(d.reference)}</div>
         </div>
       `).join('');
     }
@@ -3078,6 +3096,11 @@ function closeModal() {
   if (audioElem) audioElem.pause();
   if (parahPlayer.audio) stopParahPlayback();
   if (hifzPlayer.audio) stopHifz();
+  parahPlayer.wantPlay = false;
+  activeParahReader = null;
+  stopAyahChain(); // also clears the sleep timer
+  pauseDrawerAudio();
+  clearHifzHide();
   if (currentAyahAudioObj) {
     currentAyahAudioObj.pause();
     currentAyahAudioObj = null;
@@ -3093,7 +3116,12 @@ function closeModal() {
   endReadingSession();
   document.body.style.overflow = "auto";
   currentModalContext = null;
-  modalHistoryActive = false;
+  // Closing with ✕ or Escape also removes the history entry the modal pushed.
+  // (The Back button and popstate clear modalHistoryActive first, so they never pop twice.)
+  if (modalHistoryActive) {
+    modalHistoryActive = false;
+    try { window.history.back(); } catch (e) {}
+  }
 }
 
 // ================= 11. QURANIC TILAWAT SANCTUARY READER =================
@@ -3112,6 +3140,9 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
   }
 
   beginReadingSession("surah", surah.number, surahKey, `Surah ${surah.title}`);
+  // An entry that holds only part of a Surah (Ayat-ul-Kursi = 2:255) starts at its own Ayah.
+  const firstAyah = Number(surah.ayahs[0] && surah.ayahs[0].ayahNumber) || 1;
+  const excerptFirstAyah = firstAyah > 1 ? firstAyah : 0;
   const totalHasanat = surah.ayahs.reduce((acc, a) => acc + (typeof calculateArabicHasanat === 'function' ? calculateArabicHasanat(a.arabic) : (a.arabic.length * 10)), 0);
 
   titleElem.innerHTML = `
@@ -3165,10 +3196,10 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
           <span style="color: var(--text-muted); font-size: 0.74rem;">Full Studio Tilawat Audio</span>
         </div>
       </div>
-      <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" data-surah-audio="${surah.number}" src="${surahAudioUrl(surah.number)}"></audio>
+      <audio controls controlsList="nodownload" style="height: 38px; max-width: 340px; outline: none; border-radius: 20px;" data-surah-audio="${surah.number}"${excerptFirstAyah ? ` data-surah-ayah="${excerptFirstAyah}"` : ""} src="${excerptFirstAyah && surah.audioUrl ? escapeHtml(surah.audioUrl) : surahAudioUrl(surah.number)}"></audio>
       ${reciterSelectHtml()}
     </div>
-    ${hifzBoxHtml(surah.number, surah.ayahs.length)}
+    ${hifzBoxHtml(surah.number, surah.ayahs.length, firstAyah)}
 
     <!-- Mode Selector Tabs -->
     <div class="surah-tabs-bar">
@@ -3316,7 +3347,7 @@ function shareAyahCard(btn, surahNum, ayahNum) {
 function shareDailyDua() {
   const d = currentDailyDua;
   if (!d || !window.SukunShare) return;
-  const reference = String(d.reference).replace(/s*[https?:[^]]*]/g, "").replace(/s*(https?:[^)]*)/g, "").trim();
+  const reference = String(d.reference).replace(/\s*\[https?:[^\]]*\]/g, "").replace(/\s*\(https?:[^)]*\)/g, "").trim();
   window.SukunShare.open({ type: "dua", title: d.title, arabic: d.arabic, translation: d.translationEnglish, transliteration: d.roman, reference, url: location.origin + location.pathname + "#daily-dua" });
 }
 
@@ -3325,7 +3356,7 @@ function copySingleAyah(num) {
 }
 
 function removeSavedDua(id) {
-  savedDuas = savedDuas.filter(d => d.id !== id);
+  savedDuas = savedDuas.filter(d => String(d.id) !== String(id));
   localStorage.setItem("sukun_saved_list", JSON.stringify(savedDuas));
   updateSavedBadge();
   updateDailyBookmarkUI();
@@ -3454,10 +3485,10 @@ function updateAyahNote(id, value) {
 
 function removeAyahBookmark(id) {
   const list = loadAyahBookmarks();
-  const item = list.find(b => b.id === id);
+  const item = list.find(b => String(b.id) === String(id));
   if (!item) return;
   if (item.note && !confirm("Remove this Ayah from Saved? Your note on it will be deleted too.")) return;
-  saveAyahBookmarks(list.filter(b => b.id !== id));
+  saveAyahBookmarks(list.filter(b => b !== item));
   openModal('saved');
 }
 
@@ -3480,13 +3511,13 @@ function savedAyahsHtml() {
     <h4>${escapeHtml(b.surah)} · Ayah ${Number(b.a)}</h4>
     <div class="saved-ayah-actions">
       <button type="button" class="action-btn" onclick="openSavedAyah(${Number(b.s)}, ${Number(b.a)})">Open</button>
-      <button type="button" class="saved-remove" onclick="removeAyahBookmark('${escapeHtml(b.id)}')">Remove</button>
+      <button type="button" class="saved-remove" data-remove-ayah-bookmark="${escapeHtml(b.id)}">Remove</button>
     </div>
   </div>
   ${b.arabic ? `<p class="saved-ayah-ar" lang="ar" dir="rtl">${escapeHtml(b.arabic)}</p>` : ""}
   ${meaning ? `<p class="saved-ayah-tr"${isUrdu ? ' lang="ur" dir="rtl"' : ""}>${escapeHtml(meaning)}</p>` : ""}
   <label class="saved-ayah-note-label" for="note_${escapeHtml(b.id.replace(":", "_"))}">My note</label>
-  <textarea class="saved-ayah-note" id="note_${escapeHtml(b.id.replace(":", "_"))}" maxlength="${AYAH_NOTE_MAX}" rows="2" placeholder="Write a reflection or reminder for yourself…" oninput="updateAyahNote('${escapeHtml(b.id)}', this.value)">${escapeHtml(b.note || "")}</textarea>
+  <textarea class="saved-ayah-note" id="note_${escapeHtml(b.id.replace(":", "_"))}" maxlength="${AYAH_NOTE_MAX}" rows="2" placeholder="Write a reflection or reminder for yourself…" oninput="updateAyahNote(this.closest('.saved-ayah').dataset.id, this.value)">${escapeHtml(b.note || "")}</textarea>
   <span class="saved-ayah-status" aria-live="polite"></span>
 </div>`;
   }).join("");
@@ -3622,10 +3653,18 @@ function sumRecitedHasanat(ctx) {
 // (Juz number for openParahModal, Surah key for openModal).
 function beginReadingSession(kind, num, open, title) {
   stopReadingObserver();
+  // A new reader opens: stop whatever the previous one was playing.
+  stopAyahChain();
+  if (hifzPlayer.audio) stopHifz();
+  if (parahPlayer.playing) stopParahPlayback();
+  clearHifzHide();
   activeReading = { id: kind + ":" + num, kind, num, open, title, trackAfter: Date.now() + 1500 };
   const store = loadReadingStore();
   const ctx = store.contexts[activeReading.id] || (store.contexts[activeReading.id] = { recited: {} });
-  Object.assign(ctx, { kind, num, open, title, updatedAt: Date.now() });
+  // Ayat-ul-Kursi shares the "surah:2" record (Ayah 255 of Al-Baqarah); it must not turn
+  // that record's "Continue reading" link into Ayat-ul-Kursi.
+  if (open === "ayatul-kursi" && ctx.open && ctx.open !== open) Object.assign(ctx, { kind, num, updatedAt: Date.now() });
+  else Object.assign(ctx, { kind, num, open, title, updatedAt: Date.now() });
   // "Continue reading" moves to this Surah/Parah only once an Ayah is actually read or scrolled to.
   saveReadingStore(store);
   currentSessionHasanat = sumRecitedHasanat(ctx);
@@ -3976,6 +4015,8 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
   ayahChain.auto = false;
   if (currentAyahAudioObj && currentAyahAudioObj !== ayahChain.audio) currentAyahAudioObj.pause();
   stopSpeaking();
+  pauseDrawerAudio();
+  const chainReadingId = activeReading ? activeReading.id : null;
   if (parahPlayer.playing) { parahPlayer.audio.pause(); parahPlayer.playing = false; updateParahPlayerUi("Paused"); }
   if (hifzPlayer.playing) { clearTimeout(hifzPlayer.timer); hifzPlayer.audio.pause(); hifzPlayer.playing = false; hifzUi("Paused", false); }
 
@@ -4009,6 +4050,8 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
 
   const goNext = () => {
     if (currentAyahAudioObj !== audio || ayahChain.key !== key) return;
+    // Another reader opened meanwhile: never mark an Ayah in the wrong Surah/Parah.
+    if ((activeReading ? activeReading.id : null) !== chainReadingId) return;
     markAyahRead(key, hasanat, label, auto);
     const next = ayahChainNextBtn(1);
     if (!next) { stopAyahChain(ayahChain.surah ? "Finished. May Allah accept it from you." : ""); return; }
@@ -4029,7 +4072,8 @@ function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
   };
   audio.onerror = fallback;
   audio.src = ayahAudioUrl(String(surahNum).padStart(3, '0'), String(ayahNum).padStart(3, '0'));
-  audio.play().catch(fallback);
+  // AbortError only means a newer play() or a new src replaced this one: not a failure.
+  audio.play().catch(err => { if (err && err.name === "AbortError") return; fallback(); });
   ayahChainMedia();
   updateAyahChainBar();
 }
@@ -4160,8 +4204,12 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
       fetch(`https://api.alquran.cloud/v1/surah/${s.number}/editions/quran-uthmani,ur.jalandhry,en.sahih`),
       ensureUrduRomanDict()
     ]);
-    if (res.ok) {
+    // The person may have closed this Surah (or opened another) while it was loading.
+    if (!activeReading || activeReading.id !== readingId) return;
+    if (!res.ok) throw new Error("Quran text request failed: " + res.status);
+    {
       const data = await res.json();
+      if (!activeReading || activeReading.id !== readingId) return;
       const arabicAyahs = data.data?.[0]?.ayahs || [];
       if (arabicAyahs[0]) arabicAyahs[0].text = stripLeadingBismillah(arabicAyahs[0].text, s.number);
       const urduAyahs = data.data?.[1]?.ayahs || [];
@@ -4200,28 +4248,28 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
                   ${ayahSaveButtonHtml(s.number, a.numberInSurah)}
                 </div>
               </div>
-              <p class="ayah-arabic-text" id="ayahText_${a.numberInSurah}">${a.text}</p>
+              <p class="ayah-arabic-text" id="ayahText_${a.numberInSurah}">${escapeHtml(a.text)}</p>
               <div class="ayah-roman-bar">
                 <span class="ayah-roman-tag">Talaffuz (Pronunciation)</span>
-                <p class="ayah-roman-text">${transliterateArabic(a.text)}</p>
+                <p class="ayah-roman-text">${escapeHtml(transliterateArabic(a.text))}</p>
               </div>
 
               <!-- 1. Roman Urdu Matlab Block (Default) -->
               <div class="translation-block block-roman block-hinglish ${activeReaderLang === 'roman' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'roman' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
                 <div class="hinglish-matlab-card roman-matlab-card">
                   <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab):</span>
-                  <p class="hinglish-matlab-text roman-matlab-text">${transliterateUrduToHinglish(urduText)}</p>
+                  <p class="hinglish-matlab-text roman-matlab-text">${escapeHtml(transliterateUrduToHinglish(urduText))}</p>
                 </div>
               </div>
 
               <!-- 2. Urdu Script Block -->
               <div class="translation-block block-urdu ${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'urdu' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-                ${urduText ? `<div class="ayah-urdu-text">${urduText}</div>${urduSayBtnHtml()}` : ''}
+                ${urduText ? `<div class="ayah-urdu-text">${escapeHtml(urduText)}</div>${urduSayBtnHtml()}` : ''}
               </div>
 
               <!-- 3. English Translation Block -->
               <div class="translation-block block-english ${activeReaderLang === 'english' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'english' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
-                ${enText ? `<div class="ayah-english-text">${enText}</div>` : ''}
+                ${enText ? `<div class="ayah-english-text">${escapeHtml(enText)}</div>` : ''}
               </div>
             </div>
           `;
@@ -4230,6 +4278,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
     }
   } catch (err) {
     console.warn("Could not load dynamic Quran text:", err);
+    if (!activeReading || activeReading.id !== readingId) return;
     const container = document.getElementById("dynamicAyahsContainer");
     if (container) {
       container.innerHTML = `
@@ -5039,7 +5088,11 @@ function showMoreHadiths() {
   updateHadithMoreButton();
 }
 
+// Shared by chapter loads and Hadith-number jumps: only the latest request may draw the feed.
+let hadithRequestToken = 0;
+
 async function loadHadithChapter(collectionId, sectionId) {
+  const requestToken = ++hadithRequestToken;
   currentHadithBook = collectionId;
   currentHadithSection = parseInt(sectionId, 10) || 1;
   sectionId = currentHadithSection;
@@ -5072,6 +5125,7 @@ async function loadHadithChapter(collectionId, sectionId) {
       fetchHadithJson(`eng-${slug}/sections/${sectionId}.json`),
       ensureUrduRomanDict()
     ]);
+    if (requestToken !== hadithRequestToken) return;
 
     if (!araRes || !araRes.hadiths || araRes.hadiths.length === 0) {
       throw new Error("No Hadiths returned from repository");
@@ -5105,6 +5159,7 @@ async function loadHadithChapter(collectionId, sectionId) {
     updateHadithMoreButton();
   } catch (err) {
     console.warn("Hadith chapter load error:", err);
+    if (requestToken !== hadithRequestToken) return;
     if (currentHadithBook !== collectionId || currentHadithSection !== sectionId) return;
     const fallbackCollection = AuthenticHadithRegistry[collectionId] || AuthenticHadithRegistry["bukhari"];
     feed.innerHTML = `
@@ -5130,6 +5185,7 @@ async function jumpToHadithNumber(collectionId) {
   const feed = document.getElementById("hadithFeedContainer");
   if (!feed) return;
 
+  const requestToken = ++hadithRequestToken;
   feed.innerHTML = hadithLoadingHtml(`Loading Hadith ${num}…`);
 
   try {
@@ -5139,6 +5195,7 @@ async function jumpToHadithNumber(collectionId) {
       fetchHadithJson(`eng-${slug}/${num}.json`),
       ensureUrduRomanDict()
     ]);
+    if (requestToken !== hadithRequestToken) return;
 
     if (!araRes || !araRes.hadiths || !araRes.hadiths[0]) {
       throw new Error("Hadith not found");
@@ -5165,6 +5222,7 @@ async function jumpToHadithNumber(collectionId) {
         ${num < meta.totalHadiths ? `<button type="button" class="hd-pager-btn hd-pager-next" onclick="${go(num + 1)}">Hadith ${num + 1} →</button>` : '<span></span>'}
       </nav>`;
   } catch (err) {
+    if (requestToken !== hadithRequestToken) return;
     showToast(`Could not find Hadith ${num} in ${meta.name}.`);
     loadHadithChapter(collectionId, currentHadithSection || 1);
   }
@@ -5380,7 +5438,10 @@ function renderDrawerSurahs(filterQuery = '') {
   const container = document.getElementById("drawerSurahsGrid");
   if (!container) return;
   const allSurahs = getGlobalSurahs();
-  const q = filterQuery.toLowerCase().trim();
+  // "sureh kahf", "sura mulk", "suratul kahf": the word for Surah itself is not part of the name.
+  const q = filterQuery.toLowerCase().trim()
+    .replace(/^(suratul|surat-ul|surah-e|surah|surat|sureh|sure|sura|soorah|soorat|soora|sooreh|sorah)\s+/, "")
+    .replace(/^سور[ۃةہهت]\s+/, "").trim();
 
   // Same spelling-tolerant matching as the main search: "yaseen" finds Ya-Sin, "kahaf" finds Al-Kahf.
   const qKeys = q && typeof surahLatinKeys === "function" ? surahLatinKeys(q).filter(k => k.length >= 2) : [];
@@ -5404,7 +5465,7 @@ function renderDrawerSurahs(filterQuery = '') {
         if (getGlobalSurahs().length > 0) renderDrawerSurahs(filterQuery);
       }, 150);
     } else {
-      container.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 25px;">No Surah found matching "${filterQuery}".</p>`;
+      container.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 25px;">No Surah found matching "${escapeHtml(filterQuery)}".</p>`;
     }
     return;
   }
@@ -5467,7 +5528,7 @@ function setReciter(id) {
   document.querySelectorAll(".reciter-name").forEach(el => { el.textContent = r.name + " Recitation"; });
   document.querySelectorAll("audio[data-surah-audio]").forEach(au => {
     au.pause();
-    au.src = surahAudioUrl(au.dataset.surahAudio, r);
+    au.src = au.dataset.surahAyah ? ayahAudioUrl(au.dataset.surahAudio, au.dataset.surahAyah, r) : surahAudioUrl(au.dataset.surahAudio, r);
   });
   // A Parah that is playing carries on from the same Ayah with the new reciter.
   if (parahPlayer.playing) playParahAyah(parahPlayer.idx);
@@ -5524,6 +5585,8 @@ function playParahAyah(i) {
   if (i >= list.length) { stopParahPlayback("Finished. May Allah accept it from you."); return; }
   const a = list[i];
   if (currentAyahAudioObj) { currentAyahAudioObj.pause(); currentAyahAudioObj = null; }
+  pauseDrawerAudio();
+  setAyahSleep("off", true);
   parahPlayer.idx = i;
   parahPlayer.juz = reader.juzNumber;
   parahPlayer.playing = true;
@@ -5538,7 +5601,11 @@ function playParahAyah(i) {
   au.src = ayahAudioUrl(a.surah.number, a.numberInSurah);
   au.play().catch(() => {});
   // Make sure the Ayah is on the page, then follow it.
-  while (reader.rendered <= i && reader.rendered < list.length) renderNextParahBatch();
+  while (reader.rendered <= i && reader.rendered < list.length) {
+    const before = reader.rendered;
+    renderNextParahBatch();
+    if (reader.rendered <= before) break; // nothing more could be rendered (reader closed): stop, never spin
+  }
   document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing"));
   const btn = document.getElementById("readBtn_" + a.number);
   const card = btn && btn.closest(".quran-ayah-card");
@@ -5552,19 +5619,20 @@ function playParahAyah(i) {
 // ---- Hifz: repeat one Ayah or a range, as many times as you like (EveryAyah files of the chosen Qari) ----
 const hifzPlayer = { audio: null, surah: 0, list: [], i: 0, rep: 0, times: 3, mode: "each", playing: false, timer: 0 };
 
-function hifzBoxHtml(surahNum, count) {
+function hifzBoxHtml(surahNum, count, firstAyah = 1) {
   const n = Math.max(1, Number(count) || 1);
+  const first = Math.max(1, Number(firstAyah) || 1), last = first + n - 1;
   const opts = [1, 3, 5, 7, 10, 20].map(v => `<option value="${v}"${v === 3 ? " selected" : ""}>${v} ${v === 1 ? "time" : "times"}</option>`).join("") + `<option value="0">Until I stop</option>`;
   return `<details class="hifz-box" data-hifz-surah="${Number(surahNum)}">
       <summary>Repeat for memorising (Hifz)</summary>
       <div class="hifz-row">
-        <label>From Ayah <input type="number" class="hifz-from" min="1" max="${n}" value="1" inputmode="numeric"></label>
-        <label>To Ayah <input type="number" class="hifz-to" min="1" max="${n}" value="1" inputmode="numeric"></label>
+        <label>From Ayah <input type="number" class="hifz-from" min="${first}" max="${last}" value="${first}" inputmode="numeric"></label>
+        <label>To Ayah <input type="number" class="hifz-to" min="${first}" max="${last}" value="${first}" inputmode="numeric"></label>
         <label>Repeat <select class="hifz-times">${opts}</select></label>
         <label>How <select class="hifz-mode"><option value="each">Each Ayah, then the next</option><option value="range">The whole range together</option></select></label>
       </div>
       <div class="hifz-row">
-        <button type="button" class="primary-btn hifz-play" onclick="toggleHifz(this, ${Number(surahNum)}, ${n})"><span>▶ Start</span></button>
+        <button type="button" class="primary-btn hifz-play" onclick="toggleHifz(this, ${Number(surahNum)}, ${n}, ${first})"><span>▶ Start</span></button>
         <button type="button" class="action-btn" onclick="stopHifz()">■ Stop</button>
         <span class="hifz-status" role="status">Choose the Ayahs, then press Start.</span>
       </div>
@@ -5603,6 +5671,18 @@ function setHifzStatus(n, v) {
 }
 
 // Hide / Peek: the Arabic (and its pronunciation) is hidden; tapping an Ayah shows it until tapped again.
+// Shows the Arabic again (the Hifz "hide to test yourself" mode belongs to one reader only).
+function clearHifzHide() {
+  document.querySelectorAll(".hifz-hidden").forEach(el => el.classList.remove("hifz-hidden"));
+  document.querySelectorAll(".is-peek").forEach(el => el.classList.remove("is-peek"));
+}
+
+// The Surah player started from the library drawer.
+function pauseDrawerAudio() {
+  const drawerAudio = document.getElementById("drawerAudioPlayer");
+  if (drawerAudio) drawerAudio.pause();
+}
+
 function toggleHifzHide(cb) {
   const scope = cb.closest(".modal-content, .quran-slide-drawer, .quran-reader, main") || document.body;
   scope.classList.toggle("hifz-hidden", cb.checked);
@@ -5647,7 +5727,7 @@ function stopHifz(message) {
   hifzUi(message || "Choose the Ayahs, then press Start.", false);
 }
 
-function toggleHifz(btn, surahNum, count) {
+function toggleHifz(btn, surahNum, count, firstAyah = 1) {
   if (hifzPlayer.playing) {
     clearTimeout(hifzPlayer.timer);
     if (hifzPlayer.audio) hifzPlayer.audio.pause();
@@ -5655,9 +5735,11 @@ function toggleHifz(btn, surahNum, count) {
     hifzUi("Paused", false);
     return;
   }
+  pauseDrawerAudio();
   if (hifzPlayer.list.length && hifzPlayer.surah === surahNum && hifzPlayer.i > 0) { hifzPlayer.playing = true; playHifzStep(); return; }
   const box = btn.closest(".hifz-box");
-  const clamp = v => Math.max(1, Math.min(count, Math.round(Number(v)) || 1));
+  const first = Math.max(1, Number(firstAyah) || 1), last = first + Math.max(1, Number(count) || 1) - 1;
+  const clamp = v => Math.max(first, Math.min(last, Math.round(Number(v)) || first));
   const from = clamp(box.querySelector(".hifz-from").value), to = clamp(box.querySelector(".hifz-to").value);
   box.querySelector(".hifz-from").value = Math.min(from, to);
   box.querySelector(".hifz-to").value = Math.max(from, to);
@@ -5751,7 +5833,7 @@ function renderDrawerParahs(filterQuery = '') {
         if (getGlobalParahs().length > 0) renderDrawerParahs(filterQuery);
       }, 150);
     } else {
-      container.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 25px;">No Parah (Juz) found matching "${filterQuery}".</p>`;
+      container.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 25px;">No Parah (Juz) found matching "${escapeHtml(filterQuery)}".</p>`;
     }
     return;
   }
@@ -5823,16 +5905,31 @@ function renderDrawerHadith(filterQuery = '') {
 // ==========================================================================
 // 16. DEDICATED DIGITAL TASBIH MODAL CONTROLLERS
 // ==========================================================================
+let tasbihHistoryActive = false;
+
 function openTasbihModal() {
   const modal = document.getElementById("tasbihModal");
   if (modal) modal.style.display = "flex";
   document.body.style.overflow = "hidden";
+  // A history entry, so the phone's Back button closes the Tasbih instead of leaving the page.
+  if (!tasbihHistoryActive) {
+    try {
+      window.history.pushState({ sukunTasbihOpen: true }, '');
+      tasbihHistoryActive = true;
+    } catch (e) {}
+  }
 }
 
-function closeTasbihModal() {
+function closeTasbihModal(fromPopState = false) {
   const modal = document.getElementById("tasbihModal");
   if (modal) modal.style.display = "none";
   document.body.style.overflow = "auto";
+  if (tasbihHistoryActive) {
+    tasbihHistoryActive = false;
+    if (fromPopState !== true) {
+      try { window.history.back(); } catch (e) {}
+    }
+  }
 }
 
 // ==========================================================================
@@ -5938,43 +6035,66 @@ async function sendFollowUpMessage() {
     container.scrollTop = container.scrollHeight;
   }
 
+  // A verified local Dua for this message (or the general fallback Dua when nothing matches).
+  const showLocalDua = () => {
+    const localFallback = findBestDuaMatch(userText);
+    const dua = (localFallback && localFallback.match) ? localFallback.match : getFallbackDua();
+    currentSearchResult = dua;
+    displaySearchResult(dua, false);
+  };
+  const isFullDua = (d) => Boolean(d && d.title && d.arabic && d.reference);
+
   try {
     const aiResponse = await fetchScriptureFromAI(userText);
     const typingElem = document.getElementById(typingId);
     if (typingElem) typingElem.remove();
 
-    if (aiResponse) {
+    if (aiResponse && typeof aiResponse.reply === "string" && aiResponse.reply.trim()) {
+      // The Worker answers with { reply }: that text is the chat answer.
+      appendChatMessage('model', aiResponse.reply);
+      if (isFullDua(aiResponse)) {
+        currentSearchResult = aiResponse;
+        displaySearchResult(aiResponse, false);
+      } else {
+        showLocalDua();
+      }
+    } else if (isFullDua(aiResponse)) {
       const counselText = generateConversationalCounsel(aiResponse, userText);
       appendChatMessage('model', counselText);
+      currentSearchResult = aiResponse;
       displaySearchResult(aiResponse, false);
     } else {
       appendChatMessage('model', '', { kind: 'offline' });
-      const localFallback = findBestDuaMatch(userText);
-      if (localFallback && localFallback.match) {
-        displaySearchResult(localFallback.match, false);
-      }
+      showLocalDua();
     }
   } catch (err) {
     console.warn("Follow-up error:", err);
     const typingElem = document.getElementById(typingId);
     if (typingElem) typingElem.remove();
     appendChatMessage('model', '', { kind: 'offline' });
-    const localFallback = findBestDuaMatch(userText);
-    if (localFallback && localFallback.match) {
-      displaySearchResult(localFallback.match, false);
-    }
+    showLocalDua();
   }
 }
 
 function escapeHtml(text) {
-  if (!text) return "";
-  return text
+  return String(text ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 }
+
+// Saved list "Remove" buttons: ids come from data attributes (a restored backup may hold any
+// characters), never from inline JavaScript.
+document.addEventListener("click", (e) => {
+  const t = e.target && e.target.closest ? e.target : null;
+  if (!t) return;
+  const duaBtn = t.closest("[data-remove-saved-dua]");
+  if (duaBtn) { removeSavedDua(duaBtn.dataset.removeSavedDua); return; }
+  const ayahBtn = t.closest("[data-remove-ayah-bookmark]");
+  if (ayahBtn) removeAyahBookmark(ayahBtn.dataset.removeAyahBookmark);
+});
 
 // Global key handlers
 document.addEventListener("keydown", (e) => {
@@ -5998,12 +6118,15 @@ window.addEventListener("popstate", (e) => {
   const drawer = document.getElementById("quranDrawer");
   const tasbih = document.getElementById("tasbihModal");
 
-  if (modal && modal.style.display !== "none") {
+  // Never calls history.back() from here (the entry is already popped), so no popstate loop.
+  if (tasbihHistoryActive && tasbih && tasbih.style.display === "flex") {
+    closeTasbihModal(true);
+  } else if (modal && modal.style.display !== "none") {
     navigateModalBack(true);
   } else if (drawer && drawer.classList.contains("open")) {
     closeQuranDrawer();
   } else if (tasbih && tasbih.style.display !== "none") {
-    closeTasbihModal();
+    closeTasbihModal(true);
   }
 });
 

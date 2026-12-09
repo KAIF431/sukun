@@ -127,7 +127,7 @@ print(json.dumps(res))
     for (const w of ["390", "1440"]) {
       const info = r[w];
       check(`at ${w}px renders Sehri/Iftar, 30-day table, 2 verified Duas, zero overflow`, info.sehri.includes("5:10") && info.iftar.includes("6:18") && info.tableRows === 30 && info.duas === 2 && !info.overflow, JSON.stringify(info));
-      check(`at ${w}px saves fasting tracker in localStorage`, info.trackerText === "2 / 30 days fasted" && JSON.stringify(info.savedDays) === "[1,5]", JSON.stringify(info));
+      check(`at ${w}px saves fasting tracker in localStorage`, info.trackerText === "2 / 30 days fasted" && JSON.stringify((info.savedDays && info.savedDays.days) || info.savedDays) === "[1,5]" && info.savedDays.year > 1400, JSON.stringify(info));
     }
     check("zero uncaught page errors", r.errors.length === 0, JSON.stringify(r.errors));
   } finally {

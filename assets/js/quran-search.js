@@ -133,6 +133,7 @@
       prev.addEventListener("click", function () {
         state.page = Math.max(0, state.page - 1);
         render();
+        focusPager(".qs-pager-btn:first-of-type");
       });
 
       const pageInfo = document.createElement("span");
@@ -146,6 +147,7 @@
       next.addEventListener("click", function () {
         state.page = Math.min(totalPages - 1, state.page + 1);
         render();
+        focusPager(".qs-pager-btn:last-of-type");
       });
 
       pager.appendChild(prev);
@@ -155,10 +157,19 @@
     }
   }
 
+  function focusPager(selector) {
+    const box = document.getElementById("drawerQsearchResults");
+    if (!box) return;
+    let target = box.querySelector(selector);
+    if (!target || target.disabled) target = box.querySelector(".qs-pager-btn:not([disabled])");
+    if (target && typeof target.focus === "function") target.focus();
+  }
+
   async function runSearch(rawQuery) {
     const q = String(rawQuery || "").trim();
     const box = document.getElementById("drawerQsearchResults");
     if (q.length < 2) {
+      ++activeSeq;
       state = { query: "", edition: "en.sahih", matches: [], page: 0 };
       render();
       return;

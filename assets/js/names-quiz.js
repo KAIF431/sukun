@@ -102,10 +102,13 @@
     el.textContent = msg;
   }
 
+  let isRetry = false;
+
   function startQuiz(customItems, focusSel) {
     const source = customItems && customItems.length
       ? customItems.slice()
       : shuffle(DATA).slice(0, Math.min(roundSize, DATA.length));
+    isRetry = Boolean(customItems && customItems.length);
     quizDeck = source;
     quizIndex = 0;
     score = 0;
@@ -132,7 +135,7 @@
     if (quizIndex >= quizDeck.length) {
       const total = quizDeck.length;
       const pct = Math.round((score / total) * 100);
-      const isNewBest = saveBestIfHigher(score, total);
+      const isNewBest = isRetry ? false : saveBestIfHigher(score, total);
       updateBestBadge();
 
       const missedHtml = wrongItems.length
@@ -195,7 +198,7 @@
           )
           .join("")}
       </div>
-      <div class="nq-feedback" id="nqFeedback" role="status" hidden>
+      <div class="nq-feedback" id="nqFeedback" hidden>
         <p class="nq-feedback-text" id="nqFeedbackText"></p>
         <button type="button" class="nq-btn" id="nqNextBtn">${quizIndex + 1 === quizDeck.length ? "See Score" : "Next Name →"}</button>
       </div>`;

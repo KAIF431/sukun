@@ -114,14 +114,19 @@
       if (e.pointerType !== "touch") st.tLat = Math.max(-70, Math.min(70, d.lat - dy * 0.3));
       kick();
     });
-    const endDrag = () => { st.drag = null; kick(); };
+    const endDrag = () => {
+      if (!st.drag) return;
+      st.drag = null;
+      setTimeout(() => { st.moved = 0; }, 0); // the click that ends a drag still sees "moved"
+      kick();
+    };
     window.addEventListener("pointerup", endDrag);
     window.addEventListener("pointercancel", endDrag);
 
     world.addEventListener("click", e => {
       const c = e.target.closest(".asma3d-card");
       if (!c) return;
-      if (st.moved > 8) { st.moved = 0; return; } // that was a drag, not a tap
+      if (e.detail !== 0 && st.moved > 8) { st.moved = 0; return; } // that was a drag, not a tap (keyboard clicks have detail 0)
       opts.open(+c.dataset.n);
     });
 

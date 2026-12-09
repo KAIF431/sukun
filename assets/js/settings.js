@@ -98,14 +98,27 @@
     let b;
     try { b = JSON.parse(text); } catch (e) { return { error: "This file is not a Sukun backup." }; }
     if (!b || b.app !== "sukun" || b.kind !== "backup" || !b.data || typeof b.data !== "object") return { error: "This file is not a Sukun backup." };
-    const items = Object.entries(b.data).filter(([k, v]) => /^sukun_[a-z0-9_]+$/i.test(k) && !SKIP.test(k) && typeof v === "string" && v.length < 1500000);
-    if (!items.length) return { error: "This backup has nothing to restore." };
-    return { items, exported: b.exported || "" };
+    // A value must be valid JSON, or a short plain flag such as "1" or "-1".
+    const okValue = v => {
+      try { JSON.parse(v); return true; } catch (e) {}
+      return v.length <= 64 && !/[<>]/.test(v);
+    };
+    const all = Object.entries(b.data);
+    const items = all.filter(([k, v]) => /^sukun_[a-z0-9_]+$/i.test(k) && !SKIP.test(k) && typeof v === "string" && v.length < 1500000 && okValue(v));
+    const skipped = all.length - items.length;
+    if (!items.length) return { error: skipped ? `This backup has nothing valid to restore. ${skipped} ${skipped === 1 ? "item was" : "items were"} skipped because ${skipped === 1 ? "it was" : "they were"} not valid.` : "This backup has nothing to restore." };
+    return { items, skipped, exported: b.exported || "" };
   }
+  // Writes every item, or none: if one write fails, the earlier values are put back. Returns -1 on failure.
   function restoreItems(items) {
-    let n = 0;
-    items.forEach(([k, v]) => { try { localStorage.setItem(k, v); n++; } catch (e) {} });
-    return n;
+    const old = [];
+    try {
+      items.forEach(([k, v]) => { old.push([k, localStorage.getItem(k)]); localStorage.setItem(k, v); });
+    } catch (e) {
+      old.reverse().forEach(([k, v]) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (err) {} });
+      return -1;
+    }
+    return items.length;
   }
 
   // ---------- Sheet ----------
@@ -187,16 +200,18 @@
         if (c.error) { bMsg.textContent = c.error; return; }
         const when = c.exported ? new Date(c.exported) : null;
         const date = when && !isNaN(when) ? ` from ${when.toLocaleDateString()}` : "";
-        if (!window.confirm(`Restore ${c.items.length} items${date}? Your current progress for these items on this device will be replaced.`)) { bMsg.textContent = "Nothing was changed."; return; }
+        const skip = c.skipped ? ` ${c.skipped} ${c.skipped === 1 ? "item was" : "items were"} skipped because ${c.skipped === 1 ? "it was" : "they were"} not valid.` : "";
+        if (!window.confirm(`Restore ${c.items.length} items${date}? Your current progress for these items on this device will be replaced.${skip}`)) { bMsg.textContent = "Nothing was changed."; return; }
         const n = restoreItems(c.items);
-        bMsg.textContent = `Restored ${n} items. Reloading…`;
+        if (n < 0) { bMsg.textContent = "The backup could not be restored, so nothing was changed. This device may be out of storage space."; return; }
+        bMsg.textContent = `Restored ${n} items.${skip} Reloading…`;
         setTimeout(() => location.reload(), 900);
       };
       fr.onerror = () => { bMsg.textContent = "The file could not be read."; };
       fr.readAsText(f);
     });
     document.addEventListener("keydown", e => {
-      if (!root || root.hidden) return;
+      if (!root || !isOpen) return;
       if (e.key === "Escape") { e.preventDefault(); close(); return; }
       if (e.key !== "Tab") return;
       const f = [...root.querySelectorAll("button, input:not([hidden]), a[href]")].filter(x => !x.disabled);
@@ -204,21 +219,26 @@
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
   }
-  let scrollY = 0;
+  let scrollY = 0, isOpen = false, hideTimer = 0;
   function open() {
     if (!root) build();
-    if (!root.hidden) return;
+    if (isOpen) return;
+    isOpen = true;
+    clearTimeout(hideTimer); hideTimer = 0;
     lastFocus = document.activeElement; scrollY = window.scrollY;
     root.hidden = false;
     document.documentElement.classList.add("sk-menu-open"); document.body.style.top = `-${scrollY}px`;
     requestAnimationFrame(() => { root.classList.add("is-open"); root.querySelector("#skSimple").focus({ preventScroll: true }); });
   }
   function close() {
-    if (!root || root.hidden) return;
+    if (!root || !isOpen) return;
+    isOpen = false;
     root.classList.remove("is-open");
     document.documentElement.classList.remove("sk-menu-open"); document.body.style.top = ""; window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
-    setTimeout(() => { root.hidden = true; }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240);
-    const t = lastFocus && lastFocus !== document.body && document.contains(lastFocus) ? lastFocus : document.getElementById("mobileMenuBtn");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { hideTimer = 0; if (!isOpen) root.hidden = true; }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240);
+    // The opener may sit inside the menu sheet, which is hidden by now: fall back to the menu button.
+    const t = lastFocus && lastFocus !== document.body && lastFocus.isConnected && !lastFocus.closest("[hidden]") ? lastFocus : document.getElementById("mobileMenuBtn");
     if (t && t.focus) t.focus({ preventScroll: true });
   }
 

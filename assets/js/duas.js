@@ -118,7 +118,8 @@
 
   // ---------- Open a Dua from a link such as duas.html#dua-safar ----------
   function openFromHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; } // a broken link like #dua-%E0
     if (!/^dua-[a-z0-9-]+$/.test(id)) return;
     if (!document.getElementById(id)) {
       group = "all"; search.value = "";

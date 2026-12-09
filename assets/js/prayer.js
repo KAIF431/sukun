@@ -233,6 +233,7 @@
     if (els.autoHint) els.autoHint.hidden = customChosen;
   }
 
+  let lastPassed = -1;
   function renderList(nowSec, next) {
     const rows = DAY_PRAYERS.map(name => {
       const t = parseTime(today.t[name]);
@@ -254,6 +255,9 @@
     const next = nextPrayer(today.t, tomorrow && tomorrow.t, now.sec);
     if (!next) { els.countdown.textContent = "--"; return; }
     const label = next.tomorrow ? "Fajr (tomorrow)" : next.name;
+    // Sunrise passes without changing the next prayer, so also redraw when the number of passed rows changes.
+    const passedNow = DAY_PRAYERS.filter(n => { const t = parseTime(today.t[n]); return t != null && t * 60 <= now.sec; }).length;
+    if (passedNow !== lastPassed) { lastPassed = passedNow; renderList(now.sec, next); }
     if (els.nextName.textContent !== label) {
       els.nextName.textContent = label;
       els.nextAt.textContent = "at " + to12h(next.minutes);
@@ -281,19 +285,23 @@
       let now = zonedParts(tz || undefined);
       let month = await getMonth(settings, now.y, now.m);
       if (run !== runId) return;
-      tz = month.tz || "";
-      now = zonedParts(tz);
+      // Work in locals and only publish them once this is still the newest request, so a slower
+      // answer for a city the reader already left can never overwrite the current one.
+      const cityTz = month.tz || "";
+      now = zonedParts(cityTz);
       if (!month.days[dayKey(now.y, now.m, now.d)]) month = await getMonth(settings, now.y, now.m);
+      if (run !== runId) return;
       const key = dayKey(now.y, now.m, now.d);
-      today = month.days[key];
-      if (!today) throw new Error("day-missing");
+      const dToday = month.days[key];
+      if (!dToday) throw new Error("day-missing");
       const nx = addDays(now.y, now.m, now.d, 1);
       const nxKey = dayKey(nx.y, nx.m, nx.d);
-      tomorrow = month.days[nxKey] || null;
-      if (!tomorrow) {
-        try { tomorrow = (await getMonth(settings, nx.y, nx.m)).days[nxKey] || null; } catch (e) { tomorrow = null; }
+      let dTomorrow = month.days[nxKey] || null;
+      if (!dTomorrow) {
+        try { dTomorrow = (await getMonth(settings, nx.y, nx.m)).days[nxKey] || null; } catch (e) { dTomorrow = null; }
       }
       if (run !== runId) return;
+      tz = cityTz; today = dToday; tomorrow = dTomorrow;
       shownKey = key;
       const g = new Date(Date.UTC(now.y, now.m - 1, now.d));
       els.date.textContent = g.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

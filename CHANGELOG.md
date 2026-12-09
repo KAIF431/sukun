@@ -2,6 +2,16 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 17): line-by-line code audit fixes
+- Security: Restore from backup keeps only valid Sukun data and skips the rest; Saved Duas, bookmarks, Story and the Surah reader escape all text; Remove buttons use data attributes.
+- Quran reader: no tab freeze from Parah autoplay; no wrong Surah text after a fast switch; endless spinner on API errors fixed; audio from one reader no longer marks Ayahs in another; drawer audio and sleep timer stop with the reader; Hifz hide does not carry over; Ayat-ul-Kursi Hifz and audio use Ayah 255; Back/Escape clean up history; Android Back closes Tasbih.
+- Search: AI is called only on Enter or a topic tap; older answers cannot replace newer screens; a Surah opens only on Enter; every spelling of Surah (sureh, sure, sura, surat, suratul, surah-e, soorah, sorah, sooreh, سورت) works in search and the Quran list filter; follow-up chat shows the AI reply; Hadith number jumps have no race; share text keeps the full reference.
+- Daily tools: Ramadan rollover at midnight, city race, city month and a yearly fasting tracker; Khatam target no longer moves when saving a page; Prayer race and Sunrise row; Qibla search race and smooth dial past North; Duas broken links.
+- Learning pages: Tajweed audio, Quran search clear, Tafsir Escape, quiz retry score, 99 Names drag, Jumu'ah week change, Kids highlight, Hajj screen-reader list, Istikhara opening labelled with a link to the full Dua.
+- Shell: service worker registered on every page; menu and settings reopen during close; focus returns to a visible button; share fallback without blocked popups; expired AI session token cleared.
+- Worker: body size checked before reading, bad or empty messages rejected, upstream failures return clean errors, Hadith errors are not cached.
+- Service worker v40.
+
 ## 2026-12-09 (batch 16): Hanafi fixes, faster fonts on three pages
 
 - **Janaza:** the note now says only Hanafi method. The Sana is the Hanafi Janaza Sana with "wa jalla thanaa'uka", labelled Hanafi practice, based on the Sana of Abu Dawood 775 / Tirmidhi 243, with a plain note that the added words come from Hanafi books (al-Hidayah) and are not in those Hadith.
