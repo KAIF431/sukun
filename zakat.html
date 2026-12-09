@@ -35,7 +35,7 @@
   <script>try{if(localStorage.getItem('sukun_simple_v1')==='1')document.documentElement.classList.add('sk-simple')}catch(e){}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__skBIP=e});</script>
   <link rel="stylesheet" href="assets/css/style.css?v=3.7">
   <link rel="stylesheet" href="assets/css/polish.css?v=29">
-  <link rel="stylesheet" href="assets/css/zakat.css?v=2">
+  <link rel="stylesheet" href="assets/css/zakat.css?v=3">
 </head>
 <body class="doc-body zakat-body">
   <header class="doc-header">
@@ -78,8 +78,10 @@
         <p class="zakat-hint" style="margin-bottom:6px;font-weight:600;color:#0d2c3f;">Nisab threshold (Hanafi method)</p>
         <div class="zakat-nisab-group" role="group" aria-label="Nisab standard">
           <button type="button" class="zakat-nisab-btn" data-nisab="silver" aria-pressed="true">Silver (612.36 g · Default)</button>
-          <button type="button" class="zakat-nisab-btn" data-nisab="gold" aria-pressed="false">Gold (87.48 g)</button>
+          <button type="button" class="zakat-nisab-btn" data-nisab="gold" aria-pressed="false">Gold (87.48 g · only gold)</button>
         </div>
+
+        <p class="zakat-hint zakat-nisab-hint">Use silver. Choose gold only if all you own is gold, with no silver, cash or goods for sale.</p>
 
         <div class="zakat-field">
           <label for="zk-cash">Cash &amp; Bank balances</label>
@@ -151,7 +153,66 @@
       </aside>
     </div>
 
-    <p class="zakat-note"><strong>This is a guide; ask a scholar for your case.</strong> Default Nisab uses the Hanafi method (612.36 g silver or 87.48 g gold held for one lunar year). Ask your local scholar for details.</p>
+    <section class="zakat-guide" aria-label="Zakat guide">
+      <details class="zakat-fold">
+        <summary>How to calculate</summary>
+        <div class="zakat-fold-body">
+          <ol class="zakat-steps">
+            <li><strong>Add up</strong> gold and silver (jewellery included), cash, bank balances, fixed deposits, business stock, and money you are sure to get back.</li>
+            <li><strong>Subtract</strong> debts that are due now.</li>
+            <li><strong>Compare</strong> the remainder with the silver Nisab: 612.36 g (52.5 tola) at today's price.</li>
+            <li>If it is at or above the Nisab and a full lunar year has passed, <strong>give 2.5%</strong>. The calculator above does these steps for you.</li>
+          </ol>
+          <p class="zakat-src">Hanafi ruling. Silver is used because it is the lower threshold and benefits the poor more.</p>
+        </div>
+      </details>
+
+      <details class="zakat-fold">
+        <summary>Who can receive Zakat</summary>
+        <div class="zakat-fold-body">
+          <div class="zakat-ayah zakat-ayah-960" id="zkAyah960">
+            <p class="zakat-ayah-ref">Surah At-Tawbah 9:60</p>
+            <p class="zakat-ayah-en zakat-ayah-wait"><a href="./#read=9:60">Read Surah At-Tawbah 9:60 in the Quran reader</a></p>
+          </div>
+          <ol class="zakat-eight">
+            <li><strong>The poor (Fuqara):</strong> they own something, but less than the Nisab.</li>
+            <li><strong>The needy (Masakin):</strong> they own nothing, or almost nothing.</li>
+            <li><strong>Zakat collectors (Amilin):</strong> people appointed by an Islamic government to collect and distribute it.</li>
+            <li><strong>Hearts to be won over (Mu'allafat al-Qulub):</strong> in Hanafi fiqh this share is no longer given.</li>
+            <li><strong>Freeing captives (Riqab):</strong> to set a slave or captive free.</li>
+            <li><strong>People in debt (Gharimin):</strong> they cannot pay off what they owe.</li>
+            <li><strong>In the way of Allah (Fi Sabilillah):</strong> a poor person who is striving in Allah's cause.</li>
+            <li><strong>The stranded traveller (Ibn as-Sabil):</strong> away from home and out of money, even if wealthy at home.</li>
+          </ol>
+          <h3 class="zakat-fold-h">Cannot be given to</h3>
+          <ul class="zakat-rules">
+            <li>Your parents and grandparents, or your children and grandchildren. <span class="zakat-src">Hanafi ruling</span></li>
+            <li>Your husband or wife. <span class="zakat-src">Hanafi ruling</span></li>
+            <li>Sayyids (Banu Hashim). <span class="zakat-src">Sahih Muslim 1072</span></li>
+            <li>Non-Muslims. <span class="zakat-src">Zakat is "taken from the wealthy among them" and given to their poor: Sahih al-Bukhari 1395</span></li>
+            <li>Anyone who owns the Nisab. <span class="zakat-src">Hanafi ruling</span></li>
+          </ul>
+          <h3 class="zakat-fold-h">Can be given to</h3>
+          <ul class="zakat-rules">
+            <li>Deserving brothers, sisters, uncles, aunts, nephews, nieces and in-laws. This is even better, because it also keeps the ties of kinship. <span class="zakat-src">Sunan an-Nasa'i 2582 (graded Sahih by Al-Albani) · Sahih al-Bukhari 1466</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="zakat-fold">
+        <summary>How to give</summary>
+        <div class="zakat-fold-body">
+          <ul class="zakat-rules">
+            <li>Make the intention (niyyah) of Zakat when you give it, or when you set the money aside for it. <span class="zakat-src">Hanafi ruling</span></li>
+            <li>It must become the property of a deserving person (tamlik). So it cannot be spent directly on building a masjid, a kafan, or public works. <span class="zakat-src">Hanafi ruling</span></li>
+            <li>You do not need to tell the person that it is Zakat. <span class="zakat-src">Hanafi ruling</span></li>
+            <li>You may give it early, before the year is complete. <span class="zakat-src">Hanafi ruling</span></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <p class="zakat-note"><strong>This is a guide; ask a scholar for your case.</strong> Nisab follows the Hanafi method (612.36 g silver, held for one lunar year). For complex cases (business, loans, property), ask a Hanafi Mufti.</p>
   </main>
 
   <footer class="sk-footer">
@@ -224,7 +285,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/js/zakat.js?v=1" defer></script>
+  <script src="assets/js/zakat.js?v=2" defer></script>
   <script src="assets/js/share-stub.js?v=1" defer></script>
   <script src="assets/js/install-prompt.js?v=2" defer></script>
   <script src="assets/js/menu.js?v=4" defer></script>

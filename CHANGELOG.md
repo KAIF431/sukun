@@ -11,6 +11,7 @@ Each live batch, newest first. Screenshots of each batch are kept under `audit-Y
 - **Faster Hajj, Zakat and How to pray:** fonts load without blocking the page and the first steps are in the HTML, so text shows at once; the script then redraws them from its data. They keep the shared site styles (no copied CSS).
 - **Accessibility:** clearer focus rings, focus returns correctly in the 99 Names quiz, and the calendar, quiz and Kids corner announce changes to screen readers.
 - **Hanafi only:** the "other schools may differ" notes were removed from the Nafl, How to pray and Hajj pages.
+- **Zakat guide** (zakat.html): three calm, closed sections under the calculator. "How to calculate" (add up, subtract debts due now, compare with the silver Nisab of 612.36 g / 52.5 tola, give 2.5% after a lunar year). "Who can receive Zakat": Quran 9:60 loaded from the Quran text service (not typed by hand), the 8 categories in one line each, who cannot receive it (parents and children, spouse, Sayyids: Sahih Muslim 1072, non-Muslims: Sahih al-Bukhari 1395, anyone who owns the Nisab) and relatives who can (an-Nasa'i 2582, Bukhari 1466). "How to give": niyyah, tamlik, no need to say it is Zakat, giving early. Rulings without a Hadith are marked "Hanafi ruling". The calculator keeps silver as the default and says gold is only for someone who owns gold alone.
 
 ## 2026-12-09 (batch 12): continuous audio, Hifz tools, Report a mistake, Backup
 

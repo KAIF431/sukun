@@ -188,4 +188,37 @@
   } else {
     init();
   }
+
+  // Quran 9:60 (who may receive Zakat): loaded from the Quran text service when the section opens,
+  // never typed by hand. If it cannot load, the link to the Quran reader stays.
+  (function () {
+    const box = document.getElementById("zkAyah960");
+    if (!box) return;
+    const fold = box.closest("details");
+    let loaded = false;
+    async function load() {
+      if (loaded) return;
+      loaded = true;
+      try {
+        const res = await fetch("https://api.alquran.cloud/v1/ayah/9:60/editions/quran-uthmani,en.sahih");
+        const json = await res.json();
+        const ar = json && json.data && json.data[0];
+        const en = json && json.data && json.data[1];
+        if (!ar || !ar.text) throw new Error("no text");
+        const pAr = document.createElement("p");
+        pAr.className = "zakat-ar"; pAr.lang = "ar"; pAr.dir = "rtl"; pAr.textContent = ar.text;
+        const pEn = document.createElement("p");
+        pEn.className = "zakat-ayah-en"; pEn.textContent = en && en.text ? `"${en.text}"` : "";
+        const ref = box.querySelector(".zakat-ayah-ref");
+        ref.textContent = "Surah At-Tawbah 9:60 (Saheeh International)";
+        const wait = box.querySelector(".zakat-ayah-wait");
+        box.insertBefore(pAr, ref);
+        box.insertBefore(pEn, ref);
+        if (wait) wait.remove();
+      } catch (e) {
+        loaded = false;
+      }
+    }
+    if (fold) fold.addEventListener("toggle", () => { if (fold.open) load(); });
+  })();
 })();

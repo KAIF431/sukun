@@ -176,6 +176,30 @@
   color: #1e354a;
 }
 
+.zakat-nisab-hint { margin: -4px 0 14px; font-size: 0.8rem; color: #3f5a6e; }
+
+/* Guide sections: calm, collapsible */
+.zakat-guide { display: grid; gap: 10px; margin-top: 18px; }
+.zakat-fold { background: #ffffff; border: 1px solid #d1e3ed; border-radius: 16px; }
+.zakat-fold > summary {
+  list-style: none; cursor: pointer; padding: 15px 20px; font-weight: 700; font-size: 1rem; color: #0d2c3f;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; border-radius: 16px;
+}
+.zakat-fold > summary::-webkit-details-marker { display: none; }
+.zakat-fold > summary::after { content: "+"; font-size: 1.3rem; font-weight: 400; color: #087f8c; line-height: 1; }
+.zakat-fold[open] > summary::after { content: "\2212"; }
+.zakat-fold > summary:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+.zakat-fold-body { padding: 0 20px 18px; font-size: 0.92rem; line-height: 1.6; color: #1e354a; }
+.zakat-fold-body ol, .zakat-fold-body ul { margin: 0; padding-left: 1.25em; }
+.zakat-fold-body li { margin: 0 0 8px; }
+.zakat-fold-body li strong { color: #0d2c3f; }
+.zakat-fold-h { margin: 16px 0 8px; font-size: 0.95rem; color: #0d5c75; }
+.zakat-src { display: block; font-size: 0.78rem; font-weight: 600; color: #0d5c75; margin-top: 2px; }
+p.zakat-src { margin: 10px 0 0; }
+.zakat-ayah-960 { margin: 0 0 14px; }
+.zakat-ayah-960 .zakat-ayah-ref { margin: 0 0 6px; }
+.zakat-ayah-960 a { color: #0d5c75; font-weight: 600; }
+
 @media (max-width: 760px) {
   .zakat-grid, .zakat-row, .zakat-nisab-group { grid-template-columns: minmax(0, 1fr); }
 }
