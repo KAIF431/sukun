@@ -3228,6 +3228,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
               </button>
               <button onclick="copySingleAyah(${a.ayahNumber})" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
               <button onclick="shareAyahCard(this, ${surah.number}, ${a.ayahNumber})" class="action-btn ayah-share-btn" style="padding: 4px 10px; font-size: 0.7rem;">Share</button>
+              ${ayahTafsirButtonHtml(surah.number, a.ayahNumber)}
               ${ayahSaveButtonHtml(surah.number, a.ayahNumber)}
             </div>
           </div>
@@ -3369,6 +3370,45 @@ function setAyahSaveButton(btn, saved) {
 function ayahSaveButtonHtml(s, a) {
   const saved = isAyahBookmarked(s, a);
   return `<button type="button" onclick="toggleAyahBookmark(${Number(s)}, ${Number(a)}, this)" class="action-btn ayah-save-btn${saved ? " is-saved" : ""}" data-ayah-id="${Number(s)}:${Number(a)}" aria-pressed="${saved}" title="${saved ? "Remove from Saved" : "Save this Ayah"}" style="padding: 4px 10px; font-size: 0.7rem;">${saved ? "★ Saved" : "☆ Save"}</button>`;
+}
+
+function ayahTafsirButtonHtml(s, a) {
+  return `<button type="button" onclick="openAyahTafsir(${Number(s)}, ${Number(a)})" class="action-btn ayah-tafsir-btn" data-tafsir-ayah="${Number(s)}:${Number(a)}" title="Read Tafsir Ibn Kathir for this Ayah" style="padding: 4px 10px; font-size: 0.7rem;">Tafsir</button>`;
+}
+
+let _tafsirLoadPromise = null;
+async function openAyahTafsir(surahNum, ayahNum) {
+  if (!window.SukunTafsir) {
+    if (!_tafsirLoadPromise) {
+      _tafsirLoadPromise = new Promise((resolve, reject) => {
+        if (!document.getElementById("skTafsirCss")) {
+          const link = document.createElement("link");
+          link.id = "skTafsirCss";
+          link.rel = "stylesheet";
+          link.href = "assets/css/tafsir.css?v=1";
+          document.head.appendChild(link);
+        }
+        const s = document.createElement("script");
+        s.src = "assets/js/tafsir.js?v=1";
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          _tafsirLoadPromise = null;
+          reject(new Error("Could not load Tafsir viewer."));
+        };
+        document.head.appendChild(s);
+      });
+    }
+    try {
+      await _tafsirLoadPromise;
+    } catch (e) {
+      if (typeof showToast === "function") showToast("Could not load Tafsir right now. Please try again.");
+      return;
+    }
+  }
+  if (window.SukunTafsir && typeof window.SukunTafsir.open === "function") {
+    window.SukunTafsir.open(surahNum, ayahNum);
+  }
 }
 
 function toggleAyahBookmark(s, a, btn) {
@@ -3992,6 +4032,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
                     <span>✓ Read</span>
                   </button>
                   <button onclick="copySingleAyahText('${a.numberInSurah}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
+                  ${ayahTafsirButtonHtml(s.number, a.numberInSurah)}
                   ${ayahSaveButtonHtml(s.number, a.numberInSurah)}
                 </div>
               </div>
@@ -4115,6 +4156,7 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
           </button>
           <button onclick="copySingleAyahText('${key}')" class="action-btn" style="padding: 4px 10px; font-size: 0.7rem;">Copy</button>
           <button onclick="shareAyahCard(this, ${surahNum}, ${a.numberInSurah})" class="action-btn ayah-share-btn" style="padding: 4px 10px; font-size: 0.7rem;">Share</button>
+          ${ayahTafsirButtonHtml(surahNum, a.numberInSurah)}
           ${ayahSaveButtonHtml(surahNum, a.numberInSurah)}
         </div>
       </div>

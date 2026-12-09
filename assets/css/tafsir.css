@@ -1,0 +1,136 @@
+/* ==========================================================================
+   SUKUN — On-Demand Ayah Tafsir Panel (lazy-loaded on Tafsir button tap)
+   Ocean Teal (#087f8c / #0d5c75), zero gold, 390px & 1440px, WCAG AA.
+   ========================================================================== */
+.sk-tafsir-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(13, 44, 63, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.sk-tafsir-backdrop[hidden] { display: none !important; }
+
+.sk-tafsir-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: min(86vh, 760px);
+  background: #ffffff;
+  color: #0d2c3f;
+  border: 1px solid #d1e3ed;
+  border-top: 4px solid #087f8c;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(13, 44, 63, 0.24);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+.sk-tafsir-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #d1e3ed;
+  background: #f0f7fb;
+}
+.sk-tafsir-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0d2c3f;
+}
+.sk-tafsir-close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #d1e3ed;
+  background: #ffffff;
+  color: #0d5c75;
+  font: 700 0.88rem/1 inherit;
+  cursor: pointer;
+}
+.sk-tafsir-close:hover { background: #e8f4f8; border-color: #087f8c; }
+.sk-tafsir-close:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.sk-tafsir-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #d1e3ed;
+  flex-wrap: wrap;
+}
+.sk-tafsir-tab {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #d1e3ed;
+  background: #f7fafc;
+  color: #0d2c3f;
+  font: 700 0.86rem/1 inherit;
+  cursor: pointer;
+}
+.sk-tafsir-tab[aria-pressed="true"] {
+  background: #0d5c75;
+  border-color: #0d5c75;
+  color: #ffffff;
+}
+.sk-tafsir-tab:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.sk-tafsir-body {
+  padding: 18px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #1e354a;
+}
+.sk-tafsir-body.is-urdu {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Nastaliq Urdu", "Amiri", serif;
+  font-size: 1.05rem;
+  line-height: 2.15;
+}
+.sk-tafsir-para { margin: 0 0 12px; }
+.sk-tafsir-status {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+  color: #0d5c75;
+  font-weight: 600;
+}
+.sk-tafsir-retry {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 0;
+  background: #0d5c75;
+  color: #ffffff;
+  font: 700 0.88rem/1 inherit;
+  cursor: pointer;
+}
+.sk-tafsir-retry:hover { background: #087f8c; }
+.sk-tafsir-retry:focus-visible { outline: 3px solid #087f8c; outline-offset: 2px; }
+
+.sk-tafsir-foot {
+  padding: 12px 18px;
+  border-top: 1px solid #d1e3ed;
+  background: #f7fafc;
+  font-size: 0.8rem;
+  color: #0d5c75;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .sk-tafsir-backdrop { padding: 8px; align-items: flex-end; }
+  .sk-tafsir-dialog { max-height: 88vh; border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-tafsir-tab, .sk-tafsir-close, .sk-tafsir-retry { transition: none; }
+}
