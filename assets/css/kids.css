@@ -187,3 +187,20 @@
 @media (prefers-reduced-motion: reduce) {
   .kids-letter-card, .kids-surah-link, .kids-dua-link { transition: none; }
 }
+.kids-dua-link:focus-visible,
+.kids-body a:focus-visible,
+.kids-body button:focus-visible {
+  outline: 3px solid #087f8c;
+  outline-offset: 2px;
+}
+.kids-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

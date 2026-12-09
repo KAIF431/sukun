@@ -156,6 +156,11 @@
 @media (prefers-reduced-motion: reduce) {
   .jan-print-btn { transition: none; }
 }
+.jan-body a:focus-visible,
+.jan-body button:focus-visible {
+  outline: 3px solid #087f8c;
+  outline-offset: 2px;
+}
 @media print {
   .doc-header, .sk-footer, .jan-print-btn { display: none !important; }
   .jan-body { background: #ffffff !important; color: #000000 !important; }

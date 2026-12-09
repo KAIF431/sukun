@@ -96,7 +96,13 @@
   let flashList = DATA.slice();
   let flashRevealed = false;
 
-  function startQuiz(customItems) {
+  function announceStatus(msg) {
+    const el = document.getElementById("nqLiveStatus");
+    if (!el) return;
+    el.textContent = msg;
+  }
+
+  function startQuiz(customItems, focusSel) {
     const source = customItems && customItems.length
       ? customItems.slice()
       : shuffle(DATA).slice(0, Math.min(roundSize, DATA.length));
@@ -105,7 +111,7 @@
     score = 0;
     answered = false;
     wrongItems = [];
-    renderQuiz();
+    renderQuiz(focusSel);
   }
 
   function updateBestBadge() {
@@ -115,7 +121,7 @@
     el.textContent = best ? `Best Score: ${best.score}/${best.total} (${best.pct}%)` : "Best Score: —";
   }
 
-  function renderQuiz() {
+  function renderQuiz(focusSel) {
     const panel = document.getElementById("nqQuizPanel");
     if (!panel) return;
     if (!DATA.length) {
@@ -150,9 +156,14 @@
         </div>`;
 
       const retryBtn = document.getElementById("nqRetryWrong");
-      if (retryBtn) retryBtn.addEventListener("click", () => startQuiz(wrongItems));
+      if (retryBtn) retryBtn.addEventListener("click", () => startQuiz(wrongItems, ".nq-opt"));
       const againBtn = document.getElementById("nqPlayAgain");
-      if (againBtn) againBtn.addEventListener("click", () => startQuiz());
+      if (againBtn) againBtn.addEventListener("click", () => startQuiz(null, ".nq-opt"));
+      announceStatus(`Round complete. Scored ${score} of ${total}, ${pct} percent.`);
+      if (focusSel) {
+        const tgt = panel.querySelector("#nqRetryWrong, #nqPlayAgain");
+        if (tgt) tgt.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -184,7 +195,7 @@
           )
           .join("")}
       </div>
-      <div class="nq-feedback" id="nqFeedback" hidden>
+      <div class="nq-feedback" id="nqFeedback" role="status" hidden>
         <p class="nq-feedback-text" id="nqFeedbackText"></p>
         <button type="button" class="nq-btn" id="nqNextBtn">${quizIndex + 1 === quizDeck.length ? "See Score" : "Next Name →"}</button>
       </div>`;
@@ -192,7 +203,7 @@
     panel.querySelectorAll(".nq-round-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         roundSize = Number(btn.dataset.size) || 10;
-        startQuiz();
+        startQuiz(null, `.nq-round-btn[data-size="${roundSize}"]`);
       });
     });
 
@@ -222,19 +233,31 @@
 
       const fb = document.getElementById("nqFeedback");
       const fbText = document.getElementById("nqFeedbackText");
+      const msg = isRight
+        ? `Correct! ${current.tr} means "${current.en}".`
+        : `Incorrect. ${current.tr} means "${current.en}".`;
       fbText.textContent = isRight
         ? `Correct! ${current.tr} means "${current.en}".`
         : `${current.tr} means "${current.en}".`;
       fb.hidden = false;
+      announceStatus(msg);
+      const nextBtn = document.getElementById("nqNextBtn");
+      if (nextBtn) nextBtn.focus({ preventScroll: true });
     });
 
     document.getElementById("nqNextBtn").addEventListener("click", () => {
       quizIndex++;
-      renderQuiz();
+      renderQuiz(".nq-opt");
     });
+
+    if (focusSel) {
+      announceStatus(`Question ${quizIndex + 1} of ${quizDeck.length}: ${current.tr}`);
+      const tgt = panel.querySelector(focusSel);
+      if (tgt) tgt.focus({ preventScroll: true });
+    }
   }
 
-  function renderFlashcards() {
+  function renderFlashcards(focusId) {
     const panel = document.getElementById("nqFlashPanel");
     if (!panel || !flashList.length) return;
     const item = flashList[flashIndex];
@@ -258,7 +281,7 @@
       </div>
       <div class="nq-flash-nav">
         <button type="button" class="nq-btn-ghost" id="nqFlashPrev">← Previous</button>
-        <button type="button" class="nq-btn" id="nqFlashFlip">${flashRevealed ? "Hide meaning" : "Show meaning"}</button>
+        <button type="button" class="nq-btn" id="nqFlashFlip" aria-expanded="${flashRevealed}">${flashRevealed ? "Hide meaning" : "Show meaning"}</button>
         <button type="button" class="nq-btn-ghost" id="nqFlashNext">Next →</button>
         <button type="button" class="nq-btn-ghost" id="nqFlashShuffle">Shuffle</button>
       </div>`;
@@ -268,24 +291,36 @@
 
     document.getElementById("nqFlashFlip").addEventListener("click", () => {
       flashRevealed = !flashRevealed;
-      renderFlashcards();
+      renderFlashcards("nqFlashFlip");
+      announceStatus(flashRevealed ? `${item.tr}: ${item.en}` : `Meaning hidden for ${item.tr}`);
     });
     document.getElementById("nqFlashPrev").addEventListener("click", () => {
       flashIndex = (flashIndex - 1 + flashList.length) % flashList.length;
       flashRevealed = false;
-      renderFlashcards();
+      renderFlashcards("nqFlashPrev");
+      const cur = flashList[flashIndex];
+      announceStatus(`Card ${flashIndex + 1} of ${flashList.length}: ${cur.tr}`);
     });
     document.getElementById("nqFlashNext").addEventListener("click", () => {
       flashIndex = (flashIndex + 1) % flashList.length;
       flashRevealed = false;
-      renderFlashcards();
+      renderFlashcards("nqFlashNext");
+      const cur = flashList[flashIndex];
+      announceStatus(`Card ${flashIndex + 1} of ${flashList.length}: ${cur.tr}`);
     });
     document.getElementById("nqFlashShuffle").addEventListener("click", () => {
       flashList = shuffle(DATA);
       flashIndex = 0;
       flashRevealed = false;
-      renderFlashcards();
+      renderFlashcards("nqFlashShuffle");
+      const cur = flashList[flashIndex];
+      announceStatus(`Shuffled. Card 1 of ${flashList.length}: ${cur.tr}`);
     });
+
+    if (focusId) {
+      const tgt = document.getElementById(focusId);
+      if (tgt) tgt.focus({ preventScroll: true });
+    }
   }
 
   function updateVoiceClass() {

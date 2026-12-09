@@ -85,7 +85,13 @@
   let viewYear = now.getFullYear();
   let viewMonth = now.getMonth() + 1;
 
-  function render() {
+  function announceStatus(titleText, hijriSpan) {
+    const el = document.getElementById("calLiveStatus");
+    if (!el) return;
+    el.textContent = "Showing " + titleText + ", " + hijriSpan + ".";
+  }
+
+  function render(announce) {
     const H = window.SukunHijri;
     const grid = document.getElementById("calGrid");
     if (!grid || !H) return;
@@ -106,8 +112,10 @@
     const data = getMonthData(viewYear, viewMonth, off);
     const titleEl = document.getElementById("calMonthTitle");
     const spanEl = document.getElementById("calHijriSpan");
-    if (titleEl) titleEl.textContent = `${GREG_MONTHS[viewMonth - 1]} ${viewYear}`;
+    const monthTitle = `${GREG_MONTHS[viewMonth - 1]} ${viewYear}`;
+    if (titleEl) titleEl.textContent = monthTitle;
     if (spanEl) spanEl.textContent = data.hijriSpan;
+    if (announce) announceStatus(monthTitle, data.hijriSpan);
 
     const cellsHtml = [];
     for (let i = 0; i < data.startWeekday; i++) {
@@ -154,14 +162,14 @@
       viewMonth = 1;
       viewYear += 1;
     }
-    render();
+    render(true);
   }
 
   function goToday() {
     const t = new Date();
     viewYear = t.getFullYear();
     viewMonth = t.getMonth() + 1;
-    render();
+    render(true);
   }
 
   function init() {
@@ -175,10 +183,10 @@
     if (sel) {
       sel.addEventListener("change", () => {
         if (window.SukunHijri) window.SukunHijri.setOffset(+sel.value);
-        render();
+        render(true);
       });
     }
-    render();
+    render(false);
   }
 
   window.SukunCalendar = {
