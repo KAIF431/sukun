@@ -14,6 +14,9 @@
     { m: 12, d: 10, name: "Eid al-Adha", tag: "10 Dhul Hijjah" }
   ];
 
+  // Short Hijri month names for phone cells (same order as SukunHijri.MONTHS).
+  const HIJRI_SHORT = ["Muharram", "Safar", "Rabi I", "Rabi II", "Jumada I", "Jumada II", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhul Q.", "Dhul H."];
+
   const GREG_MONTHS = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"
@@ -115,10 +118,14 @@
       const cls = ["cal-cell"];
       if (isToday) cls.push("is-today");
       if (c.keyEvent) cls.push("is-key");
+      // A new Hijri month (or the first cell) shows its month name on phones too.
+      const hStart = c.hijri.d === 1 || c.gDay === 1;
+      if (hStart) cls.push("is-hstart");
       cellsHtml.push(
         `<div class="${cls.join(" ")}"${isToday ? ' aria-current="date"' : ""} data-gday="${c.gDay}" data-h="${esc(c.hijriLabel)}">` +
           `<span class="cal-gday">${c.gDay}</span>` +
           `<span class="cal-hday">${esc(c.hijriLabel)}${c.keyEvent ? `<span class="cal-event-dot"> · ${esc(c.keyEvent.tag)}</span>` : ""}</span>` +
+          `<span class="cal-hday-short" aria-hidden="true"><span class="cal-hnum">${c.hijri.d}</span>${hStart ? `<span class="cal-hmon">${esc(HIJRI_SHORT[c.hijri.m - 1] || "")}</span>` : ""}</span>` +
         `</div>`
       );
     });

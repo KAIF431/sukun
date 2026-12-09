@@ -219,10 +219,19 @@
   .cal-page { padding: 14px 10px 44px; }
   .cal-card { padding: 12px; }
   .cal-weekdays, .cal-grid { gap: 3px; }
-  .cal-cell { min-height: 60px; padding: 5px 3px; border-radius: 8px; }
+  .cal-cell { position: relative; min-height: 60px; padding: 5px 3px; border-radius: 8px; }
   .cal-gday { font-size: 0.98rem; }
   .cal-hday { font-size: 0.62rem; line-height: 1.15; }
   .cal-event-dot { display: none; }
+  /* Phones: the full "28 Jumada al-Akhirah" cannot fit a 46 px cell, so show the Hijri day,
+     and the short month name only where a Hijri month begins. The full label stays for screen readers. */
+  .cal-hday { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cal-hday-short { display: flex; flex-direction: column; gap: 1px; font-size: 0.66rem; line-height: 1.15; font-weight: 600; color: #0d5c75; }
+  .cal-hmon { font-size: 0.54rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; overflow-wrap: normal; word-break: normal; }
+  .cal-cell.is-today .cal-hday-short { color: #e8f4f8; }
+}
+@media (min-width: 561px) {
+  .cal-hday-short { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cal-btn { transition: none; }

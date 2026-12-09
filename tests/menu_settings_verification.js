@@ -12,7 +12,7 @@ function check(name, ok, info) {
   if (ok) { pass++; console.log('PASS ', name); }
   else { fail++; console.log('FAIL ', name, info === undefined ? '' : JSON.stringify(info).slice(0, 400)); }
 }
-const PAGES = ['index.html', 'about.html', 'asma.html', 'azkar.html', 'duas.html', 'khatam.html', 'prayer.html', 'privacy.html', 'qibla.html', 'namaz.html', 'ramadan.html', 'zakat.html', 'hajj.html', 'routine.html', 'janaza.html', 'kids.html'];
+const PAGES = ['index.html', 'about.html', 'asma.html', 'azkar.html', 'duas.html', 'khatam.html', 'prayer.html', 'privacy.html', 'qibla.html', 'namaz.html', 'ramadan.html', 'zakat.html', 'hajj.html', 'routine.html', 'janaza.html', 'kids.html', 'calendar.html'];
 
 // ---------- Menu ----------
 const menu = read('assets/js/menu.js');
@@ -21,7 +21,7 @@ const G = (0, eval)(groups[1]);
 check('menu has 3 groups: Read, Daily, Sukun', G.map(g => g[0]).join() === 'Read,Daily,Sukun');
 const titles = G.flatMap(g => g[1].map(r => r[0]));
 check('Read: Quran, Parahs, Hadith, 99 Names, How to pray, Hajj & Umrah, Janaza guide, Kids corner', G[0][1].map(r => r[0]).join() === 'Quran,Parahs,Hadith,99 Names,How to pray,Hajj & Umrah,Janaza guide,Kids corner');
-check('Daily: Prayer Times, Azkar, Duas, Daily routine, Qibla, Khatam, Ramadan, Zakat, Tasbih', G[1][1].map(r => r[0]).join() === 'Prayer Times,Azkar,Duas for every occasion,Daily routine,Qibla,Khatam,Ramadan,Zakat,Tasbih');
+check('Daily: Prayer Times, Islamic calendar, Azkar, Duas, Daily routine, Qibla, Khatam, Ramadan, Zakat, Tasbih', G[1][1].map(r => r[0]).join() === 'Prayer Times,Islamic calendar,Azkar,Duas for every occasion,Daily routine,Qibla,Khatam,Ramadan,Zakat,Tasbih');
 check('Sukun: Saved, Settings, About, Privacy, Contact', G[2][1].map(r => r[0]).join() === 'Saved,Settings,About,Privacy,Contact');
 const subs = Object.fromEntries(G.flatMap(g => g[1].map(r => [r[0], r[1]])));
 check('clean subtitles', subs.Quran === '114 Surahs' && subs.Parahs === '30 Juz' && subs.Hadith === 'Bukhari, Muslim, Tirmidhi, Abu Dawood' && subs['Prayer Times'] === 'Next prayer countdown' && subs.Azkar === 'Morning & evening' && subs.Qibla === 'Degrees & live compass' && subs.Khatam === 'Daily reading plan' && subs.Tasbih === 'Dhikr counter');

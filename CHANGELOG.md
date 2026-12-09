@@ -2,6 +2,15 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 10): Islamic calendar
+
+Built by Antigravity, audited and wired in here.
+
+- **Islamic calendar** (calendar.html): every day of the month with its Hijri date, from the same calculation and moon-sighting setting as Prayer Times and the footer (India: one day behind Makkah by default). Previous, Today and Next; today highlighted.
+- Key days only: 1 Ramadan, Eid al-Fitr (1 Shawwal), Day of Arafah (9 Dhul Hijjah), Eid al-Adha (10 Dhul Hijjah) and Ashura (10 Muharram), with the note "Date may differ by a day with local moon sighting."
+- Audit fix: on phones the full Hijri month name broke mid-word in the narrow day cells. Phones now show the Hijri day number, and a short month name where a Hijri month begins; screen readers still hear the full date.
+- Menu (Daily) and every footer list it after Prayer Times. Sitemap, link-preview image, offline app shell v33.
+
 ## 2026-12-09 (batch 9): Janaza guide, Kids corner
 
 Built by Antigravity on two branches, then audited, corrected and wired in here.

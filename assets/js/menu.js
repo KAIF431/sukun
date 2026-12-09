@@ -23,6 +23,7 @@
     ]],
     ["Daily", [
       ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
+      ["Islamic calendar", "Hijri dates and key days", "calendar", "calendar.html"],
       ["Azkar", "Morning & evening", "sun", "azkar.html"],
       ["Duas for every occasion", "Waking, eating, travel and more", "hands", "duas.html"],
       ["Daily routine", "Sunnah from waking to sleep", "route", "routine.html"],
@@ -46,6 +47,7 @@
     quran: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
     parah: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
     hadith: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15 13.2a2.6 2.6 0 1 0 1.4 4.6 3.2 3.2 0 1 1-1.4-4.6z"/>',
     lamp: '<path d="M9 3h6M12 3v2"/><path d="M8 9a4 4 0 0 1 8 0v8H8z"/><path d="M6 21h12M8 17h8"/><path d="M12 10.5v3"/>',
     blocks: '<rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/>',
     kaaba: '<path d="M4 8.5 12 5l8 3.5v10L12 22l-8-3.5z"/><path d="M4 8.5 12 12l8-3.5M12 12v10"/><path d="m4 12.5 8 3.5 8-3.5"/>',
