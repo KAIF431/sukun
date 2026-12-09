@@ -1410,3 +1410,37 @@ body:not(.has-ur-voice) .tts-ur { display: none !important; }
 .sk-welcome-btn:hover, .sk-welcome-btn:focus-visible { border-color: var(--gold-primary); background: #ffffff; transform: translateY(-1px); outline: none; }
 .sk-welcome-hint { margin: 12px 0 0; font-size: 0.82rem; color: var(--text-muted); }
 @media (max-width: 480px) { .sk-welcome-grid { grid-template-columns: 1fr; } }
+
+/* ---- My Hasanat: lifetime total on the home card, in the reader and in the floating pill ---- */
+.continue-card:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 28px; align-items: center; }
+.my-hasanat { padding-left: 26px; border-left: 1px solid var(--border-subtle); min-width: 0; scroll-margin-top: 110px; }
+.my-hasanat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.my-hasanat-title {
+  margin: 0; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--gold-muted);
+}
+.my-hasanat-reset {
+  background: none; border: 0; padding: 4px 2px; cursor: pointer;
+  font: 600 0.78rem/1 var(--font-sans); color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px;
+}
+.my-hasanat-reset:hover, .my-hasanat-reset:focus-visible { color: #b42318; outline: none; }
+.my-hasanat-stats { display: flex; align-items: flex-end; gap: 10px 26px; flex-wrap: wrap; }
+.my-hasanat-total, .my-hasanat-today { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.my-hasanat-big { font-family: var(--font-sans); font-size: 1.75rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: lining-nums tabular-nums; color: var(--gold-bright); }
+.my-hasanat-mid { font-size: 1.15rem; font-weight: 800; color: var(--text-cream); font-variant-numeric: tabular-nums; }
+.my-hasanat-label { font-size: 0.78rem; color: var(--text-muted); }
+.my-hasanat .continue-card-note { margin-top: 8px !important; }
+@media (max-width: 760px) {
+  .continue-card:not([hidden]) { grid-template-columns: 1fr; }
+  .my-hasanat { padding-left: 0; border-left: 0; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
+  .my-hasanat-big { font-size: 1.6rem; }
+}
+
+.hasanat-meter-since { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+.floating-hasanat-text { display: flex; flex-direction: column; line-height: 1.15; }
+.floating-hasanat-val, .floating-hasanat-total span { font-variant-numeric: tabular-nums; }
+.floating-hasanat-total { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+@media (max-width: 600px) {
+  .floating-hasanat-widget { border-radius: 16px; }
+  .floating-hasanat-total { font-size: 0.68rem; }
+}

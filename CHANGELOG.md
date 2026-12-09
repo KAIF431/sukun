@@ -2,6 +2,19 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 5): My Hasanat, lifetime total with Reset
+
+**New**
+- **"My Hasanat" on the home card**, next to Continue reading: the total since you started, today's Hasanat, "since <date>", and a small **Reset** link.
+- **Reset** asks first ("Reset your total Hasanat count? This can't be undone."). It clears the total, the daily totals, the start date and the ✓ Recited marks, so Ayahs can be counted again. Your reading place, saved Ayahs, saved Duas and the Khatam plan stay.
+- **Reader banner** gains "Your total Hasanat" with "since <date>".
+- **Floating pill** shows "This Surah" or "This Parah" plus the lifetime total, with a short count-up. It is still hidden while the banner is on screen, so it never covers the translation buttons.
+- **The Hifz repeat player now counts too.** Each Ayah heard in full counts once, quietly.
+- **Every reading path adds to the same total:** Surah reader, Parah reader, "Mark recited", Listen per Ayah, Hifz repeat, and Khatam "Read now". Each Ayah is still counted once.
+
+**Changed**
+- Older saves get their "since" date from the earliest saved reading day.
+
 ## 2026-12-09 (batch 4): Greetings fix, no crisis card, Prayer settings for India, Explore cards
 
 **Fixed**
