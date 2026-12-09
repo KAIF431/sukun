@@ -24,6 +24,8 @@ check('all Names at the same distance from the centre', Math.max(...r) - Math.mi
 check('cards face outward', S.every(p => (p.x * p.dir[0] + p.y * p.dir[1] + p.z * p.dir[2]) > 0));
 const minGap = pts => { let m = Infinity; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) m = Math.min(m, Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y, pts[i].z - pts[j].z)); return m; };
 check('no two Names in the same place', minGap(S) * A.UNIT > A.CARD_W * 0.8, minGap(S) * A.UNIT);
+const nn = S.map((p, i) => Math.min(...S.filter((_, j) => j !== i).map(q => Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z))));
+check('even spacing: no big holes (nearest-neighbour gaps within 1.5x of each other)', Math.max(...nn) / Math.min(...nn) < 1.5, Math.max(...nn) / Math.min(...nn));
 
 const t = A.cardTransform({ x: 100, y: 200, z: -300, dir: [0, 0, 1] });
 check('card transform: y is flipped for the screen, facing forward', /^translate3d\(52\.0px, -104\.0px, -156\.0px\) rotateY\(0\.0000rad\) rotateX\(-?0\.0000rad\)$/.test(t), t);

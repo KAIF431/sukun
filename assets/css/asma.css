@@ -209,7 +209,7 @@
 .asma-d-nav { display: flex; justify-content: space-between; margin-top: 12px; }
 
 @media (max-width: 600px) {
-  .asma3d-stage { height: 480px; min-height: 0; border-radius: 18px; }
+  .asma3d-stage { height: 420px; min-height: 0; border-radius: 18px; }
   .asma3d-glow { width: 380px; height: 380px; }
   .asma3d-spin { right: 10px; bottom: 10px; }
 }

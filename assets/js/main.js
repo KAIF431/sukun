@@ -3118,7 +3118,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
       <span>${surah.title}</span>
       <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
-        ${surah.revelation}
+        ${surah.revelation}${surahRevealedText(surah.number)}
       </span>
     </div>
   `;
@@ -3831,43 +3831,207 @@ function markAyahRead(num, hasanat, label, quiet) {
   if (!quiet) showToast(`MashaAllah! +${hasanat.toLocaleString()} Hasanat added (Ayah ${label || num})`);
 }
 
+// Order of revelation of each Surah (index 0 = Surah 1), from the Tanzil Quran metadata
+// (tanzil.net/res/text/metadata/quran-data.js, the standard Egyptian order). Al-Alaq (96) is 1st.
+const SURAH_REVELATION_ORDER = [5,87,89,92,112,55,39,88,113,51,52,53,96,72,54,70,50,69,44,45,73,103,74,102,42,47,48,49,85,84,57,75,90,58,43,41,56,38,59,60,61,62,63,64,65,66,95,111,106,34,67,76,23,37,97,46,94,105,101,91,109,110,104,108,99,107,77,2,78,79,71,40,3,4,31,98,33,80,81,24,7,82,86,83,27,36,8,68,10,35,26,9,11,12,28,1,25,100,93,14,30,16,13,32,19,29,17,15,18,114,6,22,20,21];
+function surahRevealedText(n) {
+  const o = SURAH_REVELATION_ORDER[Number(n) - 1];
+  if (!o) return "";
+  const suf = (o % 100 >= 11 && o % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[o % 10] || "th");
+  return ` • Revealed ${o}${suf}`;
+}
+
 let currentAyahAudioObj = null;
+
+// ---- Ayah audio: play one Ayah, then carry on with the next ones until the end of the Surah or
+// Parah, or until Stop. One shared <audio> element, so it keeps going with the screen locked, and
+// the lock screen gets play / pause / next / previous (Media Session). Hifz repeat has its own player.
+const ayahChain = { audio: null, key: null, surah: 0, ayah: 0, hasanat: 0, label: "", auto: false, sleepTimer: 0, sleepEnd: 0, sleepMode: "off" };
+
+function ayahChainCard(key) {
+  const btn = document.getElementById("readBtn_" + key);
+  return btn ? btn.closest(".quran-ayah-card") : null;
+}
+
+function ayahChainNextBtn(dir) {
+  const card = ayahChainCard(ayahChain.key);
+  if (!card) return null;
+  const find = () => {
+    const cards = [...document.querySelectorAll(".quran-ayah-card")].filter(c => c.querySelector(".ayah-audio-play-btn"));
+    const i = cards.indexOf(card);
+    if (i < 0) return null;
+    const c = cards[i + dir];
+    return c ? c.querySelector(".ayah-audio-play-btn") : null;
+  };
+  let next = find();
+  // In a Parah the cards are added in batches: add the next batch when the end is reached.
+  if (!next && dir > 0 && typeof activeParahReader !== "undefined" && activeParahReader && activeParahReader.data &&
+      activeParahReader.rendered < activeParahReader.data.arabic.length) {
+    renderNextParahBatch();
+    next = find();
+  }
+  return next;
+}
+
+function ayahChainBar() {
+  let bar = document.getElementById("ayahChainBar");
+  if (bar) return bar;
+  bar = document.createElement("div");
+  bar.id = "ayahChainBar";
+  bar.className = "ayah-chain-bar";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Quran audio");
+  bar.hidden = true;
+  bar.innerHTML = `
+    <span class="ayah-chain-now" id="ayahChainNow" aria-live="polite"></span>
+    <div class="ayah-chain-btns">
+      <button type="button" class="ayah-chain-btn" data-chain="pause">Pause</button>
+      <button type="button" class="ayah-chain-btn" data-chain="stop">Stop</button>
+      <label class="ayah-chain-sleep"><span>Sleep</span>
+        <select id="ayahChainSleep" aria-label="Sleep timer">
+          <option value="off">Off</option><option value="15">15 min</option><option value="30">30 min</option>
+          <option value="60">60 min</option><option value="end">End of Surah</option>
+        </select>
+      </label>
+    </div>`;
+  document.body.appendChild(bar);
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("[data-chain]");
+    if (!b) return;
+    if (b.dataset.chain === "stop") stopAyahChain("Stopped.");
+    else toggleAyahChainPause();
+  });
+  bar.querySelector("#ayahChainSleep").addEventListener("change", e => setAyahSleep(e.target.value));
+  return bar;
+}
+
+function updateAyahChainBar() {
+  const a = ayahChain.audio;
+  const on = !!a && currentAyahAudioObj === a && !!ayahChain.key;
+  const bar = on ? ayahChainBar() : document.getElementById("ayahChainBar");
+  if (!bar) return;
+  bar.hidden = !on;
+  document.body.classList.toggle("has-ayah-chain", on);
+  if (!on) return;
+  const left = ayahChain.sleepMode !== "off" && ayahChain.sleepMode !== "end" && ayahChain.sleepEnd
+    ? ` · stops in ${Math.max(1, Math.round((ayahChain.sleepEnd - Date.now()) / 60000))} min` : (ayahChain.sleepMode === "end" ? " · stops at the end of the Surah" : "");
+  document.getElementById("ayahChainNow").textContent = `${a.paused ? "Paused" : "Playing"} Ayah ${ayahChain.label || ayahChain.surah + ":" + ayahChain.ayah}${left}`;
+  bar.querySelector('[data-chain="pause"]').textContent = a.paused ? "Resume" : "Pause";
+  if ("mediaSession" in navigator) navigator.mediaSession.playbackState = a.paused ? "paused" : "playing";
+}
+
+function toggleAyahChainPause() {
+  const a = ayahChain.audio;
+  if (!a || currentAyahAudioObj !== a) return;
+  if (a.paused) a.play().catch(() => {}); else a.pause();
+}
+
+function stopAyahChain(message) {
+  const a = ayahChain.audio;
+  if (a && currentAyahAudioObj === a) { a.pause(); currentAyahAudioObj = null; }
+  document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing"));
+  ayahChain.key = null;
+  setAyahSleep("off", true);
+  updateAyahChainBar();
+  if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "none"; navigator.mediaSession.metadata = null; } catch (e) {} }
+  if (message) showToast(message);
+}
+
+function setAyahSleep(mode, quiet) {
+  clearTimeout(ayahChain.sleepTimer);
+  ayahChain.sleepMode = mode;
+  ayahChain.sleepEnd = 0;
+  const sel = document.getElementById("ayahChainSleep");
+  if (sel) sel.value = mode;
+  if (/^\d+$/.test(mode)) {
+    const ms = Number(mode) * 60000;
+    ayahChain.sleepEnd = Date.now() + ms;
+    ayahChain.sleepTimer = setTimeout(() => stopAyahChain("Sleep timer: the recitation has stopped."), ms);
+    if (!quiet) showToast(`The recitation will stop in ${mode} minutes.`);
+  } else if (mode === "end" && !quiet) showToast("The recitation will stop at the end of this Surah.");
+  updateAyahChainBar();
+}
+
+function ayahChainMedia() {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: `Ayah ${ayahChain.label || ayahChain.surah + ":" + ayahChain.ayah}`,
+      artist: getReciter().name,
+      album: "Sukun · Quran",
+      artwork: [{ src: "assets/icons/icon-512.png", sizes: "512x512", type: "image/png" }]
+    });
+    const ms = navigator.mediaSession;
+    ms.setActionHandler("play", () => toggleAyahChainPause());
+    ms.setActionHandler("pause", () => toggleAyahChainPause());
+    ms.setActionHandler("stop", () => stopAyahChain());
+    ms.setActionHandler("nexttrack", () => { const b = ayahChainNextBtn(1); if (b) b.click(); });
+    ms.setActionHandler("previoustrack", () => { const b = ayahChainNextBtn(-1); if (b) b.click(); });
+  } catch (e) {}
+}
 
 function playSingleAyahAudio(surahNum, ayahNum, hasanat, elemKey, label) {
   const key = elemKey || ayahNum;
-  if (currentAyahAudioObj) {
-    currentAyahAudioObj.pause();
-    currentAyahAudioObj = null;
-  }
+  const auto = ayahChain.auto;
+  ayahChain.auto = false;
+  if (currentAyahAudioObj && currentAyahAudioObj !== ayahChain.audio) currentAyahAudioObj.pause();
   stopSpeaking();
-
-  const sPad = String(surahNum).padStart(3, '0');
-  const aPad = String(ayahNum).padStart(3, '0');
-  const audioUrl = ayahAudioUrl(sPad, aPad);
   if (parahPlayer.playing) { parahPlayer.audio.pause(); parahPlayer.playing = false; updateParahPlayerUi("Paused"); }
   if (hifzPlayer.playing) { clearTimeout(hifzPlayer.timer); hifzPlayer.audio.pause(); hifzPlayer.playing = false; hifzUi("Paused", false); }
 
-  const audio = new Audio(audioUrl);
+  // "End of Surah" sleep timer: stop when the next Ayah belongs to another Surah.
+  if (auto && ayahChain.sleepMode === "end" && ayahChain.surah && Number(surahNum) !== Number(ayahChain.surah)) {
+    stopAyahChain("Sleep timer: the Surah has ended.");
+    return;
+  }
+
+  if (!ayahChain.audio) {
+    ayahChain.audio = new Audio();
+    ayahChain.audio.preload = "auto";
+    ["play", "pause"].forEach(ev => ayahChain.audio.addEventListener(ev, () => {
+      // Another player (Hifz, Parah, word by word) took over: close the bar.
+      if (currentAyahAudioObj !== ayahChain.audio) { ayahChain.key = null; document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing")); }
+      updateAyahChainBar();
+    }));
+  }
+  const audio = ayahChain.audio;
+  audio.pause();
+  Object.assign(ayahChain, { key, surah: surahNum, ayah: ayahNum, hasanat, label: label || "" });
   currentAyahAudioObj = audio;
 
-  showToast(`Playing Ayah ${label || ayahNum} (${getReciter().name})...`);
+  document.querySelectorAll(".quran-ayah-card.is-playing").forEach(c => c.classList.remove("is-playing"));
+  const card = ayahChainCard(key);
+  if (card) {
+    card.classList.add("is-playing");
+    if (auto) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  if (!auto) showToast(`Playing from Ayah ${label || ayahNum} (${getReciter().name}). It carries on until you press Stop.`);
 
-  audio.onended = () => {
-    markAyahRead(key, hasanat, label);
+  const goNext = () => {
+    if (currentAyahAudioObj !== audio || ayahChain.key !== key) return;
+    markAyahRead(key, hasanat, label, auto);
+    const next = ayahChainNextBtn(1);
+    if (!next) { stopAyahChain(ayahChain.surah ? "Finished. May Allah accept it from you." : ""); return; }
+    ayahChain.auto = true;
+    next.click();
   };
+  audio.onended = goNext;
 
   // If the recitation cannot load (offline), an Arabic device voice reads the Ayah instead —
   // only when the device has one; it is never read in another language's voice.
   let fellBack = false;
   const fallback = () => {
-    if (fellBack || currentAyahAudioObj !== audio) return;
+    if (fellBack || currentAyahAudioObj !== audio || ayahChain.key !== key) return;
     fellBack = true;
     const elem = document.getElementById("ayahText_" + key);
-    const ok = elem && speakInVoice(elem.textContent, "ar", null, () => markAyahRead(key, hasanat, label));
-    if (!ok) showToast("The recitation could not be loaded. Please check your internet connection.");
+    const ok = elem && speakInVoice(elem.textContent, "ar", null, goNext);
+    if (!ok) stopAyahChain("The recitation could not be loaded. Please check your internet connection.");
   };
   audio.onerror = fallback;
+  audio.src = ayahAudioUrl(String(surahNum).padStart(3, '0'), String(ayahNum).padStart(3, '0'));
   audio.play().catch(fallback);
+  ayahChainMedia();
+  updateAyahChainBar();
 }
 
 function copySingleAyahText(num) {
@@ -3907,7 +4071,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; width: 100%;">
       <span>Surah ${s.name} (${s.arabic})</span>
       <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-family: var(--font-sans); font-weight: 700; background: rgba(8, 127, 140, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-gold);">
-        ${s.revelation} • ${s.ayahs} Ayahs
+        ${s.revelation} • ${s.ayahs} Ayahs${surahRevealedText(s.number)}
       </span>
     </div>
   `;
@@ -5006,10 +5170,39 @@ async function jumpToHadithNumber(collectionId) {
   }
 }
 
+// Listening carries on to the next Hadith of the chapter (loading more when needed) until the same
+// button is pressed again, which stops it.
+function nextHadithVoiceBtn(btn, cls) {
+  const item = btn ? btn.closest(".hd-item") : null;
+  if (!item) return null;
+  const find = () => {
+    const items = [...document.querySelectorAll(".hd-item")];
+    for (let i = items.indexOf(item) + 1; i < items.length; i++) {
+      const b = items[i].querySelector(".hd-voice-btn." + cls);
+      if (b) return b;
+    }
+    return null;
+  };
+  let next = find();
+  const more = document.querySelector("#hadithMoreWrap .hd-more-btn");
+  if (!next && more && typeof showMoreHadiths === "function") { showMoreHadiths(); next = find(); }
+  return next;
+}
+
+function continueHadithVoice(btn, cls) {
+  return () => {
+    const next = nextHadithVoiceBtn(btn, cls);
+    if (!next) { showToast("That was the last Hadith here."); return; }
+    const item = next.closest(".hd-item");
+    if (item) item.scrollIntoView({ behavior: "smooth", block: "start" });
+    next.click();
+  };
+}
+
 function playHadithAudio(elemId, btn) {
   const elem = document.getElementById(elemId);
   if (!elem) return;
-  if (!speakInVoice(elem.textContent, "ar", btn)) showToast("Your device has no Arabic voice, so this Hadith cannot be read aloud here.");
+  if (!speakInVoice(elem.textContent, "ar", btn, btn ? continueHadithVoice(btn, "tts-ar") : null)) showToast("Your device has no Arabic voice, so this Hadith cannot be read aloud here.");
 }
 
 // "Listen in Urdu" under an Urdu translation (Quran Ayah or Dua). Hidden when the device has
@@ -5032,7 +5225,7 @@ function playHadithUrdu(num, btn) {
   const item = btn ? btn.closest(".hd-item") : document.getElementById("hadith_" + num);
   const urdu = item ? item.querySelector(".hd-urdu") : null;
   if (!urdu || !urdu.textContent.trim()) { showToast("Urdu is not available for this Hadith."); return; }
-  if (!speakInVoice(urdu.textContent, "ur", btn)) showToast("Your device has no Urdu voice, so the Urdu cannot be read aloud here.");
+  if (!speakInVoice(urdu.textContent, "ur", btn, btn ? continueHadithVoice(btn, "tts-ur") : null)) showToast("Your device has no Urdu voice, so the Urdu cannot be read aloud here.");
 }
 
 // ==========================================================================
@@ -5375,7 +5568,56 @@ function hifzBoxHtml(surahNum, count) {
         <button type="button" class="action-btn" onclick="stopHifz()">■ Stop</button>
         <span class="hifz-status" role="status">Choose the Ayahs, then press Start.</span>
       </div>
+      <div class="hifz-row hifz-test-row">
+        <label class="hifz-hide-label"><input type="checkbox" class="hifz-hide" onchange="toggleHifzHide(this)"> Hide the Arabic to test yourself <small>(tap an Ayah to peek)</small></label>
+      </div>
+      <div class="hifz-row hifz-track-row">
+        <label>My Hifz of this Surah <select class="hifz-track" onchange="setHifzStatus(${Number(surahNum)}, this.value)">${hifzStatusOptions(hifzStatusOf(surahNum))}</select></label>
+        <span class="hifz-track-sum">${hifzTrackerSummary()}</span>
+      </div>
     </details>`;
+}
+
+// ---- Hifz tracker: which Surahs are memorised and which need revision (saved on this device) ----
+const HIFZ_STATUS_KEY = "sukun_hifz_status_v1";
+const HIFZ_STATUSES = [["", "Not started"], ["learning", "Learning"], ["done", "Memorised"], ["revise", "Needs revision"]];
+function hifzStatusAll() { try { return JSON.parse(localStorage.getItem(HIFZ_STATUS_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function hifzStatusOf(n) { return hifzStatusAll()[Number(n)] || ""; }
+function hifzStatusOptions(cur) { return HIFZ_STATUSES.map(([v, t]) => `<option value="${v}"${v === cur ? " selected" : ""}>${t}</option>`).join(""); }
+function hifzTrackerSummary() {
+  const all = hifzStatusAll();
+  const name = n => { const s = (window.SukunAllSurahsIndex || []).find(x => x.number === Number(n)); return s ? s.name : "Surah " + n; };
+  const pick = st => Object.keys(all).filter(k => all[k] === st).map(Number).sort((a, b) => a - b);
+  const done = pick("done"), rev = pick("revise");
+  if (!done.length && !rev.length) return "Mark each Surah as you learn it.";
+  const list = a => a.length > 4 ? a.slice(0, 4).map(name).join(", ") + ` and ${a.length - 4} more` : a.map(name).join(", ");
+  return [done.length ? `Memorised: ${done.length} (${list(done)})` : "", rev.length ? `To revise: ${rev.length} (${list(rev)})` : ""].filter(Boolean).join(" · ");
+}
+function setHifzStatus(n, v) {
+  const all = hifzStatusAll();
+  if (v) all[Number(n)] = v; else delete all[Number(n)];
+  try { localStorage.setItem(HIFZ_STATUS_KEY, JSON.stringify(all)); } catch (e) {}
+  document.querySelectorAll(".hifz-track-sum").forEach(el => { el.textContent = hifzTrackerSummary(); });
+  const label = (HIFZ_STATUSES.find(x => x[0] === v) || HIFZ_STATUSES[0])[1];
+  showToast(v ? `Saved: ${label}.` : "Cleared.");
+}
+
+// Hide / Peek: the Arabic (and its pronunciation) is hidden; tapping an Ayah shows it until tapped again.
+function toggleHifzHide(cb) {
+  const scope = cb.closest(".modal-content, .quran-slide-drawer, .quran-reader, main") || document.body;
+  scope.classList.toggle("hifz-hidden", cb.checked);
+  scope.querySelectorAll(".is-peek").forEach(el => el.classList.remove("is-peek"));
+  if (cb.checked && !scope._hifzPeek) {
+    scope._hifzPeek = true;
+    scope.addEventListener("click", e => {
+      if (!scope.classList.contains("hifz-hidden")) return;
+      const el = e.target.closest(".ayah-arabic-text, .ayah-roman-bar");
+      if (!el) return;
+      const card = el.closest(".quran-ayah-card");
+      if (card) card.classList.toggle("is-peek");
+    });
+  }
+  showToast(cb.checked ? "The Arabic is hidden. Tap an Ayah to peek." : "The Arabic is shown again.");
 }
 
 // The order of plays: [[ayah, repetition], ...] ("each" = 1,1,1,2,2,2; "range" = 1,2,1,2,1,2).
@@ -5887,7 +6129,16 @@ document.addEventListener("DOMContentLoaded", () => {
     r.title = "Ramadan timetable, Sehri & Iftar";
     ribbon.appendChild(r);
   }
+  // Fridays only: a short line that opens Surah Al-Kahf.
+  if (sukunIsFriday()) {
+    const j = document.createElement("a");
+    j.className = "ribbon-hijri ribbon-jumuah";
+    j.href = "./#read=18:1";
+    j.textContent = "Today is Jumu'ah: read Surah Al-Kahf";
+    ribbon.appendChild(j);
+  }
 });
+function sukunIsFriday(d) { return (d || new Date()).getDay() === 5; }
 
 // Links like about.html → "./#contact" open the contact form directly.
 // Links like "./#read=2:142" (from the Khatam planner) open that Surah at that Ayah.

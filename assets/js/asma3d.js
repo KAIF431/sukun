@@ -13,12 +13,14 @@
   // Every point is { x, y, z, dir:[dx,dy,dz] } in y-up space; dir is where the card faces.
   function norm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
 
-  // Golden-spiral sphere, cards facing outward.
+  // Fibonacci (golden-angle) sphere: every card gets an equal share of the surface, so the gaps are
+  // even and small, with no large holes. Cards face outward.
+  const GOLDEN = Math.PI * (3 - Math.sqrt(5));
   function sphere(count) {
-    const out = [], N = count, R = 820;
+    const out = [], N = count, R = 780;
     for (let i = 0; i < N; i++) {
-      const phi = Math.acos(-1 + (2 * i + 1) / N), theta = Math.sqrt(N * Math.PI) * phi;
-      const x = R * Math.sin(phi) * Math.sin(theta), y = R * Math.cos(phi), z = R * Math.sin(phi) * Math.cos(theta);
+      const yy = 1 - (2 * i + 1) / N, rr = Math.sqrt(1 - yy * yy), theta = i * GOLDEN;
+      const x = R * rr * Math.sin(theta), y = R * yy, z = R * rr * Math.cos(theta);
       out.push({ x, y, z, dir: norm([x, y, z]) });
     }
     return out;
@@ -68,8 +70,9 @@
 
     function fit() {
       const w = stage.clientWidth, h = stage.clientHeight;
-      // Phones: shrink the sphere so the whole ball fits the screen (tap a Name to read it in full).
-      if (w < 600) return Math.max(0.42, Math.min(0.62, w / 700));
+      // Phones: shrink the sphere so the whole ball, edge cards included, fits inside the box with a
+      // margin (radius 430 x scale x ~0.85 perspective, plus half a card, stays under half the width).
+      if (w < 600) return Math.max(0.3, Math.min(0.55, w / 950));
       return Math.max(0.5, Math.min(1.15, Math.min(w, h * 1.25) / 1050));
     }
     function paint() {

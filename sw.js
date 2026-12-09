@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.5.0";
-const SHELL_CACHE = "sukun-shell-v34";
+const SW_VERSION = "6.6.0";
+const SHELL_CACHE = "sukun-shell-v35";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -65,6 +65,7 @@ const SHELL_FILES = [
   "assets/js/daily-hadith-data.js",
   "assets/js/today-dua.js",
   "assets/js/menu.js",
+  "assets/js/report.js",
   "assets/js/share-stub.js",
   "assets/js/share-card.js",
   "assets/js/install-prompt.js",

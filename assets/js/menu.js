@@ -191,7 +191,7 @@
     if (!loaded[src]) loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete loaded[src]; rej(new Error('load ' + src)); }; document.head.appendChild(s); });
     return loaded[src];
   }
-  window.sukunOpenSettings = async () => { await loadScript('assets/js/settings.js?v=1'); window.SukunSettings.open(); };
+  window.sukunOpenSettings = async () => { await loadScript('assets/js/settings.js?v=2'); window.SukunSettings.open(); };
 
   // Footer "Settings" link on every page.
   document.addEventListener("click", e => {

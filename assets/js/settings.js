@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SUKUN — Settings sheet (opened from the menu): Simple mode and Reminders.
+   SUKUN — Settings sheet (opened from the menu): Simple mode, Reminders, Backup.
    Simple mode: bigger text, bigger buttons, no moving decoration. Saved on the device.
    Reminders: Sukun has no server, so reminders are added to the phone's own
    calendar (an .ics file with daily or weekly repeats and an alert). They then
@@ -67,6 +67,47 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
+  // ---------- Backup & Restore ----------
+  // Everything Sukun keeps is in this browser only. A backup is one .json file with the reader's own
+  // progress and settings; secrets, sign-in data and caches are never included or restored.
+  const SKIP = /(api_key|password|session|auth|registered_users|token|_cache_|prayer_month)/i;
+  function backupKeys() {
+    const out = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sukun_/.test(k) && !SKIP.test(k)) out.push(k); } } catch (e) {}
+    return out.sort();
+  }
+  function backupData() {
+    const data = {};
+    backupKeys().forEach(k => { try { data[k] = localStorage.getItem(k); } catch (e) {} });
+    return { app: "sukun", kind: "backup", version: 1, exported: new Date().toISOString(), data };
+  }
+  function downloadBackup() {
+    const b = backupData();
+    const n = Object.keys(b.data).length;
+    const d = new Date();
+    const name = `sukun-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+    const blob = new Blob([JSON.stringify(b, null, 1)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return { n, name };
+  }
+  // Returns the items to restore, or an error message in plain words.
+  function checkBackup(text) {
+    let b;
+    try { b = JSON.parse(text); } catch (e) { return { error: "This file is not a Sukun backup." }; }
+    if (!b || b.app !== "sukun" || b.kind !== "backup" || !b.data || typeof b.data !== "object") return { error: "This file is not a Sukun backup." };
+    const items = Object.entries(b.data).filter(([k, v]) => /^sukun_[a-z0-9_]+$/i.test(k) && !SKIP.test(k) && typeof v === "string" && v.length < 1500000);
+    if (!items.length) return { error: "This backup has nothing to restore." };
+    return { items, exported: b.exported || "" };
+  }
+  function restoreItems(items) {
+    let n = 0;
+    items.forEach(([k, v]) => { try { localStorage.setItem(k, v); n++; } catch (e) {} });
+    return n;
+  }
+
   // ---------- Sheet ----------
   let root = null, lastFocus = null;
   function build() {
@@ -100,6 +141,16 @@
             <button type="button" class="sk-set-btn" id="skAddCal">Add to my calendar</button>
             <p class="sk-set-note sk-set-small" id="skCalMsg" role="status"></p>
           </section>
+          <section class="sk-set-block">
+            <h3 class="sk-menu-group">Backup &amp; Restore</h3>
+            <p class="sk-set-note">Your saved Ayahs, Duas, Khatam, Hasanat, routine and settings stay on this device only. Save a backup file to move them to a new phone or keep them safe.</p>
+            <div class="sk-set-row">
+              <button type="button" class="sk-set-btn" id="skBackup">Save backup file</button>
+              <button type="button" class="sk-set-btn sk-set-btn-ghost" id="skRestore">Restore from file</button>
+              <input type="file" id="skRestoreFile" accept=".json,application/json" hidden>
+            </div>
+            <p class="sk-set-note sk-set-small" id="skBackupMsg" role="status"></p>
+          </section>
         </div>
       </div>`;
     document.body.appendChild(root);
@@ -119,11 +170,36 @@
       downloadIcs(r);
       msg.textContent = `Your ${n === 1 ? "reminder is" : n + " reminders are"} saved as "sukun-reminders.ics". Open it and tap "Add" to put ${n === 1 ? "it" : "them"} in your calendar.`;
     });
+    const bMsg = root.querySelector("#skBackupMsg");
+    root.querySelector("#skBackup").addEventListener("click", () => {
+      const r = downloadBackup();
+      bMsg.textContent = r.n ? `Saved "${r.name}" (${r.n} items). Keep it somewhere safe, such as your email or Google Drive.` : "There is nothing to back up yet.";
+    });
+    root.querySelector("#skRestore").addEventListener("click", () => root.querySelector("#skRestoreFile").click());
+    root.querySelector("#skRestoreFile").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      if (f.size > 5000000) { bMsg.textContent = "This file is too large to be a Sukun backup."; return; }
+      const fr = new FileReader();
+      fr.onload = () => {
+        const c = checkBackup(String(fr.result || ""));
+        if (c.error) { bMsg.textContent = c.error; return; }
+        const when = c.exported ? new Date(c.exported) : null;
+        const date = when && !isNaN(when) ? ` from ${when.toLocaleDateString()}` : "";
+        if (!window.confirm(`Restore ${c.items.length} items${date}? Your current progress for these items on this device will be replaced.`)) { bMsg.textContent = "Nothing was changed."; return; }
+        const n = restoreItems(c.items);
+        bMsg.textContent = `Restored ${n} items. Reloading…`;
+        setTimeout(() => location.reload(), 900);
+      };
+      fr.onerror = () => { bMsg.textContent = "The file could not be read."; };
+      fr.readAsText(f);
+    });
     document.addEventListener("keydown", e => {
       if (!root || root.hidden) return;
       if (e.key === "Escape") { e.preventDefault(); close(); return; }
       if (e.key !== "Tab") return;
-      const f = [...root.querySelectorAll("button, input, a[href]")].filter(x => !x.disabled);
+      const f = [...root.querySelectorAll("button, input:not([hidden]), a[href]")].filter(x => !x.disabled);
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
@@ -146,5 +222,5 @@
     if (t && t.focus) t.focus({ preventScroll: true });
   }
 
-  window.SukunSettings = { open, close, icsText, isSimple, setSimple, REMINDERS };
+  window.SukunSettings = { open, close, icsText, isSimple, setSimple, REMINDERS, backupData, checkBackup, restoreItems };
 })();

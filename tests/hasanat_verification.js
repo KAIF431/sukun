@@ -44,7 +44,7 @@ check('reader pill shows this Surah/Parah and the total', /floatingHasanatLabel[
 check('reader banner shows the lifetime total', /Your total Hasanat/.test(fn('ensureBannerTotalStat')));
 check('count-up respects reduced motion', /prefers-reduced-motion: reduce/.test(fn('setHasanatCount')));
 check('Hifz repeat counts each Ayah quietly, once', /countHifzAyah\(h\.surah, ayah\)/.test(js) && /markAyahRead\(ayah, Number\(m\[1\]\), "", true\)/.test(fn('countHifzAyah')));
-check('single-Ayah Listen counts when it ends', /audio\.onended = \(\) => \{\s*markAyahRead\(key, hasanat, label\);/.test(js));
+check('Ayah Listen counts each Ayah when it ends (also when it carries on to the next)', /audio\.onended = goNext;/.test(js) && /markAyahRead\(key, hasanat, label, auto\);/.test(fn('playSingleAyahAudio')));
 
 console.log(`\n${fail ? 'HASANAT CHECKS FAILED' : 'ALL HASANAT CHECKS PASSED'} — ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

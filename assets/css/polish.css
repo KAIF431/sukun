@@ -1711,3 +1711,86 @@ html.sk-simple .hotd-en, html.sk-simple .dua-en, html.sk-simple .azkar-en, html.
   /* Phones keep the Hijri date in the ribbon; the Ramadan countdown is on the Ramadan page and in the menu. */
   .ribbon-ramadan { display: none; }
 }
+
+/* Quran audio: the "now playing" bar for Ayah-by-Ayah playback (Pause, Stop, Sleep timer) */
+.ayah-chain-bar {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  z-index: 10001; width: min(560px, calc(100% - 24px)); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px 10px 16px; border-radius: 18px; color: #ffffff;
+  background: linear-gradient(135deg, #0d5c75 0%, #087f8c 100%);
+  box-shadow: 0 14px 32px rgba(13, 92, 117, 0.32);
+}
+.ayah-chain-bar[hidden] { display: none; }
+.ayah-chain-now { font-size: 0.88rem; font-weight: 700; line-height: 1.3; min-width: 0; flex: 1 1 180px; }
+.ayah-chain-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ayah-chain-btn {
+  font: inherit; font-size: 0.84rem; font-weight: 700; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  color: #0d5c75; background: #ffffff; border: 0;
+}
+.ayah-chain-btn[data-chain="stop"] { color: #ffffff; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.5); }
+.ayah-chain-btn:focus-visible, .ayah-chain-sleep select:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.ayah-chain-sleep { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; }
+.ayah-chain-sleep select {
+  font: inherit; font-size: 0.82rem; min-height: 36px; padding: 0 8px; border-radius: 10px; cursor: pointer;
+  color: #0d5c75; background: #e8f4f8; border: 0;
+}
+body.has-ayah-chain .floating-hasanat-widget { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+body.has-ayah-chain .toast-msg { bottom: 168px; }
+@media (max-width: 560px) {
+  body.has-ayah-chain .floating-hasanat-widget { bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+  body.has-ayah-chain .toast-msg { bottom: 196px; }
+}
+
+/* "Report a mistake": a quiet link at the foot of Ayah, Hadith and Dua cards, and its small form */
+.report-btn {
+  display: block; margin: 10px 0 0 auto; padding: 4px 2px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 0.74rem; font-weight: 600; color: #5b7383;
+  text-decoration: underline; text-decoration-color: rgba(91, 115, 131, 0.35); text-underline-offset: 3px;
+}
+.report-btn:hover, .report-btn:focus-visible { color: #0d5c75; text-decoration-color: currentColor; }
+.report-btn:focus-visible { outline: 2px solid #087f8c; outline-offset: 2px; border-radius: 4px; }
+.report-dialog {
+  width: min(440px, calc(100% - 28px)); box-sizing: border-box; padding: 22px 20px 18px; border: 0; border-radius: 20px;
+  color: #0d2c3f; background: #ffffff; box-shadow: 0 24px 60px rgba(13, 44, 63, 0.28);
+}
+.report-dialog::backdrop { background: rgba(13, 44, 63, 0.45); }
+.report-title { margin: 0 0 4px; font-size: 1.15rem; color: #0d5c75; }
+.report-ref { margin: 0 0 14px; font-size: 0.86rem; font-weight: 600; color: #5b7383; overflow-wrap: anywhere; }
+.report-what { margin: 0 0 14px; padding: 0; border: 0; display: grid; gap: 6px; }
+.report-what legend { margin-bottom: 6px; font-size: 0.9rem; font-weight: 700; }
+.report-what label { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-radius: 12px; background: #f1f8fa; font-size: 0.92rem; cursor: pointer; }
+.report-what input { accent-color: #087f8c; width: 18px; height: 18px; }
+.report-note-label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 700; }
+.report-note { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(8, 127, 140, 0.3); font: inherit; font-size: 0.92rem; resize: vertical; }
+.report-note:focus { outline: 2px solid #087f8c; outline-offset: 1px; }
+.report-hint { margin: 10px 0 14px; font-size: 0.8rem; color: #5b7383; }
+.report-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.report-actions button { font: inherit; font-size: 0.9rem; font-weight: 700; min-height: 42px; padding: 0 18px; border-radius: 999px; cursor: pointer; }
+.report-cancel { color: #0d5c75; background: #ffffff; border: 1px solid rgba(8, 127, 140, 0.4); }
+.report-send { color: #ffffff; background: #087f8c; border: 0; }
+.report-actions button:focus-visible { outline: 2px solid #0d5c75; outline-offset: 2px; }
+
+/* Settings: Backup & Restore buttons side by side */
+.sk-set-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.sk-set-row .sk-set-btn { flex: 1 1 150px; width: auto; }
+.sk-set-btn.sk-set-btn-ghost { background: #ffffff; color: #0d5c75; border: 1.5px solid rgba(8, 127, 140, 0.45); }
+.sk-set-btn.sk-set-btn-ghost:hover, .sk-set-btn.sk-set-btn-ghost:focus-visible { background: #e8f4f8; color: #0d5c75; }
+
+/* Hifz: Hide / Peek test, and the memorised / to-revise tracker */
+.hifz-row label.hifz-hide-label { flex-direction: row; align-items: center; gap: 8px; font-size: 0.84rem; color: #0d2c3f; cursor: pointer; }
+.hifz-hide-label small { font-weight: 500; color: var(--text-muted); }
+.hifz-hide-label input { width: 18px; height: 18px; accent-color: #087f8c; }
+.hifz-track { min-height: 36px; border-radius: 10px; border: 1px solid rgba(8, 127, 140, 0.3); padding: 0 8px; font: inherit; font-size: 0.86rem; color: #0d2c3f; background: #ffffff; }
+.hifz-track-sum { flex: 1 1 220px; font-size: 0.8rem; color: #0d5c75; font-weight: 600; line-height: 1.4; padding-bottom: 8px; }
+.hifz-hidden .quran-ayah-card .ayah-arabic-text,
+.hifz-hidden .quran-ayah-card .ayah-roman-bar { filter: blur(9px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
+.hifz-hidden .quran-ayah-card.is-peek .ayah-arabic-text,
+.hifz-hidden .quran-ayah-card.is-peek .ayah-roman-bar { filter: none; }
+@media (prefers-reduced-motion: reduce) { .hifz-hidden .quran-ayah-card .ayah-arabic-text { transition: none; } }
+
+/* Fridays: "Today is Jumu'ah: read Surah Al-Kahf" in the home ribbon (its own line on phones) */
+.ribbon-jumuah { font-weight: 700; color: #0d5c75; }
+@media (max-width: 768px) {
+  .ribbon-jumuah { display: block; margin: 3px 0 0; padding-left: 0; border-left: 0; }
+}

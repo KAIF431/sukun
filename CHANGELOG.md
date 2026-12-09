@@ -2,6 +2,19 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 12): continuous audio, Hifz tools, Report a mistake, Backup
+
+- **Quran audio carries on:** tap Listen on any Ayah (Surah or Parah) and the next Ayahs play one after another until the end of the Surah or Parah, with the current Ayah highlighted and followed. A bar at the bottom has Pause / Resume, Stop and a **sleep timer** (15, 30, 60 minutes or end of the Surah). One audio element is reused, so it keeps going with the screen locked, and the lock screen shows the Ayah with play / pause / next / previous (Media Session) where the browser allows. Each Ayah still counts its Hasanat once. Hifz repeat keeps its own player.
+- **Hadith voice carries on:** Listen in Arabic or Urdu moves on to the next Hadith of the chapter (loading more when needed); pressing the button again stops it.
+- **Surah info:** the order of revelation (e.g. Al-Fatihah: revealed 5th), from the Tanzil Quran metadata, next to Makki/Madani and the number of Ayahs.
+- **Hifz:** "Hide the Arabic to test yourself" (tap an Ayah to peek), and a tracker per Surah (Learning, Memorised, Needs revision) with a list of memorised and to-revise Surahs. Saved on the device.
+- **Report a mistake:** a quiet link on every Ayah, Hadith and Dua card. A short form (what looks wrong, optional details) opens the reader's email app with the exact reference, text id and page filled in. No server.
+- **Backup & Restore** (Settings): save all progress and settings as one .json file and restore it on another phone, after a check and a confirm. Keys, sign-in data and caches are never included.
+- **Fridays:** the home ribbon shows "Today is Jumu'ah: read Surah Al-Kahf", which opens Surah Al-Kahf.
+- **Google:** structured data (WebSite + Organization with the logo) on the home page; every sitemap entry has a last-modified date.
+- **99 Names sphere:** the Names are now spread evenly (golden-angle sphere), so there are no large empty holes, and on phones the whole globe fits inside its box with a margin.
+- Offline app shell v35.
+
 ## 2026-12-09 (batch 11): 99 Names practice, and the sphere on phones
 
 - **99 Names practice** (names-quiz.html), built by Antigravity, audited and wired in here. Quiz: an Arabic Name with 4 meanings to choose from (rounds of 10, 25 or all 99), score, best score kept on the device, and "Retry wrong ones". Flashcards: Previous / Show meaning / Next / Shuffle. Every Name, meaning and explanation comes from the same data file as the 99 Names page; nothing new was written. Listen uses the phone's own Arabic voice and hides when there is none.
