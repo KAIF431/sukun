@@ -2,6 +2,25 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-09 (batch 9): Janaza guide, Kids corner
+
+Built by Antigravity on two branches, then audited, corrected and wired in here.
+
+**New pages**
+- **Janaza guide** (janaza.html): what to do at the time of death, Ghusl, Kafan (3 cloths for men, 5 for women, Hanafi), the Janaza prayer with its four Takbirs and verified Duas, burial and condolence. "Print this guide" prints only the guide.
+- **Kids corner** (kids.html): the 28 Arabic letters (tap to hear where the device has an Arabic voice), the six Kalimas marked as a traditional South Asian compilation with the sources of their phrases, six short Surahs that open in the Quran reader, and 8 everyday Duas from the Duas page.
+
+**Corrections made in the audit**
+- Janaza Sana: the Hadith text is shown as it is; a note says Hanafi books add "wa jalla thanaa'uka" in Janaza.
+- Dua for the deceased (our living and our dead): now cites Tirmidhi 1024 and Ibn Majah 1498, whose wording it matches. Abu Dawood 3201 has a different order and is no longer cited.
+- Sahih Muslim 963 numbering clarified.
+- Kalimas: two references that could not be confirmed (Muslim 16; Musnad Ahmad 19606 / Al-Adab al-Mufrad 716) are removed.
+- Arabic letter names use one spelling style, and similar letters are told apart (Ḥaa, Ṣaad, Ḍaad, Ṭaa, Ẓaa). Letter tails no longer cross the names.
+- The batch 8 pages (How to pray, Ramadan, Zakat, Hajj, Daily routine) get their own page style back.
+
+**Site**
+- Menu and every footer: Read adds Janaza guide and Kids corner. Sitemap and link-preview images added. Offline app shell v32.
+
 ## 2026-12-09 (batch 8): How to pray, Ramadan, Zakat, Tafsir, Quran search, Hajj & Umrah, Daily routine
 
 Built by Antigravity on seven branches, then audited, corrected and wired in here.

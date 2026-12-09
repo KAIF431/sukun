@@ -16,10 +16,10 @@
     sana: {
       title: "1st Takbir: Sana",
       arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ",
-      roman: "Subhaanakallaahumma wa bihamdika wa tabaarakasmuka wa ta'aalaa jadduka (wa jalla thanaa'uka) wa laa ilaaha ghayruk.",
+      roman: "Subhaanakallaahumma wa bihamdika wa tabaarakasmuka wa ta'aalaa jadduka wa laa ilaaha ghayruk.",
       english:
         "Glorious You are O Allah, and with Your praise, and blessed is Your Name, and exalted is Your majesty, and none has the right to be worshipped but You.",
-      reference: "Sunan Abi Dawood 775 • Jami' at-Tirmidhi 243"
+      reference: "Sunan Abi Dawood 775 • Jami' at-Tirmidhi 243. In Janaza, Hanafi books add \u201cwa jalla thanaa'uka\u201d after \u201cjadduka\u201d; it is not in these Hadith."
     },
     durood: {
       title: "2nd Takbir: Durood Ibrahim",
@@ -39,7 +39,7 @@
         "Allaahummaghfir lihayyinaa wa mayyitinaa wa shaahidinaa wa ghaa'ibinaa wa sagheerinaa wa kabeerinaa wa dhakarinaa wa unthaanaa. Allaahumma man ahyaytahoo minnaa fa-ahyihi 'alal-Islaam, wa man tawaffaytahoo minnaa fatawaffahoo 'alal-Eemaan.",
       english:
         "O Allah, forgive our living and our dead, those of us who are present and those who are absent, our young and our old, our males and our females. O Allah, whomever among us You keep alive, keep him alive upon Islam, and whomever among us You cause to die, cause him to die upon faith.",
-      reference: "Sunan Abi Dawood 3201 • Jami' at-Tirmidhi 1024 • Sunan Ibn Majah 1498"
+      reference: "Jami' at-Tirmidhi 1024 • Sunan Ibn Majah 1498"
     },
     janazaMuslim: {
       title: "3rd Takbir: Comprehensive Dua for the Deceased ('Awf ibn Malik narration)",
@@ -49,7 +49,7 @@
         "Allaahummaghfir lahoo warhamhu wa 'aafihi wa'fu 'anhu wa akrim nuzulahoo wa wassi' mudkhalahoo waghsilhu bil-maa'i wath-thalji wal-barad, wa naqqihi minal-khataayaa kamaa naqqaytath-thawbal-abyada minad-danas, wa abdilhu daaran khayran min daarih, wa ahlan khayran min ahlih, wa zawjan khayran min zawjih, wa adkhilhul-Jannah, wa a'idh-hu min 'adhaabil-qabri wa 'adhaabin-naar.",
       english:
         "O Allah! Forgive him, have mercy upon him, give him peace and absolve him. Receive him with honour and make his grave spacious; wash him with water, snow and hail. Cleanse him from faults as Thou wouldst cleanse a white garment from impurity. Requite him with an abode more excellent than his abode, with a family better than his family, and with a mate better than his mate. Admit him to the Garden, and protect him from the torment of the grave and the torment of the Fire.",
-      reference: "Sahih Muslim 963"
+      reference: "Sahih Muslim 963 (Book 11, Hadith 109), wording as in Hisn al-Muslim"
     },
     salam: {
       title: "4th Takbir: Salam to right and left",

@@ -71,7 +71,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
 
     # Check Home ribbon outside & during Ramadan
-    ctx_h = b.new_context(viewport={"width": 390, "height": 844})
+    ctx_h = b.new_context(viewport={"width": 1440, "height": 900})  # the countdown is desktop-only; phones keep the date
     pg_h = ctx_h.new_page()
     pg_h.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base_url) else r.abort())
     pg_h.on("pageerror", lambda e: res["errors"].append("H1:" + str(e)))

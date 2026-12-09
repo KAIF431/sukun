@@ -13,19 +13,19 @@
     { ar: "ت", name: "Taa", speak: "تَاء" },
     { ar: "ث", name: "Thaa", speak: "ثَاء" },
     { ar: "ج", name: "Jeem", speak: "جِيم" },
-    { ar: "ح", name: "Haa", speak: "حَاء" },
+    { ar: "ح", name: "Ḥaa", speak: "حَاء" },
     { ar: "خ", name: "Khaa", speak: "خَاء" },
     { ar: "د", name: "Daal", speak: "دَال" },
     { ar: "ذ", name: "Dhaal", speak: "ذَال" },
     { ar: "ر", name: "Raa", speak: "رَاء" },
-    { ar: "ز", name: "Zaa", speak: "زَاي" },
+    { ar: "ز", name: "Zaay", speak: "زَاي" },
     { ar: "س", name: "Seen", speak: "سِين" },
     { ar: "ش", name: "Sheen", speak: "شِين" },
-    { ar: "ص", name: "Saad", speak: "صَاد" },
-    { ar: "ض", name: "Daad", speak: "ضَاد" },
-    { ar: "ط", name: "Taa'", speak: "طَاء" },
-    { ar: "ظ", name: "Zaa'", speak: "ظَاء" },
-    { ar: "ع", name: "'Ayn", speak: "عَيْن" },
+    { ar: "ص", name: "Ṣaad", speak: "صَاد" },
+    { ar: "ض", name: "Ḍaad", speak: "ضَاد" },
+    { ar: "ط", name: "Ṭaa", speak: "طَاء" },
+    { ar: "ظ", name: "Ẓaa", speak: "ظَاء" },
+    { ar: "ع", name: "Ayn", speak: "عَيْن" },
     { ar: "غ", name: "Ghayn", speak: "غَيْن" },
     { ar: "ف", name: "Faa", speak: "فَاء" },
     { ar: "ق", name: "Qaaf", speak: "قَاف" },
@@ -33,7 +33,7 @@
     { ar: "ل", name: "Laam", speak: "لَام" },
     { ar: "م", name: "Meem", speak: "مِيم" },
     { ar: "ن", name: "Noon", speak: "نُون" },
-    { ar: "ه", name: "Haa'", speak: "هَاء" },
+    { ar: "ه", name: "Haa", speak: "هَاء" },
     { ar: "و", name: "Waaw", speak: "وَاو" },
     { ar: "ي", name: "Yaa", speak: "يَاء" }
   ];
@@ -45,7 +45,7 @@
       arabic: "لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",
       roman: "Laa ilaaha illallaahu Muhammadur-Rasoolullaah.",
       english: "There is no deity worthy of worship except Allah; Muhammad is the Messenger of Allah.",
-      reference: "Traditional South Asian compilation pairing Surah Muhammad 47:19 & Surah Al-Fath 48:29 (Sahih Muslim 16)"
+      reference: "Traditional South Asian compilation, joining Surah Muhammad 47:19 and Surah Al-Fath 48:29"
     },
     {
       num: 2,
@@ -85,7 +85,7 @@
       arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ",
       roman: "Allaahumma innee a'oodhu bika min an ushrika bika shay'an wa ana a'lamu bihi wa astaghfiruka limaa laa a'lamu bih.",
       english: "O Allah, I seek refuge in You from associating anything as a partner with You while I know it, and I seek Your forgiveness for what I do not know.",
-      reference: "Traditional South Asian compilation; opening supplication reported in Musnad Ahmad 19606 / Al-Adab al-Mufrad 716"
+      reference: "Traditional South Asian compilation (no single Hadith has this exact combined wording)"
     }
   ];
 

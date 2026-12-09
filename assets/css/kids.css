@@ -80,8 +80,10 @@
   font-weight: 400;
   font-size: 2.25rem;
   line-height: 1.35;
+  display: block;
+  padding-bottom: 0.3em; /* room for the tails of ج ح خ س ش ص ض ع غ, so they never touch the name */
 }
-.kids-letter-name { font-size: 0.86rem; font-weight: 700; color: inherit; }
+.kids-letter-name { display: block; font-size: 0.86rem; font-weight: 700; color: inherit; line-height: 1.2; }
 .kids-letter-hear { font-size: 0.72rem; font-weight: 600; color: #0d5c75; }
 .kids-letter-card.is-speaking .kids-letter-hear { color: #ffffff; }
 .kids-no-voice .kids-letter-hear { display: none; }

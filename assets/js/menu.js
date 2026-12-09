@@ -17,7 +17,9 @@
       ["Hadith", "Bukhari, Muslim, Tirmidhi, Abu Dawood", "hadith", "./#hadith"],
       ["99 Names", "Asma-ul-Husna", "star", "asma.html"],
       ["How to pray", "Wudu to Salam, step by step", "mehrab", "namaz.html"],
-      ["Hajj & Umrah", "Step by step, day by day", "kaaba", "hajj.html"]
+      ["Hajj & Umrah", "Step by step, day by day", "kaaba", "hajj.html"],
+      ["Janaza guide", "Ghusl, Kafan and the Janaza prayer", "lamp", "janaza.html"],
+      ["Kids corner", "Letters, Kalimas, short Surahs", "blocks", "kids.html"]
     ]],
     ["Daily", [
       ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
@@ -44,6 +46,8 @@
     quran: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
     parah: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
     hadith: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+    lamp: '<path d="M9 3h6M12 3v2"/><path d="M8 9a4 4 0 0 1 8 0v8H8z"/><path d="M6 21h12M8 17h8"/><path d="M12 10.5v3"/>',
+    blocks: '<rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/>',
     kaaba: '<path d="M4 8.5 12 5l8 3.5v10L12 22l-8-3.5z"/><path d="M4 8.5 12 12l8-3.5M12 12v10"/><path d="m4 12.5 8 3.5 8-3.5"/>',
     route: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h8.5a3.5 3.5 0 0 1 0 7h-9a3.5 3.5 0 0 0 0 7H16"/>',
     mehrab: '<path d="M5 21V11c0-4 3.1-7 7-9 3.9 2 7 5 7 9v10"/><path d="M9 21v-7.5c0-2 1.3-3.6 3-4.5 1.7.9 3 2.5 3 4.5V21"/>',
