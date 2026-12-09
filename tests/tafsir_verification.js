@@ -25,7 +25,7 @@ for (const f of ["assets/js/tafsir.js", "assets/js/main.js"]) {
 }
 check("tafsir.js is NOT loaded in index.html up front", !/tafsir\.js/.test(indexHtml));
 check("all 3 Ayah card renderers include Tafsir button", (mainJs.match(/ayahTafsirButtonHtml\(/g) || []).length >= 4);
-check("uses spa5k/tafsir_api MIT source URL", js.includes("https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/") && js.includes("en-tafisr-ibn-kathir") && js.includes("ur-tafseer-ibn-e-kaseer") && js.includes("MIT"));
+check("uses spa5k/tafsir_api MIT source URL", js.includes("https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/") && js.includes("en-tafisr-ibn-kathir") && js.includes("ur-tafseer-ibn-e-kaseer") && js.includes("MIT"));
 check("no gold colors in tafsir CSS, no Hindi, no secrets", !/#d4af37|#f3cf7a|#c9a227/i.test(css) && !/[\u0900-\u097F]/.test(css + js) && !/AIza[0-9A-Za-z_-]{20,}/.test(js));
 
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json; charset=utf-8" };
@@ -52,7 +52,7 @@ base_url = sys.argv[1]
 res = {"errors": []}
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
-    ctx = b.new_context(viewport={"width": 390, "height": 844})
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block")  # page.route cannot see SW fetches
     pg = ctx.new_page()
     reqs = []
     pg.on("request", lambda r: reqs.append(r.url))

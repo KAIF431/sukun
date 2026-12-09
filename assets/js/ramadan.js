@@ -17,7 +17,7 @@
       arabic: "ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
       roman: "Dhahabaz-zama'u, wab-tallatil-'urooqu, wa thabatal-ajru in shaa' Allaah.",
       english: "The thirst has vanished, the veins are moistened, and the divine reward is established, if Allah wills.",
-      reference: "Sunan Abi Dawood 2357 • Sunan an-Nasa'i • Sahih"
+      reference: "Sunan Abi Dawood 2357 (Hasan)"
     },
     {
       id: "laylatul-qadr",
@@ -45,7 +45,7 @@
         hijriYear: cur.y,
         daysUntil: 0,
         startUtcMs: todayUtc - (cur.d - 1) * DAY_MS,
-        label: `Ramadan Day ${cur.d} of 30`
+        label: `Ramadan, day ${cur.d}`
       };
     }
     const list = H.upcoming(y, m, day, off, 12);

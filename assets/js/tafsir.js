@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const CDN_BASE = "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/";
+  const CDN_BASE = "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/";
   const EDITIONS = {
     en: {
       key: "en",

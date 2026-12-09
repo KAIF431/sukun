@@ -25,7 +25,7 @@ for (const f of ["assets/js/ramadan.js", "assets/js/main.js"]) {
   check(`${f} syntax valid`, syn.status === 0, syn.stderr);
 }
 check("full OG/canonical tags on ramadan.html", /property="og:title"/.test(html) && /rel="canonical"/.test(html) && /name="twitter:card"/.test(html));
-check("home banner helper in main.js", /sukunRamadanBannerText/.test(mainJs) && /Ramadan Day/.test(mainJs) && /Ramadan begins in/.test(mainJs));
+check("home banner helper in main.js", /sukunRamadanBannerText/.test(mainJs) && /Ramadan, day/.test(mainJs) && /Ramadan begins in/.test(mainJs));
 check("includes Abu Dawood 2357 & Tirmidhi 3513 references", js.includes("2357") && js.includes("3513"));
 check("uses Ocean Teal and Amiri Quran with zero gold", css.includes("#087f8c") && css.includes("Amiri Quran") && !/#d4af37|#f3cf7a|#c9a227|\bgold\b/i.test(css.replace(/\/\*[\s\S]*?\*\//g, "")));
 check("no Devanagari Hindi and no secrets", !/[\u0900-\u097F]/.test(all) && !/AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}/.test(all));
@@ -123,7 +123,7 @@ print(json.dumps(res))
     });
     const r = JSON.parse(out.trim().split("\n").pop());
     check("home ribbon renders Ramadan countdown outside Ramadan", /^Ramadan begins in \d+ day/.test(r.home_normal), r.home_normal);
-    check("home banner renders Ramadan Day N of 30 during Ramadan", /^Ramadan Day \d{1,2} of 30$/.test(r.home_in_ramadan), r.home_in_ramadan);
+    check('home banner renders "Ramadan, day N" during Ramadan', /^Ramadan, day \d{1,2}$/.test(r.home_in_ramadan), r.home_in_ramadan);
     for (const w of ["390", "1440"]) {
       const info = r[w];
       check(`at ${w}px renders Sehri/Iftar, 30-day table, 2 verified Duas, zero overflow`, info.sehri.includes("5:10") && info.iftar.includes("6:18") && info.tableRows === 30 && info.duas === 2 && !info.overflow, JSON.stringify(info));

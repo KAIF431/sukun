@@ -5810,8 +5810,9 @@ function sukunRamadanBannerText(now) {
       return { m: +p.month, d: +p.day };
     };
     const cur = parts(base);
-    if (cur.m === 9) return `Ramadan Day ${cur.d} of 30`;
-    for (let i = 1; i <= 400; i++) {
+    if (cur.m === 9) return `Ramadan, day ${cur.d}`;
+    // Only in the 90 days before Ramadan, so the ribbon stays calm the rest of the year.
+    for (let i = 1; i <= 90; i++) {
       const nxt = parts(base + i * DAY);
       if (nxt.m === 9 && nxt.d === 1) {
         return i === 1 ? "Ramadan begins in 1 day" : `Ramadan begins in ${i} days`;

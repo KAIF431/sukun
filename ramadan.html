@@ -5,24 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ramadan Timetable, Sehri &amp; Iftar — Sukun</title>
   <meta name="description" content="Today's Sehri and Iftar times with a live countdown, 30-day city timetable, verified Iftar and Laylatul Qadr Duas, and a fasting tracker.">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="canonical" href="https://kaif431.github.io/sukun/ramadan.html">
+  <meta name="theme-color" content="#087f8c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sukun">
-  <meta property="og:title" content="Ramadan Timetable &amp; Fasting Tracker — Sukun">
-  <meta property="og:description" content="Sehri and Iftar live countdown, 30-day timetable, authentic Ramadan Duas, and 30-day fasting tracker.">
+  <meta property="og:title" content="Ramadan: Sehri &amp; Iftar Times · Sukun">
+  <meta property="og:description" content="Today's Sehri and Iftar for your city with a countdown, the 30-day Ramadan timetable, verified Iftar and Laylatul Qadr Duas, and a fasting tracker.">
   <meta property="og:url" content="https://kaif431.github.io/sukun/ramadan.html">
-  <meta property="og:image" content="https://kaif431.github.io/sukun/assets/icons/og-image.png?v=2">
-  <meta property="og:image:alt" content="Sukun — Ramadan Mode">
+  <meta property="og:image" content="https://kaif431.github.io/sukun/assets/og/ramadan.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ramadan on Sukun: Sehri, Iftar, timetable and fasting tracker">
+  <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#087f8c">
+  <meta name="twitter:title" content="Ramadan: Sehri &amp; Iftar Times · Sukun">
+  <meta name="twitter:description" content="Today's Sehri and Iftar for your city with a countdown, the 30-day Ramadan timetable, verified Iftar and Laylatul Qadr Duas, and a fasting tracker.">
+  <meta name="twitter:image" content="https://kaif431.github.io/sukun/assets/og/ramadan.jpg?v=1">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png?v=3">
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;text=%D8%B3%D9%8F%D9%83%D9%88%D9%86&amp;display=swap">
   <link rel="stylesheet" href="assets/css/style.css?v=3.7">
-  <link rel="stylesheet" href="assets/css/polish.css?v=27">
+  <script>try{if(localStorage.getItem('sukun_simple_v1')==='1')document.documentElement.classList.add('sk-simple')}catch(e){}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__skBIP=e});</script>
+  <link rel="stylesheet" href="assets/css/polish.css?v=28">
   <link rel="stylesheet" href="assets/css/ramadan.css?v=1">
 </head>
-<body class="doc-body ram-body">
+<body class="doc-body qibla-body">
   <header class="doc-header">
     <a href="./" class="brand-logo sk-logo" aria-label="Sukun home">
       <img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="40" height="40" alt="">
@@ -108,17 +122,78 @@
     <div class="sk-footer-inner">
       <div class="sk-footer-brand">
         <a href="./" class="sk-footer-logo" aria-label="Sukun home">
-          <svg class="sk-footer-arch" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 46V22C4 12 12 4 20 2c8 2 16 10 16 20v24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 46V25c0-6 4-11 9-13 5 2 9 7 9 13v21" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.7"/><circle cx="20" cy="30" r="2.4" fill="currentColor"/></svg>
-          <span class="sk-footer-name">Sukun <span lang="ar" dir="rtl">(سُكُون)</span></span>
+          <img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="44" height="44" alt="">
+          <span class="sk-footer-name">Sukun</span>
+          <span class="sk-logo-div" aria-hidden="true"></span>
+          <span class="sk-footer-ar" lang="ar" dir="rtl">سُكُون</span>
         </a>
         <p class="sk-footer-tag">A calm place to read the Quran and Hadith, find authentic Duas, and find comfort in hard times.</p>
+        <p class="sk-footer-hijri" data-hijri hidden></p>
+        <div class="sk-footer-actions">
+          <button type="button" class="sk-foot-btn" data-install hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install Sukun app</span></button>
+          <button type="button" class="sk-foot-btn sk-foot-btn-ghost" data-share-site><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></g></svg><span>Share Sukun with family</span></button>
+        </div>
+        <p class="sk-footer-sadaqah">Every share is Sadaqah Jariyah</p>
+      </div>
+      <nav class="sk-footer-cols" aria-label="Footer">
+        <details class="sk-footer-col" open>
+          <summary><h2>Read</h2></summary>
+          <ul>
+            <li><a href="./#quran">Quran</a></li>
+            <li><a href="./#parahs">Parahs</a></li>
+            <li><a href="./#hadith">Hadith</a></li>
+            <li><a href="asma.html">99 Names</a></li><li><a href="namaz.html">How to pray</a></li>
+          </ul>
+        </details>
+        <details class="sk-footer-col" open>
+          <summary><h2>Daily</h2></summary>
+          <ul>
+            <li><a href="prayer.html">Prayer Times</a></li>
+            <li><a href="azkar.html">Azkar</a></li>
+            <li><a href="duas.html">Duas</a></li>
+            <li><a href="qibla.html">Qibla</a></li>
+            <li><a href="khatam.html">Khatam</a></li><li><a href="ramadan.html">Ramadan</a></li><li><a href="zakat.html">Zakat</a></li>
+            <li><a href="./#tasbih">Tasbih</a></li>
+          </ul>
+        </details>
+        <details class="sk-footer-col" open>
+          <summary><h2>Sukun</h2></summary>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="./#contact">Contact</a></li>
+            <li><a href="#settings" data-settings>Settings</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+    <div class="sk-footer-note">
+      <span class="sk-note-mark" aria-hidden="true"><img src="assets/icons/logo-tile.svg?v=1" width="56" height="56" alt=""></span>
+      <div class="sk-note-body">
+        <h2>Our intention</h2>
+        <p>Sukun was started by <strong>Mohammad Kaif</strong> with one intention: to bring everything a Muslim needs from the Quran and Sunnah into one calm, trustworthy place. Every Ayah, Hadith and Dua here comes from verified sources. Sukun is free, has no ads, and is built as Sadaqah Jariyah. Please remember us in your Duas.</p>
+        <div class="sk-note-sign"><span class="sk-note-name">Mohammad Kaif</span><span class="sk-note-role">Founder, Sukun</span></div>
       </div>
     </div>
-    <div class="sk-footer-bottom"><div class="sk-footer-bottom-in"><span>© 2026 Sukun · Free, with no ads</span></div></div>
+    <div class="sk-footer-ayah">
+      <p lang="ar" dir="rtl">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+      <p class="sk-footer-ayah-en">"Verily, in the remembrance of Allah do hearts find rest."</p>
+      <p class="sk-footer-ref"><span>Surah Ar-Ra'd 13:28</span></p>
+    </div>
+    <div class="sk-footer-bottom">
+      <div class="sk-footer-bottom-in">
+        <span>© 2026 Sukun</span>
+        <span>Sadaqah Jariyah · Free, with no ads</span>
+        <button type="button" class="sk-totop" data-totop>Back to top <span aria-hidden="true">↑</span></button>
+      </div>
+    </div>
   </footer>
   <script src="assets/js/hijri.js?v=2" defer></script>
   <script src="assets/js/prayer.js?v=4" defer></script>
-  <script src="assets/js/share-stub.js?v=1" defer></script>
   <script src="assets/js/ramadan.js?v=1" defer></script>
+  <script src="assets/js/share-stub.js?v=1" defer></script>
+  <script src="assets/js/install-prompt.js?v=2" defer></script>
+  <script src="assets/js/menu.js?v=2" defer></script>
+  <script src="assets/js/footer.js?v=1" defer></script>
 </body>
 </html>

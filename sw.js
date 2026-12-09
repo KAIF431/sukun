@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.1.0";
-const SHELL_CACHE = "sukun-shell-v30";
+const SW_VERSION = "6.2.0";
+const SHELL_CACHE = "sukun-shell-v31";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -31,6 +31,9 @@ const SHELL_FILES = [
   "asma.html",
   "qibla.html",
   "khatam.html",
+  "namaz.html",
+  "ramadan.html",
+  "zakat.html",
   "duas.html",
   "assets/css/style.css",
   "assets/css/polish.css",
@@ -64,6 +67,14 @@ const SHELL_FILES = [
   "assets/icons/icon-192.png?v=3",
   "assets/icons/logo-tile.svg?v=1",
   "assets/js/footer.js",
+  "assets/js/tafsir.js",
+  "assets/css/tafsir.css",
+  "assets/js/namaz.js",
+  "assets/css/namaz.css",
+  "assets/js/ramadan.js",
+  "assets/css/ramadan.css",
+  "assets/js/zakat.js",
+  "assets/css/zakat.css",
   "assets/icons/icon-512.png?v=3"
 ];
 
@@ -102,6 +113,9 @@ function sukunRouteFor(urlString, method, mode, scopeHref) {
   if (url.hostname === "api.alquran.cloud" && path.startsWith("/v1/")) return "cache-first";
   // Direct Hadith source, used only when the Worker is unreachable.
   if (url.hostname === "raw.githubusercontent.com" && path.startsWith("/fawazahmed0/hadith-api/")) return "cache-first";
+  // Tafsir Ibn Kathir (spa5k/tafsir_api, MIT), pinned to a release so the text never changes;
+  // only Ayahs a reader opened are kept, so they also open offline.
+  if (url.hostname === "cdn.jsdelivr.net" && /^\/gh\/spa5k\/tafsir_api@v\d+\.\d+\.\d+\/tafsir\//.test(path)) return "cache-first";
 
   return "bypass";
 }

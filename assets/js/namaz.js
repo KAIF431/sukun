@@ -23,7 +23,7 @@
             "Ash-hadu allaa ilaaha illallaahu wahdahoo laa shareeka lah, wa ash-hadu anna Muhammadan 'abduhoo wa rasooluh. Allahummaj-'alnee minat-tawwaabeena waj-'alnee minal-mutatahhireen.",
           english:
             "I bear witness that none has the right to be worshipped except Allah alone without partner, and that Muhammad is His servant and messenger. O Allah, make me among those who constantly repent and make me among those who constantly purify themselves.",
-          reference: "Jami' at-Tirmidhi 55 • Sahih Muslim 234"
+          reference: "Sahih Muslim 234 (Book 2, Hadith 21) • Jami' at-Tirmidhi 55"
         }
       ]
     },
