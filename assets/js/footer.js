@@ -93,7 +93,29 @@
     btn.hidden = !(I && I.available);
   }
 
+  // If an older service worker served an older polish.css with this newer page, reload once
+  // (the new service worker has taken over by then, so the reload gets matching files).
+  const CSS_BUILD = "21";
+  function checkCssBuild() {
+    try {
+      const b = getComputedStyle(document.documentElement).getPropertyValue("--sk-build").trim();
+      if (b === CSS_BUILD) { sessionStorage.removeItem("sukun_css_reload"); return; }
+      const tries = +(sessionStorage.getItem("sukun_css_reload") || 0);
+      if (tries >= 2) return;
+      sessionStorage.setItem("sukun_css_reload", String(tries + 1));
+      let done = false;
+      const go = () => { if (!done) { done = true; location.reload(); } };
+      const sw = navigator.serviceWorker;
+      if (sw && sw.controller) {
+        sw.addEventListener("controllerchange", go, { once: true });
+        sw.getRegistration().then(r => { if (r) r.update().catch(() => {}); }).catch(() => {});
+        setTimeout(go, 6000);
+      } else go();
+    } catch (e) {}
+  }
+
   function init() {
+    checkCssBuild();
     const footer = document.querySelector(".sk-footer");
     if (!footer) return;
 

@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.14.0";
-const SHELL_CACHE = "sukun-shell-v46";
+const SW_VERSION = "6.15.0";
+const SHELL_CACHE = "sukun-shell-v47";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -131,8 +131,10 @@ function sukunRouteFor(urlString, method, mode, scopeHref) {
     if (!path.startsWith(scope.pathname)) return "bypass";
     if (/\/sw\.js$/i.test(path)) return "bypass";
     if (mode === "navigate" || path.endsWith("/") || /\.html?$/i.test(path)) return "network-first";
-    if (/\.m?js$/i.test(path)) return "network-first";
-    if (/\.(css|png|jpe?g|webp|gif|svg|ico|webmanifest|woff2?)$/i.test(path)) return "stale-while-revalidate";
+    // Scripts and styles always come from the network when online (the cache is only the offline
+    // copy), so a new page can never be paired with an older stylesheet or script.
+    if (/\.(m?js|css)$/i.test(path)) return "network-first";
+    if (/\.(png|jpe?g|webp|gif|svg|ico|webmanifest|woff2?)$/i.test(path)) return "stale-while-revalidate";
     return "bypass";
   }
 

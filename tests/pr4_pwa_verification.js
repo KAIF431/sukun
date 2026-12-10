@@ -99,7 +99,7 @@ const routeCases = [
   [S + "privacy.html", "GET", "navigate", "network-first"],
   [S + "assets/js/main.js?v=3.6", "GET", "no-cors", "network-first"],
   [S + "assets/js/surahs.js?v=3.5", "GET", "no-cors", "network-first"],
-  [S + "assets/css/style.css?v=3.5", "GET", "no-cors", "stale-while-revalidate"],
+  [S + "assets/css/style.css?v=3.5", "GET", "no-cors", "network-first"],
   [S + "assets/icons/icon-192.png", "GET", "no-cors", "stale-while-revalidate"],
   [S + "sw.js", "GET", "same-origin", "bypass"],
   ["https://kaif431.github.io/other-repo/index.html", "GET", "navigate", "bypass"],

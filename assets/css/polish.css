@@ -2165,3 +2165,6 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
   .home-main .home-continue { margin-top: -84px; }
   .home-sphere-sky { padding: 44px 12px 152px; border-radius: 50% 50% 0 0 / 36px 36px 0 0; }
 }
+
+/* Build marker: footer.js reloads once if an older cached copy of this file was served. */
+:root { --sk-build: 21; }

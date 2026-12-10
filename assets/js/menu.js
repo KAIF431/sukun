@@ -137,6 +137,10 @@
         <ul id="skSideG${i}"${shut ? " hidden" : ""}>${items.map(rowHtml).join("")}</ul>`;
       }).join("")}
     </nav>`;
+  // Hidden unless the screen is wide enough, so it never shows unstyled (e.g. with an older stylesheet).
+  const sideWide = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: false };
+  side.hidden = !sideWide.matches;
+  if (sideWide.addEventListener) sideWide.addEventListener("change", () => { side.hidden = !sideWide.matches; });
   document.body.insertBefore(side, document.body.firstChild);
   side.addEventListener("click", e => {
     const tg = e.target.closest(".sk-side-toggle");
