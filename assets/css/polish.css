@@ -2078,13 +2078,13 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
    menu.js adds <aside class="sk-side">; the space is kept from the first paint so nothing moves. */
 .sk-side { display: none; }
 @media (min-width: 1024px) {
-  body:not(.sk-no-side) { padding-left: 272px; }
+  body:not(.sk-no-side) { padding-left: var(--sk-side-w); }
   body:not(.sk-no-side)::before {
-    content: ""; position: fixed; top: 0; bottom: 0; left: 0; width: 272px; z-index: 40;
+    content: ""; position: fixed; top: 0; bottom: 0; left: 0; width: var(--sk-side-w); z-index: 40;
     background: #ffffff; border-right: 1px solid var(--border-subtle);
   }
   .sk-side {
-    display: block; position: fixed; top: 0; bottom: 0; left: 0; width: 272px; z-index: 41;
+    display: block; position: fixed; top: 0; bottom: 0; left: 0; width: var(--sk-side-w); z-index: 41;
     overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
     background: #ffffff; border-right: 1px solid var(--border-subtle);
   }
@@ -2167,4 +2167,47 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 21; }
+:root { --sk-build: 22; }
+
+/* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
+.sk-side-rail-btn, .sk-side-more { display: none; }
+@media (min-width: 1024px) {
+  :root { --sk-side-w: 76px; }
+  html.sk-side-open { --sk-side-w: 260px; }
+  body:not(.sk-no-side), body:not(.sk-no-side)::before, .sk-side { transition: padding-left 0.2s ease, width 0.2s ease; }
+  .sk-side { overflow-x: hidden; }
+  .sk-side-rail-btn {
+    display: flex; align-items: center; gap: 12px; width: calc(100% - 24px); margin: 12px 12px 4px; min-height: 44px; padding: 0 12px;
+    border: 1px solid var(--border-subtle); border-radius: 12px; background: #ffffff; color: var(--gold-primary); cursor: pointer;
+    font-family: var(--font-sans); font-size: 0.86rem; font-weight: 700;
+  }
+  .sk-side-rail-btn svg { width: 20px; height: 20px; flex: none; }
+  .sk-side-rail-btn:hover, .sk-side-rail-btn:focus-visible { background: #f0f8f9; outline: none; }
+  .sk-side-rail-btn:focus-visible { box-shadow: inset 0 0 0 2px var(--gold-primary); }
+  /* Collapsed rail: icons only, Explore items, then "More". */
+  html:not(.sk-side-open) .sk-side-body { padding: 4px 10px 20px; }
+  html:not(.sk-side-open) .sk-side-rail-btn { width: 44px; margin: 12px auto 6px; padding: 0; justify-content: center; }
+  html:not(.sk-side-open) .sk-side-rail-label,
+  html:not(.sk-side-open) .sk-side .sk-menu-text,
+  html:not(.sk-side-open) .sk-side-group,
+  html:not(.sk-side-open) .sk-side ul:not(.sk-side-home):not(#skSideG0) { display: none !important; }
+  html:not(.sk-side-open) .sk-side #skSideG0 { display: block !important; }
+  html:not(.sk-side-open) .sk-side .sk-menu-row { justify-content: center; padding: 5px 0; min-height: 44px; }
+  html:not(.sk-side-open) .sk-side .sk-menu-row.is-current { box-shadow: none; }
+  html:not(.sk-side-open) .sk-side-home { border-bottom: 1px solid var(--border-subtle); padding-bottom: 4px; margin-bottom: 6px !important; }
+  html:not(.sk-side-open) .sk-side-more {
+    display: flex; width: 100%; justify-content: center; padding: 5px 0; min-height: 44px; border: 0; background: transparent; cursor: pointer; border-radius: 12px;
+  }
+  .sk-side-more:hover .sk-menu-icon, .sk-side-more:focus-visible .sk-menu-icon { background: var(--gold-primary); color: #ffffff; }
+  .sk-side-more:focus-visible { outline: none; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  body:not(.sk-no-side), body:not(.sk-no-side)::before, .sk-side { transition: none; }
+}
+
+/* Batch 22: a shorter home hero, so the search and the first card show on a 1366x768 laptop. */
+.home-sky { padding-top: 34px; padding-bottom: 116px; }
+.home-sky-title { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 6px 0 6px; }
+.home-sky-sub { margin-bottom: 12px; }
+.home-sky .search-container { margin-top: 20px; }
+@media (max-width: 640px) { .home-sky { padding-top: 28px; padding-bottom: 108px; } }

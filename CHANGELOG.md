@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 22): phone cache fix, slim icon rail, shorter hero
+- Fix (1b07b4d): a phone with an older offline copy could show the new home with an old stylesheet (unstyled page, desktop sidebar at the top). The service worker (v47) now fetches CSS from the network first like scripts, footer.js reloads once if an older stylesheet was served (build marker), and the desktop sidebar stays hidden below 1024px even without its styles.
+- Desktop: the sidebar is now a slim 76px icon rail (Home, the ten Explore icons, then "More") with tooltips. The rail button at the top opens the full labelled sidebar (260px, it pushes the page); the choice is remembered on the device and applied before first paint.
+- Home hero is shorter with a slightly smaller heading: on a 1366x768 laptop the search card and Continue reading show without scrolling.
+
 ## 2026-12-10 (batch 21): night-sky home (design A)
 - The home now opens with a deep teal night-sky band (the footer's own colours, stars and arch lines as light CSS, no animation) holding "Assalamu Alaikum", the heading, the search card and a small next-prayer chip ("Asr at 3:21 pm · in 40 min", from the saved Prayer Times city; otherwise "Set your city for prayer times").
 - Continue reading + My Hasanat sits over the lower edge of the band; the Daily Masnoon Dua and Hadith of the Day follow unchanged.

@@ -75,6 +75,8 @@
     shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
     home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    rail: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
@@ -122,11 +124,13 @@
   side.id = "skSide";
   side.setAttribute("aria-label", "Sukun sections");
   const rowHtml = ([t, sub, ic, href]) => `
-    <li><a class="sk-menu-row${isCurrent(href) ? " is-current" : ""}" href="${esc(homeHref(href))}"${isCurrent(href) ? ' aria-current="page"' : ""}>
+    <li><a class="sk-menu-row${isCurrent(href) ? " is-current" : ""}" href="${esc(homeHref(href))}"${isCurrent(href) ? ' aria-current="page"' : ""} title="${esc(t)}" aria-label="${esc(t)}">
       <span class="sk-menu-icon">${icon(ic)}</span>
       <span class="sk-menu-text"><span class="sk-menu-title">${esc(t)}</span>${sub ? `<span class="sk-menu-sub">${esc(sub)}</span>` : ""}</span>
     </a></li>`;
+  const railOpen = () => document.documentElement.classList.contains("sk-side-open");
   side.innerHTML = `
+    <button type="button" class="sk-side-rail-btn" aria-controls="skSide" aria-expanded="${railOpen() ? "true" : "false"}" aria-label="${railOpen() ? "Collapse menu" : "Expand menu"}" title="${railOpen() ? "Collapse menu" : "Expand menu"}">${icon("rail")}<span class="sk-side-rail-label">Menu</span></button>
     <nav class="sk-side-body" aria-label="Main sections">
       <ul class="sk-side-home">${rowHtml(["Home", "Search Duas, Quran and Hadith", "home", onHome ? "#find-solution" : "./"]).replace('class="sk-menu-row"', onHome ? 'class="sk-menu-row is-current" aria-current="page"' : 'class="sk-menu-row"')}</ul>
       ${GROUPS.map(([g, items], i) => {
@@ -134,7 +138,8 @@
         return `
         <h2 class="sk-side-group"><button type="button" class="sk-side-toggle" aria-expanded="${shut ? "false" : "true"}" aria-controls="skSideG${i}" data-group="${esc(g)}">
           <span>${esc(g)}</span>${icon("chev")}</button></h2>
-        <ul id="skSideG${i}"${shut ? " hidden" : ""}>${items.map(rowHtml).join("")}</ul>`;
+        <ul id="skSideG${i}"${shut ? " hidden" : ""}>${items.map(rowHtml).join("")}</ul>${i === 0 ? `
+        <button type="button" class="sk-side-more" title="More: Learn, Daily, Saved, Settings" aria-label="More: Learn, Daily, Saved, Settings"><span class="sk-menu-icon">${icon("more")}</span></button>` : ""}`;
       }).join("")}
     </nav>`;
   // Hidden unless the screen is wide enough, so it never shows unstyled (e.g. with an older stylesheet).
@@ -142,7 +147,18 @@
   side.hidden = !sideWide.matches;
   if (sideWide.addEventListener) sideWide.addEventListener("change", () => { side.hidden = !sideWide.matches; });
   document.body.insertBefore(side, document.body.firstChild);
+  // Slim icon rail by default; the rail button (or "More") opens the full labelled sidebar. Remembered on the device.
+  function setRail(open) {
+    document.documentElement.classList.toggle("sk-side-open", open);
+    const rb = side.querySelector(".sk-side-rail-btn");
+    rb.setAttribute("aria-expanded", String(open));
+    rb.setAttribute("aria-label", open ? "Collapse menu" : "Expand menu");
+    rb.title = open ? "Collapse menu" : "Expand menu";
+    try { localStorage.setItem("sukun_side_open_v1", open ? "1" : "0"); } catch (err) {}
+  }
   side.addEventListener("click", e => {
+    if (e.target.closest(".sk-side-rail-btn")) { setRail(!railOpen()); return; }
+    if (e.target.closest(".sk-side-more")) { setRail(true); const g = side.querySelector("#skSideG1"); if (g) g.scrollIntoView({ block: "nearest" }); return; }
     const tg = e.target.closest(".sk-side-toggle");
     if (tg) {
       const list = document.getElementById(tg.getAttribute("aria-controls"));
