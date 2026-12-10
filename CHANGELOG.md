@@ -2,6 +2,12 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 21): night-sky home (design A)
+- The home now opens with a deep teal night-sky band (the footer's own colours, stars and arch lines as light CSS, no animation) holding "Assalamu Alaikum", the heading, the search card and a small next-prayer chip ("Asr at 3:21 pm · in 40 min", from the saved Prayer Times city; otherwise "Set your city for prayer times").
+- Continue reading + My Hasanat sits over the lower edge of the band; the Daily Masnoon Dua and Hadith of the Day follow unchanged.
+- The 99 Names sphere now turns in a matching night-sky band that flows into the footer. The footer itself is unchanged.
+- The three design previews were removed (design A chosen). Lighthouse mobile 88-89.
+
 ## 2026-12-10 (batch 20): Hijri date at Maghrib, desktop sidebar, home design previews
 - The Islamic day now starts at Maghrib: after Maghrib the Hijri date shown in the top ribbon, the footer, the Islamic calendar, Prayer Times and Ramadan is the next day's. Maghrib comes from the saved Prayer Times city (exact time), else sunset for the saved coordinates or the device's time zone, else 18:00. The moon-sighting offset still applies, and an open page updates at Maghrib. New assets/js/maghrib.js on every page; tests/maghrib_verification.js.
 - Desktop (1024px and wider): the menu is now a permanent left sidebar on every page: Home, then Explore (with icons), Learn, Daily and Sukun, the current page highlighted, groups that fold (remembered on the device) and its own scroll. Phones and tablets keep the menu button and sheet.

@@ -6209,10 +6209,53 @@ document.addEventListener("DOMContentLoaded", () => {
   try { setResultLang(localStorage.getItem('sukun_result_lang') || 'roman'); } catch (e) {}
   renderContinueReadingCard();
   initHomeNamesSphere();
+  initHomePrayerChip();
 });
 
 // The sphere script, its CSS and the 99 Names data are fetched only when the section comes near
 // the screen, so they never slow the first paint. Tapping a Name opens it on the 99 Names page.
+// Next prayer in the home hero, from the month the Prayer Times page saved on this device.
+// With no saved city the chip keeps "Set your city for prayer times" (a link to prayer.html).
+function initHomePrayerChip() {
+  const el = document.getElementById("homePrayerText");
+  if (!el) return;
+  const pad = n => String(n).padStart(2, "0");
+  const findDay = d => {
+    const want = `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || k.indexOf("sukun_prayer_month_v1_") !== 0) continue;
+        const m = JSON.parse(localStorage.getItem(k) || "null");
+        if (m && m.days && m.days[want] && m.days[want].t) return m.days[want].t;
+      }
+    } catch (e) {}
+    return null;
+  };
+  const fmt = (h, m) => `${((h + 11) % 12) + 1}:${pad(m)} ${h < 12 ? "am" : "pm"}`;
+  function render() {
+    const now = new Date();
+    const t = findDay(now);
+    if (!t) return;
+    const mins = now.getHours() * 60 + now.getMinutes();
+    for (const p of ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]) {
+      const x = /^(\d{1,2}):(\d{2})/.exec(t[p] || "");
+      if (!x) continue;
+      const at = +x[1] * 60 + +x[2];
+      if (at > mins) {
+        const left = at - mins;
+        el.innerHTML = `<strong>${p}</strong> at ${fmt(+x[1], +x[2])} · in ${left >= 60 ? Math.floor(left / 60) + " h " : ""}${left % 60} min`;
+        return;
+      }
+    }
+    const tm = findDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    const f = tm && /^(\d{1,2}):(\d{2})/.exec(tm.Fajr || "");
+    el.innerHTML = f ? `<strong>Fajr</strong> tomorrow at ${fmt(+f[1], +f[2])}` : "<strong>Fajr</strong> tomorrow";
+  }
+  render();
+  setInterval(render, 30000);
+}
+
 function initHomeNamesSphere() {
   const host = document.getElementById("homeSphere");
   if (!host) return;
