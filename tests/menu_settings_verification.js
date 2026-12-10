@@ -30,7 +30,7 @@ check('old copy is gone everywhere', !/Voice Search &amp; Prophetic Remedies|Nek
 check('every menu icon is drawn', G.every(g => g[1].every(r => new RegExp('\\b' + r[2] + ': \'').test(menu))));
 check('menu: Esc, backdrop and X close it; focus kept inside; scroll locked', /e\.key === "Escape"/.test(menu) && /data-close/.test(menu) && /e\.key !== "Tab"/.test(menu) && /sk-menu-open/.test(menu));
 check('current page is marked', /aria-current="page"/.test(menu));
-check('every page loads the share hook, install hook, menu and footer in order (Maghrib rule loads before the footer)', PAGES.every(p => /share-stub\.js\?v=\d" defer><\/script>\s*<script src="assets\/js\/install-prompt\.js\?v=\d" defer><\/script>\s*<script src="assets\/js\/menu\.js\?v=\d" defer><\/script>\s*(?:<script src="assets\/js\/maghrib\.js\?v=\d" defer><\/script>\s*)?<script src="assets\/js\/footer\.js\?v=\d" defer>/.test(read(p))));
+check('every page loads the share hook, install hook, menu and footer in order (Maghrib rule loads before the footer)', PAGES.every(p => /share-stub\.js\?v=\d+" defer><\/script>\s*<script src="assets\/js\/install-prompt\.js\?v=\d+" defer><\/script>\s*<script src="assets\/js\/menu\.js\?v=\d+" defer><\/script>\s*(?:<script src="assets\/js\/maghrib\.js\?v=\d+" defer><\/script>\s*)?<script src="assets\/js\/footer\.js\?v=\d+" defer>/.test(read(p))));
 check('old home drawer markup removed', !/id="mobileNavDrawer"/.test(read('index.html')));
 const css = read('assets/css/polish.css');
 check('sheet is full height, safe-area aware, with its own scrolling', /height: 100dvh/.test(css) && /env\(safe-area-inset-top\)/.test(css) && /\.sk-menu-body \{[^}]*overflow-y: auto/.test(css));

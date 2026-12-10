@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 24): header B, smooth sphere, phone tab bar, sleep search
+- Header B (owner's pick) on every page: logo left; a search pill, the next-prayer chip (from the month saved on this device) and Saved on the right. On phones the search is an icon and the prayer chip hides. The home keeps its Bismillah/Hijri/Jumu'ah strip.
+- 99 Names sphere: the steady spin is now a CSS animation on its own layer (off the main thread), the cards are placed once and the sphere fades in as one piece (no 99 fly-in animations), the size is measured only on resize, lighter card shadows, and the sphere is built in an idle moment. At 4x CPU throttle on a 390px phone: spinning went from 36-59 fps with up to 1.5 s of long tasks to a steady 60 fps with none; the start went from 13-33 fps to 43-55 fps.
+- Phones: a bottom tab bar (Home, Quran, Prayer, Tasbih, More) that slides away while reading down and returns on scroll up; not on laptops.
+- First-time states: "Read one Ayah to begin" instead of "+0 / +0"; the city picker is at the top of Prayer Times; a one-time welcome hint on the home page.
+- Search: "neend na aane ki dua", insomnia, "can't sleep" and similar now show the sleep Dua (Bukhari 6324) with a note on the other Sunnahs before sleep (Ayat-ul-Kursi, Bukhari 2311; the three Quls, Bukhari 5017; Tasbih 33/33/34, Bukhari 3705 and Muslim 2727), instead of Dua-e-Yunus. Clear phrase matches are answered locally, so the AI cannot swap in a different Dua. New test: tests/sleep_search_verification.js.
+
 ## 2026-12-10: Asr is Hanafi everywhere
 - Prayer Times: Asr uses the Hanafi time in every region (Gulf, Egypt, South-East Asia included), also for older saved settings; the other-school Asr option is removed, as Sukun follows the Hanafi madhab only.
 

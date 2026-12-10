@@ -2167,7 +2167,7 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 23; }
+:root { --sk-build: 24; }
 
 /* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
 .sk-side-rail-btn, .sk-side-more { display: none; }
@@ -2328,3 +2328,78 @@ body:not(.sk-no-side) .home-main::before { inset: 0 calc(50% - 50vw + var(--sk-s
 .home-sphere-sky .section-label::before { display: none !important; }
 .home-main .home-continue, #continue { max-width: 880px; margin-left: auto; margin-right: auto; }
 .daily-dua-card .hd-seg-btn { white-space: nowrap; }
+
+/* ---- Phase 2: phone tab bar (Home, Quran, Prayer, Tasbih, More); not on laptops (the sidebar is there) ---- */
+.sk-tabs { display: none; }
+@media (max-width: 1023.98px) {
+  .sk-tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--border-subtle); box-shadow: 0 -6px 24px rgba(13, 92, 117, 0.08);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    transition: transform 0.25s ease;
+  }
+  .sk-tabs.is-hidden { transform: translateY(110%); }
+  .sk-tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; padding: 4px 2px;
+    border: 0; background: transparent; border-radius: 14px; color: #5f7a8c; text-decoration: none; cursor: pointer;
+    font: 600 0.7rem/1.1 var(--font-sans); -webkit-tap-highlight-color: transparent;
+  }
+  .sk-tab svg { width: 22px; height: 22px; }
+  .sk-tab.is-current { color: var(--gold-bright); }
+  .sk-tab.is-current svg { background: #e6f4f5; border-radius: 999px; padding: 3px 12px; width: 46px; height: 28px; margin: -3px 0; }
+  .sk-tab:active { background: #eef7f8; }
+  .sk-tab:focus-visible { outline: 2px solid var(--gold-primary); outline-offset: -2px; }
+  html.sk-has-tabs body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  html.sk-menu-open .sk-tabs { display: none; }
+}
+@media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) { .sk-tabs { transition: none; } }
+.my-hasanat-empty { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 4px; }
+.my-hasanat-empty-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--gold-bright); }
+.sk-welcome {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 46; width: min(520px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 16px; background: #0a4a5e; color: #d9f0f2;
+  box-shadow: 0 12px 32px rgba(10, 74, 94, 0.3); font-size: 0.88rem; line-height: 1.45; transition: opacity 0.3s ease;
+}
+.sk-welcome p { margin: 0; }
+.sk-welcome strong { color: #ffffff; }
+.sk-welcome-ok { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: #ffffff; color: #0d5c75; font: 700 0.82rem/1 var(--font-sans); cursor: pointer; }
+.sk-welcome.is-gone { opacity: 0; }
+@media (min-width: 1024px) { .sk-welcome { left: calc(50% + var(--sk-side-w, 0px) / 2); } }
+@media (max-width: 1023.98px) { .sk-welcome { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+
+/* ---- Header B (owner's pick): logo left; search pill, next-prayer chip, Saved and menu on the right; every page ---- */
+.skh .nav-container, .doc-header.skh { display: flex; align-items: center; gap: 12px; }
+.skh .brand-logo { margin-right: auto; align-items: center; }
+.skh .nav-actions { display: flex; align-items: center; gap: 10px; }
+.skh-search {
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; min-width: 300px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--border-subtle); background: #f3f9fa; color: var(--text-muted); text-decoration: none;
+  font: 500 0.9rem/1 var(--font-sans); cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.skh-search svg { color: var(--gold-primary); flex: none; }
+.skh-search:hover, .skh-search:focus-visible { border-color: var(--gold-primary); background: #ffffff; outline: none; }
+.skh-prayer {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid var(--border-gold); color: var(--gold-bright); text-decoration: none; font: 500 0.88rem/1 var(--font-sans);
+}
+.skh-prayer strong { font-weight: 700; margin-right: 2px; }
+.skh-prayer:hover, .skh-prayer:focus-visible { background: #eef7f8; outline: none; }
+.skh .nav-saved-btn { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 12px; position: relative; letter-spacing: 0; }
+.skh .nav-saved-btn .nav-btn-label { display: none; }
+.skh .nav-saved-btn .badge-count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
+.skh .nav-saved-btn .nav-btn-icon .ico { width: 20px; height: 20px; }
+/* On the night sky (home, top of the page) */
+.sk-home:not(.sk-head-solid) .skh-search { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #d9f0f2; }
+.sk-home:not(.sk-head-solid) .skh-search svg { color: #9fe6ea; }
+.sk-home:not(.sk-head-solid) .skh-prayer { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #e6f6f7; }
+.sk-home:not(.sk-head-solid) .skh-search:hover, .sk-home:not(.sk-head-solid) .skh-prayer:hover { background: rgba(255, 255, 255, 0.14); }
+@media (max-width: 900px) {
+  .skh-search { min-width: 0; width: 44px; padding: 0; justify-content: center; }
+  .skh-search span { display: none; }
+}
+@media (max-width: 640px) {
+  .skh .nav-container, .doc-header.skh { gap: 8px; }
+  .skh-prayer { display: none; }
+  .skh .brand-arabic, .skh .sk-logo-div { display: none; }
+}

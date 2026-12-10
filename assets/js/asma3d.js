@@ -48,14 +48,14 @@
     host.innerHTML = `
       <div class="asma3d-stage" tabindex="-1">
         <div class="asma3d-glow" aria-hidden="true"></div>
-        <div class="asma3d-world">
+        <div class="asma3d-world"><div class="asma3d-spinner">
           ${names.map(n => `<button type="button" class="asma3d-card cat-${esc(n.cat)}" data-n="${n.n}" aria-label="${n.n}. ${esc(n.tr)} — ${esc(n.en)}">
             <span class="asma3d-top"><span class="asma3d-no">${n.n}</span><span class="asma3d-heart" aria-hidden="true">♥</span></span>
             <span class="asma3d-ar${n.ar.length > 14 ? " is-long" : ""}" lang="ar" dir="rtl">${esc(n.ar)}</span>
             <span class="asma3d-tr">${esc(n.tr)}</span>
             <span class="asma3d-dot" aria-hidden="true"></span>
           </button>`).join("")}
-        </div>
+        </div></div>
         <button type="button" class="asma3d-spin" data-spin aria-pressed="false">Spin: Off</button>
       </div>
       <p class="asma3d-hint">Drag to turn the sphere. Tap a Name to read about it.</p>`;
@@ -63,10 +63,7 @@
     const stage = host.querySelector(".asma3d-stage"), world = host.querySelector(".asma3d-world");
     const cards = [...world.querySelectorAll(".asma3d-card")];
     const spinBtn = host.querySelector("[data-spin]");
-    // Cards fly in at slightly different times, like the original.
-    cards.forEach((c, i) => { c.style.transitionDelay = reduce ? "0s" : ((i * 37) % 100) / 200 + "s"; });
-
-    const st = { lon: 20, lat: -10, tLon: 20, tLat: -10, spin: !reduce, drag: null, moved: 0, visible: true, raf: 0, ready: false };
+    const st = { lon: 20, lat: -10, tLon: 20, tLat: -10, spin: !reduce, drag: null, moved: 0, visible: true, raf: 0, ready: false, k: 1, scrollAt: 0 };
 
     function fit() {
       const w = stage.clientWidth, h = stage.clientHeight;
@@ -75,18 +72,24 @@
       if (w < 600) return Math.max(0.3, Math.min(0.55, w / 950));
       return Math.max(0.5, Math.min(1.15, Math.min(w, h * 1.25) / 1050));
     }
+    // The size is measured only when the box changes, never inside the animation frame.
+    function measure() { st.k = fit(); }
     function paint() {
-      const k = fit();
+      const k = st.k;
       world.style.transform = `translateZ(-260px) rotateX(${st.lat.toFixed(2)}deg) rotateY(${st.lon.toFixed(2)}deg) scale3d(${k.toFixed(3)}, ${k.toFixed(3)}, ${k.toFixed(3)})`;
     }
     function loop() {
       st.raf = 0;
-      if (st.spin && st.ready && !st.drag && st.visible && !document.hidden) st.tLon += 0.12;
       st.lon += (st.tLon - st.lon) * 0.12;
       st.lat += (st.tLat - st.lat) * 0.12;
       paint();
       const moving = Math.abs(st.tLon - st.lon) > 0.01 || Math.abs(st.tLat - st.lat) > 0.01;
-      if (moving || (st.spin && st.ready && st.visible)) kick();
+      if (moving) kick();
+    }
+    // The slow spin is a CSS animation on its own layer, so it runs off the main thread (smooth on phones);
+    // it rests while dragging, off screen, or in a hidden tab.
+    function spinState() {
+      stage.classList.toggle("is-spinning", !!(st.spin && st.ready && !st.drag && st.visible && !document.hidden));
     }
     function kick() { if (!st.raf && !document.hidden) st.raf = requestAnimationFrame(loop); }
 
@@ -94,6 +97,7 @@
       st.spin = on;
       spinBtn.textContent = on ? "Spin: On" : "Spin: Off";
       spinBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      spinState();
       kick();
     }
     spinBtn.addEventListener("click", e => { e.stopPropagation(); setSpin(!st.spin); });
@@ -104,6 +108,7 @@
       if (e.button !== undefined && e.button !== 0) return;
       st.drag = { x: e.clientX, y: e.clientY, lon: st.tLon, lat: st.tLat, id: e.pointerId };
       st.moved = 0;
+      spinState();
     });
     window.addEventListener("pointermove", e => {
       const d = st.drag;
@@ -118,6 +123,7 @@
       if (!st.drag) return;
       st.drag = null;
       setTimeout(() => { st.moved = 0; }, 0); // the click that ends a drag still sees "moved"
+      spinState();
       kick();
     };
     window.addEventListener("pointerup", endDrag);
@@ -132,10 +138,11 @@
 
     // Only animate while the sphere is on screen.
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(es => { st.visible = es[0].isIntersecting; kick(); }).observe(stage);
+      new IntersectionObserver(es => { st.visible = es[0].isIntersecting; spinState(); kick(); }).observe(stage);
     }
-    document.addEventListener("visibilitychange", kick);
-    window.addEventListener("resize", () => { paint(); });
+    document.addEventListener("visibilitychange", () => { spinState(); kick(); });
+    window.addEventListener("resize", () => { measure(); paint(); });
+    if ("ResizeObserver" in window) new ResizeObserver(() => { measure(); paint(); }).observe(stage);
 
     function filter(set, active) {
       cards.forEach(c => {
@@ -147,20 +154,17 @@
     }
     function markSaved() { cards.forEach(c => c.classList.toggle("is-saved", saved(+c.dataset.n))); }
 
-    setSpin(!reduce);
     markSaved();
+    measure();
+    // Cards are placed once, straight on the sphere; the whole ball fades and settles in as one layer
+    // (99 separate fly-in animations made phones stutter). The spin starts after the fade.
+    cards.forEach((c, i) => { c.style.transform = cardTransform(PTS[i]); });
     paint();
-    // Start scattered, then fly into the sphere.
-    cards.forEach((c, i) => {
-      const a = i * 2.39996, r = 1400 + (i % 7) * 120;
-      c.style.transform = `translate3d(${(Math.cos(a) * r * UNIT).toFixed(1)}px, ${(Math.sin(a * 1.3) * r * 0.6 * UNIT).toFixed(1)}px, ${(Math.sin(a) * r * UNIT).toFixed(1)}px)`;
-    });
-    void world.offsetWidth; // start from the scattered places without animating to them
-    world.classList.add("is-anim");
+    stage.classList.add("is-intro");
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      cards.forEach((c, i) => { c.style.transform = cardTransform(PTS[i]); });
+      stage.classList.add("is-in");
       st.ready = true;
-      kick();
+      setTimeout(() => setSpin(!reduce), reduce ? 0 : 700);
     }));
     return { setSpin, filter, markSaved, state: st };
   }

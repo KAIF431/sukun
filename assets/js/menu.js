@@ -244,6 +244,110 @@
   }
   function toggle() { isOpen ? close() : open(); }
 
+  // ---------- Phone tab bar (below 1024px): Home, Quran, Prayer, Tasbih, More ----------
+  const TABS = [["Home", "home", onHome ? "#find-solution" : "./"], ["Quran", "quran", "./#quran"], ["Prayer", "clock", "prayer.html"], ["Tasbih", "tasbih", "./#tasbih"]];
+  const tabs = document.createElement("nav");
+  tabs.className = "sk-tabs";
+  tabs.id = "skTabs";
+  tabs.setAttribute("aria-label", "Quick sections");
+  const tabCurrent = h => (h === "prayer.html" && page === "prayer.html") || ((h === "./" || h === "#find-solution") && onHome);
+  tabs.innerHTML = TABS.map(([t, ic, h]) => {
+    const href = homeHref(h), cur = tabCurrent(h);
+    return `<a class="sk-tab${cur ? " is-current" : ""}" href="${esc(href)}"${cur ? ' aria-current="page"' : ""}>${icon(ic)}<span>${esc(t)}</span></a>`;
+  }).join("") + `<button type="button" class="sk-tab sk-tab-more" aria-controls="skMenu" aria-label="More sections">${icon("more")}<span>More</span></button>`;
+  document.body.appendChild(tabs);
+  document.documentElement.classList.add("sk-has-tabs");
+  tabs.addEventListener("click", e => {
+    if (e.target.closest(".sk-tab-more")) { e.preventDefault(); open(); return; }
+    const a = e.target.closest("a.sk-tab");
+    if (!a || !onHome) return;
+    const href = a.getAttribute("href");
+    if (!href.startsWith("#")) return;
+    e.preventDefault();
+    if (href === "#find-solution") { window.scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" }); return; }
+    try { history.replaceState(null, "", href); } catch (err) {}
+    if (typeof window.openFromHomeHash === "function") window.openFromHomeHash();
+  });
+  // Header: the next prayer from the month saved on this device (Prayer Times page), else "Prayer times".
+  const nextSlots = document.querySelectorAll("[data-next-prayer]");
+  if (nextSlots.length) {
+    const pad = n => String(n).padStart(2, "0");
+    const dayTimes = d => {
+      const want = `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k.indexOf("sukun_prayer_month_v1_") !== 0) continue;
+          const m = JSON.parse(localStorage.getItem(k) || "null");
+          if (m && m.days && m.days[want] && m.days[want].t) return m.days[want].t;
+        }
+      } catch (err) {}
+      return null;
+    };
+    const fmt = (h, m) => `${((h + 11) % 12) + 1}:${pad(m)} ${h < 12 ? "am" : "pm"}`;
+    const renderNext = () => {
+      const now = new Date(), t = dayTimes(now);
+      let html = "";
+      if (t) {
+        const mins = now.getHours() * 60 + now.getMinutes();
+        for (const p of ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]) {
+          const x = /^(\d{1,2}):(\d{2})/.exec(t[p] || "");
+          if (x && +x[1] * 60 + +x[2] > mins) { html = `<strong>${p}</strong> ${fmt(+x[1], +x[2])}`; break; }
+        }
+        if (!html) {
+          const tm = dayTimes(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+          const f = tm && /^(\d{1,2}):(\d{2})/.exec(tm.Fajr || "");
+          html = f ? `<strong>Fajr</strong> ${fmt(+f[1], +f[2])}` : "";
+        }
+      }
+      nextSlots.forEach(el => { if (html) el.innerHTML = html; });
+    };
+    renderNext();
+    setInterval(renderNext, 30000);
+  }
+  // Header search: on the home page it focuses the big search box; other pages link to "./#search".
+  const focusSearch = () => {
+    const q = document.getElementById("searchQuery");
+    if (!q) return false;
+    window.scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" });
+    q.focus({ preventScroll: true });
+    return true;
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.skh-search");
+    if (a && onHome && focusSearch()) e.preventDefault();
+  });
+  if (onHome && location.hash === "#search") {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+    setTimeout(focusSearch, 50);
+  }
+
+  // First visit to the home page: one short, quiet hint (shown once per device).
+  if (onHome) {
+    let seen = true;
+    try { seen = localStorage.getItem("sukun_welcome_v1") === "1"; } catch (err) {}
+    if (!seen) setTimeout(() => {
+      const hint = document.createElement("div");
+      hint.className = "sk-welcome";
+      hint.setAttribute("role", "status");
+      hint.innerHTML = `<p><strong>Welcome to Sukun.</strong> Search a feeling or a Dua, read the Quran, or set your city for prayer times.</p><button type="button" class="sk-welcome-ok">Got it</button>`;
+      document.body.appendChild(hint);
+      const done = () => { try { localStorage.setItem("sukun_welcome_v1", "1"); } catch (err) {} hint.classList.add("is-gone"); setTimeout(() => hint.remove(), 300); };
+      hint.querySelector(".sk-welcome-ok").addEventListener("click", done);
+      setTimeout(done, 12000);
+    }, 1500);
+  }
+
+  // Slides away while reading down the page, comes back on the first scroll up.
+  let tabsY = window.scrollY, tabsHidden = false;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY, d = y - tabsY;
+    if (Math.abs(d) < 8) return;
+    const hide = d > 0 && y > 160 && !isOpen;
+    if (hide !== tabsHidden) { tabsHidden = hide; tabs.classList.toggle("is-hidden", hide); }
+    tabsY = y;
+  }, { passive: true });
+
   root.addEventListener("click", e => {
     if (e.target.closest("[data-close]")) { close(); return; }
     const a = e.target.closest("a.sk-menu-row");

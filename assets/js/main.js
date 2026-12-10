@@ -158,8 +158,12 @@ const MasterKnowledge = [
     id: "dua-sone-ki",
     title: "Supplication Before Sleeping (Sone Ki Dua)",
     category: "Daily Sunnah & Night Protection",
-    phrases: ["sone ki dua", "sone se pehle", "before sleeping", "sleep dua", "bedtime dua", "neend ki dua", "neend nahi aa rahi"],
-    keywords: ["sone", "sona", "neend", "sleep", "sleeping", "bed", "bedtime", "night", "raat", "amootu", "ahya"],
+    phrases: ["sone ki dua", "sone se pehle", "before sleeping", "sleep dua", "bedtime dua", "neend ki dua", "neend nahi aa rahi",
+      "neend na aane", "neend na aana", "neend nahi aati", "neend nahi aata", "neend nahi aa raha", "neend ki kami", "so nahi pata", "so nahi paata",
+      "so nahi pa raha", "so nahi pa rahi", "nind nahi", "nind na aane", "sleepless", "insomnia", "can't sleep", "can t sleep", "cant sleep", "cannot sleep",
+      "unable to sleep", "trouble sleeping", "bechaini raat", "raat ko bechaini", "raat bhar jaagna"],
+    keywords: ["sone", "sona", "neend", "nind", "sleep", "sleeping", "sleepless", "insomnia", "bed", "bedtime", "night", "raat", "amootu", "ahya"],
+    counsel: "For restful sleep, the Sunnah is to recite this Dua as you lie down. Also before sleeping: Ayat-ul-Kursi (Sahih al-Bukhari 2311); the three Quls, blown into the hands and wiped over the body three times (Sahih al-Bukhari 5017); and SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34 (Sahih al-Bukhari 3705; Sahih Muslim 2727).",
     arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
     roman: "Bismika Allahumma amootu wa ahyaa.",
     translationUrdu: "اے اللہ! تیرے ہی نام کے ساتھ میں مرتا (سوتا) ہوں اور جیتا (جاگتا) ہوں۔",
@@ -2486,6 +2490,18 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
     return;
   }
 
+  // A clear phrase match (e.g. "neend na aane ki dua") is answered with its own verified Dua and note;
+  // the AI is not asked, so it can never swap in a different Dua or a different reason.
+  const strongLocal = !!(localResult && localResult.match && localResult.score >= 150);
+  if (strongLocal) {
+    currentSearchResult = localResult.match;
+    if (box) box.style.display = "block";
+    if (loader) loader.style.display = "none";
+    if (content) content.style.display = "block";
+    displaySearchResult(localResult.match, shouldScroll);
+    return;
+  }
+
   // Deep AI invocation on explicit search (Enter, Mic, Search Button) or conversational query
   if (hasAi) {
     if (box) box.style.display = "block";
@@ -3870,6 +3886,7 @@ function renderContinueReadingCard() {
         <h3 class="my-hasanat-title" id="myHasanatTitle"><span class="sk-title-ico"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span> My Hasanat</h3>
         ${store.total ? `<button type="button" class="my-hasanat-reset" onclick="resetHasanat()">Reset</button>` : ""}
       </div>
+      ${store.total ? `
       <div class="my-hasanat-stats">
         <div class="my-hasanat-total">
           <span class="my-hasanat-big" id="myHasanatTotal" data-val="${store.total}">+${store.total.toLocaleString()}</span>
@@ -3879,7 +3896,12 @@ function renderContinueReadingCard() {
           <span class="my-hasanat-mid">+${today.toLocaleString()}</span>
           <span class="my-hasanat-label">today</span>
         </div>
-      </div>
+      </div>` : `
+      <div class="my-hasanat-empty">
+        <span class="my-hasanat-empty-title">Read one Ayah to begin</span>
+        <span class="my-hasanat-label">Your Hasanat start counting with your first Ayah.</span>
+        <span class="my-hasanat-big" id="myHasanatTotal" data-val="0" hidden>+0</span>
+      </div>`}
       <p class="continue-card-note">An estimate to encourage you, 10 Hasanat per letter (Tirmidhi 2910). The true reward is with Allah.</p>
     </section>`;
   card.hidden = false;
@@ -6280,19 +6302,23 @@ function initHomeNamesSphere() {
     if (started) return;
     started = true;
     Promise.all([
-      addCss("assets/css/asma3d.css?v=1"),
+      addCss("assets/css/asma3d.css?v=2"),
       window.SukunAsmaData ? null : addScript("assets/js/asma-data.js?v=1"),
-      window.SukunAsma3D && window.SukunAsma3D.mount ? null : addScript("assets/js/asma3d.js?v=4")
+      window.SukunAsma3D && window.SukunAsma3D.mount ? null : addScript("assets/js/asma3d.js?v=5")
     ]).then(() => {
       let saved = new Set();
       try { saved = new Set(JSON.parse(localStorage.getItem("sukun_asma_saved_v1")) || []); } catch (e) {}
-      host.innerHTML = "";
-      window.SukunAsma3D.mount(host, {
-        names: window.SukunAsmaData.names,
-        esc: escapeHtml,
-        isSaved: n => saved.has(n),
-        open: n => { location.href = "asma.html#" + n; }
-      });
+      // Build the sphere in a quiet moment, so it never competes with scrolling or the page's own work.
+      const build = () => {
+        host.innerHTML = "";
+        window.SukunAsma3D.mount(host, {
+          names: window.SukunAsmaData.names,
+          esc: escapeHtml,
+          isSaved: n => saved.has(n),
+          open: n => { location.href = "asma.html#" + n; }
+        });
+      };
+      if ("requestIdleCallback" in window) requestIdleCallback(build, { timeout: 1500 }); else setTimeout(build, 200);
     }).catch(() => {
       host.innerHTML = '<p class="asma3d-hint">The sphere could not load. <a href="asma.html">Open the 99 Names</a>.</p>';
     });
