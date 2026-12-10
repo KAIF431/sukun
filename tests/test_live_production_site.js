@@ -30,7 +30,9 @@ async function verifyLiveProduction() {
   const siteRes = await fetch(SITE + "?cache_bust=" + Date.now(), { cache: "no-store" });
   const siteHtml = await siteRes.text();
   check("index.html returns HTTP 200", siteRes.status === 200, `HTTP ${siteRes.status}`);
-  check("Turnstile script is loaded", siteHtml.includes("challenges.cloudflare.com/turnstile/v0/api.js"));
+  // Batch 19: main.js loads Turnstile on first use of search, not with the page.
+  const mainJs = await (await fetch(SITE + "assets/js/main.js?cache_bust=" + Date.now(), { cache: "no-store" })).text();
+  check("Turnstile script is loaded on first search use", mainJs.includes("challenges.cloudflare.com/turnstile/v0/api.js"));
   check("Turnstile site key is present", siteHtml.includes("0x4AAAAAAF7VYPGNCj2rvvdN"));
   check("No invalid data-size=\"invisible\" attribute", !siteHtml.includes('data-size="invisible"'));
   check("Old permanent helpline line under search is gone", !siteHtml.includes("Pareshan hain?"));

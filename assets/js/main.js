@@ -2091,6 +2091,41 @@ function sanitizeScriptureOutput(obj) {
   return obj;
 }
 
+// Cloudflare Turnstile loads on first use (the search box, a Try chip or the mic), not with the
+// page, so its script and challenge frame never delay the home page's first paint.
+function sukunLoadTurnstile() {
+  if (!window.__skTurnstile) {
+    window.__skTurnstile = new Promise(res => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      s.async = true;
+      s.onload = res; s.onerror = res;
+      document.head.appendChild(s);
+    });
+  }
+  return window.__skTurnstile;
+}
+// Wait (up to maxMs) for the invisible widget to hand over a token.
+function sukunTurnstileReady(maxMs) {
+  if (window._turnstileToken) return Promise.resolve();
+  sukunLoadTurnstile();
+  return new Promise(res => {
+    const t0 = Date.now();
+    (function poll() {
+      if (window._turnstileToken || Date.now() - t0 > maxMs) return res();
+      setTimeout(poll, 150);
+    })();
+  });
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const warm = () => sukunLoadTurnstile();
+  ["searchQuery", "voiceSearchBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("focus", warm, { once: true }); el.addEventListener("pointerdown", warm, { once: true }); }
+  });
+  document.querySelectorAll(".suggestion-chip").forEach(el => el.addEventListener("pointerdown", warm, { once: true }));
+});
+
 // Global Turnstile callback handler for invisible mode
 window._turnstileToken = "";
 window.onTurnstileSuccess = function(token) {
@@ -2111,6 +2146,10 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
   } catch (e) {}
 
   try {
+    let hasSession = false;
+    try { hasSession = !!sessionStorage.getItem("sukun_session_token"); } catch (e) {}
+    if (!hasSession) await sukunTurnstileReady(5000);
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 12000);
 
@@ -3805,8 +3844,11 @@ function renderContinueReadingCard() {
   const ctx = store.last && store.contexts[store.last];
   const today = store.days[readingTodayKey()] || 0;
   const since = hasanatSince(store);
-  if (!ctx && !store.total) { card.hidden = true; card.innerHTML = ""; return; }
-  const where = ctx ? (ctx.lastLabel ? `Stopped at ${escapeHtml(ctx.lastLabel)}` : "Not started yet") : "";
+  // The home page always shows this card; before any reading it invites the first Surah.
+  // index.html already holds that first state, so it paints at once and is left as it is.
+  if (!ctx && !store.total && card.dataset.empty === "1") { card.hidden = false; return; }
+  delete card.dataset.empty;
+  const where = ctx ? (ctx.lastLabel ? `Stopped at ${escapeHtml(ctx.lastLabel)}` : "Not started yet") : "Your place is saved on this device as you read.";
   card.innerHTML = `
     <div class="continue-card-main">
       <span class="continue-card-icon" aria-hidden="true"><svg class="ico"><use href="#i-quran"/></svg></span>
@@ -3815,7 +3857,7 @@ function renderContinueReadingCard() {
         <span class="continue-card-title">${ctx ? escapeHtml(ctx.title || "") : "Start a Parah or Surah"}</span>
         <span class="continue-card-sub">${where}</span>
       </div>
-      ${ctx ? `<button type="button" class="primary-btn continue-card-btn" onclick="continueReading()">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>` : ""}
+      ${ctx ? `<button type="button" class="primary-btn continue-card-btn" onclick="continueReading()">Continue <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>` : `<button type="button" class="primary-btn continue-card-btn" onclick="openQuranDrawer('surahs', true)">Start reading <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>`}
     </div>
     <section class="my-hasanat" id="my-hasanat" aria-labelledby="myHasanatTitle">
       <div class="my-hasanat-head">
@@ -6157,19 +6199,57 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollRevealObserver();
 });
 
-// Home: "Continue reading" card, and a header that hides its shortcut links while the
-// Explore cards (the same shortcuts) are on screen, so the two never show at once.
+// Home: "Continue reading" card with My Hasanat, and the 99 Names sphere.
 document.addEventListener("DOMContentLoaded", () => {
   ensureResultCardStructure();
   try { setResultLang(localStorage.getItem('sukun_result_lang') || 'roman'); } catch (e) {}
   renderContinueReadingCard();
-  const explore = document.getElementById("explore");
-  if (explore && typeof IntersectionObserver !== "undefined") {
-    new IntersectionObserver(entries => {
-      entries.forEach(e => document.body.classList.toggle("explore-in-view", e.isIntersecting));
-    }, { rootMargin: "-72px 0px 0px 0px" }).observe(explore);
-  }
+  initHomeNamesSphere();
 });
+
+// The sphere script, its CSS and the 99 Names data are fetched only when the section comes near
+// the screen, so they never slow the first paint. Tapping a Name opens it on the 99 Names page.
+function initHomeNamesSphere() {
+  const host = document.getElementById("homeSphere");
+  if (!host) return;
+  let started = false;
+  const addCss = href => new Promise(res => {
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = href; l.onload = res; l.onerror = res;
+    document.head.appendChild(l);
+  });
+  const addScript = src => new Promise((res, rej) => {
+    const sc = document.createElement("script");
+    sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error("load " + src));
+    document.head.appendChild(sc);
+  });
+  const start = () => {
+    if (started) return;
+    started = true;
+    Promise.all([
+      addCss("assets/css/asma3d.css?v=1"),
+      window.SukunAsmaData ? null : addScript("assets/js/asma-data.js?v=1"),
+      window.SukunAsma3D && window.SukunAsma3D.mount ? null : addScript("assets/js/asma3d.js?v=4")
+    ]).then(() => {
+      let saved = new Set();
+      try { saved = new Set(JSON.parse(localStorage.getItem("sukun_asma_saved_v1")) || []); } catch (e) {}
+      host.innerHTML = "";
+      window.SukunAsma3D.mount(host, {
+        names: window.SukunAsmaData.names,
+        esc: escapeHtml,
+        isSaved: n => saved.has(n),
+        open: n => { location.href = "asma.html#" + n; }
+      });
+    }).catch(() => {
+      host.innerHTML = '<p class="asma3d-hint">The sphere could not load. <a href="asma.html">Open the 99 Names</a>.</p>';
+    });
+  };
+  if (typeof IntersectionObserver === "undefined") { start(); return; }
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
+  }, { rootMargin: "300px 0px" });
+  io.observe(host);
+}
 
 // Today's Hijri date in the top ribbon. Uses the browser's own Umm al-Qura calendar (works
 // offline) and the moon-sighting setting saved on the Prayer Times page (hijri.js).

@@ -47,10 +47,8 @@
   <link rel="stylesheet" href="assets/css/style.css?v=3.7">
   <script>try{if(localStorage.getItem('sukun_simple_v1')==='1')document.documentElement.classList.add('sk-simple')}catch(e){}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__skBIP=e});</script>
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=34">
+  <link rel="stylesheet" href="assets/css/polish.css?v=36">
 
-  <!-- Cloudflare Turnstile Verification API -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -95,26 +93,7 @@
       <span class="brand-arabic" lang="ar" dir="rtl">سُكُون</span>
     </a>
 
-      <nav class="nav-menu">
-        <a href="#find-solution" onclick="focusSearchInput()" class="nav-link">
-          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> Search Duas
-        </a>
-        <a href="javascript:void(0)" onclick="openQuranDrawer('surahs')" class="nav-link">
-          <svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg> Quran &amp; Hadith
-        </a>
-        <a href="#daily-dua" class="nav-link">
-          <svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> Daily Dua
-        </a>
-      </nav>
-
       <div class="nav-actions">
-        <!-- 1. Digital Tasbih Button (Dedicated Popup - Single instance, no duplicate) -->
-        <button onclick="openTasbihModal()" class="nav-btn nav-tasbih-btn" title="Digital Tasbih Counter" aria-label="Digital Tasbih Counter">
-          <span class="nav-btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-tasbih"/></svg></span> <span class="nav-btn-label">Tasbih</span>
-        </button>
-
-
-
         <!-- 3. Saved Duas -->
         <button onclick="openModal('saved')" class="nav-btn nav-saved-btn" title="Saved Sanctuary Duas" aria-label="Saved Duas">
           <span class="nav-btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg></span>
@@ -138,23 +117,7 @@
 
     <!-- 1. COMPACT MINIMALIST HERO & TOP SEARCH HUB -->
     <section id="find-solution" class="section-block top-sanctuary-hub">
-      <div class="compact-hero-header reveal-on-scroll">
-        <!-- Floating Celestial Noor Particles -->
-        <div class="noor-particles-container" aria-hidden="true">
-          <span class="noor-particle np-1"></span>
-          <span class="noor-particle np-2"></span>
-          <span class="noor-particle np-3"></span>
-          <span class="noor-particle np-4"></span>
-          <span class="noor-particle np-5"></span>
-          <span class="noor-particle np-6"></span>
-        </div>
-        <h1 class="compact-hero-title">
-          Sanctuary For <span>The Soul</span>
-        </h1>
-        <p class="compact-hero-desc">
-          Comfort from the Quran, authentic Duas, and a gentle AI companion to talk to.
-        </p>
-      </div>
+      <h1 class="sr-only">Sukun: search authentic Duas, the Quran and Hadith</h1>
 
       <!-- CENTERPIECE SEARCH & VOICE HUB -->
       <div class="search-container clean-search-hub reveal-on-scroll">
@@ -352,62 +315,34 @@
       </div>
     </section>
 
-    <!-- 1b. QUICK ACCESS: the main libraries, one tap from home -->
-    <section id="explore" class="section-block quick-access-section reveal-on-scroll" aria-label="Explore Sukun">
-      <div class="section-label">Explore</div>
-      <!-- Filled by main.js from progress saved on this device -->
-      <div id="continueReadingCard" class="continue-card" hidden></div>
-      <div class="quick-access-grid">
-        <button type="button" class="quick-card" onclick="openQuranDrawer('surahs', true)">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-quran"/></svg></span>
-          <span class="quick-card-title">Quran</span>
-          <span class="quick-card-sub">114 Surahs</span>
-        </button>
-        <button type="button" class="quick-card" onclick="openQuranDrawer('parahs', true)">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
-          <span class="quick-card-title">Parahs</span>
-          <span class="quick-card-sub">30 Juz</span>
-        </button>
-        <button type="button" class="quick-card" onclick="openQuranDrawer('hadith', true)">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg></span>
-          <span class="quick-card-title">Hadith</span>
-          <span class="quick-card-sub">4 Books</span>
-        </button>
-        <button type="button" class="quick-card" onclick="openTasbihModal()">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-tasbih"/></svg></span>
-          <span class="quick-card-title">Tasbih</span>
-          <span class="quick-card-sub">Dhikr counter</span>
-        </button>
-        <a class="quick-card" href="prayer.html">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
-          <span class="quick-card-title">Prayer Times</span>
-          <span class="quick-card-sub">Next prayer countdown</span>
-        </a>
-        <a class="quick-card" href="azkar.html">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></span>
-          <span class="quick-card-title">Azkar</span>
-          <span class="quick-card-sub">Morning &amp; evening</span>
-        </a>
-        <a class="quick-card" href="duas.html">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-hands"/></svg></span>
-          <span class="quick-card-title">Duas</span>
-          <span class="quick-card-sub">For every occasion</span>
-        </a>
-        <a class="quick-card" href="qibla.html">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span>
-          <span class="quick-card-title">Qibla</span>
-          <span class="quick-card-sub">Direction to Makkah</span>
-        </a>
-        <a class="quick-card" href="khatam.html">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-calcheck"/></svg></span>
-          <span class="quick-card-title">Khatam</span>
-          <span class="quick-card-sub">Daily reading plan</span>
-        </a>
-        <a class="quick-card" href="asma.html">
-          <span class="quick-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
-          <span class="quick-card-title">99 Names</span>
-          <span class="quick-card-sub">Asma-ul-Husna</span>
-        </a>
+    <!-- 2. CONTINUE READING + MY HASANAT (filled by main.js from progress saved on this device) -->
+    <section id="continue" class="section-block home-continue" aria-label="Continue reading">
+      <div id="continueReadingCard" class="continue-card" data-empty="1">
+        <div class="continue-card-main">
+          <span class="continue-card-icon" aria-hidden="true"><svg class="ico"><use href="#i-quran"/></svg></span>
+          <div class="continue-card-text">
+            <span class="continue-card-kicker">Continue reading</span>
+            <span class="continue-card-title">Start a Parah or Surah</span>
+            <span class="continue-card-sub">Your place is saved on this device as you read.</span>
+          </div>
+          <button type="button" class="primary-btn continue-card-btn" onclick="openQuranDrawer('surahs', true)">Start reading <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <section class="my-hasanat" id="my-hasanat" aria-labelledby="myHasanatTitle">
+          <div class="my-hasanat-head">
+            <h3 class="my-hasanat-title" id="myHasanatTitle"><span aria-hidden="true">✨</span> My Hasanat</h3>
+          </div>
+          <div class="my-hasanat-stats">
+            <div class="my-hasanat-total">
+              <span class="my-hasanat-big" id="myHasanatTotal" data-val="0">+0</span>
+              <span class="my-hasanat-label">in total</span>
+            </div>
+            <div class="my-hasanat-today">
+              <span class="my-hasanat-mid">+0</span>
+              <span class="my-hasanat-label">today</span>
+            </div>
+          </div>
+          <p class="continue-card-note">An estimate to encourage you, 10 Hasanat per letter (Tirmidhi 2910). The true reward is with Allah.</p>
+        </section>
       </div>
     </section>
 
@@ -510,6 +445,13 @@
       <article class="hotd-card" id="hotdCard" data-state="loading" aria-live="polite">
         <span class="hotd-skel"></span><span class="hotd-skel"></span><span class="hotd-skel"></span><span class="hotd-skel"></span>
       </article>
+    </section>
+
+    <!-- 5. 99 NAMES SPHERE (asma3d.js and its CSS load only when this section nears the screen) -->
+    <section id="names-sphere" class="section-block home-sphere" aria-labelledby="homeSphereTitle">
+      <div class="section-label" id="homeSphereTitle">99 Names of Allah</div>
+      <div class="home-sphere-host" id="homeSphere"><p class="asma3d-hint">The 99 Names sphere loads as you scroll.</p></div>
+      <a class="home-sphere-link" href="asma.html">Open 99 Names <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
 
   </main>
@@ -759,14 +701,61 @@
   </aside>
 
   <!-- Core Scripts -->
-  <script src="assets/js/surah-registry.js?v=3.5"></script>
-  <script src="assets/js/surahs.js?v=3.5"></script>
-  <script src="assets/js/main.js?v=5.5"></script>
+  <!-- The Quran list and the main app script (about 600 KB) start right after the first paint, so the
+       home page shows at once. Handlers they add for DOMContentLoaded or load still run. -->
+  <script>
+  (function () {
+    var d = document, w = window, started = false;
+    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.5", "assets/js/main.js?v=5.6"];
+    // A tap that comes before main.js has loaded is kept and replayed once it is ready.
+    var queue = [], stubs = {};
+    ("changeDhikr clearConversation closeModal closeQuranDrawer closeTasbihModal copyDuaText executeSearch filterDrawerContent " +
+     "incrementTasbih navigateModalBack openModal openQuranDrawer playDuaAudio resetTasbih rotateDailyDua runSuggestedSearch " +
+     "sayUrduNear sendFollowUpMessage setCustomTarget setResultLang setTasbihPreset shareDailyDua switchDrawerTab toggleMobileMenu " +
+     "toggleSaveDaily toggleSaveResult toggleTasbihSound toggleTasbihVibrate toggleVoiceSearch openTasbihModal openParahModal " +
+     "continueReading openFromHomeHash focusSearchInput").split(" ").forEach(function (n) {
+      if (typeof w[n] === "function") return;
+      stubs[n] = w[n] = function () { queue.push([n, arguments]); go(); };
+    });
+    function replay() {
+      var q = queue; queue = [];
+      q.forEach(function (c) { var f = w[c[0]]; if (typeof f === "function" && f !== stubs[c[0]]) { try { f.apply(w, c[1]); } catch (e) { console.error(e); } } });
+    }
+    function go() {
+      if (started) return;
+      started = true;
+      var add = d.addEventListener, wadd = w.addEventListener;
+      d.addEventListener = function (t, f, o) {
+        if (t === "DOMContentLoaded" && d.readyState !== "loading") { setTimeout(f, 0); return; }
+        return add.call(this, t, f, o);
+      };
+      w.addEventListener = function (t, f, o) {
+        if (t === "load" && d.readyState === "complete") { setTimeout(f, 0); return; }
+        return wadd.call(this, t, f, o);
+      };
+      var undo = function () { d.addEventListener = add; w.addEventListener = wadd; };
+      srcs.forEach(function (src, i) {
+        var e = d.createElement("script");
+        e.src = src;
+        e.async = false;
+        if (i === srcs.length - 1) e.onload = e.onerror = function () { setTimeout(function () { undo(); replay(); }, 0); };
+        d.body.appendChild(e);
+      });
+    }
+    // Start once the browser has painted the page (or after 1.5 s, e.g. in a hidden tab).
+    try {
+      new PerformanceObserver(function (list, obs) {
+        if (list.getEntriesByName("first-contentful-paint").length) { obs.disconnect(); setTimeout(go, 0); }
+      }).observe({ type: "paint", buffered: true });
+    } catch (e) {}
+    d.addEventListener("DOMContentLoaded", function () { setTimeout(go, 1500); });
+  })();
+  </script>
   <script src="assets/js/hadith-of-day.js?v=1" defer></script>
   <script src="assets/js/report.js?v=1" defer></script>
   <script src="assets/js/share-stub.js?v=1" defer></script>
   <script src="assets/js/install-prompt.js?v=2" defer></script>
-  <script src="assets/js/menu.js?v=5" defer></script>
+  <script src="assets/js/menu.js?v=6" defer></script>
   <script src="assets/js/footer.js?v=2" defer></script>
 </body>
 </html>

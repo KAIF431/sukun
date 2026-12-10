@@ -45,7 +45,7 @@ check('works offline (in the service worker shell)', ['"duas.html"', '"assets/js
 const pages = ['index.html', 'about.html', 'asma.html', 'azkar.html', 'duas.html', 'khatam.html', 'prayer.html', 'privacy.html', 'qibla.html'];
 check('every footer links to Duas', pages.every(p => read(p).includes('<li><a href="duas.html">Duas</a></li>')) && read('404.html').includes('/sukun/duas.html'));
 const index = read('index.html');
-check('home Explore has a Duas card (10 cards)', (index.match(/class="quick-card"/g) || []).length === 10 && /href="duas.html">[\s\S]{0,200}Duas<\/span>/.test(index));
+check('menu Explore has Duas (the home page keeps no shortcut cards)', !/class="quick-card"/.test(index) && /\["Duas", "For every occasion", "hands", "duas.html"\]/.test(read('assets/js/menu.js')));
 check('Share opens the device share sheet or WhatsApp', /navigator\.share/.test(read('assets/js/duas.js')) && /https:\/\/wa\.me\/\?text=/.test(read('assets/js/duas.js')));
 
 console.log(`\n${fail ? 'DUAS CHECKS FAILED' : 'ALL DUAS CHECKS PASSED'} — ${pass} passed, ${fail} failed`);

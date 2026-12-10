@@ -2051,3 +2051,25 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 @media (max-width: 600px) {
   #calTodayLine { min-height: 51px; }
 }
+
+/* ===================== Batch 19: simple home page ===================== */
+/* Home holds only Search, Continue reading + My Hasanat, the Daily Dua, the Hadith of the Day
+   and the 99 Names sphere. Everything else lives in the menu sheet. */
+.home-continue { margin-bottom: 44px; }
+.home-continue .continue-card { margin: 0; }
+.home-sphere { margin-bottom: 48px; }
+.home-sphere-host { min-height: clamp(420px, calc(60vh + 34px), 594px); }
+.home-sphere .asma3d-stage { height: clamp(380px, 60vh, 560px); min-height: 0; }
+.home-sphere-link {
+  display: table; margin: 14px auto 0; font-weight: 700; color: var(--gold-primary, #087f8c);
+  text-decoration: underline; text-decoration-color: rgba(8, 127, 140, 0.35); text-underline-offset: 4px;
+}
+.home-sphere-link .ico { width: 1em; height: 1em; vertical-align: -0.12em; }
+.home-sphere-link:focus-visible { outline: 3px solid #087f8c; outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 600px) {
+  .home-continue { margin-bottom: 32px; }
+  .home-sphere-host { min-height: 434px; }
+  .home-sphere .asma3d-stage { height: 400px; }
+}
+/* With the shortcut links in the menu sheet, the home header shows the menu button at every width. */
+.site-header .mobile-menu-btn { display: flex; }

@@ -57,7 +57,7 @@ check('empty or broken answers give no places', Q.placesFrom(null, '').length ==
 // Page wiring
 const html = read('qibla.html'), home = read('index.html'), sw = read('sw.js'), priv = read('privacy.html'), js = read('assets/js/qibla.js');
 check('qibla.html loads only its own script (plus the shared site scripts)', (html.replace(/<script src="[^"]*(share-stub|install-prompt|menu|footer)\.js\?v=\d+" defer><\/script>/g, '').match(/<script /g) || []).length === 1 && /qibla\.js\?v=\d+" defer/.test(html));
-check('home links to Qibla (card, footer, menu)', (home.match(/href="qibla\.html"/g) || []).length === 2 && /"qibla\.html"/.test(read('assets/js/menu.js')));
+check('home links to Qibla (footer, menu Explore)', (home.match(/href="qibla\.html"/g) || []).length === 1 && /"qibla\.html"/.test(read('assets/js/menu.js')));
 check('home does not load the Qibla script', !/qibla\.js/.test(home));
 check('Qibla page is kept for offline use', /"qibla\.html"/.test(sw) && /"assets\/js\/qibla\.js"/.test(sw));
 check('privacy page lists Open-Meteo and the Qibla city', /Open-Meteo/.test(priv) && /<strong>Qibla<\/strong>/.test(priv));

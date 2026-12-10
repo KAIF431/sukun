@@ -2,6 +2,15 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 19): a simple home page
+- The home page now holds only: Search (with the Try chips), Continue reading with My Hasanat, the Daily Masnoon Dua, the Hadith of the Day and the turning 99 Names sphere.
+- The ten Explore shortcuts (Quran, Parahs, Hadith, Tasbih, Prayer Times, Azkar, Duas, Qibla, Khatam, 99 Names) moved to the top of the menu sheet on every page, with the same icons and short lines. Quran, Parahs and Hadith open their reader drawer as the cards did; Tasbih opens the counter. The menu's other groups are now Learn, Daily and Sukun.
+- The home header keeps the logo, Saved and the menu button (now shown at every width).
+- Continue reading + My Hasanat shows from the first visit (with "Start reading" before any progress), drawn in the page itself so it appears at once.
+- The 99 Names sphere loads only when it nears the screen, turns on its own (not with reduced motion), and tapping a Name opens it on the 99 Names page. Its styles moved to assets/css/asma3d.css, shared with asma.html.
+- Faster home page: the Quran list and the main script start right after the first paint, and Cloudflare Turnstile loads on first use of search instead of with the page. Lighthouse mobile about 71 to 88, LCP about 6.4 s to 3.1 s (gzip, as on GitHub Pages).
+- Service worker v45.
+
 ## 2026-12-10 (batch 18.1): one less file per page, repo clean-up
 - The fallback font rules now live at the end of polish.css instead of a separate font-fallback.css, so every page makes one less render-blocking request (it cost about 0.7 s of first paint on a slow phone network on About, Hajj, Namaz, Privacy, Ramadan and Zakat). The CSS order is unchanged.
 - Fixed a batch 18 slip: the fallback font rules had switched Arabic text from Amiri Quran back to plain Amiri on every page, which also downloaded 128 KB of extra font before the first paint. Arabic is Amiri Quran again. Service worker v44.

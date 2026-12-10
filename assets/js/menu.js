@@ -11,11 +11,19 @@
 
   // [title, subtitle, icon, href]; "./#x" links open that part of the home page.
   const GROUPS = [
-    ["Read", [
+    ["Explore", [
       ["Quran", "114 Surahs", "quran", "./#quran"],
       ["Parahs", "30 Juz", "parah", "./#parahs"],
-      ["Hadith", "Bukhari, Muslim, Tirmidhi, Abu Dawood", "hadith", "./#hadith"],
-      ["99 Names", "Asma-ul-Husna", "star", "asma.html"],
+      ["Hadith", "4 Books", "hadith", "./#hadith"],
+      ["Tasbih", "Dhikr counter", "tasbih", "./#tasbih"],
+      ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
+      ["Azkar", "Morning & evening", "sun", "azkar.html"],
+      ["Duas", "For every occasion", "hands", "duas.html"],
+      ["Qibla", "Direction to Makkah", "compass", "qibla.html"],
+      ["Khatam", "Daily reading plan", "calcheck", "khatam.html"],
+      ["99 Names", "Asma-ul-Husna", "star", "asma.html"]
+    ]],
+    ["Learn", [
       ["99 Names practice", "Quiz and flashcards", "cards", "names-quiz.html"],
       ["How to pray", "Wudu to Salam, step by step", "mehrab", "namaz.html"],
       ["Hajj & Umrah", "Step by step, day by day", "kaaba", "hajj.html"],
@@ -24,18 +32,12 @@
       ["Tajweed basics", "Simple rules with Quran examples", "quran", "tajweed.html"]
     ]],
     ["Daily", [
-      ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
       ["Islamic calendar", "Hijri dates and key days", "calendar", "calendar.html"],
       ["Jumu'ah checklist", "Friday Sunnahs, week by week", "calcheck", "jumuah.html"],
       ["Nafl prayers", "Tahajjud, Duha, Tarawih, Eid", "mehrab", "nafl.html"],
-      ["Azkar", "Morning & evening", "sun", "azkar.html"],
-      ["Duas for every occasion", "Waking, eating, travel and more", "hands", "duas.html"],
       ["Daily routine", "Sunnah from waking to sleep", "route", "routine.html"],
-      ["Qibla", "Degrees & live compass", "compass", "qibla.html"],
-      ["Khatam", "Daily reading plan", "calcheck", "khatam.html"],
       ["Ramadan", "Sehri, Iftar and timetable", "moon", "ramadan.html"],
-      ["Zakat", "Calculator with Nisab", "coins", "zakat.html"],
-      ["Tasbih", "Dhikr counter", "tasbih", "./#tasbih"]
+      ["Zakat", "Calculator with Nisab", "coins", "zakat.html"]
     ]],
     ["Sukun", [
       ["Saved", "Your saved Duas", "bookmark", "./#saved"],

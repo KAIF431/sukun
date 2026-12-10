@@ -38,7 +38,7 @@ check('asma.html has the 3D / List switch', /data-view="3d"/.test(html) && /data
 check('no 3D library anywhere (no three.js, no tween.js, no CDN)', ![html, js, read('assets/js/asma3d.js')].some(s => /three(\.min)?\.js|tween|cdnjs|jsdelivr/i.test(s)));
 check('asma.html does not load the 3D code up front', !/<script[^>]+asma3d/.test(html));
 check('asma.js loads the 3D code only when 3D is opened', /s\.src = "assets\/js\/asma3d\.js\?v=\d+"/.test(js));
-check('home page never mentions the 3D code or the 99 Names styles', !/asma3d|asma\.css/.test(home));
+check('home loads the sphere only on demand (no asma3d script or styles in its HTML; main.js adds them near view)', !/<script[^>]+asma3d|<link[^>]+asma3d|asma\.css/.test(home) && /addScript\("assets\/js\/asma3d\.js\?v=\d+"\)/.test(read('assets/js/main.js')) && /IntersectionObserver/.test(read('assets/js/main.js')));
 check('asma.css is loaded only by asma.html', /assets\/css\/asma\.css\?v=\d+/.test(html) && ['about.html', 'privacy.html', 'prayer.html', 'azkar.html', 'qibla.html', 'khatam.html', '404.html'].every(p => !/asma\.css/.test(read(p))));
 check('3D code and styles are kept for offline use', /"assets\/js\/asma3d\.js"/.test(sw) && /"assets\/css\/asma\.css"/.test(sw));
 check('every screen, phones too, starts with the sphere', /setView\(savedView\(\) \|\| "3d", false\)/.test(js));

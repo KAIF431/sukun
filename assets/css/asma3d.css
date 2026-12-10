@@ -1,0 +1,66 @@
+/* ==========================================================================
+   SUKUN — 99 Names sphere (asma.html and the home page). Loaded with asma3d.js.
+   ========================================================================== */
+
+/* Category colours (each passes AA on white and --cat-soft) */
+.cat-mercy { --cat: #166534; --cat-soft: rgba(22, 101, 52, 0.1); }
+.cat-majesty { --cat: #be123c; --cat-soft: rgba(190, 18, 60, 0.09); }
+.cat-creator { --cat: #0f766e; --cat-soft: rgba(15, 118, 110, 0.1); }
+.cat-wisdom { --cat: #7c3aed; --cat-soft: rgba(124, 58, 237, 0.1); }
+.cat-forgiveness { --cat: #0e7490; --cat-soft: rgba(14, 116, 144, 0.1); }
+.cat-protection { --cat: #1d4ed8; --cat-soft: rgba(29, 78, 216, 0.09); }
+
+/* The sphere */
+.asma3d-stage {
+  position: relative; height: min(74vh, 700px); min-height: 440px; overflow: hidden; border-radius: 24px;
+  perspective: 1500px; perspective-origin: 50% 45%; cursor: grab; touch-action: pan-y; user-select: none;
+  background:
+    radial-gradient(ellipse 46% 50% at 50% 46%, rgba(255, 255, 255, 0.95) 0%, rgba(232, 246, 248, 0.6) 55%, transparent 80%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='6' cy='8' r='1' fill='%23087f8c' fill-opacity='0.18'/%3E%3Ccircle cx='32' cy='30' r='0.8' fill='%23087f8c' fill-opacity='0.14'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #e3f3f6 0%, #d2ebf0 100%);
+  border: 1px solid rgba(8, 127, 140, 0.16);
+  box-shadow: inset 0 0 80px rgba(8, 127, 140, 0.08), 0 14px 34px rgba(8, 127, 140, 0.08);
+}
+.asma3d-stage:active { cursor: grabbing; }
+.asma3d-glow {
+  position: absolute; left: 50%; top: 46%; width: 560px; height: 560px; transform: translate(-50%, -50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(10, 160, 168, 0.16) 0%, rgba(10, 160, 168, 0.06) 45%, transparent 70%);
+}
+.asma3d-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.asma3d-card {
+  position: absolute; left: -59px; top: -70px; width: 118px; height: 140px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 6px 8px;
+  border: 1px solid rgba(8, 127, 140, 0.22); border-top: 3px solid var(--cat); border-radius: 14px; cursor: pointer; font: inherit;
+  background: linear-gradient(170deg, #ffffff 0%, #f1fafb 100%);
+  box-shadow: 0 8px 20px rgba(8, 127, 140, 0.14);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.asma3d-world.is-anim .asma3d-card { transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease; }
+.asma3d-card:hover, .asma3d-card:focus-visible { border-color: var(--cat); box-shadow: 0 0 0 2px var(--cat-soft), 0 10px 26px rgba(8, 127, 140, 0.25); outline: none; }
+.asma3d-top { position: absolute; top: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: center; }
+.asma3d-no { font-size: 0.62rem; font-weight: 700; color: var(--cat); background: var(--cat-soft); border-radius: 999px; padding: 1px 7px; line-height: 1.5; }
+.asma3d-heart { font-size: 0.7rem; color: #be123c; visibility: hidden; }
+.asma3d-card.is-saved .asma3d-heart { visibility: visible; }
+.asma3d-ar { font-family: var(--font-arabic); font-size: 1.6rem; color: var(--gold-bright); white-space: nowrap; margin-top: 8px; line-height: 1.4; }
+.asma3d-ar.is-long { font-size: 1.05rem; white-space: normal; text-align: center; line-height: 1.5; }
+.asma3d-tr { margin-top: 3px; font-family: var(--font-serif); font-size: 0.86rem; font-weight: 700; color: var(--text-cream); text-align: center; line-height: 1.15; }
+.asma3d-dot { width: 18px; height: 3px; border-radius: 3px; background: var(--cat); margin-top: 5px; opacity: 0.7; }
+.asma3d-card.is-dim { opacity: 0.12; pointer-events: none; }
+.asma3d-card.is-hit { border-color: var(--cat); box-shadow: 0 0 0 2px var(--cat), 0 0 22px rgba(8, 127, 140, 0.35); }
+.asma3d-spin {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2; border: 1px solid var(--border-navy); background: rgba(255, 255, 255, 0.92);
+  color: var(--text-ivory); font: inherit; font-size: 0.8rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(8, 127, 140, 0.12);
+}
+.asma3d-spin[aria-pressed="true"] { background: var(--gold-primary); border-color: var(--gold-primary); color: #ffffff; }
+.asma3d-hint { margin: 8px 0 0; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+
+@media (max-width: 600px) {
+  .asma3d-stage { height: 420px; min-height: 0; border-radius: 18px; }
+  .asma3d-glow { width: 380px; height: 380px; }
+  .asma3d-spin { right: 10px; bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asma3d-world.is-anim .asma3d-card { transition-duration: 0.01s; }
+}
