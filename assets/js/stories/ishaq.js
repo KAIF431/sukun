@@ -271,7 +271,7 @@ window.SukunStory = {
 "ur": "اور ہم نے ابراہیم کو اسحق عطا کئے۔ اور مستزاد برآں یعقوب۔ اور سب کو نیک بخت کیا",
 "en": "And We gave him Isaac and Jacob in addition, and all [of them] We made righteous.",
 "ref": "Al-Anbiya 21:72",
-"ro": "Aur hum ne Ibrahim ko Ishaq ata kiye. Aur mastazad baraan Yaqoob. Aur sab ko nek bakht kiya"
+"ro": "Aur hum ne Ibrahim ko Ishaq ata kiye. Aur mustazaad baraan Yaqoob. Aur sab ko nek bakht kiya"
 }
 },
 "hadith": {

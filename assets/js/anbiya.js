@@ -19,7 +19,15 @@
     { id: "ismail", ar: "إِسْمَاعِيل", parts: 7, name: { ro: "Hazrat Ismail (AS)", en: "Prophet Ismail (AS)", ur: "حضرت اسماعیل علیہ السلام" },
       tag: { ro: "Zamzam, zibh-e-azeem, aur Allah ka ghar", en: "Zamzam, the great sacrifice, and the House of Allah", ur: "زمزم، ذبحِ عظیم، اور اللہ کا گھر" } },
     { id: "ishaq", ar: "إِسْحَاق", parts: 4, name: { ro: "Hazrat Ishaq (AS)", en: "Prophet Ishaq (AS)", ur: "حضرت اسحاق علیہ السلام" },
-      tag: { ro: "Farishton ke saath aayi khushkhabri", en: "Good news that came with the angels", ur: "فرشتوں کے ساتھ آئی خوشخبری" } }
+      tag: { ro: "Farishton ke saath aayi khushkhabri", en: "Good news that came with the angels", ur: "فرشتوں کے ساتھ آئی خوشخبری" } },
+    { id: "yaqub", ar: "يَعْقُوب", parts: 5, name: { ro: "Hazrat Yaqub (AS)", en: "Prophet Yaqub (AS)", ur: "حضرت یعقوب علیہ السلام" },
+      tag: { ro: "Sabr-e-jameel, aur kabhi na umeed na hona", en: "Beautiful patience, and never losing hope", ur: "صبرِ جمیل، اور کبھی ناامید نہ ہونا" } },
+    { id: "yusuf", ar: "يُوسُف", parts: 12, name: { ro: "Hazrat Yusuf (AS)", en: "Prophet Yusuf (AS)", ur: "حضرت یوسف علیہ السلام" },
+      tag: { ro: "Sab se behtareen qissa: kuen se takht tak", en: "The best of stories: from the well to the throne", ur: "سب سے بہترین قصہ: کنویں سے تخت تک" } },
+    { id: "ayyub", ar: "أَيُّوب", parts: 3, name: { ro: "Hazrat Ayyub (AS)", en: "Prophet Ayyub (AS)", ur: "حضرت ایوب علیہ السلام" },
+      tag: { ro: "Takleef mein sabr, aur qubool hui dua", en: "Patience in hardship, and a Dua that was answered", ur: "تکلیف میں صبر، اور قبول ہوئی دعا" } },
+    { id: "shuaib", ar: "شُعَيْب", parts: 5, name: { ro: "Hazrat Shuaib (AS)", en: "Prophet Shuaib (AS)", ur: "حضرت شعیب علیہ السلام" },
+      tag: { ro: "Imaandaar naap tol, aur \"meri taufeeq sirf Allah se\"", en: "Honest measure, and \"my success is only through Allah\"", ur: "ایماندار ناپ تول، اور ”میری توفیق صرف اللہ سے“" } }
   ];
   const UI = {
     ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },
@@ -55,7 +63,7 @@
   setBack();
   app.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(setBack, 0); });
   const s = document.createElement("script");
-  s.src = "assets/js/stories/" + item.id + ".js?v=1";
+  s.src = "assets/js/stories/" + item.id + ".js?v=2";
   s.onload = () => {
     const nx = LIST[idx + 1];
     if (window.SukunStory && nx) window.SukunStory.next = { href: "anbiya.html?p=" + nx.id, name: nx.name, label: { ro: UI.ro.next, en: UI.en.next, ur: UI.ur.next } };

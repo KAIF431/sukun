@@ -2,6 +2,14 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Anbiya, third batch
+- Hazrat Yaqub (AS): 5 parts, 18 Ayat, Bukhari 3390. Sabr-e-jameel, "I complain only to Allah", and his last advice (2:132-133).
+- Hazrat Yusuf (AS): 12 parts, 61 Ayat from Surah Yusuf, Bukhari 3387 and 3390. The palace chapter is told modestly.
+- Hazrat Ayyub (AS): 3 parts, 6 Ayat, Bukhari 3391.
+- Hazrat Shuaib (AS): 5 parts, 15 Ayat. Honest measure, and "wa ma tawfiqi illa billah".
+- The Urdu translation's bracketed notes that add names the Quran does not give (Zulaikha, Binyamin, Kanaan) are left out.
+- Common Roman spelling fixes now apply to every story. Service worker shell v54.
+
 ## 2026-12-10: Anbiya, second batch
 - Hazrat Ibrahim (AS): 12 parts, 39 Ayat, Bukhari 3350 (his father on the Day of Judgement).
 - Hazrat Lut (AS): 6 parts, 16 Ayat, Bukhari 3375. Told modestly: the sin is named as the Quran names it, without detail.
