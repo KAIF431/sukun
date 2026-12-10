@@ -47,10 +47,10 @@
   <link rel="stylesheet" href="assets/css/style.css?v=3.7">
   <script>try{if(localStorage.getItem('sukun_simple_v1')==='1')document.documentElement.classList.add('sk-simple');if(localStorage.getItem('sukun_side_open_v1')==='1')document.documentElement.classList.add('sk-side-open')}catch(e){}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__skBIP=e});</script>
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=41">
+  <link rel="stylesheet" href="assets/css/polish.css?v=42">
 
 </head>
-<body>
+<body class="sk-home">
 
   <!-- Icon set (inline SVG, inherits text colour) -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -181,7 +181,7 @@
         <!-- Voice Recognition Status Banner -->
         <div id="voiceStatusText" class="voice-status-banner" style="display: none;">
           <span class="pulse-dot"></span>
-          <span id="voiceStatusMsg">🎙️ Listening... Speak your Dua or Surah name now...</span>
+          <span id="voiceStatusMsg">Listening... Speak your Dua or Surah name now...</span>
         </div>
 
         <!-- Cloudflare Turnstile Invisible Bot Shield (Completely hidden from screen) -->
@@ -209,7 +209,7 @@
             <div id="aiConversationHub" class="ai-conversation-hub">
               <div class="counsel-header">
                 <div class="counsel-agent-info">
-                  <span class="counsel-avatar">✨</span>
+                  <span class="counsel-avatar"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
                   <div>
                     <span class="counsel-agent-title">Sukun Companion</span>
                   </div>
@@ -334,7 +334,7 @@
         </div>
         <section class="my-hasanat" id="my-hasanat" aria-labelledby="myHasanatTitle">
           <div class="my-hasanat-head">
-            <h3 class="my-hasanat-title" id="myHasanatTitle"><span aria-hidden="true">✨</span> My Hasanat</h3>
+            <h3 class="my-hasanat-title" id="myHasanatTitle"><span class="sk-title-ico"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span> My Hasanat</h3>
           </div>
           <div class="my-hasanat-stats">
             <div class="my-hasanat-total">
@@ -458,7 +458,7 @@
 
     <!-- 5. 99 NAMES SPHERE (asma3d.js and its CSS load only when this section nears the screen) -->
     <section id="names-sphere" class="home-sphere home-sphere-sky" aria-labelledby="homeSphereTitle">
-      <div class="section-label" id="homeSphereTitle">99 Names of Allah</div>
+      <h2 class="section-label" id="homeSphereTitle">Asma-ul-Husna<span class="sk-sphere-title">The 99 Names of Allah</span><span class="sk-sphere-sub">His most beautiful Names, with their meanings.</span></h2>
       <div class="home-sphere-host" id="homeSphere"><p class="asma3d-hint">The 99 Names sphere loads as you scroll.</p></div>
       <a class="home-sphere-link" href="asma.html">Open 99 Names <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
@@ -713,7 +713,7 @@
   <script>
   (function () {
     var d = document, w = window, started = false;
-    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.5", "assets/js/main.js?v=5.11"];
+    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.6", "assets/js/main.js?v=5.12"];
     // A tap that comes before main.js has loaded is kept and replayed once it is ready.
     var queue = [], stubs = {};
     ("changeDhikr clearConversation closeModal closeQuranDrawer closeTasbihModal copyDuaText executeSearch filterDrawerContent " +
@@ -749,6 +749,11 @@
         d.body.appendChild(e);
       });
     }
+    // Home header: part of the night sky at the top, plain white once the page scrolls.
+    var solid = false;
+    function headState() { var s = (w.scrollY || 0) > 24; if (s !== solid) { solid = s; d.body.classList.toggle("sk-head-solid", s); } }
+    w.addEventListener("scroll", headState, { passive: true });
+    headState();
     // Start once the browser has painted the page (or after 1.5 s, e.g. in a hidden tab).
     try {
       new PerformanceObserver(function (list, obs) {
@@ -764,6 +769,6 @@
   <script src="assets/js/install-prompt.js?v=2" defer></script>
   <script src="assets/js/menu.js?v=9" defer></script>
   <script src="assets/js/maghrib.js?v=1" defer></script>
-  <script src="assets/js/footer.js?v=7" defer></script>
+  <script src="assets/js/footer.js?v=8" defer></script>
 </body>
 </html>

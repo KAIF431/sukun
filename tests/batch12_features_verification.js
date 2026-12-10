@@ -216,7 +216,7 @@ with sync_playwright() as p:
                f"end={stopped_by_end}, timer15={stopped_by_timer}, stop={stopped_by_btn}")
 
         # 7. Hifz Hide/Peek (open <details class="hifz-box"> first)
-        pg.locator("#modalBody details summary").first.click()
+        pg.locator("#modalBody details.hifz-box summary").first.click()
         cb = pg.locator("#modalBody .hifz-hide")
         cb.wait_for(state="visible")
         cb.check()

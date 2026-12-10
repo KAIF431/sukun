@@ -2167,7 +2167,7 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 22; }
+:root { --sk-build: 23; }
 
 /* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
 .sk-side-rail-btn, .sk-side-more { display: none; }
@@ -2211,3 +2211,120 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 .home-sky-sub { margin-bottom: 12px; }
 .home-sky .search-container { margin-top: 20px; }
 @media (max-width: 640px) { .home-sky { padding-top: 28px; padding-bottom: 108px; } }
+
+/* ---- Batch 23 (2): home top is one night-sky block (ribbon + header + hero, the footer's colours) ---- */
+.sk-home .top-ribbon { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' viewBox='0 0 220 160'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='18' cy='22' r='1.1' opacity='.7'/%3E%3Ccircle cx='64' cy='88' r='.8' opacity='.5'/%3E%3Ccircle cx='120' cy='30' r='1.3' opacity='.8'/%3E%3Ccircle cx='170' cy='110' r='.9' opacity='.55'/%3E%3Ccircle cx='200' cy='52' r='.7' opacity='.45'/%3E%3Ccircle cx='96' cy='138' r='1' opacity='.6'/%3E%3Ccircle cx='38' cy='128' r='.6' opacity='.4'/%3E%3Ccircle cx='150' cy='70' r='.6' opacity='.4'/%3E%3C/g%3E%3C/svg%3E"), #0a4a5e; color: #c9f1f3; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.sk-home .top-ribbon a, .sk-home .ribbon-hijri { color: #9fe6ea; }
+.sk-home .site-header { transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.sk-home:not(.sk-head-solid) .site-header { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' viewBox='0 0 220 160'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='18' cy='22' r='1.1' opacity='.7'/%3E%3Ccircle cx='64' cy='88' r='.8' opacity='.5'/%3E%3Ccircle cx='120' cy='30' r='1.3' opacity='.8'/%3E%3Ccircle cx='170' cy='110' r='.9' opacity='.55'/%3E%3Ccircle cx='200' cy='52' r='.7' opacity='.45'/%3E%3Ccircle cx='96' cy='138' r='1' opacity='.6'/%3E%3Ccircle cx='38' cy='128' r='.6' opacity='.4'/%3E%3Ccircle cx='150' cy='70' r='.6' opacity='.4'/%3E%3C/g%3E%3C/svg%3E"), #0a4a5e; border-bottom-color: rgba(255, 255, 255, 0.08); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sk-home:not(.sk-head-solid) .site-header .brand-name { color: #ffffff; }
+.sk-home:not(.sk-head-solid) .site-header .brand-arabic { color: #9fe6ea; }
+.sk-home:not(.sk-head-solid) .site-header .sk-logo-div { background: rgba(255, 255, 255, 0.4); }
+.sk-home:not(.sk-head-solid) .site-header .nav-btn { color: #e6f6f7; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.sk-home:not(.sk-head-solid) .site-header .nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; box-shadow: none; }
+.sk-home:not(.sk-head-solid) .site-header .mobile-menu-btn { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.sk-home:not(.sk-head-solid) .site-header .hamburger-line { background: #e6f6f7; }
+.sk-home .home-sky { padding-top: 22px; }
+@media (prefers-reduced-motion: reduce) { .sk-home .site-header { transition: none; } }
+
+/* ---- Batch 23 (3, 5, 1): one card system, a faint pattern in the middle, a reading-first reader ---- */
+/* Line icons in place of emoji */
+.hasanat-meter-icon .ico, .floating-hasanat-icon .ico, .sk-title-ico .ico, .counsel-avatar .ico { width: 1.25rem; height: 1.25rem; color: var(--gold-primary); }
+.hasanat-meter-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #eef7f8; font-size: 0; flex: none; }
+.sk-title-ico { display: inline-flex; vertical-align: -3px; margin-right: 4px; }
+.sk-audio-ico { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #eef7f8; color: var(--gold-primary); flex: none; }
+.sk-audio-ico .ico { width: 1.2rem; height: 1.2rem; }
+.ayah-save-btn { display: inline-flex; align-items: center; gap: 5px; }
+.ayah-save-btn .ico { width: 0.9rem; height: 0.9rem; }
+.ayah-save-btn.is-saved .ico { fill: currentColor; }
+
+/* Home middle: the footer's pattern, very faint, so the page reads as one piece */
+.home-main { position: relative; }
+.home-main::before {
+  content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230b6c7b' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M48 18l8.5 21.5L78 48l-21.5 8.5L48 78l-8.5-21.5L18 48l21.5-8.5z'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 96px 96px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 120px), transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 120px), transparent 100%);
+}
+body:not(.sk-no-side) .home-main::before { inset: 0 calc(50% - 50vw + var(--sk-side-w, 0px) / 2); }
+
+/* Dua and Hadith: one card system with a reading width */
+#daily-dua, #hadith-of-the-day { max-width: 880px; margin-left: auto; margin-right: auto; }
+.daily-dua-card, .hotd-card {
+  position: relative; background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(13, 92, 117, 0.07); overflow: hidden;
+}
+.daily-dua-card::after, .hotd-card::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #0a4a5e, #0b6c7b);
+}
+.daily-dua-card { padding: 28px 32px 20px !important; }
+.daily-dua-card .card-meta-header { display: flex; justify-content: flex-end; margin-bottom: 6px; border: 0; padding: 0; }
+.daily-dua-card .card-actions { display: flex; flex-wrap: nowrap; gap: 8px; width: auto; }
+.daily-dua-card .action-pill-btn {
+  flex-direction: row; width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 999px; justify-content: center; gap: 6px;
+}
+.daily-dua-card .action-pill-btn:first-child { width: auto; padding: 0 14px; }
+.daily-dua-card .action-pill-btn.icon-only .btn-label { display: none; }
+.daily-dua-card .dua-title { text-align: center; margin: 4px 0 14px; }
+.daily-dua-card .arabic-mihrab-frame { max-width: 760px; margin-left: auto; margin-right: auto; }
+.daily-dua-card .pronunciation-bar, .daily-dua-card .translations-container { max-width: 760px; margin-left: auto; margin-right: auto; }
+.daily-dua-card .result-lang-switch { display: flex; width: max-content; margin-left: auto; margin-right: auto; }
+.hotd-card { padding: 28px 32px 20px; min-height: 0; }
+.hotd-en { max-width: none; }
+.hotd-card .hotd-text { max-width: 760px; }
+.hotd-lang button, .hotd-btn { min-height: 40px; }
+@media (max-width: 640px) {
+  .daily-dua-card { padding: 22px 16px 16px !important; border-radius: 18px; }
+  .daily-dua-card .card-meta-header { justify-content: center; }
+  .daily-dua-card .card-actions { display: flex; justify-content: center; }
+  .hotd-card { padding: 22px 16px 14px; border-radius: 18px; }
+}
+
+/* 99 Names band: a real heading and a larger sphere */
+.home-sphere-sky .section-label { font-size: 0.8rem; letter-spacing: 3px; color: #a8ecef; }
+.home-sphere-sky .section-label::after { display: none; }
+.home-sphere-sky .sk-sphere-title {
+  display: block; margin: 8px 0 0; font-family: var(--font-serif); font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 600;
+  letter-spacing: 0; text-transform: none; color: #ffffff;
+}
+.home-sphere-sky .sk-sphere-sub { display: block; margin: 6px 0 0; font-size: 0.95rem; letter-spacing: 0; text-transform: none; font-weight: 500; color: #d9f0f2; }
+#hadith-of-the-day { margin-bottom: 40px; }
+
+/* Quran and Parah reader: the text comes first; Hasanat and virtue sit in one closed row */
+.sk-reader-about { border: 1px solid var(--border-subtle); border-radius: 14px; background: #f7fbfd; margin: 0 0 12px; }
+.sk-reader-about > summary {
+  list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; min-height: 44px; cursor: pointer;
+  font-weight: 700; font-size: 0.9rem; color: var(--gold-bright);
+}
+.sk-reader-about > summary::-webkit-details-marker { display: none; }
+.sk-reader-about > summary .ico { width: 18px; height: 18px; color: var(--gold-primary); flex: none; }
+.sk-reader-about > summary small { font-weight: 500; font-size: 0.8rem; color: var(--text-muted); }
+.sk-reader-about > summary::after {
+  content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform 0.2s ease;
+}
+.sk-reader-about[open] > summary::after { transform: rotate(-135deg); }
+.sk-reader-about[open] { padding-bottom: 4px; }
+.sk-reader-about > :not(summary) { margin-left: 12px !important; margin-right: 12px !important; }
+#modalBody .surah-audio-bar { padding: 10px 14px; margin-bottom: 12px !important; gap: 10px; }
+#modalBody .surah-tabs-bar { margin-bottom: 10px; padding-bottom: 8px; }
+#modalBody .reader-lang-bar { padding: 8px 12px; margin-bottom: 8px; }
+#modalBody .bismillah-header { margin: 10px 0 16px !important; }
+#modalBody .hifz-box { margin-bottom: 12px; }
+@media (max-width: 640px) {
+  #modalBody .surah-audio-bar { display: grid; grid-template-columns: 1fr; padding: 10px; }
+  #modalBody .surah-audio-bar > div:first-child span[style] { display: none; }
+  #modalBody .surah-audio-bar audio { width: 100%; max-width: none !important; height: 36px !important; }
+  #modalBody .reader-lang-label { display: none; }
+  #modalBody .reader-lang-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #modalBody .reader-lang-pills .lang-pill { flex: none; min-height: 36px; }
+  #modalBody .surah-tabs-bar > span[style] { display: none; }
+  #modalBody .tilawat-tab-btn { flex: 1 1 0; justify-content: center; padding: 8px 6px; }
+}
+.home-sphere-sky .asma3d-stage { height: clamp(440px, 72vh, 640px); }
+@media (max-width: 640px) { .home-sphere-sky .asma3d-stage { height: 420px; } }
+@media (max-width: 640px) { #modalBody .surah-audio-bar:has(audio) > div:first-child { display: none !important; } }
+.home-sphere-sky .section-label { display: block !important; text-align: center; }
+.home-sphere-sky .section-label::before { display: none !important; }
+.home-main .home-continue, #continue { max-width: 880px; margin-left: auto; margin-right: auto; }
+.daily-dua-card .hd-seg-btn { white-space: nowrap; }

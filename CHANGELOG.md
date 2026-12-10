@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 23): professional finish
+- Home top is one night-sky block: the ribbon and header use the footer's deep teal with a white logo; the header turns white once the page scrolls.
+- One icon style: emoji in the Quran/Parah reader, Hasanat meters, Save buttons, toasts and voice search replaced with the site's teal line icons.
+- Dua of the Day and Hadith of the Day share one card system (teal top line, reading width, one row of buttons); a faint footer pattern sits behind the middle of the home; the 99 Names band has a real heading and a larger sphere.
+- Quran and Parah reader: Hasanat and the Surah virtue fold into one closed "About this Surah" row, and the audio, view and translation bars are compact, so the text starts on the first screen.
+- Sources: the Surah Yaseen, Ar-Rahman and Al-Waqi'ah virtue narrations are now labelled "Graded weak (da'if) by scholars" with unsupported extra claims removed; Al-Mulk, Al-Kahf and Ayat-ul-Kursi cite exact references (Abu Dawud 1400, Tirmidhi 2891/2892, Muslim 809, Bukhari 2311).
+
 ## 2026-12-10 (batch 22): phone cache fix, slim icon rail, shorter hero
 - Fix (1b07b4d): a phone with an older offline copy could show the new home with an old stylesheet (unstyled page, desktop sidebar at the top). The service worker (v47) now fetches CSS from the network first like scripts, footer.js reloads once if an older stylesheet was served (build marker), and the desktop sidebar stays hidden below 1024px even without its styles.
 - Desktop: the sidebar is now a slim 76px icon rail (Home, the ten Explore icons, then "More") with tooltips. The rail button at the top opens the full labelled sidebar (260px, it pushes the page); the choice is remembered on the device and applied before first paint.

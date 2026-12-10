@@ -11,7 +11,7 @@ const SukunQuranDatabase = {
     "number": 36,
     "revelation": "Meccan • 83 Ayahs",
     "audioUrl": "https://server8.mp3quran.net/afs/036.mp3",
-    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'Everything has a heart, and the heart of the Quran is Surah Yaseen.' (Sunan ad-Darimi). Recited in the morning for the fulfillment of all permissible needs, divine barakah, and spiritual ease throughout the day.",
+    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'Everything has a heart, and the heart of the Quran is Yaseen.' (Jami' at-Tirmidhi 2887; Sunan ad-Darimi). Graded weak (da'if) by scholars; Imam at-Tirmidhi called it gharib. Read Yaseen for its meaning and reward like any part of the Quran.",
     "ayahs": [
       {
         "ayahNumber": 1,
@@ -520,7 +520,7 @@ const SukunQuranDatabase = {
     "number": 67,
     "revelation": "Meccan • 30 Ayahs",
     "audioUrl": "https://server8.mp3quran.net/afs/067.mp3",
-    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'There is a Surah of thirty verses in the Quran which intercedes for a person until he is forgiven: Tabarakalladhi bi-yadihi al-Mulk.' (Sunan Abi Dawood 1400, Jami' at-Tirmidhi 2891 - Hasan Sahih). The Prophet (ﷺ) would never sleep until he had recited Surah Al-Mulk.",
+    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'There is a Surah of thirty verses in the Quran which intercedes for a person until he is forgiven: Tabarakalladhi bi-yadihi al-Mulk.' (Sunan Abi Dawud 1400; Jami' at-Tirmidhi 2891, Hasan). The Prophet (ﷺ) would not sleep until he had recited Alif Lam Mim Tanzil (As-Sajdah) and Tabarakalladhi bi-yadihi al-Mulk. (Jami' at-Tirmidhi 2892)",
     "ayahs": [
       {
         "ayahNumber": 1,
@@ -711,7 +711,7 @@ const SukunQuranDatabase = {
     "number": 18,
     "revelation": "Meccan • 110 Ayahs",
     "audioUrl": "https://server8.mp3quran.net/afs/018.mp3",
-    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'Whoever reads Surah Al-Kahf on the day of Jumu'ah (Friday), a light will illuminate for him between the two Fridays.' (Mustadrak al-Hakim, Sahih). And whoever memorizes the first ten verses will be shielded from the trial of the Dajjal.",
+    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'Whoever reads Surah Al-Kahf on the day of Jumu'ah, a light will shine for him between the two Fridays.' (Al-Mustadrak al-Hakim, Sahih). And: 'Whoever memorises the first ten verses of Surah Al-Kahf will be protected from the Dajjal.' (Sahih Muslim 809)",
     "ayahs": [
       {
         "ayahNumber": 1,
@@ -1382,7 +1382,7 @@ const SukunQuranDatabase = {
     "number": 2,
     "revelation": "Medinan • Ayah 255",
     "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/002255.mp3",
-    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'Whoever recites Ayat-ul-Kursi immediately after each obligatory prayer, nothing will stand between him and entering Paradise except death.' (Sunan an-Nasa'i al-Kubra 9848, Sahih). Recited before sleep, an angel is dispatched to guard you until dawn.",
+    "hadithVirtue": "The Prophet Muhammad (ﷺ) said: 'Whoever recites Ayat-ul-Kursi after every obligatory prayer, nothing prevents him from entering Paradise except death.' (Sunan an-Nasa'i al-Kubra 9848, Sahih). Whoever recites it when going to bed, a guardian from Allah stays with him and Shaytan does not come near him until morning. (Sahih al-Bukhari 2311)",
     "ayahs": [
       {
         "ayahNumber": 255,
@@ -1399,7 +1399,7 @@ const SukunQuranDatabase = {
     "number": 55,
     "revelation": "Medinan • 78 Ayahs",
     "audioUrl": "https://server8.mp3quran.net/afs/055.mp3",
-    "hadithVirtue": "The Messenger of Allah (ﷺ) said: Everything has an adornment, and the adornment of the Quran is Surah Ar-Rahman. (Shu'ab al-Iman). Recited to reflect upon Allah's infinite favors, soften anxious hearts, and cultivate gratitude.",
+    "hadithVirtue": "It is reported: 'Everything has an adornment, and the adornment of the Quran is Ar-Rahman.' (Al-Bayhaqi, Shu'ab al-Iman). Graded weak (da'if) by scholars. Read it to reflect on Allah's many favours: 'So which of the favours of your Lord would you deny?'",
     "ayahs": [
       {
         "ayahNumber": 1,
@@ -1878,7 +1878,7 @@ const SukunQuranDatabase = {
     "number": 56,
     "revelation": "Meccan • 96 Ayahs",
     "audioUrl": "https://server8.mp3quran.net/afs/056.mp3",
-    "hadithVirtue": "Hazrat Abdullah ibn Mas'ud (R.A) reported that the Prophet Muhammad (ﷺ) said: Whoever recites Surah Al-Waqi'ah every night will never be afflicted by poverty. (Bayhaqi). Recited between Maghrib and Isha for spiritual sustenance and debt relief.",
+    "hadithVirtue": "Abdullah ibn Mas'ud (RA) reported: 'Whoever recites Surah Al-Waqi'ah every night will never be struck by poverty.' (Al-Bayhaqi, Shu'ab al-Iman). Graded weak (da'if) by scholars. Read it to remember the Day of Judgement and the three groups of people on that Day.",
     "ayahs": [
       {
         "ayahNumber": 1,

@@ -1442,10 +1442,10 @@ function setReaderTranslationLang(lang) {
   });
 
   const labels = {
-    'roman': '🌟 Roman Urdu (Aasan Matlab) Active',
-    'urdu': '📖 اردو ترجمہ (Urdu Translation) Active',
-    'english': '🇬🇧 English Translation Active',
-    'all': '✦ Sabhi Tarjume (All Translations) Active'
+    'roman': 'Roman Urdu (Aasan Matlab) on',
+    'urdu': 'Urdu translation on',
+    'english': 'English translation on',
+    'all': 'All translations on'
   };
   if (typeof showToast === 'function' && labels[lang]) {
     showToast(labels[lang]);
@@ -1505,7 +1505,7 @@ function showFloatingHasanatWidget(recitedVal = 0) {
     widget.title = "Your Hasanat";
     widget.setAttribute("role", "status");
     widget.innerHTML = `
-      <span class="floating-hasanat-icon" aria-hidden="true">✨</span>
+      <span class="floating-hasanat-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
       <div class="floating-hasanat-text">
         <span class="floating-hasanat-label" id="floatingHasanatLabel">This Surah</span>
         <span class="floating-hasanat-val" id="floatingHasanatNumber">+0</span>
@@ -1561,7 +1561,7 @@ function ensureBannerTotalStat() {
   if (!stat || document.getElementById("allTimeHasanatVal")) return;
   stat.insertAdjacentHTML("afterend", `
       <div class="hasanat-meter-stat hasanat-meter-total">
-        <span class="hasanat-meter-icon" aria-hidden="true">🌙</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Your total Hasanat</div>
           <div class="hasanat-meter-val" id="allTimeHasanatVal">+0</div>
@@ -1682,7 +1682,7 @@ function toggleVoiceSearch() {
       }
       if (statusElem) {
         statusElem.style.display = "block";
-        statusElem.innerText = "🎙️ Listening... Speak your Dua or Surah name now...";
+        statusElem.innerText = "Listening... Speak your Dua or Surah name now...";
       }
     };
 
@@ -1966,7 +1966,7 @@ function getAiOfflineFriendlyBanner() {
   return `
     <div style="background: rgba(8, 127, 140, 0.06); border: 1px solid rgba(8, 127, 140, 0.25); border-radius: 12px; padding: 16px 20px; margin: 16px 0; text-align: left;">
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-        <span style="font-size: 1.2rem;">🌸</span>
+        <span class="sk-audio-ico"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
         <h4 style="color: #087f8c; margin: 0; font-size: 0.96rem; font-weight: 600;">Spiritual Solace &amp; Guidance</h4>
       </div>
       <p style="color: #526b82; font-size: 0.88rem; line-height: 1.6; margin: 0 0 10px 0;">
@@ -3066,7 +3066,7 @@ function openModal(type) {
     title.innerText = "Saved Duas & Ayahs";
     const ayahsHtml = savedAyahsHtml();
     if (savedDuas.length === 0) {
-      body.innerHTML = ayahsHtml + `<p style="color: var(--text-muted); text-align: center; padding: ${ayahsHtml ? "24px" : "48px"} 0;">No Duas saved yet. Tap 'Bookmark' on any Dua, or '☆ Save' on any Ayah in the Quran reader, to keep it here.</p>`;
+      body.innerHTML = ayahsHtml + `<p style="color: var(--text-muted); text-align: center; padding: ${ayahsHtml ? "24px" : "48px"} 0;">No Duas saved yet. Tap 'Bookmark' on any Dua, or 'Save' on any Ayah in the Quran reader, to keep it here.</p>`;
     } else {
       body.innerHTML = ayahsHtml + (ayahsHtml ? `<h3 class="saved-section-title">Saved Duas (${savedDuas.length})</h3>` : "") + savedDuas.map(d => `
         <div style="border-bottom: 1px solid var(--border-subtle); padding: 20px 0;">
@@ -3198,17 +3198,18 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
   `;
 
   bodyElem.innerHTML = `
-    <!-- Live Hasanat (Neki) Counter Banner -->
+    <details class="sk-reader-about"><summary><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span>About this Surah</span><small>Hasanat and reward</small></summary>
+
     <div class="hasanat-meter-banner">
       <div class="hasanat-meter-stat">
-        <span class="hasanat-meter-icon">✨</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Total Surah Hasanat (نیکیاں)</div>
           <div class="hasanat-meter-val" id="totalSurahHasanatVal">+${totalHasanat.toLocaleString()}</div>
         </div>
       </div>
       <div class="hasanat-meter-stat">
-        <span class="hasanat-meter-icon">🤲</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-hands"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Your Recited Hasanat</div>
           <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+0</div>
@@ -3230,10 +3231,11 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
       </p>
     </div>
 
+    </details>
     <!-- Audio Player Bar (Mishary Rashid Alafasy) -->
     <div class="surah-audio-bar">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="font-size: 1.35rem;">🎧</span>
+        <span class="sk-audio-ico"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span>
         <div>
           <strong class="reciter-name" style="color: var(--gold-bright); font-size: 0.85rem; display: block;">${escapeHtml(getReciter().name)} Recitation</strong>
           <span style="color: var(--text-muted); font-size: 0.74rem;">Full Studio Tilawat Audio</span>
@@ -3246,8 +3248,8 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
 
     <!-- Mode Selector Tabs -->
     <div class="surah-tabs-bar">
-      <button onclick="switchSurahView('study')" id="tabBtnStudy" class="tilawat-tab-btn active">📖 Ayat-by-Ayat Study View</button>
-      <button onclick="switchSurahView('mushaf')" id="tabBtnMushaf" class="tilawat-tab-btn">📜 Continuous Mushaf View</button>
+      <button onclick="switchSurahView('study')" id="tabBtnStudy" class="tilawat-tab-btn active">Ayah by Ayah</button>
+      <button onclick="switchSurahView('mushaf')" id="tabBtnMushaf" class="tilawat-tab-btn">Mushaf view</button>
       <span style="margin-left: auto; font-size: 0.78rem; color: var(--gold-muted); align-self: center;">Total Verses: <strong>${surah.ayahs.length}</strong></span>
     </div>
 
@@ -3256,7 +3258,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
       <span class="reader-lang-label">✦ Translation:</span>
       <div class="reader-lang-pills">
         <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
-          🌟 Roman Urdu (Matlab)
+          Roman Urdu
         </button>
         <button onclick="setReaderTranslationLang('urdu')" id="langBtn_urdu" class="lang-pill ${activeReaderLang === 'urdu' ? 'active' : ''}">
           اردو (Urdu)
@@ -3268,7 +3270,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
           Show All
         </button>
         <button onclick="toggleWordByWord('chapter', ${surah.number}, ['surahStudyView', 'surahMushafView'])" id="wbwToggleBtn" class="lang-pill wbw-toggle-pill" title="Arabic word, Urdu meaning and word audio">
-          🔤 Word-by-Word
+          Word by Word
         </button>
       </div>
     </div>
@@ -3291,11 +3293,11 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span class="ayah-badge" style="font-size: 0.85rem; font-weight: 700;">Ayah ${a.ayahNumber}</span>
-              <span class="ayah-hasanat-badge">✨ +${ayahHasanat.toLocaleString()} Hasanat</span>
+              <span class="ayah-hasanat-badge">+${ayahHasanat.toLocaleString()} Hasanat</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
               <button onclick="playSingleAyahAudio(${surah.number}, ${a.ayahNumber}, ${ayahHasanat})" class="ayah-audio-play-btn" title="Listen to this Ayah">
-                <span>🔊 Listen</span>
+                <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen</span>
               </button>
               <button onclick="markAyahRead(${a.ayahNumber}, ${ayahHasanat})" id="readBtn_${a.ayahNumber}" class="ayah-audio-play-btn" title="Mark recited">
                 <span>✓ Read</span>
@@ -3315,7 +3317,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
           <!-- 1. Roman Urdu Matlab Block (Default) -->
           <div class="translation-block block-roman block-hinglish ${activeReaderLang === 'roman' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'roman' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
             <div class="hinglish-matlab-card roman-matlab-card">
-              <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab):</span>
+              <span class="hinglish-matlab-tag roman-matlab-tag">Roman Urdu (Aasan Matlab):</span>
               <p class="hinglish-matlab-text roman-matlab-text">${a.hinglish || transliterateUrduToHinglish(a.urdu)}</p>
             </div>
           </div>
@@ -3436,14 +3438,14 @@ function isAyahBookmarked(s, a) {
 function setAyahSaveButton(btn, saved) {
   btn.classList.toggle("is-saved", saved);
   btn.setAttribute("aria-pressed", saved ? "true" : "false");
-  btn.innerHTML = saved ? "★ Saved" : "☆ Save";
+  btn.innerHTML = saved ? `<svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span>Saved</span>` : `<svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span>Save</span>`;
   btn.title = saved ? "Remove from Saved" : "Save this Ayah";
 }
 
 // The Save button shown on every Ayah card in the Surah and Parah readers.
 function ayahSaveButtonHtml(s, a) {
   const saved = isAyahBookmarked(s, a);
-  return `<button type="button" onclick="toggleAyahBookmark(${Number(s)}, ${Number(a)}, this)" class="action-btn ayah-save-btn${saved ? " is-saved" : ""}" data-ayah-id="${Number(s)}:${Number(a)}" aria-pressed="${saved}" title="${saved ? "Remove from Saved" : "Save this Ayah"}" style="padding: 4px 10px; font-size: 0.7rem;">${saved ? "★ Saved" : "☆ Save"}</button>`;
+  return `<button type="button" onclick="toggleAyahBookmark(${Number(s)}, ${Number(a)}, this)" class="action-btn ayah-save-btn${saved ? " is-saved" : ""}" data-ayah-id="${Number(s)}:${Number(a)}" aria-pressed="${saved}" title="${saved ? "Remove from Saved" : "Save this Ayah"}" style="padding: 4px 10px; font-size: 0.7rem;">${saved ? `<svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span>Saved</span>` : `<svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span>Save</span>`}</button>`;
 }
 
 function ayahTafsirButtonHtml(s, a) {
@@ -3865,7 +3867,7 @@ function renderContinueReadingCard() {
     </div>
     <section class="my-hasanat" id="my-hasanat" aria-labelledby="myHasanatTitle">
       <div class="my-hasanat-head">
-        <h3 class="my-hasanat-title" id="myHasanatTitle"><span aria-hidden="true">✨</span> My Hasanat</h3>
+        <h3 class="my-hasanat-title" id="myHasanatTitle"><span class="sk-title-ico"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span> My Hasanat</h3>
         ${store.total ? `<button type="button" class="my-hasanat-reset" onclick="resetHasanat()">Reset</button>` : ""}
       </div>
       <div class="my-hasanat-stats">
@@ -4167,17 +4169,18 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
   `;
 
   bodyElem.innerHTML = `
-    <!-- Live Hasanat Meter Banner -->
+    <details class="sk-reader-about"><summary><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span>About this Surah</span><small>Hasanat and reward</small></summary>
+
     <div class="hasanat-meter-banner">
       <div class="hasanat-meter-stat">
-        <span class="hasanat-meter-icon">✨</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Total Surah Hasanat (نیکیاں)</div>
           <div class="hasanat-meter-val" id="totalSurahHasanatVal">+${estimatedHasanat.toLocaleString()}</div>
         </div>
       </div>
       <div class="hasanat-meter-stat">
-        <span class="hasanat-meter-icon">🤲</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-hands"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Your Recited Hasanat</div>
           <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+0</div>
@@ -4189,10 +4192,11 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
       </div>
     </div>
 
+    </details>
     <!-- Audio Player Bar (Mishary Rashid Alafasy) -->
     <div class="surah-audio-bar" style="margin-bottom: 20px;">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="font-size: 1.35rem;">🎧</span>
+        <span class="sk-audio-ico"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span>
         <div>
           <strong class="reciter-name" style="color: var(--gold-bright); font-size: 0.85rem; display: block;">${escapeHtml(getReciter().name)} Recitation</strong>
           <span style="color: var(--text-muted); font-size: 0.74rem;">Full Studio Tilawat Audio (${s.name})</span>
@@ -4215,7 +4219,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
       <span class="reader-lang-label">✦ Translation:</span>
       <div class="reader-lang-pills">
         <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
-          🌟 Roman Urdu (Matlab)
+          Roman Urdu
         </button>
         <button onclick="setReaderTranslationLang('urdu')" id="langBtn_urdu" class="lang-pill ${activeReaderLang === 'urdu' ? 'active' : ''}">
           اردو (Urdu)
@@ -4227,7 +4231,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
           Show All
         </button>
         <button onclick="toggleWordByWord('chapter', ${s.number}, ['dynamicAyahsContainer'])" id="wbwToggleBtn" class="lang-pill wbw-toggle-pill" title="Arabic word, Urdu meaning and word audio">
-          🔤 Word-by-Word
+          Word by Word
         </button>
       </div>
     </div>
@@ -4280,11 +4284,11 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span class="ayah-badge" style="font-size: 0.85rem; font-weight: 700;">Ayah ${a.numberInSurah}</span>
-                  <span class="ayah-hasanat-badge">✨ +${ayahHasanat.toLocaleString()} Hasanat</span>
+                  <span class="ayah-hasanat-badge">+${ayahHasanat.toLocaleString()} Hasanat</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <button onclick="playSingleAyahAudio(${s.number}, ${a.numberInSurah}, ${ayahHasanat})" class="ayah-audio-play-btn" title="Listen to this Ayah">
-                    <span>🔊 Listen</span>
+                    <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen</span>
                   </button>
                   <button onclick="markAyahRead(${a.numberInSurah}, ${ayahHasanat})" id="readBtn_${a.numberInSurah}" class="ayah-audio-play-btn" title="Mark recited">
                     <span>✓ Read</span>
@@ -4303,7 +4307,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
               <!-- 1. Roman Urdu Matlab Block (Default) -->
               <div class="translation-block block-roman block-hinglish ${activeReaderLang === 'roman' || activeReaderLang === 'all' ? '' : 'hidden'}" style="${activeReaderLang === 'roman' || activeReaderLang === 'all' ? 'display:block;' : 'display:none;'}">
                 <div class="hinglish-matlab-card roman-matlab-card">
-                  <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab):</span>
+                  <span class="hinglish-matlab-tag roman-matlab-tag">Roman Urdu (Aasan Matlab):</span>
                   <p class="hinglish-matlab-text roman-matlab-text">${escapeHtml(transliterateUrduToHinglish(urduText))}</p>
                 </div>
               </div>
@@ -4404,11 +4408,11 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span class="ayah-badge" style="font-size: 0.85rem; font-weight: 700;">${escapeHtml(label)}</span>
-          <span class="ayah-hasanat-badge">✨ +${ayahHasanat.toLocaleString()} Hasanat</span>
+          <span class="ayah-hasanat-badge">+${ayahHasanat.toLocaleString()} Hasanat</span>
         </div>
         <div style="display: flex; align-items: center; gap: 6px;">
           <button onclick="playSingleAyahAudio(${surahNum}, ${a.numberInSurah}, ${ayahHasanat}, ${key}, '${jsLabel}')" class="ayah-audio-play-btn" title="Listen to this Ayah">
-            <span>🔊 Listen</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen</span>
           </button>
           <button onclick="markAyahRead(${key}, ${ayahHasanat}, '${jsLabel}')" id="readBtn_${key}" class="ayah-audio-play-btn" title="Mark recited">
             <span>✓ Read</span>
@@ -4426,7 +4430,7 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
       </div>
       <div class="translation-block block-roman block-hinglish ${showRoman ? '' : 'hidden'}" style="display:${showRoman ? 'block' : 'none'};">
         <div class="hinglish-matlab-card roman-matlab-card">
-          <span class="hinglish-matlab-tag roman-matlab-tag">🌟 Roman Urdu (Aasan Matlab) • Auto-converted:</span>
+          <span class="hinglish-matlab-tag roman-matlab-tag">Roman Urdu (Aasan Matlab) • Auto-converted:</span>
           <p class="hinglish-matlab-text roman-matlab-text">${escapeHtml(transliterateUrduToHinglish(urduText))}</p>
         </div>
       </div>
@@ -4536,17 +4540,18 @@ function openParahModal(juzNumber, autoPlay) {
   `;
 
   body.innerHTML = `
-    <!-- Live Hasanat Meter Banner -->
+    <details class="sk-reader-about"><summary><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span>About this Parah</span><small>Hasanat and reward</small></summary>
+
     <div class="hasanat-meter-banner">
       <div class="hasanat-meter-stat">
-        <span class="hasanat-meter-icon">✨</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Total Parah Hasanat (نیکیاں)</div>
           <div class="hasanat-meter-val" id="totalParahHasanatVal">+${estimatedHasanat.toLocaleString()}</div>
         </div>
       </div>
       <div class="hasanat-meter-stat">
-        <span class="hasanat-meter-icon">🤲</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-hands"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Your Recited Hasanat</div>
           <div class="hasanat-meter-val" id="recitedHasanatVal" style="color: var(--gold-bright);">+${currentSessionHasanat.toLocaleString()}</div>
@@ -4554,7 +4559,7 @@ function openParahModal(juzNumber, autoPlay) {
         </div>
       </div>
       <div class="hasanat-meter-stat">
-        <span class="hasanat-meter-icon">📜</span>
+        <span class="hasanat-meter-icon"><svg class="ico" aria-hidden="true"><use href="#i-parah"/></svg></span>
         <div>
           <div class="hasanat-meter-title">Surah Boundaries</div>
           <div style="font-size: 0.88rem; color: var(--gold-bright); font-weight: 600;">${parah.startSurah} → ${parah.endSurah}</div>
@@ -4565,10 +4570,11 @@ function openParahModal(juzNumber, autoPlay) {
       </div>
     </div>
 
+    </details>
     <!-- Parah Tilawat Audio Player -->
     <div class="surah-audio-bar" style="margin-bottom: 20px;">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="font-size: 1.35rem;">🎧</span>
+        <span class="sk-audio-ico"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></span>
         <div>
           <strong class="reciter-name" style="color: var(--gold-bright); font-size: 0.85rem; display: block;">${escapeHtml(getReciter().name)} Recitation</strong>
           <span id="parahPlayStatus" style="color: var(--text-muted); font-size: 0.74rem;">Plays every Ayah of Parah ${parah.juzNumber} in order</span>
@@ -4586,7 +4592,7 @@ function openParahModal(juzNumber, autoPlay) {
       <span class="reader-lang-label">✦ Translation:</span>
       <div class="reader-lang-pills">
         <button onclick="setReaderTranslationLang('roman')" id="langBtn_roman" class="lang-pill ${activeReaderLang === 'roman' ? 'active' : ''}">
-          🌟 Roman Urdu (Matlab)
+          Roman Urdu
         </button>
         <button onclick="setReaderTranslationLang('urdu')" id="langBtn_urdu" class="lang-pill ${activeReaderLang === 'urdu' ? 'active' : ''}">
           اردو (Urdu)
@@ -4598,7 +4604,7 @@ function openParahModal(juzNumber, autoPlay) {
           Show All
         </button>
         <button onclick="toggleWordByWord('juz', ${juzNumber}, ['parahAyahsList', 'parahLoadMoreWrap', 'parahProgressText'])" id="wbwToggleBtn" class="lang-pill wbw-toggle-pill" title="Arabic word, Urdu meaning and word audio">
-          🔤 Word-by-Word
+          Word by Word
         </button>
       </div>
     </div>
@@ -4804,7 +4810,7 @@ function toggleWordByWord(kind, num, hideIds) {
       if (el) el.style.display = wbwState.prevDisplay[id] || "";
     });
     if (wbwAudioObj) { wbwAudioObj.pause(); wbwAudioObj = null; }
-    if (btn) { btn.classList.remove("active"); btn.innerHTML = "🔤 Word-by-Word"; }
+    if (btn) { btn.classList.remove("active"); btn.innerHTML = "Word by Word"; }
     wbwState = null;
     view.innerHTML = "";
     return;
@@ -4817,7 +4823,7 @@ function toggleWordByWord(kind, num, hideIds) {
     if (el) { prevDisplay[id] = el.style.display; el.style.display = "none"; }
   });
   wbwState = { kind, num, nextPage: 1, shown: 0, total: 0, loading: false, source: "", hiddenIds: hideIds || [], prevDisplay };
-  if (btn) { btn.classList.add("active"); btn.innerHTML = "📖 Full Ayahs"; }
+  if (btn) { btn.classList.add("active"); btn.innerHTML = "Full Ayahs"; }
 
   view.innerHTML = `
     <div class="wbw-intro">
@@ -5898,10 +5904,10 @@ function renderDrawerParahs(filterQuery = '') {
         <div class="drawer-item-actions">
           <span class="drawer-item-arabic">${p.arabic}</span>
           <button onclick="closeQuranDrawer(); openParahModal(${p.juzNumber}, true)" class="drawer-action-btn" title="Listen to the whole Parah">
-            <span>🔊 Tilawat</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Tilawat</span>
           </button>
           <button onclick="closeQuranDrawer(); openParahModal(${p.juzNumber})" class="drawer-action-btn" style="background: var(--gold-primary); color: #ffffff; font-weight: 600;">
-            <span>📖 Read</span>
+            <span>Read</span>
           </button>
         </div>
       </div>
@@ -5940,7 +5946,7 @@ function renderDrawerHadith(filterQuery = '') {
         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; border-top: 1px dashed rgba(8, 127, 140, 0.2); padding-top: 8px;">
           <span style="font-size: 0.72rem; color: var(--gold-muted); font-weight: 600;">✦ ${h.status}</span>
           <button onclick="closeQuranDrawer(); openHadithModal('${h.id}')" class="drawer-action-btn" style="background: var(--gold-primary); color: #ffffff; font-weight: 600;">
-            <span>📖 Explore Hadiths</span>
+            <span>Explore Hadiths</span>
           </button>
         </div>
       </div>
