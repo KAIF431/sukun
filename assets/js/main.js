@@ -6364,6 +6364,42 @@ function sukunHijriToday(now) {
     return "";
   }
 }
+// Islamic days (same list as the calendar page): a short line from 10 days before until the day itself.
+const SUKUN_ISLAMIC_DAYS = [
+  { m: 1, d: 1, name: "Islamic New Year" },
+  { m: 1, d: 10, name: "Day of Ashura" },
+  { m: 10, d: 1, name: "Eid al-Fitr" },
+  { m: 12, d: 1, name: "The first ten days of Dhul Hijjah" },
+  { m: 12, d: 9, name: "Day of Arafah" },
+  { m: 12, d: 10, name: "Eid al-Adha" }
+];
+function sukunIslamicDayText(now) {
+  let offset = 0;
+  try {
+    const raw = localStorage.getItem("sukun_hijri_offset_v1");
+    if (raw === null) {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (["Asia/Kolkata", "Asia/Calcutta", "Asia/Karachi", "Asia/Dhaka", "Asia/Colombo", "Asia/Kathmandu", "Asia/Katmandu", "Asia/Thimphu"].includes(zone)) offset = -1;
+    } else if (+raw === 1 || +raw === -1) offset = +raw;
+  } catch (e) {}
+  try {
+    const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", timeZone: "UTC" });
+    const DAY = 86400000;
+    const g = sukunHijriDay(now || new Date());
+    const base = Date.UTC(g.y, g.m - 1, g.d) + offset * DAY;
+    for (let i = 0; i <= 10; i++) {
+      const p = {};
+      fmt.formatToParts(new Date(base + i * DAY)).forEach(x => { p[x.type] = x.value; });
+      const ev = SUKUN_ISLAMIC_DAYS.find(e => e.m === +p.month && e.d === +p.day);
+      if (!ev) continue;
+      if (i === 0) return ev.m === 12 && ev.d === 1 ? `${ev.name} begin today` : `Today is ${ev.name.replace(/^The /, "the ")}`;
+      const when = i === 1 ? "tomorrow" : `in ${i} days`;
+      return ev.m === 12 && ev.d === 1 ? `${ev.name} begin ${when}` : `${ev.name} is ${when}`;
+    }
+  } catch (e) {}
+  return "";
+}
+
 function sukunRamadanBannerText(now) {
   const d = now || new Date();
   let offset = 0;
@@ -6418,6 +6454,15 @@ document.addEventListener("DOMContentLoaded", () => {
     r.textContent = ram;
     r.title = "Ramadan timetable, Sehri & Iftar";
     ribbon.appendChild(r);
+  }
+  const day = sukunIslamicDayText();
+  if (day) {
+    const e = document.createElement("a");
+    e.className = "ribbon-hijri ribbon-islamic-day";
+    e.href = "calendar.html";
+    e.textContent = day;
+    e.title = "Islamic calendar";
+    ribbon.appendChild(e);
   }
   // Fridays only: a short line that opens the Jumu'ah checklist (Surah Al-Kahf is on it).
   if (sukunIsFriday()) {

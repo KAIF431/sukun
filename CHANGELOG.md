@@ -2,6 +2,12 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Sunnah of the day, Islamic days line
+- Home: "Sunnah of the day" under Hadith of the Day. 28 small Sunnahs (eating, drinking, sleeping, Salaam, neighbours, guests, miswak, Duha...), one per day, each with its Sahih al-Bukhari or Sahih Muslim reference linked to sunnah.com (all checked there). English, Roman Urdu, and Listen in Urdu.
+- Home ribbon: a short line from 10 days before Islamic New Year, Ashura, Eid al-Fitr, the first ten days of Dhul Hijjah, the Day of Arafah and Eid al-Adha ("Day of Ashura is in 3 days"), linking to the calendar. It follows the moon-sighting setting. On phones it takes the Friday line's place on those days.
+- The Jumu'ah checklist already exists (jumuah.html, linked from the ribbon every Friday).
+- Service worker shell v50. New tests: islamic_days, sunnah_of_day.
+
 ## 2026-12-10: Listen in Urdu under Roman Urdu
 - Every Roman Urdu meaning now has "Listen in Urdu": Quran reader (Surah, Parah and Ayah views), Hadith, the search result and the Daily Dua. The Urdu voice reads the matching Urdu-script text, because an Urdu voice cannot read Latin letters well.
 - Duas page: "Listen in Urdu" under each Urdu meaning (shown in Urdu and Both modes).

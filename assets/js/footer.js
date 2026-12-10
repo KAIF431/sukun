@@ -95,7 +95,7 @@
 
   // If an older service worker served an older polish.css with this newer page, reload once
   // (the new service worker has taken over by then, so the reload gets matching files).
-  const CSS_BUILD = "24";
+  const CSS_BUILD = "25";
   function checkCssBuild() {
     try {
       const b = getComputedStyle(document.documentElement).getPropertyValue("--sk-build").trim();

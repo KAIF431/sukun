@@ -1879,6 +1879,13 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 @media (max-width: 768px) {
   .ribbon-jumuah { display: block; margin: 3px 0 0; padding-left: 0; border-left: 0; }
 }
+/* Before Ashura, the Eids, Arafah and the first ten of Dhul Hijjah: a short line (its own line on phones;
+   on those days it takes the Jumu'ah line's place on small screens) */
+.ribbon-islamic-day { font-weight: 700; }
+@media (max-width: 768px) {
+  .ribbon-islamic-day { display: block; margin: 3px 0 0; padding-left: 0; border-left: 0; }
+  .ribbon-islamic-day ~ .ribbon-jumuah { display: none; }
+}
 
 /* prayer page: focus rings, AA contrast, screen-reader live text (a11y pass 2) */
 .prayer-body a:focus-visible,.prayer-body button:focus-visible,.prayer-body input:focus-visible,.prayer-body select:focus-visible,.prayer-body summary:focus-visible{outline:3px solid #087f8c;outline-offset:2px}
@@ -2167,7 +2174,7 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 24; }
+:root { --sk-build: 25; }
 
 /* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
 .sk-side-rail-btn, .sk-side-more { display: none; }
@@ -2403,3 +2410,15 @@ body:not(.sk-no-side) .home-main::before { inset: 0 calc(50% - 50vw + var(--sk-s
   .skh-prayer { display: none; }
   .skh .brand-arabic, .skh .sk-logo-div { display: none; }
 }
+
+/* Sunnah of the day (home, under Hadith of the Day): one small Sunnah, with its Hadith reference */
+.sotd-card { margin: 14px auto 0; max-width: 880px; box-sizing: border-box; background: #fff; border: 1px solid #d1e3ed; border-left: 4px solid #087f8c; border-radius: 16px; padding: 16px 18px; }
+.sotd-kicker { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #087f8c; margin-bottom: 6px; }
+.sotd-en { margin: 0 0 4px; font-size: 1.02rem; line-height: 1.6; color: #0d2c3f; font-weight: 600; }
+.sotd-ro { margin: 0; font-size: .95rem; line-height: 1.6; color: #355168; }
+.sotd-saw { font-family: 'Amiri', serif; font-size: 1.1em; line-height: 1; }
+.sotd-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.sotd-ref { font-size: .82rem; color: #087f8c; font-weight: 600; }
+.sotd-say { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d1e3ed; background: #fff; color: #0d5c75; border-radius: 999px; padding: 6px 12px; font: 600 .82rem var(--font-sans, sans-serif); cursor: pointer; min-height: 36px; }
+.sotd-say .ico { width: 16px; height: 16px; }
+.sotd-say.speaking { background: #087f8c; color: #fff; border-color: #087f8c; }
