@@ -116,3 +116,9 @@
   .dua-ar { font-size: 1.45rem; }
 }
 @media (prefers-reduced-motion: reduce) { .dua-card, .duas-toast, .duas-chip { transition: none; } }
+
+/* Listen in Urdu: only with an Urdu voice, and only when the Urdu meaning is shown */
+.dua-say-ur { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; }
+.dua-say-ur .ico { width: 16px; height: 16px; }
+.dua-say-ur.is-speaking { background: #087f8c; color: #fff; border-color: #087f8c; }
+body:not(.has-ur-voice) .dua-say-ur, .duas-list[data-lang="en"] .dua-say-ur { display: none !important; }

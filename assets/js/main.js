@@ -3335,7 +3335,7 @@ function renderCompleteQuranSurah(surahKey, titleElem, bodyElem) {
             <div class="hinglish-matlab-card roman-matlab-card">
               <span class="hinglish-matlab-tag roman-matlab-tag">Roman Urdu (Aasan Matlab):</span>
               <p class="hinglish-matlab-text roman-matlab-text">${a.hinglish || transliterateUrduToHinglish(a.urdu)}</p>
-            </div>
+            </div>${a.urdu ? urduSayBtnHtml() : ''}
           </div>
 
           <!-- 2. Urdu Script Block -->
@@ -4331,7 +4331,7 @@ async function renderDynamicSurah(surahKey, titleElem, bodyElem) {
                 <div class="hinglish-matlab-card roman-matlab-card">
                   <span class="hinglish-matlab-tag roman-matlab-tag">Roman Urdu (Aasan Matlab):</span>
                   <p class="hinglish-matlab-text roman-matlab-text">${escapeHtml(transliterateUrduToHinglish(urduText))}</p>
-                </div>
+                </div>${urduText ? urduSayBtnHtml() : ''}
               </div>
 
               <!-- 2. Urdu Script Block -->
@@ -4454,7 +4454,7 @@ function renderParahAyahCard(a, data, isFirstInJuz) {
         <div class="hinglish-matlab-card roman-matlab-card">
           <span class="hinglish-matlab-tag roman-matlab-tag">Roman Urdu (Aasan Matlab) • Auto-converted:</span>
           <p class="hinglish-matlab-text roman-matlab-text">${escapeHtml(transliterateUrduToHinglish(urduText))}</p>
-        </div>
+        </div>${urduText ? urduSayBtnHtml() : ''}
       </div>
       <div class="translation-block block-urdu ${showUrdu ? '' : 'hidden'}" style="display:${showUrdu ? 'block' : 'none'};">
         ${urduText ? `<div class="ayah-urdu-text">${escapeHtml(urduText)}</div>${urduSayBtnHtml()}` : ''}
@@ -5030,7 +5030,7 @@ function hadithTranslationHtml(urdu, english) {
   const roman = urdu ? transliterateUrduToHinglish(urdu) : '';
   return [
     block('roman', 'block-roman block-hinglish', roman
-      ? `<p class="hd-trans hd-roman">${escapeHtml(roman)}</p><details class="hd-urdu-peek"><summary>Read in Urdu script</summary><p class="hd-trans hd-urdu" lang="ur" dir="rtl">${escapeHtml(urdu)}</p></details>`
+      ? `<p class="hd-trans hd-roman">${escapeHtml(roman)}</p>${urduSayBtnHtml()}<details class="hd-urdu-peek"><summary>Read in Urdu script</summary><p class="hd-trans hd-urdu" lang="ur" dir="rtl">${escapeHtml(urdu)}</p></details>`
       : `<p class="hd-trans hd-missing">Roman Urdu is not available for this Hadith.</p>`),
     block('urdu', 'block-urdu', urdu ? `<p class="hd-trans hd-urdu" lang="ur" dir="rtl">${escapeHtml(urdu)}</p>` : `<p class="hd-trans hd-missing">Urdu is not available for this Hadith.</p>`),
     block('english', 'block-english', english ? `<p class="hd-trans hd-english">${escapeHtml(english)}</p>` : `<p class="hd-trans hd-missing">English is not available for this Hadith.</p>`)
@@ -5343,9 +5343,11 @@ function urduSayBtnHtml() {
   return '<button type="button" class="ur-say-btn tts-ur" onclick="sayUrduNear(this)" title="Listen in Urdu" aria-label="Listen to the Urdu translation"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen in Urdu</span></button>';
 }
 
+// Under Roman Urdu the button reads the matching Urdu-script text (an Urdu voice cannot read Latin script well).
 function sayUrduNear(btn) {
-  const box = btn ? btn.closest(".translation-block, .translation-urdu-card") : null;
-  const el = box ? box.querySelector(".ayah-urdu-text, .translation-urdu") : null;
+  const box = btn ? btn.closest(".translation-block, .translation-urdu-card, .translation-hinglish-card") : null;
+  const pick = scope => scope ? scope.querySelector(".ayah-urdu-text, .translation-urdu, .hd-urdu") : null;
+  const el = pick(box) || pick(box && box.parentElement);
   const text = el ? el.textContent.trim() : "";
   if (!text) { showToast("There is no Urdu translation here."); return; }
   if (hifzPlayer.playing) { clearTimeout(hifzPlayer.timer); hifzPlayer.audio.pause(); hifzPlayer.playing = false; hifzUi("Paused", false); }

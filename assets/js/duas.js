@@ -28,6 +28,27 @@
     render();
   });
 
+  // ---------- Listen in Urdu (only with a real Urdu voice; never an English or Hindi voice) ----------
+  const urVoice = () => ("speechSynthesis" in window) ? (speechSynthesis.getVoices().find(v => /^ur([-_]|$)/i.test(v.lang)) || null) : null;
+  const markVoice = () => document.body.classList.toggle("has-ur-voice", !!urVoice());
+  if ("speechSynthesis" in window) { markVoice(); try { speechSynthesis.addEventListener("voiceschanged", markVoice); } catch (e) {} }
+  let sayBtn = null;
+  function sayUrdu(text, btn) {
+    const v = urVoice();
+    const again = sayBtn === btn;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (sayBtn) sayBtn.classList.remove("is-speaking");
+    sayBtn = null;
+    if (!v || again) return;
+    const parts = String(text).split(/(?<=[۔.!?؟])\s+/).filter(Boolean);
+    sayBtn = btn; btn.classList.add("is-speaking");
+    parts.forEach((c, i) => {
+      const u = new SpeechSynthesisUtterance(c); u.voice = v; u.lang = v.lang; u.rate = 0.95;
+      if (i === parts.length - 1) u.onend = u.onerror = () => { if (sayBtn === btn) { btn.classList.remove("is-speaking"); sayBtn = null; } };
+      speechSynthesis.speak(u);
+    });
+  }
+
   // ---------- Meaning language ----------
   function setLang(lang) {
     if (!["en", "ur", "both"].includes(lang)) lang = "en";
@@ -54,6 +75,7 @@
       <p class="dua-tr">${esc(d.roman)}</p>
       <p class="dua-en">${esc(d.en)}</p>
       <p class="dua-urdu" lang="ur" dir="rtl">${esc(d.urdu)}</p>
+      ${d.urdu ? `<button type="button" class="dua-btn dua-say-ur" data-act="say-ur" data-id="${esc(d.id)}" aria-label="Listen to the Urdu meaning"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Listen in Urdu</button>` : ""}
       <footer class="dua-card-foot">
         <p class="dua-ref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${esc(d.reference)}</span></p>
         <div class="dua-actions">
@@ -103,6 +125,7 @@
     if (!b) return;
     const d = all.find(x => x.id === b.dataset.id);
     if (!d) return;
+    if (b.dataset.act === "say-ur") { sayUrdu(d.urdu, b); return; }
     const text = shareText(d);
     if (b.dataset.act === "copy") { toast(await copy(text) ? "Dua copied." : "Could not copy on this device."); return; }
     const ur = list.dataset.lang === "ur";

@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Listen in Urdu under Roman Urdu
+- Every Roman Urdu meaning now has "Listen in Urdu": Quran reader (Surah, Parah and Ayah views), Hadith, the search result and the Daily Dua. The Urdu voice reads the matching Urdu-script text, because an Urdu voice cannot read Latin letters well.
+- Duas page: "Listen in Urdu" under each Urdu meaning (shown in Urdu and Both modes).
+- The buttons appear only on devices with an Urdu voice, so Urdu is never read by an English or Hindi voice.
+- Transliteration lines (how to pronounce the Arabic: Namaz, Hajj, Janaza, Kids, Ramadan, Nafl, Routine) are Arabic in Latin letters, not Roman Urdu, so they keep their Arabic listen buttons.
+- New test: tests/roman_voice_verification.js.
+
 ## 2026-12-10: Stories of the Prophets preview (Hazrat Adam AS)
 - Preview page preview/anbiya-adam/ (noindex): the story of Hazrat Adam (AS) in 9 short parts, one part at a time with a "Next part" button, in Roman Urdu, English or Urdu (choice and place are remembered).
 - 22 Quran Ayah cards (Uthmani Arabic; Urdu Jalandhry; English Sahih International; Roman Urdu from the site's Urdu-to-Roman engine), each with the qari's recitation. 3 Sahih al-Bukhari Hadith cards (3326, 3409, 3335) with sunnah.com links; the chain of narrators folds away.

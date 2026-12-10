@@ -285,6 +285,7 @@
                     <span class="lang-tag">Roman Urdu Matlab</span>
                   </div>
                   <p id="resultHinglish" class="translation-hinglish"></p>
+                  <button type="button" class="ur-say-btn tts-ur" onclick="sayUrduNear(this)" title="Listen in Urdu" aria-label="Listen to the Urdu translation"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen in Urdu</span></button>
                 </div>
 
                 <div class="translation-urdu-card">
@@ -406,6 +407,7 @@
             <p id="dailyDuaHinglish" class="translation-hinglish">
               Aye Allah! Teri hi taufeeq se humne subah ki, aur Teri hi taufeeq se shaam ki, aur Tere hi hukm se hum jeete hain aur marte hain, aur Teri hi taraf dobara jee uthna hai.
             </p>
+            <button type="button" class="ur-say-btn tts-ur" onclick="sayUrduNear(this)" title="Listen in Urdu" aria-label="Listen to the Urdu translation"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span>Listen in Urdu</span></button>
           </div>
 
           <div class="translation-urdu-card">
@@ -710,7 +712,7 @@
   <script>
   (function () {
     var d = document, w = window, started = false;
-    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.6", "assets/js/main.js?v=5.13"];
+    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.6", "assets/js/main.js?v=5.14"];
     // A tap that comes before main.js has loaded is kept and replayed once it is ready.
     var queue = [], stubs = {};
     ("changeDhikr clearConversation closeModal closeQuranDrawer closeTasbihModal copyDuaText executeSearch filterDrawerContent " +
