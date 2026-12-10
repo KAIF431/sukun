@@ -11,7 +11,15 @@
     { id: "hood", ar: "هُود", parts: 5, name: { ro: "Hazrat Hood (AS)", en: "Prophet Hud (AS)", ur: "حضرت ہود علیہ السلام" },
       tag: { ro: "Taaqatwar qaum, aur saat raaton ki aandhi", en: "A mighty nation, and the wind of seven nights", ur: "طاقتور قوم، اور سات راتوں کی آندھی" } },
     { id: "saleh", ar: "صَالِح", parts: 6, name: { ro: "Hazrat Saleh (AS)", en: "Prophet Salih (AS)", ur: "حضرت صالح علیہ السلام" },
-      tag: { ro: "Allah ki oontni", en: "The she-camel of Allah", ur: "اللہ کی اونٹنی" } }
+      tag: { ro: "Allah ki oontni", en: "The she-camel of Allah", ur: "اللہ کی اونٹنی" } },
+    { id: "ibrahim", ar: "إِبْرَاهِيم", parts: 12, name: { ro: "Hazrat Ibrahim (AS)", en: "Prophet Ibrahim (AS)", ur: "حضرت ابراہیم علیہ السلام" },
+      tag: { ro: "Allah ke khaleel, aur woh aag jo thandi ho gayi", en: "The friend of Allah, and the fire that turned cool", ur: "اللہ کے خلیل، اور وہ آگ جو ٹھنڈی ہو گئی" } },
+    { id: "lut", ar: "لُوط", parts: 6, name: { ro: "Hazrat Lut (AS)", en: "Prophet Lut (AS)", ur: "حضرت لوط علیہ السلام" },
+      tag: { ro: "Akele haq par khade rehna", en: "Standing alone for what is right", ur: "اکیلے حق پر کھڑے رہنا" } },
+    { id: "ismail", ar: "إِسْمَاعِيل", parts: 7, name: { ro: "Hazrat Ismail (AS)", en: "Prophet Ismail (AS)", ur: "حضرت اسماعیل علیہ السلام" },
+      tag: { ro: "Zamzam, zibh-e-azeem, aur Allah ka ghar", en: "Zamzam, the great sacrifice, and the House of Allah", ur: "زمزم، ذبحِ عظیم، اور اللہ کا گھر" } },
+    { id: "ishaq", ar: "إِسْحَاق", parts: 4, name: { ro: "Hazrat Ishaq (AS)", en: "Prophet Ishaq (AS)", ur: "حضرت اسحاق علیہ السلام" },
+      tag: { ro: "Farishton ke saath aayi khushkhabri", en: "Good news that came with the angels", ur: "فرشتوں کے ساتھ آئی خوشخبری" } }
   ];
   const UI = {
     ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },
@@ -51,7 +59,7 @@
   s.onload = () => {
     const nx = LIST[idx + 1];
     if (window.SukunStory && nx) window.SukunStory.next = { href: "anbiya.html?p=" + nx.id, name: nx.name, label: { ro: UI.ro.next, en: UI.en.next, ur: UI.ur.next } };
-    const r = document.createElement("script"); r.src = "assets/js/story.js?v=2"; document.body.appendChild(r);
+    const r = document.createElement("script"); r.src = "assets/js/story.js?v=3"; document.body.appendChild(r);
   };
   document.body.appendChild(s);
 

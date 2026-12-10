@@ -18,7 +18,7 @@ files.forEach(f => {
       const at = `ch${ci + 1}.${bi + 1}`;
       if (b.t === 'p') {
         ['en', 'ro', 'ur'].forEach(l => { if (!b[l]) bad.push(`${at} ${l}`); });
-        if (!/^(Al-|Ta-Ha|Sahih |Hud |Nuh |Ash-|As-|An-)/.test(b.ref || '')) bad.push(`${at} ref`);
+        if (!/(\d+:\d+|^Sahih (al-Bukhari|Muslim) \d+)/.test(b.ref || '')) bad.push(`${at} ref`);
         if (/[؀-ۿ]/.test(b.ro.replace(/ﷺ/g, '')) || /[a-z]{3}/i.test(b.ur)) bad.push(`${at} script mix`);
       } else if (b.t === 'ayah') {
         const a = S.ayat[b.k];

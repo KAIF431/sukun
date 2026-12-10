@@ -11,13 +11,13 @@
   const POS_KEY = "sukun_story_pos_" + S.id + "_v1";
   const RECITERS = { alafasy: "Alafasy_128kbps", basit: "Abdul_Basit_Murattal_192kbps", maher: "MaherAlMuaiqly128kbps", husary: "Husary_128kbps", minshawi: "Minshawy_Murattal_128kbps" };
   const UI = {
-    en: { part: "Part", of: "of", next: "Next part", prev: "Previous", listen: "Listen to this part", pause: "Pause", resume: "Resume", stop: "Stop",
+    en: { full: "Read the full Hadith", part: "Part", of: "of", next: "Next part", prev: "Previous", listen: "Listen to this part", pause: "Pause", resume: "Resume", stop: "Stop",
           quran: "Quran", hadith: "Hadith", dua: "The Dua of Tawbah", chain: "Chain of narrators", play: "Play recitation", done: "You have finished the story",
           again: "Read again", noVoice: "This device has no English voice, so only the Quran recitation will play.", source: "Read on sunnah.com" },
-    ro: { part: "Hissa", of: "/", next: "Agla hissa", prev: "Pichla", listen: "Yeh hissa suniye", pause: "Rokein", resume: "Jaari rakhein", stop: "Band karein",
+    ro: { full: "Poori Hadith padhiye", part: "Hissa", of: "/", next: "Agla hissa", prev: "Pichla", listen: "Yeh hissa suniye", pause: "Rokein", resume: "Jaari rakhein", stop: "Band karein",
           quran: "Quran", hadith: "Hadith", dua: "Tauba ki Dua", chain: "Riwayat ki sanad", play: "Tilawat suniye", done: "Qissa mukammal hua",
           again: "Dobara padhein", noVoice: "Is device par Urdu awaaz nahi hai, is liye sirf Quran ki tilawat chalegi.", source: "sunnah.com par dekhein" },
-    ur: { part: "حصہ", of: "/", next: "اگلا حصہ", prev: "پچھلا", listen: "یہ حصہ سنیے", pause: "روکیں", resume: "جاری رکھیں", stop: "بند کریں",
+    ur: { full: "پوری حدیث پڑھیے", part: "حصہ", of: "/", next: "اگلا حصہ", prev: "پچھلا", listen: "یہ حصہ سنیے", pause: "روکیں", resume: "جاری رکھیں", stop: "بند کریں",
           quran: "قرآن", hadith: "حدیث", dua: "توبہ کی دعا", chain: "روایت کی سند", play: "تلاوت سنیے", done: "قصہ مکمل ہوا",
           again: "دوبارہ پڑھیں", noVoice: "اس ڈیوائس پر اردو آواز نہیں ہے، اس لیے صرف قرآن کی تلاوت چلے گی۔", source: "sunnah.com پر دیکھیں" }
   };
@@ -66,10 +66,13 @@
     return `<figure class="st-hadith" data-i="${i}">
       <div class="st-card-top"><span class="st-badge">${esc(t("hadith"))}</span></div>
       <p class="st-by">${esc(by)}</p>
-      <p class="st-tr">${esc(h[lang])}</p>
+      ${isLong(h) ? `<details class="st-long"><summary>${esc(t("full"))}</summary><p class="st-tr">${esc(h[lang])}</p></details>` : `<p class="st-tr">${esc(h[lang])}</p>`}
       ${chain ? `<details class="st-chain"><summary>${esc(t("chain"))}</summary><p>${esc(chain)}</p></details>` : ""}
       <figcaption class="st-ref"><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.ref)}</a> · Sahih</figcaption></figure>`;
   }
+
+  // A very long Hadith (e.g. the whole Zamzam narration) folds away; the story lines above it already tell it.
+  function isLong(h) { return String(h.en || "").length > 2500; }
 
   function render(scroll) {
     stopAll();
@@ -207,7 +210,7 @@
         await playUrl(ayahUrl(b.k), my);
         if (my !== run) return;
         await speak(lang === "en" ? S.ayat[b.k].en : S.ayat[b.k].ur, voiceLang, my);
-      } else await speak(lang === "en" ? S.hadith[b.k].en : S.hadith[b.k].ur, voiceLang, my);
+      } else if (!isLong(S.hadith[b.k])) await speak(lang === "en" ? S.hadith[b.k].en : S.hadith[b.k].ur, voiceLang, my);
     }
     if (my === run) stopAll();
   }

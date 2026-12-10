@@ -2,6 +2,14 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Anbiya, second batch
+- Hazrat Ibrahim (AS): 12 parts, 39 Ayat, Bukhari 3350 (his father on the Day of Judgement).
+- Hazrat Lut (AS): 6 parts, 16 Ayat, Bukhari 3375. Told modestly: the sin is named as the Quran names it, without detail.
+- Hazrat Ismail (AS): 7 parts, 14 Ayat. Zamzam, the seven runs, the dream, the great sacrifice and building the Kaaba, from Bukhari 3364 and 3371.
+- Hazrat Ishaq (AS): 4 parts, 13 Ayat, Bukhari 3371.
+- A very long Hadith (Bukhari 3364) folds away under "Poori Hadith padhiye", and Listen skips it, because the story lines above already tell it.
+- Each Hadith's chain and text are now turned into Roman Urdu separately. A few Roman spellings were fixed per story where a word has two readings (jilaata, pai dar pai, purwa hawa). Service worker shell v53.
+
 ## 2026-12-10: Anbiya (Stories of the Prophets), first batch
 - New page anbiya.html: the list of Prophets, and a reader for each (anbiya.html?p=<id>), in Roman Urdu, English and Urdu. Menu → Explore → Anbiya.
 - Hazrat Adam (AS) moved here from the preview (the old link forwards). New: Hazrat Nooh (AS) (8 parts, 28 Ayat, Bukhari 3339), Hazrat Hood (AS) (5 parts, 19 Ayat, Bukhari 1035), Hazrat Saleh (AS) (6 parts, 15 Ayat, Bukhari 3380).

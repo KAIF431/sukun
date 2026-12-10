@@ -99,3 +99,5 @@
 .st-done .st-next { display: inline-flex; align-items: center; text-decoration: none; margin: 0 6px 10px; }
 @media (max-width: 600px) { .an-card { padding: 14px; gap: 12px; } .an-ar { font-size: 1.35rem; } }
 @media (prefers-reduced-motion: reduce) { .an-card { transition: none; } .an-card:hover { transform: none; } }
+.st-long summary { cursor: pointer; color: #087f8c; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.st-long[open] summary { margin-bottom: 6px; }
