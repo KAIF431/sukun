@@ -9,6 +9,7 @@
   "use strict";
   if (window.SukunSettings) return;
   const SIMPLE_KEY = "sukun_simple_v1";
+  const DARK_KEY = "sukun_dark_v1";
   const REM_KEY = "sukun_reminders_v1";
   const SITE = "https://kaif431.github.io/sukun/";
 
@@ -24,6 +25,14 @@
   function setSimple(on) {
     document.documentElement.classList.toggle("sk-simple", on);
     try { on ? localStorage.setItem(SIMPLE_KEY, "1") : localStorage.removeItem(SIMPLE_KEY); } catch (e) {}
+  }
+  // Night mode: the same teal, on a dark page (easier on the eyes at night). Saved on the device.
+  function isDark() { try { return localStorage.getItem(DARK_KEY) === "1"; } catch (e) { return false; } }
+  function setDark(on) {
+    document.documentElement.classList.toggle("sk-dark", on);
+    try { on ? localStorage.setItem(DARK_KEY, "1") : localStorage.removeItem(DARK_KEY); } catch (e) {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", on ? "#0b2229" : "#087f8c");
   }
   function loadRem() {
     let s = {};
@@ -140,6 +149,10 @@
               <span><strong>Simple mode</strong><small>Bigger text and buttons, no moving decoration. Easier to read.</small></span>
               <input type="checkbox" id="skSimple" role="switch" ${isSimple() ? "checked" : ""}>
             </label>
+            <label class="sk-switch-row">
+              <span><strong>Night mode</strong><small>A dark page in the same teal, easier on the eyes at night.</small></span>
+              <input type="checkbox" id="skDark" role="switch" ${isDark() ? "checked" : ""}>
+            </label>
           </section>
           <section class="sk-set-block">
             <h3 class="sk-menu-group">Reminders</h3>
@@ -169,6 +182,7 @@
     document.body.appendChild(root);
     root.addEventListener("click", e => { if (e.target.closest("[data-close]")) close(); });
     root.querySelector("#skSimple").addEventListener("change", e => setSimple(e.target.checked));
+    root.querySelector("#skDark").addEventListener("change", e => setDark(e.target.checked));
     const read = () => {
       const r = {};
       root.querySelectorAll("[data-rem]").forEach(c => { r[c.dataset.rem] = { on: c.checked, time: root.querySelector(`[data-time="${c.dataset.rem}"]`).value || "06:30" }; });

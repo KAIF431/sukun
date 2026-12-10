@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Night mode
+- Settings → Night mode: a dark page in the same Ocean Teal, saved on the device and applied before the page paints, so there is no white flash. Every page and card follows; photos, the footer, the home night sky and the teal headings keep their own colours. The browser bar turns dark too.
+- Light mode is unchanged. Sphere still 60 fps in night mode.
+- CSS build 27, settings.js v3, menu.js v11. New test: night_mode.
+
 ## 2026-12-10: Big Urdu to Roman word list, follow-along translation
 - New word list assets/js/urdu-roman-dict-2.js: 11,482 more real Urdu words. They come from all 31,856 different words in the Urdu translations of Bukhari, Muslim, Abu Dawood, Tirmidhi, Nasa'i, Ibn Majah and the Quran (Jalandhry). Every word that appears at least twice was reviewed: 11,482 needed a correct spelling, 2,600 the letter rules already spelled right, and 716 were broken pieces or unclear words, left out rather than guessed. Words with two readings (محرم, الم, جدہ) are left to context.
 - Words in the word lists now cover 97.6% of every word in those books (94.8% before). Loaded quietly after the page settles; cached for offline.

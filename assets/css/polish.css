@@ -2178,7 +2178,7 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 26; }
+:root { --sk-build: 27; }
 
 /* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
 .sk-side-rail-btn, .sk-side-more { display: none; }
@@ -2426,3 +2426,14 @@ body:not(.sk-no-side) .home-main::before { inset: 0 calc(50% - 50vw + var(--sk-s
 .sotd-say { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d1e3ed; background: #fff; color: #0d5c75; border-radius: 999px; padding: 6px 12px; font: 600 .82rem var(--font-sans, sans-serif); cursor: pointer; min-height: 36px; }
 .sotd-say .ico { width: 16px; height: 16px; }
 .sotd-say.speaking { background: #087f8c; color: #fff; border-color: #087f8c; }
+
+/* ==========================================================================
+   Night mode (Settings → Night mode, html.sk-dark): the whole page is turned dark by one filter, so every page and
+   card follows without separate colours. Teal stays teal (invert + 180° hue turn). Photos, the footer and the
+   night-sky sections are turned back, so they keep their own colours. invert(.9) keeps white text soft, not glaring;
+   the turn-back is its exact inverse (hue-rotate, invert(1), contrast(1.25)).
+   ========================================================================== */
+html.sk-dark { filter: invert(.9) hue-rotate(180deg); background: #fff; }
+html.sk-dark :is(img, video, canvas, picture, iframe, .sk-footer, .home-sky, .home-sphere-sky, .top-ribbon, .duas-hero, .asma-hero, .about-hero, .prayer-hero, .ram-hero, .zakat-summary, .khatam-portion, .ayah-chain-bar),
+html.sk-dark .sk-home:not(.sk-head-solid) .site-header { filter: hue-rotate(180deg) invert(1) contrast(1.25); }
+html.sk-dark :is(.sk-footer, .home-sky, .home-sphere-sky, .top-ribbon, .duas-hero, .asma-hero, .about-hero, .prayer-hero, .ram-hero, .zakat-summary, .khatam-portion, .ayah-chain-bar) :is(img, video, canvas, picture, iframe) { filter: none; }

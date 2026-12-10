@@ -5,6 +5,11 @@
    ========================================================================== */
 (function () {
   "use strict";
+  // Night mode: match the browser bar to the dark page.
+  if (document.documentElement.classList.contains("sk-dark")) {
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute("content", "#0b2229");
+  }
   if (window.SukunMenu) return;
   const onHome = !!document.getElementById("find-solution");
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -380,7 +385,7 @@
     if (!loaded[src]) loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete loaded[src]; rej(new Error('load ' + src)); }; document.head.appendChild(s); });
     return loaded[src];
   }
-  window.sukunOpenSettings = async () => { await loadScript('assets/js/settings.js?v=2'); window.SukunSettings.open(); };
+  window.sukunOpenSettings = async () => { await loadScript('assets/js/settings.js?v=3'); window.SukunSettings.open(); };
 
   // Footer "Settings" link on every page.
   document.addEventListener("click", e => {
