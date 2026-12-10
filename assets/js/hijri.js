@@ -68,7 +68,15 @@
     try { localStorage.setItem(OFFSET_KEY, String(v === 1 || v === -1 ? v : 0)); } catch (e) {}
   }
 
-  window.SukunHijri = { MONTHS, EVENTS, hijriParts, hijriFor, format, upcoming, getOffset, setOffset, OFFSET_KEY, regionOffset, isAutoOffset };
+  // Today's Hijri date. The Islamic day starts at Maghrib, so after Maghrib this is the next day's date
+  // (maghrib.js finds the time; without it, the calendar day is used).
+  function todayParts(now, offset) {
+    const t = now || new Date();
+    const g = window.SukunMaghrib ? window.SukunMaghrib.hijriDay(t) : { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() };
+    return hijriFor(g.y, g.m, g.d, typeof offset === "number" ? offset : getOffset());
+  }
+
+  window.SukunHijri = { todayParts, MONTHS, EVENTS, hijriParts, hijriFor, format, upcoming, getOffset, setOffset, OFFSET_KEY, regionOffset, isAutoOffset };
 
   if (typeof document === "undefined" || !document.getElementById("hijriEvents")) return;
 
@@ -79,7 +87,7 @@
   function render() {
     const now = new Date();
     const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate(), off = getOffset();
-    today.textContent = format(hijriFor(y, m, d, off));
+    today.textContent = format(todayParts(now, off));
     select.value = String(off);
     const auto = document.getElementById("hijriAuto");
     if (auto) auto.hidden = !isAutoOffset();
@@ -97,4 +105,5 @@
     document.dispatchEvent(new Event("sukun-hijri-change"));
   });
   render();
+  if (window.SukunMaghrib) window.SukunMaghrib.onChange(render);
 })();

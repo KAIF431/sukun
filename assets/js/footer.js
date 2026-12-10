@@ -15,6 +15,8 @@
   // moon-sighting offset, or one day behind Makkah in South Asia until they choose.
   function hijriToday(now) {
     const d = now || new Date();
+    // The Islamic day starts at Maghrib (maghrib.js), so after Maghrib this shows the next day's date.
+    const g = typeof window !== "undefined" && window.SukunMaghrib ? window.SukunMaghrib.hijriDay(d) : { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() };
     let offset = 0;
     try {
       const raw = localStorage.getItem("sukun_hijri_offset_v1");
@@ -26,7 +28,7 @@
     try {
       const p = {};
       new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })
-        .formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + offset * 86400000))
+        .formatToParts(new Date(Date.UTC(g.y, g.m - 1, g.d) + offset * 86400000))
         .forEach(x => { p[x.type] = x.value; });
       const m = +p.month;
       if (!m || !MONTHS[m - 1]) return "";
@@ -96,8 +98,9 @@
     if (!footer) return;
 
     const hijri = footer.querySelector("[data-hijri]");
-    const text = hijriToday();
-    if (hijri && text) { hijri.textContent = text; hijri.hidden = false; }
+    const showHijri = () => { const text = hijriToday(); if (hijri && text) { hijri.textContent = text; hijri.hidden = false; } };
+    showHijri();
+    if (hijri && window.SukunMaghrib) window.SukunMaghrib.onChange(showHijri);
 
     const share = footer.querySelector("[data-share-site]");
     if (share) share.addEventListener("click", () => shareSite(footer));

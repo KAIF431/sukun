@@ -2099,20 +2099,23 @@ function sukunLoadTurnstile() {
       const s = document.createElement("script");
       s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
       s.async = true;
-      s.onload = res; s.onerror = res;
+      s.onload = res; s.onerror = () => { window.__skTsGaveUp = true; res(); };
       document.head.appendChild(s);
     });
   }
   return window.__skTurnstile;
 }
 // Wait (up to maxMs) for the invisible widget to hand over a token.
+// Waits only once per page: if no token came (blocked script, wrong host), later searches do not wait again.
 function sukunTurnstileReady(maxMs) {
-  if (window._turnstileToken) return Promise.resolve();
+  // Only the first search waits; later ones go at once, as before (the next token is used if it has come).
+  if (window._turnstileToken || window.__skTsGaveUp || window.__skTsHadToken) return Promise.resolve();
   sukunLoadTurnstile();
   return new Promise(res => {
     const t0 = Date.now();
     (function poll() {
-      if (window._turnstileToken || Date.now() - t0 > maxMs) return res();
+      if (window._turnstileToken || window.__skTsGaveUp) return res();
+      if (Date.now() - t0 > maxMs) { window.__skTsGaveUp = true; return res(); }
       setTimeout(poll, 150);
     })();
   });
@@ -2130,6 +2133,7 @@ document.addEventListener("DOMContentLoaded", () => {
 window._turnstileToken = "";
 window.onTurnstileSuccess = function(token) {
   window._turnstileToken = token || "";
+  if (token) window.__skTsHadToken = true;
 };
 
 // SUKUN Backend AI Gateway Dispatcher (Cloudflare Worker Only)
@@ -2148,7 +2152,7 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
   try {
     let hasSession = false;
     try { hasSession = !!sessionStorage.getItem("sukun_session_token"); } catch (e) {}
-    if (!hasSession) await sukunTurnstileReady(5000);
+    if (!hasSession) await sukunTurnstileReady(3000);
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 12000);
@@ -6255,8 +6259,13 @@ function initHomeNamesSphere() {
 // offline) and the moon-sighting setting saved on the Prayer Times page (hijri.js).
 const SUKUN_HIJRI_MONTHS = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhirah",
   "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhul Qa'dah", "Dhul Hijjah"];
+// The Islamic day starts at Maghrib (maghrib.js): after Maghrib the next day's Hijri date is shown.
+function sukunHijriDay(d) {
+  return typeof window !== "undefined" && window.SukunMaghrib ? window.SukunMaghrib.hijriDay(d) : { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() };
+}
 function sukunHijriToday(now) {
   const d = now || new Date();
+  const g = sukunHijriDay(d);
   let offset = 0;
   try {
     const raw = localStorage.getItem("sukun_hijri_offset_v1");
@@ -6269,7 +6278,7 @@ function sukunHijriToday(now) {
   try {
     const p = {};
     new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })
-      .formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + offset * 86400000))
+      .formatToParts(new Date(Date.UTC(g.y, g.m - 1, g.d) + offset * 86400000))
       .forEach(x => { p[x.type] = x.value; });
     const m = +p.month;
     if (!m || !SUKUN_HIJRI_MONTHS[m - 1]) return "";
@@ -6291,7 +6300,8 @@ function sukunRamadanBannerText(now) {
   try {
     const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
     const DAY = 86400000;
-    const base = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + offset * DAY;
+    const g = sukunHijriDay(d);
+    const base = Date.UTC(g.y, g.m - 1, g.d) + offset * DAY;
     const parts = t => {
       const p = {};
       fmt.formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; });

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <title>Home design C: Dashboard (preview) — Sukun</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#087f8c">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;text=%D8%B3%D9%8F%D9%83%D9%88%D9%86&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;text=%D8%B3%D9%8F%D9%83%D9%88%D9%86&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/css/polish.css?v=38">
+  <style>
+.pv-ribbon { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; justify-content:center; padding:8px 14px; font:600 0.78rem/1.3 var(--font-sans); color:#0b3d4c; background:#e6f4f5; border-bottom:1px solid var(--border-subtle); }
+.pv-ribbon a { color:#087f8c; padding:3px 10px; border-radius:999px; border:1px solid #bfe3e6; text-decoration:none; background:#fff; }
+.pv-ribbon a[aria-current] { background:#087f8c; color:#fff; border-color:#087f8c; }
+.pv main { display:block; }
+.pv-kicker { display:inline-flex; align-items:center; gap:8px; margin:0 0 8px; font:700 0.72rem/1.2 var(--font-sans); letter-spacing:1.6px; text-transform:uppercase; color:#087f8c; }
+.pv-kicker svg { width:16px; height:16px; }
+.pv-kicker .pv-star8 { width:18px; height:18px; }
+.pv-search { display:flex; align-items:center; gap:10px; background:#fff; border-radius:999px; padding:7px 7px 7px 20px; box-shadow:0 10px 30px rgba(6,40,50,.12); border:1px solid #d6e9ee; }
+.pv-search-ico svg { width:20px; height:20px; color:#5a738e; display:block; }
+.pv-search input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:500 1rem var(--font-sans); color:#1e354a; padding:10px 0; }
+.pv-search input::-webkit-search-cancel-button { display:none; }
+.pv-search-btn { display:inline-flex; align-items:center; gap:8px; border:0; cursor:pointer; border-radius:999px; padding:12px 22px; font:700 0.95rem var(--font-sans); color:#fff; background:linear-gradient(135deg,#087f8c,#0d5c75); }
+.pv-search-btn svg { width:17px; height:17px; }
+.pv-chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-top:14px; font:500 0.85rem var(--font-sans); }
+.pv-chips span { color:#5a738e; }
+.pv-chips a { padding:6px 14px; border-radius:999px; text-decoration:none; color:#0d5c75; background:#fff; border:1px solid #cfe5ea; }
+.pv-btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:999px; text-decoration:none; font:700 0.9rem var(--font-sans); color:#fff; background:#087f8c; }
+.pv-btn svg, .pv-link svg { width:16px; height:16px; }
+.pv-link { display:inline-flex; align-items:center; gap:6px; font:700 0.9rem var(--font-sans); color:#087f8c; text-decoration:none; }
+.pv-link:hover { text-decoration:underline; }
+.pv-cont-title { margin:0 0 4px; font:600 1.25rem/1.3 var(--font-sans); color:#0b3d4c; }
+.pv-cont-sub { margin:0 0 16px; color:#5a738e; font-size:.93rem; }
+.pv-has-nums { display:flex; gap:28px; align-items:flex-end; margin:4px 0 10px; }
+.pv-has-nums div { display:flex; flex-direction:column; }
+.pv-has-big { font:700 2.4rem/1 var(--font-sans); color:#087f8c; }
+.pv-has-mid { font:700 1.5rem/1 var(--font-sans); color:#0d5c75; }
+.pv-has-lbl { margin-top:6px; font-size:.8rem; color:#5a738e; }
+.pv-note { margin:0; font-size:.8rem; line-height:1.5; color:#5a738e; }
+.pv-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.pv-icon-btn { width:40px; height:40px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #cfe5ea; background:#fff; color:#087f8c; cursor:pointer; }
+.pv-icon-btn svg { width:18px; height:18px; }
+.pv-dua-title { margin:6px 0 14px; font:600 1.55rem/1.25 var(--font-serif); color:#0b3d4c; }
+.pv-ar { margin:0 0 14px; font:400 1.9rem/2 'Amiri Quran','Amiri',serif; color:#0b3d4c; text-align:right; }
+.pv-roman { margin:0 0 8px; font-style:italic; color:#0d5c75; line-height:1.6; }
+.pv-en { margin:0 0 12px; color:#1e354a; line-height:1.65; }
+.pv-ref { margin:0; font-size:.8rem; color:#5a738e; }
+.pv-hadith-topic { margin:4px 0 10px; font:600 1.4rem/1.3 var(--font-serif); color:#0b3d4c; }
+.pv-hadith { margin:0 0 12px; padding:0; border:0; color:#1e354a; line-height:1.7; font-size:1rem; }
+.pv-sphere-title { margin:0; font:600 2rem/1.2 var(--font-serif); color:inherit; }
+.pv-sphere-host { position:relative; min-height:clamp(420px, calc(60vh + 34px), 594px); }
+.pv-sphere-host .asma3d-stage { height:clamp(380px,60vh,560px); }
+.pv-sphere-link { margin-top:6px; }
+.pv-muted { color:#5a738e; text-align:center; padding-top:120px; }
+@media (max-width:640px) {
+  .pv-search { padding-left:14px; } .pv-search-btn { padding:11px 14px; } .pv-search-btn svg { display:none; }
+  .pv-ar { font-size:1.6rem; } .pv-sphere-host { min-height:434px; } .pv-sphere-host .asma3d-stage { height:400px; }
+}
+
+.pv-c { background:#f2f8f9; }
+.pv-c-wrap { max-width:1180px; margin:0 auto; padding:28px 20px 10px; }
+.pv-c-greet { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 24px; margin-bottom:18px; }
+.pv-c-greet h1 { margin:0; font:600 clamp(1.9rem,4vw,2.6rem)/1.1 var(--font-serif); color:#0b3d4c; }
+.pv-c-greet p { margin:6px 0 0; color:#5a738e; font-weight:600; }
+.pv-c-pills { display:flex; flex-wrap:wrap; gap:10px; }
+.pv-c-pill { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:14px; background:#fff; border:1px solid #d6e9ee; color:#1e354a; font-size:.9rem; text-decoration:none; }
+.pv-c-pill svg { width:17px; height:17px; color:#087f8c; }
+.pv-c-pill span { color:#5a738e; }
+.pv-c-search { margin-bottom:22px; }
+.pv-c-search .pv-search { border-radius:18px; box-shadow:0 8px 24px rgba(6,40,50,.07); }
+.pv-c-search .pv-search-btn { border-radius:13px; }
+.pv-c-search .pv-chips { justify-content:flex-start; }
+.pv-bento { display:grid; gap:18px; grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-flow:dense; }
+.pv-tile { background:#fff; border-radius:22px; padding:22px 24px; border:1px solid #dcecf0; box-shadow:0 10px 26px rgba(6,40,50,.05); min-width:0; }
+.pv-t-cont { grid-column:span 5; display:flex; flex-direction:column; justify-content:space-between; }
+.pv-t-has { grid-column:span 3; color:#e6f6f7; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' viewBox='0 0 220 160'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='18' cy='22' r='1.1' opacity='.7'/%3E%3Ccircle cx='64' cy='88' r='.8' opacity='.5'/%3E%3Ccircle cx='120' cy='30' r='1.3' opacity='.8'/%3E%3Ccircle cx='170' cy='110' r='.9' opacity='.55'/%3E%3Ccircle cx='200' cy='52' r='.7' opacity='.45'/%3E%3Ccircle cx='96' cy='138' r='1' opacity='.6'/%3E%3Ccircle cx='38' cy='128' r='.6' opacity='.4'/%3E%3Ccircle cx='150' cy='70' r='.6' opacity='.4'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(160deg,#0d5c75,#087f8c); border:0; }
+.pv-t-has .pv-kicker { color:#9fe6ea; }
+.pv-t-has .pv-has-big { color:#fff; } .pv-t-has .pv-has-mid { color:#c9f1f3; }
+.pv-t-has .pv-has-lbl, .pv-t-has .pv-note { color:#cfeef0; }
+.pv-t-sphere { grid-column:span 4; grid-row:span 2; text-align:center; color:#e6f6f7; padding:22px 10px 18px; overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' viewBox='0 0 220 160'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='18' cy='22' r='1.1' opacity='.7'/%3E%3Ccircle cx='64' cy='88' r='.8' opacity='.5'/%3E%3Ccircle cx='120' cy='30' r='1.3' opacity='.8'/%3E%3Ccircle cx='170' cy='110' r='.9' opacity='.55'/%3E%3Ccircle cx='200' cy='52' r='.7' opacity='.45'/%3E%3Ccircle cx='96' cy='138' r='1' opacity='.6'/%3E%3Ccircle cx='38' cy='128' r='.6' opacity='.4'/%3E%3Ccircle cx='150' cy='70' r='.6' opacity='.4'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(420px 300px at 50% 40%, rgba(159,230,234,.18), transparent 70%), linear-gradient(175deg,#0a4a5e,#0b6c7b); border:0; }
+.pv-t-sphere .pv-kicker { color:#9fe6ea; }
+.pv-t-sphere .pv-sphere-title { font-size:1.5rem; color:#fff; }
+.pv-t-sphere .pv-link { color:#9fe6ea; }
+.pv-t-sphere .pv-muted { color:#bfe7ea; }
+.pv-t-sphere .pv-sphere-host { min-height:470px; }
+.pv-t-sphere .pv-sphere-host .asma3d-stage { height:440px; }
+.pv-t-dua { grid-column:span 5; }
+.pv-t-hadith { grid-column:span 3; background:linear-gradient(180deg,#fff,#eef8f9); }
+.pv-t-hadith .pv-hadith { font:italic 400 1.08rem/1.6 var(--font-serif); color:#0b3d4c; }
+.pv-t-dua .pv-ar { font-size:1.7rem; }
+@media (max-width:1180px) { .pv-t-cont { grid-column:span 7; } .pv-t-has { grid-column:span 5; } .pv-t-sphere { grid-column:span 12; grid-row:auto; } .pv-t-dua { grid-column:span 7; } .pv-t-hadith { grid-column:span 5; } }
+@media (max-width:760px) { .pv-bento > * { grid-column:1 / -1 !important; } .pv-c-wrap { padding:20px 14px 6px; } .pv-tile { padding:20px; } .pv-t-sphere .pv-sphere-host { min-height:434px; } .pv-t-sphere .pv-sphere-host .asma3d-stage { height:400px; } }
+</style>
+</head>
+<body class="doc-body pv pv-c">
+  <!-- Design preview only: not linked from the site, not in the sitemap or the offline cache. -->
+  <div class="pv-ribbon" role="note"><span>Design preview, not the live home:</span> <a href="preview/home-a.html">A · Night sky</a> <a href="preview/home-b.html">B · Mehrab cards</a> <a href="preview/home-c.html" aria-current="page">C · Dashboard</a> <a href="./">Live home</a></div>
+  <header class="doc-header">
+    <a href="./" class="brand-logo sk-logo" aria-label="Sukun home">
+      <img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="40" height="40" alt="">
+      <span class="brand-name">Sukun</span>
+      <span class="sk-logo-div" aria-hidden="true"></span>
+      <span class="brand-arabic" lang="ar" dir="rtl">سُكُون</span>
+    </a>
+  </header>
+  <main>
+
+    <div class="pv-c-wrap">
+      <div class="pv-c-greet">
+        <div><h1 id="pvTitle"><span data-greet>Assalamu Alaikum</span></h1><p data-hijri></p></div>
+        <div class="pv-c-pills">
+          <a class="pv-c-pill" href="prayer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span data-next-prayer>Set your city for prayer times</span></a>
+        </div>
+      </div>
+      <div class="pv-c-search"><form class="pv-search " data-search role="search">
+        <span class="pv-search-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <input type="search" placeholder="Search a Dua, a feeling or a Surah…" aria-label="Search Duas, the Quran and Hadith">
+        <button type="submit" class="pv-search-btn">Search <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+      </form>
+      <div class="pv-chips" aria-label="Try"><span>Try:</span><a href="./">Peace</a><a href="./">Anxiety</a><a href="./">Travel</a><a href="./">Healing</a><a href="./">Surah Yaseen</a></div></div>
+      <div class="pv-bento">
+        <section class="pv-tile pv-t-cont" aria-label="Continue reading"><div><p class="pv-kicker">Continue reading</p>
+          <h3 class="pv-cont-title" data-cont-title>Start a Parah or Surah</h3>
+          <p class="pv-cont-sub" data-cont-sub>Your place is saved on this device as you read.</p>
+          <a class="pv-btn" href="./#quran"><span data-cont-btn>Start reading</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></section>
+        <section class="pv-tile pv-t-has" aria-label="My Hasanat"><p class="pv-kicker pv-kicker-spark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg> My Hasanat</p>
+          <div class="pv-has-nums"><div><span class="pv-has-big" data-has-total>+0</span><span class="pv-has-lbl">in total</span></div>
+          <div><span class="pv-has-mid" data-has-today>+0</span><span class="pv-has-lbl">today</span></div></div>
+          <p class="pv-note">An estimate to encourage you, 10 Hasanat per letter (Tirmidhi 2910). The true reward is with Allah.</p></section>
+        <section class="pv-tile pv-t-sphere" aria-label="99 Names of Allah"><div class="pv-sphere-head"><p class="pv-kicker"><svg class="pv-star8" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g></svg> Asma-ul-Husna</p><h2 class="pv-sphere-title">The 99 Names</h2></div>
+        <div class="pv-sphere-host" id="previewSphere"><p class="pv-muted">The 99 Names sphere loads as you scroll.</p></div>
+        <a class="pv-link pv-sphere-link" href="asma.html">Open 99 Names <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></section>
+        <section class="pv-tile pv-t-dua" aria-label="Daily Masnoon Dua"><div class="pv-card-top"><p class="pv-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21v-4.5L3.6 12a2 2 0 0 1 .3-2.6l.2-.2a2 2 0 0 1 2.7.1L9 11.5V5a1.5 1.5 0 0 1 3 0v7"/><path d="M17 21v-4.5l3.4-4.5a2 2 0 0 0-.3-2.6l-.2-.2a2 2 0 0 0-2.7.1L15 11.5V5a1.5 1.5 0 0 0-3 0"/></svg> Daily Masnoon Dua</p>
+          <button type="button" class="pv-icon-btn" data-dua-next aria-label="Show another Dua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg></button></div>
+          <h3 class="pv-dua-title" data-dua-title>&nbsp;</h3>
+          <p class="pv-ar" lang="ar" dir="rtl" data-dua-ar>&nbsp;</p>
+          <p class="pv-roman" data-dua-roman></p>
+          <p class="pv-en" data-dua-en></p>
+          <p class="pv-ref" data-dua-ref></p></section>
+        <section class="pv-tile pv-t-hadith" aria-label="Hadith of the Day"><p class="pv-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg> Hadith of the Day</p>
+          <h3 class="pv-hadith-topic" data-hadith-topic>&nbsp;</h3>
+          <blockquote class="pv-hadith" data-hadith-en>Loading…</blockquote>
+          <p class="pv-ref" data-hadith-ref></p>
+          <a class="pv-link" href="./#hadith">Read the Hadith books <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="sk-footer">
+    <div class="sk-footer-inner">
+      <div class="sk-footer-brand">
+        <a href="./" class="sk-footer-logo" aria-label="Sukun home">
+          <img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="44" height="44" alt="">
+          <span class="sk-footer-name">Sukun</span>
+          <span class="sk-logo-div" aria-hidden="true"></span>
+          <span class="sk-footer-ar" lang="ar" dir="rtl">سُكُون</span>
+        </a>
+        <p class="sk-footer-tag">A calm place to read the Quran and Hadith, find authentic Duas, and find comfort in hard times.</p>
+        <p class="sk-footer-hijri" data-hijri hidden></p>
+        <div class="sk-footer-actions">
+          <button type="button" class="sk-foot-btn" data-install hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install Sukun app</span></button>
+          <button type="button" class="sk-foot-btn sk-foot-btn-ghost" data-share-site><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></g></svg><span>Share Sukun with family</span></button>
+        </div>
+        <p class="sk-footer-sadaqah">Every share is Sadaqah Jariyah</p>
+      </div>
+      <nav class="sk-footer-cols" aria-label="Footer">
+        <details class="sk-footer-col" open>
+          <summary><h2>Read</h2></summary>
+          <ul>
+            <li><a href="./#quran">Quran</a></li>
+            <li><a href="./#parahs">Parahs</a></li>
+            <li><a href="./#hadith">Hadith</a></li>
+            <li><a href="asma.html">99 Names</a></li>
+            <li><a href="khatam.html">Khatam plan</a></li>
+          </ul>
+        </details>
+        <details class="sk-footer-col" open>
+          <summary><h2>Daily</h2></summary>
+          <ul>
+            <li><a href="prayer.html">Prayer Times</a></li>
+            <li><a href="calendar.html">Islamic calendar</a></li>
+            <li><a href="azkar.html">Azkar</a></li>
+            <li><a href="duas.html">Duas</a></li>
+            <li><a href="qibla.html">Qibla</a></li>
+            <li><a href="ramadan.html">Ramadan</a></li>
+            <li><a href="zakat.html">Zakat</a></li>
+          </ul>
+        </details>
+        <details class="sk-footer-col" open>
+          <summary><h2>Learn</h2></summary>
+          <ul>
+            <li><a href="namaz.html">How to pray</a></li>
+            <li><a href="nafl.html">Nafl prayers</a></li>
+            <li><a href="jumuah.html">Jumu&#39;ah</a></li>
+            <li><a href="tajweed.html">Tajweed basics</a></li>
+            <li><a href="hajj.html">Hajj &amp; Umrah</a></li>
+            <li><a href="janaza.html">Janaza guide</a></li>
+            <li><a href="kids.html">Kids corner</a></li>
+          </ul>
+        </details>
+        <details class="sk-footer-col" open>
+          <summary><h2>Sukun</h2></summary>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="./#contact">Contact</a></li>
+            <li><a href="#settings" data-settings>Settings</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+    <div class="sk-footer-divider" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11.5C5 7 8.2 4.2 12 2.5c3.8 1.7 7 4.5 7 9V21"/><path d="M9 21v-6.5a3 3 0 0 1 6 0V21"/><path d="M3.5 21h17"/></g></svg><span></span></div>
+    <div class="sk-footer-mid">
+    <div class="sk-footer-note">
+      <span class="sk-note-mark" aria-hidden="true"><img src="assets/icons/logo-tile.svg?v=1" width="56" height="56" alt=""></span>
+      <div class="sk-note-body">
+        <h2>Our intention</h2>
+        <p>Sukun was started by <strong>Mohammad Kaif</strong> with one intention: to bring everything a Muslim needs from the Quran and Sunnah into one calm, trustworthy place. Every Ayah, Hadith and Dua here comes from verified sources. Sukun is free, has no ads, and is built as Sadaqah Jariyah. Please remember us in your Duas.</p>
+        <div class="sk-note-sign"><span class="sk-note-name">Mohammad Kaif</span><span class="sk-note-role">Founder, Sukun</span></div>
+      </div>
+    </div>
+    <div class="sk-footer-ayah">
+      <p lang="ar" dir="rtl">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+      <p class="sk-footer-ayah-en">"Verily, in the remembrance of Allah do hearts find rest."</p>
+      <p class="sk-footer-ref"><span>Surah Ar-Ra'd 13:28</span></p>
+    </div>
+    </div>
+    <div class="sk-footer-bottom">
+      <div class="sk-footer-bottom-in">
+        <span>© 2026 Sukun</span>
+        <span>Made with sincerity as Sadaqah Jariyah · Free forever, no ads</span>
+        <button type="button" class="sk-totop" data-totop>Back to top <span aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/share-stub.js?v=1" defer></script>
+  <script src="assets/js/install-prompt.js?v=2" defer></script>
+  <script src="assets/js/menu.js?v=7" defer></script>
+  <script src="assets/js/maghrib.js?v=1" defer></script>
+  <script src="assets/js/footer.js?v=3" defer></script>
+  <script src="preview/preview-duas.js?v=1" defer></script>
+  <script src="preview/preview.js?v=1" defer></script>
+</body>
+</html>

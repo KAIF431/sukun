@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 20): Hijri date at Maghrib, desktop sidebar, home design previews
+- The Islamic day now starts at Maghrib: after Maghrib the Hijri date shown in the top ribbon, the footer, the Islamic calendar, Prayer Times and Ramadan is the next day's. Maghrib comes from the saved Prayer Times city (exact time), else sunset for the saved coordinates or the device's time zone, else 18:00. The moon-sighting offset still applies, and an open page updates at Maghrib. New assets/js/maghrib.js on every page; tests/maghrib_verification.js.
+- Desktop (1024px and wider): the menu is now a permanent left sidebar on every page: Home, then Explore (with icons), Learn, Daily and Sukun, the current page highlighted, groups that fold (remembered on the device) and its own scroll. Phones and tablets keep the menu button and sheet.
+- Search waits for the Cloudflare check only on the first search of a page, and at most 3 s.
+- Three home design previews (not linked, noindex, not in the sitemap or offline cache): preview/home-a.html (Night sky), home-b.html (Mehrab cards), home-c.html (Dashboard). The live home is unchanged.
+- Service worker v46.
+
 ## 2026-12-10 (batch 19): a simple home page
 - The home page now holds only: Search (with the Try chips), Continue reading with My Hasanat, the Daily Masnoon Dua, the Hadith of the Day and the turning 99 Names sphere.
 - The ten Explore shortcuts (Quran, Parahs, Hadith, Tasbih, Prayer Times, Azkar, Duas, Qibla, Khatam, 99 Names) moved to the top of the menu sheet on every page, with the same icons and short lines. Quran, Parahs and Hadith open their reader drawer as the cards did; Tasbih opens the counter. The menu's other groups are now Learn, Daily and Sukun.

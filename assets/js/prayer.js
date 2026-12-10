@@ -369,8 +369,15 @@
   function showHijri(now) {
     lastNow = now;
     const H = window.SukunHijri;
-    els.hijri.textContent = H ? H.format(H.hijriFor(now.y, now.m, now.d, H.getOffset())) : (today && today.hijri) || "";
+    // The Islamic day starts at Maghrib: after this city's Maghrib, show the next day's Hijri date.
+    const mg = today && today.t ? parseTime(today.t.Maghrib) : null;
+    const cur = zonedParts(tz);
+    const after = mg != null && cur.y === now.y && cur.m === now.m && cur.d === now.d && cur.sec >= mg * 60;
+    const g = after ? addDays(now.y, now.m, now.d, 1) : now;
+    els.hijri.textContent = H ? H.format(H.hijriFor(g.y, g.m, g.d, H.getOffset())) : (today && today.hijri) || "";
+    els.hijri.dataset.afterMaghrib = after ? "1" : "";
   }
+  setInterval(() => { if (lastNow) showHijri(lastNow); }, 30000);
   document.addEventListener("sukun-hijri-change", () => { if (lastNow) showHijri(lastNow); });
 
   document.addEventListener("visibilitychange", () => { if (!document.hidden && today) tick(); });

@@ -32,7 +32,9 @@
   function getRamadanStatus(now, offsetOverride) {
     const H = window.SukunHijri;
     const d = now || new Date();
-    const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    // The Islamic day starts at Maghrib: after Maghrib, count from the next day (the first night of Ramadan is its eve).
+    const g = typeof window !== "undefined" && window.SukunMaghrib ? window.SukunMaghrib.hijriDay(d) : { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() };
+    const y = g.y, m = g.m, day = g.d;
     const off = typeof offsetOverride === "number" ? offsetOverride : (H ? H.getOffset() : 0);
     if (!H) return { inRamadan: false, label: "Ramadan", daysUntil: null, startUtcMs: null, dayNum: null };
 

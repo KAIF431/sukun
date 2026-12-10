@@ -2073,3 +2073,43 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 /* With the shortcut links in the menu sheet, the home header shows the menu button at every width. */
 .site-header .mobile-menu-btn { display: flex; }
+
+/* ---- Batch 20: desktop sidebar (1024px and wider) ----
+   menu.js adds <aside class="sk-side">; the space is kept from the first paint so nothing moves. */
+.sk-side { display: none; }
+@media (min-width: 1024px) {
+  body:not(.sk-no-side) { padding-left: 272px; }
+  body:not(.sk-no-side)::before {
+    content: ""; position: fixed; top: 0; bottom: 0; left: 0; width: 272px; z-index: 40;
+    background: #ffffff; border-right: 1px solid var(--border-subtle);
+  }
+  .sk-side {
+    display: block; position: fixed; top: 0; bottom: 0; left: 0; width: 272px; z-index: 41;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    background: #ffffff; border-right: 1px solid var(--border-subtle);
+  }
+  .sk-side-body { padding: 14px 12px 28px; }
+  .sk-side ul { list-style: none; margin: 0; padding: 0; }
+  .sk-side ul[hidden] { display: none; }
+  .sk-side .sk-menu-row { min-height: 46px; gap: 12px; padding: 5px 10px; }
+  .sk-side .sk-menu-icon { width: 32px; height: 32px; border-radius: 9px; }
+  .sk-side .sk-menu-icon svg { width: 18px; height: 18px; }
+  .sk-side .sk-menu-title { font-size: 0.93rem; }
+  .sk-side .sk-menu-sub { font-size: 0.76rem; }
+  .sk-side .sk-menu-row.is-current { box-shadow: inset 3px 0 0 var(--gold-primary); }
+  .sk-side-home { padding-bottom: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 4px !important; }
+  .sk-side-group { margin: 10px 0 2px; }
+  .sk-side-toggle {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
+    font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted);
+  }
+  .sk-side-toggle:hover, .sk-side-toggle:focus-visible { background: #f0f8f9; color: var(--gold-primary); outline: none; }
+  .sk-side-toggle:focus-visible { box-shadow: inset 0 0 0 2px var(--gold-primary); }
+  .sk-side-toggle svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+  .sk-side-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+  /* The sheet and its button are for narrower screens. */
+  body:not(.sk-no-side) #mobileMenuBtn, body:not(.sk-no-side) .sk-menu-btn, body:not(.sk-no-side) .site-header .mobile-menu-btn { display: none !important; }
+  body:not(.sk-no-side) #skMenu { display: none !important; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) { .sk-side-toggle svg { transition: none; } }

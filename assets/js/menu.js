@@ -73,6 +73,8 @@
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+    home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
@@ -110,6 +112,60 @@
     </div>`;
   document.body.appendChild(root);
   const sheet = root.querySelector(".sk-menu-sheet");
+
+  // ---------- Desktop sidebar (1024px and wider; CSS shows it and hides the menu button) ----------
+  const SIDE_KEY = "sukun_side_closed_v1";
+  let closedGroups = [];
+  try { closedGroups = JSON.parse(localStorage.getItem(SIDE_KEY) || "[]") || []; } catch (e) {}
+  const side = document.createElement("aside");
+  side.className = "sk-side";
+  side.id = "skSide";
+  side.setAttribute("aria-label", "Sukun sections");
+  const rowHtml = ([t, sub, ic, href]) => `
+    <li><a class="sk-menu-row${isCurrent(href) ? " is-current" : ""}" href="${esc(homeHref(href))}"${isCurrent(href) ? ' aria-current="page"' : ""}>
+      <span class="sk-menu-icon">${icon(ic)}</span>
+      <span class="sk-menu-text"><span class="sk-menu-title">${esc(t)}</span>${sub ? `<span class="sk-menu-sub">${esc(sub)}</span>` : ""}</span>
+    </a></li>`;
+  side.innerHTML = `
+    <nav class="sk-side-body" aria-label="Main sections">
+      <ul class="sk-side-home">${rowHtml(["Home", "Search Duas, Quran and Hadith", "home", onHome ? "#find-solution" : "./"]).replace('class="sk-menu-row"', onHome ? 'class="sk-menu-row is-current" aria-current="page"' : 'class="sk-menu-row"')}</ul>
+      ${GROUPS.map(([g, items], i) => {
+        const shut = closedGroups.includes(g);
+        return `
+        <h2 class="sk-side-group"><button type="button" class="sk-side-toggle" aria-expanded="${shut ? "false" : "true"}" aria-controls="skSideG${i}" data-group="${esc(g)}">
+          <span>${esc(g)}</span>${icon("chev")}</button></h2>
+        <ul id="skSideG${i}"${shut ? " hidden" : ""}>${items.map(rowHtml).join("")}</ul>`;
+      }).join("")}
+    </nav>`;
+  document.body.insertBefore(side, document.body.firstChild);
+  side.addEventListener("click", e => {
+    const tg = e.target.closest(".sk-side-toggle");
+    if (tg) {
+      const list = document.getElementById(tg.getAttribute("aria-controls"));
+      const open = tg.getAttribute("aria-expanded") !== "true";
+      tg.setAttribute("aria-expanded", String(open));
+      list.hidden = !open;
+      const g = tg.dataset.group;
+      closedGroups = closedGroups.filter(x => x !== g);
+      if (!open) closedGroups.push(g);
+      try { localStorage.setItem(SIDE_KEY, JSON.stringify(closedGroups)); } catch (err) {}
+      return;
+    }
+    const a = e.target.closest("a.sk-menu-row");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (href === "#settings") { e.preventDefault(); window.sukunOpenSettings(); return; }
+    if (onHome && href.startsWith("#")) {
+      e.preventDefault();
+      if (href === "#find-solution") { window.scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" }); return; }
+      if (href === "#saved" && typeof window.openModal === "function") { window.openModal("saved"); return; }
+      try { history.replaceState(null, "", href); } catch (err) {}
+      if (typeof window.openFromHomeHash === "function") window.openFromHomeHash();
+    }
+  });
+  // Keep the current page's row in view inside the sidebar's own scroll.
+  const curSide = side.querySelector(".is-current");
+  if (curSide && curSide.offsetTop > side.clientHeight - 80) side.scrollTop = curSide.offsetTop - side.clientHeight / 2;
 
   // ---------- Menu button ----------
   let btn = document.getElementById("mobileMenuBtn");
@@ -210,6 +266,13 @@
     window.sukunOpenSettings();
   });
   if (location.hash === "#settings") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} window.sukunOpenSettings(); }
+
+  // If the window grows to sidebar width while the sheet is open, close the sheet.
+  if (window.matchMedia) {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => { if (wide.matches && isOpen) close(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide);
+  }
 
   window.SukunMenu = { open, close, toggle, GROUPS };
   // Older inline handlers on the home page.

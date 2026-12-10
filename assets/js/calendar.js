@@ -102,7 +102,7 @@
 
     const todayEl = document.getElementById("calTodayLine");
     if (todayEl) {
-      const th = H.hijriFor(ty, tm, td, off);
+      const th = H.todayParts ? H.todayParts(today, off) : H.hijriFor(ty, tm, td, off);
       todayEl.innerHTML = `Today: <strong>${td} ${GREG_MONTHS[tm - 1]} ${ty}</strong> · <strong>${esc(H.format(th))}</strong>`;
     }
 
