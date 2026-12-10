@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 17.1): two follow-ups from the full suite
+- Khatam: when the reader is already past today's portion, the next portion starts after their page; a partial page keeps today's target.
+- Qibla: the dial starts from the first compass reading (no half-turn at start).
+- Service worker v41.
+
 ## 2026-12-09 (batch 17): line-by-line code audit fixes
 - Security: Restore from backup keeps only valid Sukun data and skips the rest; Saved Duas, bookmarks, Story and the Surah reader escape all text; Remove buttons use data attributes.
 - Quran reader: no tab freeze from Parah autoplay; no wrong Surah text after a fast switch; endless spinner on API errors fixed; audio from one reader no longer marks Ayahs in another; drawer audio and sleep timer stop with the reader; Hifz hide does not carry over; Ayat-ul-Kursi Hifz and audio use Ayah 255; Back/Escape clean up history; Android Back closes Tasbih.

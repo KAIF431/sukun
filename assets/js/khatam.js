@@ -36,9 +36,14 @@
       // Pages left divided by days left (today included); a missed day spreads over the rest.
       // Today's portion is fixed by where the reader was when the day began, so saving "read up to page"
       // during the day does not move today's target.
+      // If the reader has already gone past today's portion, the next portion starts after their page.
       const before = plan.log["_before_" + todayKey];
-      const startOfToday = before !== undefined ? Math.min(before, plan.lastPage) : plan.lastPage;
-      const perDay = Math.ceil((TOTAL - startOfToday) / remainingDays);
+      let startOfToday = before !== undefined ? Math.min(before, plan.lastPage) : plan.lastPage;
+      let perDay = Math.ceil((TOTAL - startOfToday) / remainingDays);
+      if (!doneToday && plan.lastPage >= startOfToday + perDay) {
+        startOfToday = plan.lastPage;
+        perDay = Math.ceil((TOTAL - startOfToday) / remainingDays);
+      }
       from = startOfToday + 1;
       to = Math.min(TOTAL, startOfToday + perDay);
     }

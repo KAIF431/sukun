@@ -114,9 +114,9 @@
   let dialAngle = 0, lastH = null;
   function paint() {
     const h = heading === null ? 0 : heading;
-    if (lastH === null) dialAngle = h;
-    else { let d = ((h - lastH) % 360 + 540) % 360 - 180; dialAngle += d; }
-    lastH = h;
+    if (heading === null) { dialAngle = 0; lastH = null; }
+    else if (lastH === null) { dialAngle = h; lastH = h; }
+    else { const d = ((h - lastH) % 360 + 540) % 360 - 180; dialAngle += d; lastH = h; }
     dial.style.transform = `rotate(${(-dialAngle).toFixed(1)}deg)`;
     const hint = $("qiblaHint");
     if (heading === null || bearing === null) {
