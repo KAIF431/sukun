@@ -128,3 +128,28 @@
 #routineTimeline:empty {
   min-height: 120vh;
 }
+
+/* Khatam, Duas and Calendar draw their main block with JavaScript; hold the space so the footer does not jump. */
+#khatamSetup[hidden] + #khatamToday[hidden] {
+  display: block !important;
+  visibility: hidden;
+  min-height: 100vh;
+}
+#duasList:empty {
+  min-height: 120vh;
+}
+#calGrid:empty {
+  min-height: min(88.6vw, 480px);
+}
+
+/* Nafl, Tajweed and the Names quiz also draw their main block with JavaScript. */
+#naflList:empty,
+#tajRulesGrid:empty {
+  min-height: 120vh;
+}
+#nqQuizPanel:empty {
+  min-height: 520px;
+}
+@media (max-width: 600px) {
+  #calTodayLine { min-height: 51px; }
+}

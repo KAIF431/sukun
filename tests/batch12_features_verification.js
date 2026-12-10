@@ -352,7 +352,7 @@ with sync_playwright() as p:
         ctx_fri.close()
 
         record(f"[{tag}] Friday Jumu'ah/Al-Kahf ribbon shows only on Friday",
-               thu_day == 4 and thu_count == 0 and fri_day == 5 and fri_visible and ("Jumu'ah" in fri_text or "Al-Kahf" in fri_text) and ("jumuah.html" in fri_href or "#read=18:1" in fri_href),
+               thu_day == 4 and thu_count == 0 and fri_day == 5 and fri_visible and ("Jumu'ah" in fri_text or "Al-Kahf" in fri_text) and ("jumuah.html" in fri_href),
                f"thu({thu_day})={thu_count}, fri({fri_day})={fri_visible}:{fri_text!r}")
 
         record(f"[{tag}] Zero uncaught page errors", len(page_errors) == 0, "; ".join(page_errors))

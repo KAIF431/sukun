@@ -22,7 +22,7 @@ window.SukunOccasionDuas = [
     "roman": "Bismika Allahumma amootu wa ahyaa.",
     "en": "In Your Name, O Allah, do I die and do I live.",
     "urdu": "اے اللہ! تیرے ہی نام کے ساتھ میں مرتا (سوتا) ہوں اور جیتا (جاگتا) ہوں۔",
-    "reference": "Sahih al-Bukhari (6324, 6312, 6313) • Sahih Muslim (2711 / Book 48, Hadith 81)"
+    "reference": "Sahih al-Bukhari (6324, 6312) • Sahih Muslim (2711 / Book 48, Hadith 81)"
    },
    {
     "id": "dua-bura-khwab",
@@ -180,7 +180,7 @@ window.SukunOccasionDuas = [
     "roman": "Bismillaah (before drinking) • Al-hamdu lillaah (after drinking in 3 peaceful sips).",
     "en": "In the Name of Allah (before) • All praise is for Allah who by His mercy made it sweet, quenching and wholesome.",
     "urdu": "اللہ کے نام سے شروع • تمام تعریفیں اللہ کے لیے ہیں جس نے اپنی رحمت سے اسے میٹھا اور پیاس بجھانے والا بنایا۔",
-    "reference": "Sahih Muslim (2024) • Ash-Shama'il al-Muhammadiyyah"
+    "reference": "Sahih Muslim (2028, 2024) • Ash-Shama'il al-Muhammadiyyah"
    },
    {
     "id": "dua-doodh",
@@ -226,7 +226,7 @@ window.SukunOccasionDuas = [
     "roman": "Subhaanal-ladhee yusabbihur-ra'du bi-hamdihi wal-malaa'ikatu min kheefatih.",
     "en": "Glory be to Him Whom the thunder praises with glorification, and the angels out of reverence and awe of Him.",
     "urdu": "پاک ہے وہ ذات جس کی تسبیح و حمد گرج کرتی ہے اور فرشتے بھی اس کے خوف سے اس کی تسبیح بیان کرتے ہیں۔",
-    "reference": "Surah Ar-Ra'd (13:13) • Muwatta Malik (1801) • Sahih"
+    "reference": "Muwatta Malik (Book 56, Hadith 26) • Athar of Amir ibn Abdullah ibn az-Zubayr; wording taken from Surah Ar-Ra'd (13:13)"
    }
   ]
  },

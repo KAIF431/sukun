@@ -211,3 +211,6 @@
 @media (prefers-reduced-motion: reduce) {
   .jum-bar-fill, .jum-kahf-btn, .jum-reset-btn { transition: none; }
 }
+
+/* The checklist is drawn by jumuah.js; hold its space so the note and footer do not jump. */
+.jum-list:empty { min-height: 100vh; }

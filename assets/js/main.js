@@ -136,7 +136,7 @@ const MasterKnowledge = [
     roman: "Bismillaah (before drinking) • Al-hamdu lillaah (after drinking in 3 peaceful sips).",
     translationUrdu: "اللہ کے نام سے شروع • تمام تعریفیں اللہ کے لیے ہیں جس نے اپنی رحمت سے اسے میٹھا اور پیاس بجھانے والا بنایا۔",
     translationEnglish: "In the Name of Allah (before) • All praise is for Allah who by His mercy made it sweet, quenching and wholesome.",
-    reference: "Sahih Muslim (2024) • Ash-Shama'il al-Muhammadiyyah",
+    reference: "Sahih Muslim (2028, 2024) • Ash-Shama'il al-Muhammadiyyah",
     waqia: "The Prophet ﷺ drank in three measured pauses, removing the cup from his mouth to breathe between sips, noting that this method is far more thirst-quenching, wholesome, and healing.",
     lesson: "Drinking seated in three deliberate breaths prevents strain on the stomach and fulfills Sunnah."
   },
@@ -164,7 +164,7 @@ const MasterKnowledge = [
     roman: "Bismika Allahumma amootu wa ahyaa.",
     translationUrdu: "اے اللہ! تیرے ہی نام کے ساتھ میں مرتا (سوتا) ہوں اور جیتا (جاگتا) ہوں۔",
     translationEnglish: "In Your Name, O Allah, do I die and do I live.",
-    reference: "Sahih al-Bukhari (6324, 6312, 6313) • Sahih Muslim (2711 / Book 48, Hadith 81) [https://sunnah.com/bukhari:6324 | https://sunnah.com/muslim:2711]",
+    reference: "Sahih al-Bukhari (6324, 6312) • Sahih Muslim (2711 / Book 48, Hadith 81) [https://sunnah.com/bukhari:6324 | https://sunnah.com/muslim:2711]",
     waqia: "Narrated by Hudhayfah (RA) in Sahih al-Bukhari (6324: 'Bismika Allahumma amootu wa ahya', and 6312: 'Allahumma bismika ahya wa amoot'). Also narrated by Al-Bara' bin 'Azib (RA) in Sahih Muslim 2711. (Note: Muslim 2710 is Al-Bara's narration for the bedtime Wudu/Fitrah dua 'Allahumma aslamtu nafsi ilayk').",
     lesson: "Sleep is the minor transition of the soul. Entrusting your life to Allah grants restful sleep and peaceful dreams."
   },
@@ -298,8 +298,8 @@ const MasterKnowledge = [
     roman: "Subhaanal-ladhee yusabbihur-ra'du bi-hamdihi wal-malaa'ikatu min kheefatih.",
     translationUrdu: "پاک ہے وہ ذات جس کی تسبیح و حمد گرج کرتی ہے اور فرشتے بھی اس کے خوف سے اس کی تسبیح بیان کرتے ہیں۔",
     translationEnglish: "Glory be to Him Whom the thunder praises with glorification, and the angels out of reverence and awe of Him.",
-    reference: "Surah Ar-Ra'd (13:13) • Muwatta Malik (1801) • Sahih",
-    waqia: "Hazrat Abdullah ibn az-Zubayr (R.A) used to abandon conversations upon hearing thunder and recite this verse in profound awe of Allah's majestic power.",
+    reference: "Muwatta Malik (Book 56, Hadith 26) • Athar of Amir ibn Abdullah ibn az-Zubayr; wording taken from Surah Ar-Ra'd (13:13) [https://sunnah.com/malik/56/26]",
+    waqia: "Amir ibn Abdullah ibn az-Zubayr (son of Abdullah ibn az-Zubayr R.A) used to abandon conversations upon hearing thunder and recite these words in profound awe of Allah's majestic power.",
     lesson: "Transforms the startling crack of thunder into an act of divine awe and remembrance."
   },
   {
@@ -4853,11 +4853,11 @@ const AuthenticHadithRegistry = {
         reference: "Jami' at-Tirmidhi 2910 • Hasan Sahih"
       },
       {
-        num: 1987,
+        num: 1956,
         arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
         urdu: "اپنے بھائی کے سامنے تمہارا مسکرانا تمہارے لیے صدقہ ہے۔",
         english: "Your smiling in the face of your brother is charity for you.",
-        reference: "Jami' at-Tirmidhi 1987 • Hasan"
+        reference: "Jami' at-Tirmidhi 1956 • Hasan"
       }
     ]
   },
@@ -4867,11 +4867,11 @@ const AuthenticHadithRegistry = {
     author: "Imam Abu Dawood as-Sijistani (رحمه الله)",
     hadiths: [
       {
-        num: 1520,
+        num: 1479,
         arabic: "إِنَّ الدُّعَاءَ هُوَ الْعِبَادَةُ",
         urdu: "بے شک دعا ہی عبادت ہے۔",
         english: "Verily, supplication (Dua) is worship itself.",
-        reference: "Sunan Abi Dawood 1520 • Sahih"
+        reference: "Sunan Abi Dawood 1479 • Sahih"
       },
       {
         num: 4941,

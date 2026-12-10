@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.11.1";
-const SHELL_CACHE = "sukun-shell-v41";
+const SW_VERSION = "6.12.0";
+const SHELL_CACHE = "sukun-shell-v42";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -46,6 +46,7 @@ const SHELL_FILES = [
   "duas.html",
   "assets/css/style.css",
   "assets/css/polish.css",
+  "assets/css/font-fallback.css",
   "assets/js/surah-registry.js",
   "assets/js/surahs.js",
   "assets/js/main.js",

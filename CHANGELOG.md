@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 18): faster pages on every page, no page jumps, reference fixes
+- Fonts no longer block the first paint on all 22 pages; metric-matched fallback fonts (assets/css/font-fallback.css, from feat/ag-font-fallback) keep the text the same size while the real fonts load.
+- Page jumps removed: the header keeps room for the menu button, and pages whose main block is drawn by JavaScript (Jumu'ah, Khatam, Duas, Calendar, Nafl, Tajweed, Azkar, Routine, Prayer, 99 Names) hold that space from the start. The Names quiz score badge sits on its own line on phones.
+- References checked on sunnah.com: thunder Dua now cites Muwatta Malik 56:26 (athar of Amir ibn Abdullah ibn az-Zubayr, words from 13:13) instead of Malik 1801; sleeping Dua drops Bukhari 6313; Tirmidhi 1987 -> 1956 and Abu Dawood 1520 -> 1479 in the Hadith registry; azkar "Raditu billahi" Abu Dawood 1531 -> 5072; Abu Dawood 5090, 5084 and Tirmidhi 3604b added next to vol/page citations; drinking Dua adds Muslim 2028.
+- Test from feat/ag-tests-batch12: continuous Ayah audio, sleep timer, Hadith audio, backup round trip, Report a mistake, Friday line, Hifz hide.
+- Service worker v42.
+
 ## 2026-12-10 (batch 17.1): two follow-ups from the full suite
 - Khatam: when the reader is already past today's portion, the next portion starts after their page; a partial page keeps today's target.
 - Qibla: the dial starts from the first compass reading (no half-turn at start).

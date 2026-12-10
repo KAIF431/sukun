@@ -313,3 +313,6 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* On phones the score badge sits on its own line from the start, so it does not jump when the font loads. */
+@media (max-width: 480px) { .nq-modes { flex-basis: 100%; } }
