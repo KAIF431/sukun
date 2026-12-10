@@ -79,7 +79,7 @@ check('slimMonth rejects an error reply', P.slimMonth({ code: 400, data: 'Unable
 // ---- page and site wiring
 const html = fs.readFileSync(path.join(root, 'prayer.html'), 'utf8');
 ['prayerApp', 'prayerPlace', 'prayerDate', 'prayerHijri', 'prayerNextName', 'prayerNextAt', 'prayerCountdown', 'prayerList', 'prayerStatus',
-  'prayerForm', 'prayerCity', 'prayerGeoBtn', 'prayerMethod', 'prayerSchoolHanafi', 'prayerSchoolShafi', 'prayerHero', 'prayerEmpty', 'prayerChips']
+  'prayerForm', 'prayerCity', 'prayerGeoBtn', 'prayerMethod', 'prayerSchoolHanafi', 'prayerHero', 'prayerEmpty', 'prayerChips']
   .forEach(id => check(`prayer.html has #${id}`, html.includes(`id="${id}"`)));
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 check('home page links to prayer.html', index.includes('href="prayer.html"'));
@@ -94,13 +94,14 @@ check('location is rounded before it is sent', /Math\.round\(pos\.coords\.latitu
 check('first method is "India (standard method)" (AlAdhan method 1, unchanged maths)', P.METHODS[0][0] === 1 && P.METHODS[0][1] === 'India (standard method)' && /most Indian masjids/.test(P.METHODS[0][2]));
 check('every method has a region hint and a short explanation', P.METHODS.length === 6 && P.METHODS.every(m => m[1] && m[2]));
 check('India: India method + Hanafi Asr', JSON.stringify(P.regionDefaults('Asia/Kolkata')) === '{"method":1,"school":1}');
-check('Saudi Arabia: Umm al-Qura + Shafi\'i Asr', JSON.stringify(P.regionDefaults('Asia/Riyadh')) === '{"method":4,"school":0}');
+check('Saudi Arabia: Umm al-Qura + Hanafi Asr', JSON.stringify(P.regionDefaults('Asia/Riyadh')) === '{"method":4,"school":1}');
+check('Hanafi Asr in every region', ['Asia/Dubai','Africa/Cairo','Asia/Jakarta','Europe/London','America/Chicago',''].every(z => P.regionDefaults(z).school === 1));
 check('UAE: Gulf Region', P.regionDefaults('Asia/Dubai').method === 8);
 check('North America: ISNA; Europe: Muslim World League', P.regionDefaults('America/Chicago').method === 2 && P.regionDefaults('Europe/London').method === 3);
 check('unknown time zone falls back to the India method', P.regionDefaults('').method === 1);
 check('summary line reads well', P.settingsSummary(1, 1) === 'India (standard method) · Hanafi Asr' && P.settingsSummary(4, 0) === "Umm al-Qura · Shafi'i Asr", P.settingsSummary(1, 1));
 const phtml = fs.readFileSync(path.join(root, 'prayer.html'), 'utf8'), qhtml = fs.readFileSync(path.join(root, 'qibla.html'), 'utf8');
-check('Asr options carry region hints', /Hanafi <small>\(most of India\)<\/small>/.test(phtml) && /\(Kerala, Konkan, Arab countries\)/.test(phtml));
+check('Asr is Hanafi only (no other-school option)', /id="prayerSchoolHanafi"/.test(phtml) && !/prayerSchoolShafi/.test(phtml));
 check('settings sit in a "Calculation settings" disclosure with a summary', /<details class="prayer-advanced"/.test(phtml) && /id="prayerAdvSummary"/.test(phtml));
 check('moon sighting labels', /1 day behind Makkah \(India\)/.test(phtml) && />Same as Makkah</.test(phtml) && /Ramadan and Eid dates depend on local moon sighting\. Please confirm with your local masjid\./.test(phtml));
 const chips = h => [...h.matchAll(/data-city="([^"]+)">([^<]+)</g)].map(m => m[2]).join(',');

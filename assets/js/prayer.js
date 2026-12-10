@@ -31,12 +31,12 @@
   function regionDefaults(timeZone) {
     const z = String(timeZone || "");
     if (SOUTH_ASIA.includes(z)) return { method: 1, school: 1 };
-    if (z === "Asia/Riyadh") return { method: 4, school: 0 };
-    if (["Asia/Dubai", "Asia/Qatar", "Asia/Kuwait", "Asia/Bahrain", "Asia/Muscat"].includes(z)) return { method: 8, school: 0 };
-    if (z === "Africa/Cairo") return { method: 5, school: 0 };
+    if (z === "Asia/Riyadh") return { method: 4, school: 1 };
+    if (["Asia/Dubai", "Asia/Qatar", "Asia/Kuwait", "Asia/Bahrain", "Asia/Muscat"].includes(z)) return { method: 8, school: 1 };
+    if (z === "Africa/Cairo") return { method: 5, school: 1 };
     if (z.startsWith("America/")) return { method: 2, school: 1 };
     if (z.startsWith("Europe/")) return { method: 3, school: 1 };
-    if (["Asia/Kuala_Lumpur", "Asia/Jakarta", "Asia/Singapore", "Asia/Brunei"].includes(z)) return { method: 3, school: 0 };
+    if (["Asia/Kuala_Lumpur", "Asia/Jakarta", "Asia/Singapore", "Asia/Brunei"].includes(z)) return { method: 3, school: 1 };
     return { method: 1, school: 1 };
   }
   function deviceZone() {
@@ -200,7 +200,9 @@
     schoolShafi: $("prayerSchoolShafi"), hero: $("prayerHero"), empty: $("prayerEmpty"), chips: $("prayerChips")
   };
 
+  // Sukun follows the Hanafi madhab: Asr is always the Hanafi time, also for older saved settings.
   let settings = loadSettings();
+  if (settings) settings.school = 1;
   let today = null, tomorrow = null, tz = "", shownKey = "", timer = 0, runId = 0;
 
   // Older saved settings have no "custom" flag: treat them as chosen when they differ from the region default.
@@ -220,13 +222,13 @@
     const s = settings || REGION;
     els.method.value = String(s.method);
     els.schoolHanafi.checked = s.school !== 0;
-    els.schoolShafi.checked = s.school === 0;
+    if (els.schoolShafi) els.schoolShafi.checked = false;
     showChoice();
     if (s.address && document.activeElement !== els.city) els.city.value = s.address;
   }
 
   function showChoice() {
-    const method = +els.method.value || 1, school = els.schoolShafi.checked ? 0 : 1;
+    const method = +els.method.value || 1, school = 1;
     const m = METHODS.find(x => x[0] === method);
     if (els.methodHint) els.methodHint.textContent = m ? m[2] : "";
     if (els.advSummary) els.advSummary.textContent = settingsSummary(method, school);
@@ -324,7 +326,7 @@
   }
 
   function applySettings(next) {
-    settings = { ...(settings || {}), method: +els.method.value || 1, school: els.schoolShafi.checked ? 0 : 1, custom: customChosen, ...next };
+    settings = { ...(settings || {}), method: +els.method.value || 1, school: 1, custom: customChosen, ...next };
     saveSettings(settings);
     tz = "";
     refresh();
@@ -362,7 +364,7 @@
 
   function onChoice() { customChosen = true; showChoice(); if (settings) applySettings({}); }
   els.method.addEventListener("change", onChoice);
-  [els.schoolHanafi, els.schoolShafi].forEach(r => r.addEventListener("change", onChoice));
+  [els.schoolHanafi, els.schoolShafi].forEach(r => r && r.addEventListener("change", onChoice));
 
   // The Hijri date follows the reader's moon-sighting setting (hijri.js) when it is loaded.
   let lastNow = null;

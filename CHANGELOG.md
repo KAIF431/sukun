@@ -2,6 +2,9 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Asr is Hanafi everywhere
+- Prayer Times: Asr uses the Hanafi time in every region (Gulf, Egypt, South-East Asia included), also for older saved settings; the other-school Asr option is removed, as Sukun follows the Hanafi madhab only.
+
 ## 2026-12-10 (batch 23): professional finish
 - Home top is one night-sky block: the ribbon and header use the footer's deep teal with a white logo; the header turns white once the page scrolls.
 - One icon style: emoji in the Quran/Parah reader, Hasanat meters, Save buttons, toasts and voice search replaced with the site's teal line icons.
