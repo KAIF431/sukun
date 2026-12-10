@@ -11,7 +11,7 @@ if (start < 0 || end < start) { console.error('Roman Urdu block not found in mai
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(root, 'assets/js/urdu-roman-dict.js'), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(path.join(root, 'assets/js/urdu-roman-dict.js'), 'utf8'), ctx); vm.runInContext(fs.readFileSync(path.join(root, 'assets/js/urdu-roman-dict-2.js'), 'utf8'), ctx);
 vm.runInContext(main.slice(start, end) + `
 ensureUrduRomanDict();
 this.T = transliterateUrduToHinglish; this.C = cleanHadithUrdu;

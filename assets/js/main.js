@@ -1230,20 +1230,31 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => ensureUrduRomanDict());
   }, 3000));
 }
+// Two word lists: the hand-checked base list, then 11,000+ more words from the six Hadith books and the Quran.
+const URDU_ROMAN_DICT_FILES = [["SukunUrduRomanExtra", "assets/js/urdu-roman-dict.js"], ["SukunUrduRomanExtra2", "assets/js/urdu-roman-dict-2.js"]];
 function ensureUrduRomanDict() {
-  if (window.SukunUrduRomanExtra) {
-    if (!ensureUrduRomanDict.merged) { Object.assign(SukunUrduDictionary, window.SukunUrduRomanExtra); ensureUrduRomanDict.merged = true; }
-    return Promise.resolve(true);
+  // Merge whatever has arrived; the base list wins where both have a word.
+  const have = URDU_ROMAN_DICT_FILES.map(([g]) => !!window[g]).join();
+  if (ensureUrduRomanDict.merged !== have) {
+    Object.assign(SukunUrduDictionary, window.SukunUrduRomanExtra2 || {}, window.SukunUrduRomanExtra || {});
+    ensureUrduRomanDict.merged = have;
   }
+  if (URDU_ROMAN_DICT_FILES.every(([g]) => window[g])) return Promise.resolve(true);
   if (typeof document === "undefined") return Promise.resolve(false);
   if (!urduRomanDictPromise) {
-    urduRomanDictPromise = new Promise(resolve => {
+    const load = ([g, src]) => window[g] ? Promise.resolve(true) : new Promise(resolve => {
       const s = document.createElement("script");
-      s.src = "assets/js/urdu-roman-dict.js";
+      s.src = src;
       s.async = true;
-      s.onload = () => { ensureUrduRomanDict(); resolve(true); };
-      s.onerror = () => { urduRomanDictPromise = null; resolve(false); };
+      s.onload = () => resolve(true);
+      s.onerror = () => resolve(false);
       document.head.appendChild(s);
+    });
+    urduRomanDictPromise = Promise.all(URDU_ROMAN_DICT_FILES.map(load)).then(ok => {
+      if (ok.every(Boolean)) return ensureUrduRomanDict();
+      urduRomanDictPromise = null;
+      ensureUrduRomanDict();
+      return false;
     });
   }
   return urduRomanDictPromise;
@@ -1354,7 +1365,8 @@ function transliterateUrduToHinglish(urduText) {
     const word = token.trim();
     if (!/[؀-ۿ]/.test(word)) return word;
     const cleanWord = word.replace(/ٰ/g, "");
-    return romanizeUrduToken(cleanWord, word);
+    // A word listed with its dagger alif (منیٰ → Mina, not منی) is looked up as written first.
+    return (cleanWord !== word && urduRomanLookup(word)) || romanizeUrduToken(cleanWord, word);
   });
 
   // "کیا" is "kya" (what / did?) at the start of a clause and "kiya" (did) after a word;

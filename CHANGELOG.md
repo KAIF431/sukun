@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Big Urdu to Roman word list, follow-along translation
+- New word list assets/js/urdu-roman-dict-2.js: 11,482 more real Urdu words. They come from all 31,856 different words in the Urdu translations of Bukhari, Muslim, Abu Dawood, Tirmidhi, Nasa'i, Ibn Majah and the Quran (Jalandhry). Every word that appears at least twice was reviewed: 11,482 needed a correct spelling, 2,600 the letter rules already spelled right, and 716 were broken pieces or unclear words, left out rather than guessed. Words with two readings (محرم, الم, جدہ) are left to context.
+- Words in the word lists now cover 97.6% of every word in those books (94.8% before). Loaded quietly after the page settles; cached for offline.
+- Words written with a dagger alif are looked up as written first (منیٰ → Mina, not "mani").
+- Quran: while an Ayah plays, its translation (Roman Urdu, Urdu or English) is highlighted, and the page follows the recitation Ayah by Ayah.
+- CSS build 26, service worker shell v51. New test: urdu_roman_dict.
+
 ## 2026-12-10: Sunnah of the day, Islamic days line
 - Home: "Sunnah of the day" under Hadith of the Day. 28 small Sunnahs (eating, drinking, sleeping, Salaam, neighbours, guests, miswak, Duha...), one per day, each with its Sahih al-Bukhari or Sahih Muslim reference linked to sunnah.com (all checked there). English, Roman Urdu, and Listen in Urdu.
 - Home ribbon: a short line from 10 days before Islamic New Year, Ashura, Eid al-Fitr, the first ten days of Dhul Hijjah, the Day of Arafah and Eid al-Adha ("Day of Ashura is in 3 days"), linking to the calendar. It follows the moon-sighting setting. On phones it takes the Friday line's place on those days.

@@ -1182,6 +1182,10 @@ a.quick-card { text-decoration: none; color: inherit; }
 .parah-play-controls .parah-play-btn { padding: 8px 16px; font-size: 0.82rem; }
 .parah-play-controls .parah-stop-btn { padding: 7px 12px; font-size: 0.78rem; }
 .quran-ayah-card.is-playing { outline: 2px solid var(--gold-primary); outline-offset: 2px; background: rgba(14, 116, 144, 0.06); }
+/* While an Ayah plays, its translation (Roman Urdu, Urdu or English) is highlighted so the reader can follow along */
+.quran-ayah-card .roman-matlab-text, .quran-ayah-card .ayah-urdu-text, .quran-ayah-card .ayah-english-text { transition: background-color .3s, box-shadow .3s; border-radius: 8px; }
+.quran-ayah-card.is-playing .roman-matlab-text, .quran-ayah-card.is-playing .ayah-urdu-text, .quran-ayah-card.is-playing .ayah-english-text { background: #dff2f3; box-shadow: 0 0 0 6px #dff2f3; color: #0d2c3f; }
+@media (prefers-reduced-motion: reduce) { .quran-ayah-card .roman-matlab-text, .quran-ayah-card .ayah-urdu-text, .quran-ayah-card .ayah-english-text { transition: none; } }
 
 /* ---- Read aloud: only in a voice of the text's own language ---- */
 body:not(.has-ar-voice) .tts-ar,
@@ -2174,7 +2178,7 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 25; }
+:root { --sk-build: 26; }
 
 /* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
 .sk-side-rail-btn, .sk-side-more { display: none; }
