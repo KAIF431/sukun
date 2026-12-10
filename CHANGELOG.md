@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Anbiya (Stories of the Prophets), first batch
+- New page anbiya.html: the list of Prophets, and a reader for each (anbiya.html?p=<id>), in Roman Urdu, English and Urdu. Menu → Explore → Anbiya.
+- Hazrat Adam (AS) moved here from the preview (the old link forwards). New: Hazrat Nooh (AS) (8 parts, 28 Ayat, Bukhari 3339), Hazrat Hood (AS) (5 parts, 19 Ayat, Bukhari 1035), Hazrat Saleh (AS) (6 parts, 15 Ayat, Bukhari 3380).
+- Every story line only restates the Ayah or Hadith named under it; no Israiliyat, no names that are not in the Quran or Sahih Hadith (Nuh's son stays unnamed). Ayat: alquran.cloud (Uthmani, Jalandhry, Sahih International). Hadith: Sahih al-Bukhari, Urdu and English from hadith-api, linked to sunnah.com. Bukhari 4829 and 3377 were left out: the Urdu was shortened or added a name in brackets.
+- Duas from the Quran in the stories are marked "Quran ki Dua". At the end of a story: "Agla qissa" to the next Prophet. The list shows read / continue.
+- Each story loads only when opened. Service worker shell v52. Story test now checks every listed Prophet.
+
 ## 2026-12-10: Night mode
 - Settings → Night mode: a dark page in the same Ocean Teal, saved on the device and applied before the page paints, so there is no white flash. Every page and card follows; photos, the footer, the home night sky and the teal headings keep their own colours. The browser bar turns dark too.
 - Light mode is unchanged. Sphere still 60 fps in night mode.

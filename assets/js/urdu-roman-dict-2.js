@@ -7236,7 +7236,7 @@ window.SukunUrduRomanExtra2 = {
 "لگوائی":"lagwaai",
 "لگواتے":"lagwaate",
 "لگوانا":"lagwaana",
-"لگوں":"lagun",
+"لگوں":"lagoon",
 "لگےہیں":"lage hain",
 "لھیعہ":"Lahee'ah",
 "لہب":"Lahab",

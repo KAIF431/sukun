@@ -1,0 +1,78 @@
+// Sukun - Anbiya (Stories of the Prophets): the list of prophets, and the reader for one (?p=<id>).
+// Each story is its own file (assets/js/stories/<id>.js), loaded only when opened.
+(function () {
+  "use strict";
+  // In the order of the Quran's history. parts = chapters in the story file.
+  const LIST = [
+    { id: "adam", ar: "آدَم", parts: 9, name: { ro: "Hazrat Adam (AS)", en: "Prophet Adam (AS)", ur: "حضرت آدم علیہ السلام" },
+      tag: { ro: "Pehle insaan, aur tauba ka pehla qissa", en: "The first human, and the first story of Tawbah", ur: "پہلے انسان، اور توبہ کا پہلا قصہ" } },
+    { id: "nooh", ar: "نُوح", parts: 8, name: { ro: "Hazrat Nooh (AS)", en: "Prophet Nuh (AS)", ur: "حضرت نوح علیہ السلام" },
+      tag: { ro: "Saadhe nau sau saal ka sabr, aur badi kashti", en: "950 years of patience, and the great ship", ur: "ساڑھے نو سو سال کا صبر، اور بڑی کشتی" } },
+    { id: "hood", ar: "هُود", parts: 5, name: { ro: "Hazrat Hood (AS)", en: "Prophet Hud (AS)", ur: "حضرت ہود علیہ السلام" },
+      tag: { ro: "Taaqatwar qaum, aur saat raaton ki aandhi", en: "A mighty nation, and the wind of seven nights", ur: "طاقتور قوم، اور سات راتوں کی آندھی" } },
+    { id: "saleh", ar: "صَالِح", parts: 6, name: { ro: "Hazrat Saleh (AS)", en: "Prophet Salih (AS)", ur: "حضرت صالح علیہ السلام" },
+      tag: { ro: "Allah ki oontni", en: "The she-camel of Allah", ur: "اللہ کی اونٹنی" } }
+  ];
+  const UI = {
+    ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },
+    en: { title: "Stories of the Prophets", sub: "From the Quran and Sahih Hadith, with the reference under every line. With recitation and audio.", parts: "parts", read: "Read", cont: "Continue", done: "Finished", all: "All Prophets", next: "Next story", more: "More stories of the Prophets are on the way, in sha Allah." },
+    ur: { title: "انبیاء کے قصے", sub: "قرآن اور صحیح حدیث سے، ہر سطر کے حوالے کے ساتھ۔ تلاوت اور آواز کے ساتھ۔", parts: "حصے", read: "پڑھیے", cont: "جاری رکھیے", done: "پڑھ لیا", all: "سب انبیاء", next: "اگلا قصہ", more: "مزید انبیاء کے قصے جلد آ رہے ہیں، ان شاء اللہ۔" }
+  };
+  const LANG_KEY = "sukun_story_lang_v1";
+  const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const lang = () => { const l = read(LANG_KEY, "ro"); return UI[l] ? l : "ro"; };
+
+  const id = new URLSearchParams(location.search).get("p");
+  const idx = LIST.findIndex(x => x.id === id);
+  const indexEl = document.getElementById("anbiyaIndex"), app = document.getElementById("storyApp");
+
+  if (idx < 0) {
+    renderIndex();
+    indexEl.addEventListener("click", e => {
+      const b = e.target.closest("[data-lang]");
+      if (!b) return;
+      try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (err) {}
+      renderIndex();
+    });
+    return;
+  }
+
+  // ---------- one story ----------
+  const item = LIST[idx];
+  indexEl.hidden = true; app.hidden = false;
+  document.title = item.name.en + ": Stories of the Prophets — Sukun";
+  const back = document.getElementById("anbiyaBack");
+  const setBack = () => { const l = lang(); back.textContent = (l === "ur" ? "→ " : "← ") + UI[l].all; back.dir = l === "ur" ? "rtl" : "ltr"; };
+  setBack();
+  app.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(setBack, 0); });
+  const s = document.createElement("script");
+  s.src = "assets/js/stories/" + item.id + ".js?v=1";
+  s.onload = () => {
+    const nx = LIST[idx + 1];
+    if (window.SukunStory && nx) window.SukunStory.next = { href: "anbiya.html?p=" + nx.id, name: nx.name, label: { ro: UI.ro.next, en: UI.en.next, ur: UI.ur.next } };
+    const r = document.createElement("script"); r.src = "assets/js/story.js?v=2"; document.body.appendChild(r);
+  };
+  document.body.appendChild(s);
+
+  // ---------- the list ----------
+  function renderIndex() {
+    const l = lang(), u = UI[l], rtl = l === "ur";
+    document.getElementById("anbiyaTitle").textContent = u.title;
+    document.getElementById("anbiyaSub").textContent = u.sub;
+    ["anbiyaTitle", "anbiyaSub"].forEach(i => { const el = document.getElementById(i); el.dir = rtl ? "rtl" : "ltr"; el.lang = rtl ? "ur" : "en"; });
+    indexEl.classList.toggle("is-ur", rtl);
+    indexEl.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    document.getElementById("anbiyaList").innerHTML = LIST.map((x, i) => {
+      const pos = parseInt(read("sukun_story_pos_" + x.id + "_v1", "0"), 10) || 0;
+      const state = pos >= x.parts ? u.done : pos > 0 ? u.cont : u.read;
+      return `<a class="an-card${pos >= x.parts ? " is-done" : ""}" href="anbiya.html?p=${x.id}" dir="${rtl ? "rtl" : "ltr"}">
+        <span class="an-num">${i + 1}</span>
+        <span class="an-body"><span class="an-name"${rtl ? ' lang="ur"' : ""}>${esc(x.name[l])}</span>
+          <span class="an-tag"${rtl ? ' lang="ur"' : ""}>${esc(x.tag[l])}</span>
+          <span class="an-meta">${x.parts} ${esc(u.parts)} · <b>${esc(state)}</b></span></span>
+        <span class="an-ar" lang="ar" dir="rtl">${x.ar}</span></a>`;
+    }).join("");
+    const more = document.getElementById("anbiyaMore"); more.textContent = u.more; more.dir = rtl ? "rtl" : "ltr";
+  }
+})();

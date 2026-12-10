@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.19.0";
-const SHELL_CACHE = "sukun-shell-v51";
+const SW_VERSION = "6.20.0";
+const SHELL_CACHE = "sukun-shell-v52";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -29,6 +29,7 @@ const SHELL_FILES = [
   "prayer.html",
   "azkar.html",
   "asma.html",
+  "anbiya.html",
   "qibla.html",
   "khatam.html",
   "namaz.html",
@@ -51,6 +52,9 @@ const SHELL_FILES = [
   "assets/js/main.js",
   "assets/js/urdu-roman-dict.js",
   "assets/js/urdu-roman-dict-2.js",
+  "assets/js/anbiya.js",
+  "assets/js/story.js",
+  "assets/css/story.css",
   "assets/js/prayer.js",
   "assets/js/hijri.js",
   "assets/js/maghrib.js",

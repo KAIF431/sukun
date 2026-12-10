@@ -18,7 +18,7 @@ files.forEach(f => {
       const at = `ch${ci + 1}.${bi + 1}`;
       if (b.t === 'p') {
         ['en', 'ro', 'ur'].forEach(l => { if (!b[l]) bad.push(`${at} ${l}`); });
-        if (!/^(Al-|Ta-Ha|Sahih )/.test(b.ref || '')) bad.push(`${at} ref`);
+        if (!/^(Al-|Ta-Ha|Sahih |Hud |Nuh |Ash-|As-|An-)/.test(b.ref || '')) bad.push(`${at} ref`);
         if (/[؀-ۿ]/.test(b.ro.replace(/ﷺ/g, '')) || /[a-z]{3}/i.test(b.ur)) bad.push(`${at} script mix`);
       } else if (b.t === 'ayah') {
         const a = S.ayat[b.k];
@@ -38,7 +38,13 @@ const js = fs.readFileSync(path.join(root, 'assets/js/story.js'), 'utf8');
 check('Ayah cards play recitation from EveryAyah', /everyayah\.com\/data\//.test(js));
 check('Roman Urdu and Urdu are read by the Urdu voice from the Urdu text', /voiceLang = lang === "en" \? "en" : "ur"/.test(js) && /lang === "en" \? b\.en : b\.ur/.test(js));
 check('no Urdu voice → a clear note, never an English voice for Urdu', /stNoVoice/.test(js) && /\^ur\(\[-_\]\|\$\)/.test(js));
-const html = fs.readFileSync(path.join(root, 'preview/anbiya-adam/index.html'), 'utf8');
-check('preview page is noindex and loads the story', /name="robots" content="noindex"/.test(html) && /stories\/adam\.js/.test(html) && /story\.js/.test(html));
+const html = fs.readFileSync(path.join(root, 'anbiya.html'), 'utf8');
+check('Anbiya page loads the list and reader', /anbiya\.js/.test(html) && /id="storyApp"/.test(html) && /id="anbiyaList"/.test(html));
+const an = fs.readFileSync(path.join(root, 'assets/js/anbiya.js'), 'utf8');
+const listed = [...an.matchAll(/\{ id: "(\w+)", ar: "[^"]+", parts: (\d+)/g)].map(m => [m[1], +m[2]]);
+const bad = listed.filter(([id, n]) => { const w = {}; try { new Function('window', fs.readFileSync(path.join(root, 'assets/js/stories', id + '.js'), 'utf8'))(w); return w.SukunStory.chapters.length !== n || w.SukunStory.id !== id; } catch (e) { return true; } });
+check(`every listed prophet (${listed.length}) has its story file with the right number of parts`, listed.length === files.length && !bad.length, bad.join(', '));
+check('menu links to Anbiya', /"anbiya\.html"/.test(fs.readFileSync(path.join(root, 'assets/js/menu.js'), 'utf8')));
+check('old preview link sends readers to the new page', /anbiya\.html\?p=adam/.test(fs.readFileSync(path.join(root, 'preview/anbiya-adam/index.html'), 'utf8')));
 console.log(fail ? `\nSTORY CHECKS FAILED — ${pass} passed, ${fail} failed` : `\nALL STORY CHECKS PASSED — ${pass} passed, 0 failed`);
 process.exit(fail ? 1 : 0);

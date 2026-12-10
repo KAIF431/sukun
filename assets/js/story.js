@@ -54,7 +54,7 @@
     if (b.t === "ayah") {
       const a = S.ayat[b.k];
       return `<figure class="st-ayah${b.dua ? " is-dua" : ""}" data-i="${i}">
-        <div class="st-card-top"><span class="st-badge">${b.dua ? esc(t("dua")) : esc(t("quran"))}</span>
+        <div class="st-card-top"><span class="st-badge">${b.dua ? esc(S.duaLabel ? S.duaLabel[lang] : t("dua")) : esc(t("quran"))}</span>
           <button type="button" class="st-play" data-ayah="${esc(b.k)}" aria-label="${esc(t("play"))} ${esc(a.ref)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
         <p class="st-ar" lang="ar" dir="rtl">${esc(a.ar)}</p>
         <p class="st-tr" ${lang === "ur" ? 'dir="rtl" lang="ur"' : ""}>${esc(a[lang])}</p>
@@ -82,7 +82,8 @@
       `<button type="button" class="st-dot${i === part ? " is-on" : ""}${i < part ? " is-read" : ""}" data-go="${i}" aria-label="${esc(t("part"))} ${i + 1}: ${esc(c.title[lang])}"></button>`).join("");
     if (part >= n) {
       els.body.innerHTML = `<div class="st-done"><p class="st-done-mark" aria-hidden="true">✓</p><h2>${esc(t("done"))}</h2>
-        <button type="button" class="st-btn st-btn-primary" data-go="0">${esc(t("again"))}</button></div>`;
+        ${S.next ? `<a class="st-btn st-btn-primary st-next" href="${esc(S.next.href)}">${esc(S.next.label[lang])}: ${esc(S.next.name[lang])} ${lang === "ur" ? "←" : "→"}</a>` : ""}
+        <button type="button" class="st-btn${S.next ? "" : " st-btn-primary"}" data-go="0">${esc(t("again"))}</button></div>`;
     } else {
       const ch = S.chapters[part];
       els.body.innerHTML = `

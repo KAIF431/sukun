@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
 let pass = 0, fail = 0;
 const check = (n, ok, info) => { ok ? pass++ : fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}${ok || !info ? '' : '  → ' + info}`); };
-const pages = fs.readdirSync(root).filter(f => f.endsWith('.html')).concat(['preview/anbiya-adam/index.html']);
+const pages = fs.readdirSync(root).filter(f => f.endsWith('.html'));
 const miss = pages.filter(f => !fs.readFileSync(path.join(root, f), 'utf8').includes("getItem('sukun_dark_v1')==='1')document.documentElement.classList.add('sk-dark')"));
 check(`every page (${pages.length}) turns night mode on before it paints`, !miss.length, miss.join(', '));
 const st = fs.readFileSync(path.join(root, 'assets/js/settings.js'), 'utf8');
