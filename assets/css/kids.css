@@ -204,3 +204,11 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* The letter and Surah grids are drawn by kids.js; hold their space so the sections below do not jump. */
+#kidsAlphaGrid:empty { min-height: 438px; }
+#kidsSurahGrid:empty { min-height: 212px; }
+@media (max-width: 780px) {
+  #kidsAlphaGrid:empty { min-height: 773px; }
+  #kidsSurahGrid:empty { min-height: 593px; }
+}

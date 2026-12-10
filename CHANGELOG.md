@@ -2,6 +2,12 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10 (batch 18.1): one less file per page, repo clean-up
+- The fallback font rules now live at the end of polish.css instead of a separate font-fallback.css, so every page makes one less render-blocking request (it cost about 0.7 s of first paint on a slow phone network on About, Hajj, Namaz, Privacy, Ramadan and Zakat). The CSS order is unchanged.
+- Fixed a batch 18 slip: the fallback font rules had switched Arabic text from Amiri Quran back to plain Amiri on every page, which also downloaded 128 KB of extra font before the first paint. Arabic is Amiri Quran again. Service worker v44.
+- Kids Corner: the letter and Surah grids hold their space before kids.js fills them, so the Kalima section no longer jumps.
+- Removed files the site never uses: docs/crisis_helpline_reference.md (the site shows no helpline numbers), assets/icons/icon-full.svg and assets/icons/icon-maskable.svg (the PNG icons are the ones in use).
+
 ## 2026-12-10 (batch 18): faster pages on every page, no page jumps, reference fixes
 - Fonts no longer block the first paint on all 22 pages; metric-matched fallback fonts (assets/css/font-fallback.css, from feat/ag-font-fallback) keep the text the same size while the real fonts load.
 - Page jumps removed: the header keeps room for the menu button, and pages whose main block is drawn by JavaScript (Jumu'ah, Khatam, Duas, Calendar, Nafl, Tajweed, Azkar, Routine, Prayer, 99 Names) hold that space from the start. The Names quiz score badge sits on its own line on phones.

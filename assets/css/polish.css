@@ -1895,3 +1895,159 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 .azkar-body a:focus-visible,.azkar-body button:focus-visible,.azkar-body input:focus-visible,.azkar-body summary:focus-visible{outline:3px solid #087f8c;outline-offset:2px}
 .azkar-reset,.azkar-num,.azkar-credit a,.today-dua-more,.today-dua-img{color:#0d5c75}
 .azkar-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ==========================================================================
+   SUKUN — Metric-Matched Font Fallbacks (assets/css/font-fallback.css)
+   Eliminates CLS when non-blocking Google Fonts load and swap.
+   Measured directly in Chromium against local system fonts (Arial / Georgia / Times New Roman).
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial');
+  size-adjust: 103.59%;
+  ascent-override: 100.40%;
+  descent-override: 21.24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  src: local('Times New Roman');
+  size-adjust: 97.38%;
+  ascent-override: 94.48%;
+  descent-override: 29.78%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cinzel Fallback';
+  src: local('Georgia');
+  size-adjust: 108.42%;
+  ascent-override: 90.39%;
+  descent-override: 34.13%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Amiri Fallback';
+  src: local('Times New Roman');
+  size-adjust: 103.04%;
+  ascent-override: 108.70%;
+  descent-override: 61.14%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Amiri Quran Fallback';
+  src: local('Times New Roman');
+  size-adjust: 103.04%;
+  ascent-override: 176.63%;
+  descent-override: 61.14%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Aref Ruqaa Fallback';
+  src: local('Arial');
+  size-adjust: 86.44%;
+  ascent-override: 102.96%;
+  descent-override: 25.45%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', Arial, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
+  --font-brand: 'Cinzel', 'Cinzel Fallback', Georgia, serif;
+  --font-heading: 'Cinzel', 'Cinzel Fallback', Georgia, serif;
+  --font-arabic: 'Amiri Quran', 'Amiri Quran Fallback', 'Amiri', serif;
+  --font-quran: 'Amiri Quran', 'Amiri Quran Fallback', 'Amiri', 'Amiri Fallback', serif;
+  --font-logo-ar: 'Aref Ruqaa', 'Aref Ruqaa Fallback', 'Amiri', serif;
+}
+
+/* Header & Footer calligraphic logo uses raw "Aref Ruqaa" in polish.css,
+   and .routine-ar uses raw 'Amiri Quran' in routine.css.
+   Also reserve 44px inside .doc-header before menu.js appends the 44px menu button so <main> never shifts down. */
+.brand-logo.sk-logo .brand-arabic,
+.sk-footer-ar {
+  font-family: var(--font-logo-ar);
+}
+.routine-ar {
+  font-family: var(--font-quran);
+}
+.doc-header .brand-logo.sk-logo {
+  min-height: 44px;
+}
+
+/* Lock dynamic/defer list containers on first paint so footer & lower sections stay stable (CLS < 0.05) */
+#asmaApp .asma-chips:empty {
+  min-height: 76px;
+}
+#asmaApp .asma-3d:not([hidden]) {
+  min-height: clamp(440px, 74vh, 700px);
+}
+#asmaApp .asma-3d:empty:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+#prayerHero[hidden] + #prayerEmpty[hidden] + #prayerStatus:empty {
+  display: block;
+  visibility: hidden;
+  min-height: 89px;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 400px) {
+  #prayerHero[hidden] + #prayerEmpty[hidden] + #prayerStatus:empty {
+    min-height: 115px;
+  }
+}
+#hijriEvents:empty {
+  min-height: 410px;
+}
+@media (max-width: 400px) {
+  #hijriEvents:empty {
+    min-height: 436px;
+  }
+}
+#azkarApp #todayDua:empty[hidden] {
+  display: block;
+  visibility: hidden;
+  min-height: 422px;
+  margin: 0;
+}
+@media (min-width: 700px) {
+  #azkarApp #todayDua:empty[hidden] {
+    min-height: 296px;
+  }
+}
+#azkarList:empty,
+#routineTimeline:empty {
+  min-height: 120vh;
+}
+
+/* Khatam, Duas and Calendar draw their main block with JavaScript; hold the space so the footer does not jump. */
+#khatamSetup[hidden] + #khatamToday[hidden] {
+  display: block !important;
+  visibility: hidden;
+  min-height: 100vh;
+}
+#duasList:empty {
+  min-height: 120vh;
+}
+#calGrid:empty {
+  min-height: min(88.6vw, 480px);
+}
+
+/* Nafl, Tajweed and the Names quiz also draw their main block with JavaScript. */
+#naflList:empty,
+#tajRulesGrid:empty {
+  min-height: 120vh;
+}
+#nqQuizPanel:empty {
+  min-height: 520px;
+}
+@media (max-width: 600px) {
+  #calTodayLine { min-height: 51px; }
+}
