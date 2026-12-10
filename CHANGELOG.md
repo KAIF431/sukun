@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-10: Stories of the Prophets preview (Hazrat Adam AS)
+- Preview page preview/anbiya-adam/ (noindex): the story of Hazrat Adam (AS) in 9 short parts, one part at a time with a "Next part" button, in Roman Urdu, English or Urdu (choice and place are remembered).
+- 22 Quran Ayah cards (Uthmani Arabic; Urdu Jalandhry; English Sahih International; Roman Urdu from the site's Urdu-to-Roman engine), each with the qari's recitation. 3 Sahih al-Bukhari Hadith cards (3326, 3409, 3335) with sunnah.com links; the chain of narrators folds away.
+- Story lines only restate the Ayah or Hadith named under them; nothing from outside the Quran and Sahih Hadith.
+- "Listen to this part" plays the recitation of each Ayah and reads the story with the device's own voice: the Urdu voice reads the Urdu text in Roman Urdu and Urdu modes, the English voice in English. The line being read is highlighted.
+- 43 new words in the Urdu-to-Roman word list. New test: tests/story_verification.js.
+
 ## 2026-12-10 (batch 24): header B, smooth sphere, phone tab bar, sleep search
 - Header B (owner's pick) on every page: logo left; a search pill, the next-prayer chip (from the month saved on this device) and Saved on the right. On phones the search is an icon and the prayer chip hides. The home keeps its Bismillah/Hijri/Jumu'ah strip.
 - 99 Names sphere: the steady spin is now a CSS animation on its own layer (off the main thread), the cards are placed once and the sphere fades in as one piece (no 99 fly-in animations), the size is measured only on resize, lighter card shadows, and the sphere is built in an idle moment. At 4x CPU throttle on a 390px phone: spinning went from 36-59 fps with up to 1.5 s of long tasks to a steady 60 fps with none; the start went from 13-33 fps to 43-55 fps.
