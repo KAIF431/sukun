@@ -27,7 +27,11 @@
     { id: "ayyub", ar: "أَيُّوب", parts: 3, name: { ro: "Hazrat Ayyub (AS)", en: "Prophet Ayyub (AS)", ur: "حضرت ایوب علیہ السلام" },
       tag: { ro: "Takleef mein sabr, aur qubool hui dua", en: "Patience in hardship, and a Dua that was answered", ur: "تکلیف میں صبر، اور قبول ہوئی دعا" } },
     { id: "shuaib", ar: "شُعَيْب", parts: 5, name: { ro: "Hazrat Shuaib (AS)", en: "Prophet Shuaib (AS)", ur: "حضرت شعیب علیہ السلام" },
-      tag: { ro: "Imaandaar naap tol, aur \"meri taufeeq sirf Allah se\"", en: "Honest measure, and \"my success is only through Allah\"", ur: "ایماندار ناپ تول، اور ”میری توفیق صرف اللہ سے“" } }
+      tag: { ro: "Imaandaar naap tol, aur \"meri taufeeq sirf Allah se\"", en: "Honest measure, and \"my success is only through Allah\"", ur: "ایماندار ناپ تول، اور ”میری توفیق صرف اللہ سے“" } },
+    { id: "musa", ar: "مُوسَىٰ", parts: 15, name: { ro: "Hazrat Musa (AS)", en: "Prophet Musa (AS)", ur: "حضرت موسیٰ علیہ السلام" },
+      tag: { ro: "Kaleemullah: darya, asa, aur phata hua samandar", en: "Kalimullah: the river, the staff, and the parted sea", ur: "کلیم اللہ: دریا، عصا، اور پھٹا ہوا سمندر" } },
+    { id: "harun", ar: "هَارُون", parts: 3, name: { ro: "Hazrat Harun (AS)", en: "Prophet Harun (AS)", ur: "حضرت ہارون علیہ السلام" },
+      tag: { ro: "Woh bhai jo Musa (AS) ke saath khade rahe", en: "The brother who stood by Musa (AS)", ur: "وہ بھائی جو موسیٰ علیہ السلام کے ساتھ کھڑے رہے" } }
   ];
   const UI = {
     ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },

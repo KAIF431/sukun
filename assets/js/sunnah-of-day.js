@@ -63,7 +63,8 @@
   const ANBIYA = [["adam", "Hazrat Adam (AS)", 9], ["nooh", "Hazrat Nooh (AS)", 8], ["hood", "Hazrat Hood (AS)", 5],
     ["saleh", "Hazrat Saleh (AS)", 6], ["ibrahim", "Hazrat Ibrahim (AS)", 12], ["lut", "Hazrat Lut (AS)", 6],
     ["ismail", "Hazrat Ismail (AS)", 7], ["ishaq", "Hazrat Ishaq (AS)", 4], ["yaqub", "Hazrat Yaqub (AS)", 5],
-    ["yusuf", "Hazrat Yusuf (AS)", 12], ["ayyub", "Hazrat Ayyub (AS)", 3], ["shuaib", "Hazrat Shuaib (AS)", 5]];
+    ["yusuf", "Hazrat Yusuf (AS)", 12], ["ayyub", "Hazrat Ayyub (AS)", 3], ["shuaib", "Hazrat Shuaib (AS)", 5],
+    ["musa", "Hazrat Musa (AS)", 15], ["harun", "Hazrat Harun (AS)", 3]];
   window.SukunAnbiyaHome = ANBIYA;
   const an = document.getElementById("anbiyaHome");
   if (an) {

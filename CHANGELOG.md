@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Anbiya, fourth batch
+- Hazrat Musa (AS): 15 parts, 82 Ayat from Al-Qasas, Ta-Ha, Ash-Shu'ara, Al-A'raf, Yunus, Al-Baqarah and Al-Kahf. From the river to Madyan, the fire at Tuwa, the staff, the magicians, the parted sea, Firaun's end, the calf, "show me Yourself", and Al-Khidr. Hadith: Bukhari 2004 (Ashura) and 3401 (Musa and Al-Khidr, folded as a long Hadith).
+- Hazrat Harun (AS): 3 parts, 11 Ayat, Bukhari 4416.
+- The home Anbiya card now counts 14 stories. Service worker shell v56.
+
 ## 2026-12-11: Honest search, and Anbiya on the home page
 - Search no longer falls back to Dua-e-Yunus when nothing matches (e.g. "rajab ki dua"). It now says "No exact match", and offers the right guide page (Janaza, Zakat, How to pray, Nafl, Hajj, Calendar, Azkar) and the closest verified Duas.
 - New Duas: Rajab (Mishkat al-Masabih 1369, clearly labelled weak, Da'if), the new moon (Tirmidhi 3451), Laylatul Qadr (Tirmidhi 3513) and sneezing (Bukhari 6224). Also on the Duas page.
