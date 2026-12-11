@@ -2,6 +2,12 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Anbiya, sixth batch
+- Hazrat Ilyas (AS): 2 parts, 10 Ayat (As-Saffat, Al-An'am).
+- Hazrat Al-Yasa and Dhul-Kifl (AS): 1 part, 4 Ayat. The Quran gives little detail about them, and the story says no more than it does.
+- Hazrat Yunus (AS): 4 parts, 16 Ayat (As-Saffat, Al-Anbiya, Al-Qalam, Yunus), with the Dua from inside the fish. Hadith: Bukhari 3416.
+- The home Anbiya card now counts 19 stories. Service worker shell v58.
+
 ## 2026-12-11: Anbiya, fifth batch
 - Hazrat Dawud (AS): 5 parts, 17 Ayat (Al-Baqarah, Saba', Sad, Al-Isra, Al-Anbiya). Jalut, the Zabur, soft iron, the two who climbed the wall, and the best prayer and fast. Hadith: Bukhari 3417, 2072, 1131.
 - Hazrat Sulaiman (AS): 6 parts, 26 Ayat (Al-Anbiya, An-Naml, Sad, Saba'). The field case, the wind and the jinn, the valley of the ants, the hoopoe and the queen of Saba, the throne, and his staff.

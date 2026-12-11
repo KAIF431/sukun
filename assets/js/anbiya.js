@@ -35,7 +35,13 @@
     { id: "dawud", ar: "دَاوُود", parts: 5, name: { ro: "Hazrat Dawud (AS)", en: "Prophet Dawud (AS)", ur: "حضرت داؤد علیہ السلام" },
       tag: { ro: "Zaboor, narm loha, aur insaaf wala faisla", en: "The Zabur, soft iron, and a fair judge", ur: "زبور، نرم لوہا، اور انصاف والا فیصلہ" } },
     { id: "sulaiman", ar: "سُلَيْمَان", parts: 6, name: { ro: "Hazrat Sulaiman (AS)", en: "Prophet Sulaiman (AS)", ur: "حضرت سلیمان علیہ السلام" },
-      tag: { ro: "Cheenti, hudhud, aur shukr guzaar baadshah", en: "The ant, the hoopoe, and a grateful king", ur: "چیونٹی، ہدہد، اور شکر گزار بادشاہ" } }
+      tag: { ro: "Cheenti, hudhud, aur shukr guzaar baadshah", en: "The ant, the hoopoe, and a grateful king", ur: "چیونٹی، ہدہد، اور شکر گزار بادشاہ" } },
+    { id: "ilyas", ar: "إِلْيَاس", parts: 2, name: { ro: "Hazrat Ilyas (AS)", en: "Prophet Ilyas (AS)", ur: "حضرت الیاس علیہ السلام" },
+      tag: { ro: "Qaum ko Baal se Allah ki taraf bulaya", en: "He called his people back from Ba'l", ur: "قوم کو بعل سے اللہ کی طرف بلایا" } },
+    { id: "alyasa", ar: "اليَسَع · ذُو الكِفْل", parts: 1, name: { ro: "Hazrat Al-Yasa aur Dhul-Kifl (AS)", en: "Al-Yasa and Dhul-Kifl (AS)", ur: "حضرت الیسع اور ذوالکفل علیہما السلام" },
+      tag: { ro: "Sabr wale, nek, aur behtareen logon mein", en: "Patient, righteous, and among the best", ur: "صبر والے، نیک، اور بہترین لوگوں میں" } },
+    { id: "yunus", ar: "يُونُس", parts: 4, name: { ro: "Hazrat Yunus (AS)", en: "Prophet Yunus (AS)", ur: "حضرت یونس علیہ السلام" },
+      tag: { ro: "Machhli ke pet se pukaar", en: "The call from inside the fish", ur: "مچھلی کے پیٹ سے پکار" } }
   ];
   const UI = {
     ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },

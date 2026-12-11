@@ -65,7 +65,8 @@
     ["ismail", "Hazrat Ismail (AS)", 7], ["ishaq", "Hazrat Ishaq (AS)", 4], ["yaqub", "Hazrat Yaqub (AS)", 5],
     ["yusuf", "Hazrat Yusuf (AS)", 12], ["ayyub", "Hazrat Ayyub (AS)", 3], ["shuaib", "Hazrat Shuaib (AS)", 5],
     ["musa", "Hazrat Musa (AS)", 15], ["harun", "Hazrat Harun (AS)", 3],
-    ["dawud", "Hazrat Dawud (AS)", 5], ["sulaiman", "Hazrat Sulaiman (AS)", 6]];
+    ["dawud", "Hazrat Dawud (AS)", 5], ["sulaiman", "Hazrat Sulaiman (AS)", 6],
+    ["ilyas", "Hazrat Ilyas (AS)", 2], ["alyasa", "Hazrat Al-Yasa aur Dhul-Kifl (AS)", 1], ["yunus", "Hazrat Yunus (AS)", 4]];
   window.SukunAnbiyaHome = ANBIYA;
   const an = document.getElementById("anbiyaHome");
   if (an) {
