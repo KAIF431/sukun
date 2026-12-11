@@ -31,7 +31,11 @@
     { id: "musa", ar: "مُوسَىٰ", parts: 15, name: { ro: "Hazrat Musa (AS)", en: "Prophet Musa (AS)", ur: "حضرت موسیٰ علیہ السلام" },
       tag: { ro: "Kaleemullah: darya, asa, aur phata hua samandar", en: "Kalimullah: the river, the staff, and the parted sea", ur: "کلیم اللہ: دریا، عصا، اور پھٹا ہوا سمندر" } },
     { id: "harun", ar: "هَارُون", parts: 3, name: { ro: "Hazrat Harun (AS)", en: "Prophet Harun (AS)", ur: "حضرت ہارون علیہ السلام" },
-      tag: { ro: "Woh bhai jo Musa (AS) ke saath khade rahe", en: "The brother who stood by Musa (AS)", ur: "وہ بھائی جو موسیٰ علیہ السلام کے ساتھ کھڑے رہے" } }
+      tag: { ro: "Woh bhai jo Musa (AS) ke saath khade rahe", en: "The brother who stood by Musa (AS)", ur: "وہ بھائی جو موسیٰ علیہ السلام کے ساتھ کھڑے رہے" } },
+    { id: "dawud", ar: "دَاوُود", parts: 5, name: { ro: "Hazrat Dawud (AS)", en: "Prophet Dawud (AS)", ur: "حضرت داؤد علیہ السلام" },
+      tag: { ro: "Zaboor, narm loha, aur insaaf wala faisla", en: "The Zabur, soft iron, and a fair judge", ur: "زبور، نرم لوہا، اور انصاف والا فیصلہ" } },
+    { id: "sulaiman", ar: "سُلَيْمَان", parts: 6, name: { ro: "Hazrat Sulaiman (AS)", en: "Prophet Sulaiman (AS)", ur: "حضرت سلیمان علیہ السلام" },
+      tag: { ro: "Cheenti, hudhud, aur shukr guzaar baadshah", en: "The ant, the hoopoe, and a grateful king", ur: "چیونٹی، ہدہد، اور شکر گزار بادشاہ" } }
   ];
   const UI = {
     ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },
