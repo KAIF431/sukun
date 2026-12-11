@@ -268,8 +268,8 @@ const MasterKnowledge = [
     id: "dua-safar",
     title: "Traveling & Boarding a Vehicle (Safar Ki Dua / Sawari Ki Dua)",
     category: "Travel & Protection",
-    phrases: ["safar ki dua", "sawari ki dua", "traveling dua", "journey dua", "car me baithne", "flight dua", "gadi chalane"],
-    keywords: ["safar", "sawari", "travel", "journey", "trip", "car", "flight", "plane", "train", "sakh-khara"],
+    phrases: ["safar ki dua", "sawari ki dua", "traveling dua", "journey dua", "car me baithne", "flight dua", "gadi chalane", "gaadi mein baithne", "gadi me baithne", "gaadi me baithne", "sawari par baithne", "bus mein baithne"],
+    keywords: ["safar", "sawari", "travel", "journey", "trip", "car", "flight", "plane", "train", "sakh-khara", "gaadi", "gadi", "bus", "vehicle"],
     arabic: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",
     roman: "Subhaanal-ladhee sakh-khara lanaa haadhaa wa maa kunnaa lahoo muqrineen, wa innaa ilaa Rabbinaa lamunqaliboon.",
     translationUrdu: "پاک ہے وہ ذات جس نے اس سواری کو ہمارے تابع کر دیا حالانکہ ہم اس پر قابو پانے کی طاقت نہیں رکھتے تھے، اور بے شک ہم اپنے رب ہی کی طرف لوٹ کر جانے والے ہیں۔",
@@ -305,6 +305,70 @@ const MasterKnowledge = [
     reference: "Muwatta Malik (Book 56, Hadith 26) • Athar of Amir ibn Abdullah ibn az-Zubayr; wording taken from Surah Ar-Ra'd (13:13) [https://sunnah.com/malik/56/26]",
     waqia: "Amir ibn Abdullah ibn az-Zubayr (son of Abdullah ibn az-Zubayr R.A) used to abandon conversations upon hearing thunder and recite these words in profound awe of Allah's majestic power.",
     lesson: "Transforms the startling crack of thunder into an act of divine awe and remembrance."
+  },
+  {
+    id: "dua-rajab",
+    title: "When Rajab Begins (Rajab Ki Dua)",
+    category: "Islamic Months",
+    phrases: ["rajab ki dua", "rajab dua", "rajab ka chand", "rajab shuru", "rajab aur shaban", "rajab shaban", "shaban ki dua", "sha'ban ki dua", "ballighna ramadan", "barik lana fi rajab"],
+    keywords: ["rajab", "shaban", "sha'ban", "ballighna", "barik"],
+    counsel: "This Dua for Rajab is narrated from Anas (RA): when Rajab began, the Prophet ﷺ would say it. Scholars, including Al-Albani, graded its chain weak (Da'if). Hanafi scholars allow reciting a Dua from a weak narration for its virtue, as long as it is not treated as a proven Sunnah.",
+    arabic: "اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ",
+    roman: "Allaahumma baarik lanaa fee Rajabin wa Sha'baana, wa ballighnaa Ramadaan.",
+    translationUrdu: "اے اللہ! ہمارے لیے رجب اور شعبان میں برکت دے، اور ہمیں رمضان تک پہنچا۔",
+    matlab: "Ae Allah! Hamare liye Rajab aur Shaban mein barakat de, aur hamein Ramazan tak pahuncha.",
+    translationEnglish: "O Allah, bless us in Rajab and Sha'ban, and bring us to Ramadan.",
+    reference: "Mishkat al-Masabih (1369), from Al-Bayhaqi's Ad-Da'awat al-Kabir • graded weak (Da'if) by Al-Albani [https://sunnah.com/mishkat:1369]",
+    waqia: "Anas (RA) said that when Rajab came, the Messenger of Allah ﷺ would say: 'O Allah, bless us in Rajab and Sha'ban, and bring us to Ramadan.' (Mishkat al-Masabih 1369, graded weak.)",
+    lesson: "Rajab is one of the four sacred months. Begin preparing your heart for Ramadan early."
+  },
+  {
+    id: "dua-naya-chand",
+    title: "On Seeing the New Moon (Naya Chand Dekhne Ki Dua)",
+    category: "Islamic Months",
+    phrases: ["chand dekhne", "chaand dekhne", "naya chand", "naya chaand", "new moon", "crescent moon", "hilal dua", "ramadan ka chand", "eid ka chand", "pehli ka chand"],
+    keywords: ["chand", "chaand", "hilal", "crescent", "moon", "ahlilhu"],
+    counsel: "When the Prophet ﷺ saw the new crescent moon, he would say this Dua (Jami' at-Tirmidhi 3451, graded Sahih by Al-Albani). It is said at the start of every Islamic month, including Ramadan and Eid.",
+    arabic: "اللَّهُمَّ أَهْلِلْهُ عَلَيْنَا بِالْيُمْنِ وَالإِيمَانِ وَالسَّلاَمَةِ وَالإِسْلاَمِ رَبِّي وَرَبُّكَ اللَّهُ",
+    roman: "Allaahumma ahlilhu 'alainaa bil-yumni wal-eemaan, was-salaamati wal-Islaam. Rabbee wa rabbukallaah.",
+    translationUrdu: "اے اللہ! مبارک کر ہمیں یہ چاند، برکت اور ایمان اور سلامتی اور اسلام کے ساتھ، ( اے چاند! ) میرا اور تمہارا رب اللہ ہے۔",
+    matlab: "Ae Allah! Yeh chaand hum par barakat, imaan, salamati aur Islam ke saath nikaal. (Ae chaand!) Mera aur tera Rabb Allah hai.",
+    translationEnglish: "O Allah, bring it over us with blessing and faith, and security and Islam. My Lord and your Lord is Allah.",
+    reference: "Jami' at-Tirmidhi (3451) • graded Sahih by Al-Albani [https://sunnah.com/tirmidhi:3451]",
+    waqia: "Talhah bin 'Ubaidullah (RA) narrated that whenever the Prophet ﷺ saw the crescent moon, he would say this Dua.",
+    lesson: "Every new month is a gift. Begin it by remembering that the moon and you share one Lord."
+  },
+  {
+    id: "dua-laylatul-qadr",
+    title: "Laylatul Qadr (Shab-e-Qadr Ki Dua)",
+    category: "Ramadan",
+    phrases: ["laylatul qadr", "lailatul qadr", "laylat al qadr", "shab e qadr", "shab-e-qadr", "shabe qadr", "shab e qadar", "qadr ki raat", "night of power", "odd nights", "taaq raaten"],
+    keywords: ["qadr", "qadar", "laylatul", "lailatul", "afuwwun", "afw"],
+    counsel: "'Aishah (RA) asked the Prophet ﷺ what to say if she knew which night was Laylatul Qadr. He taught her this Dua (Jami' at-Tirmidhi 3513, graded Sahih by Al-Albani).",
+    arabic: "اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+    roman: "Allaahumma innaka 'Afuwwun Kareemun, tuhibbul-'afwa fa'fu 'annee.",
+    translationUrdu: "اے اللہ! تو عفو و درگزر کرنے والا مہربان ہے، اور عفو و درگزر کرنے کو تو پسند کرتا ہے، اس لیے تو ہمیں معاف و درگزر کر دے۔",
+    matlab: "Ae Allah! Tu bahut maaf karne wala, kareem hai, maaf karna pasand karta hai, to mujhe maaf kar de.",
+    translationEnglish: "O Allah, indeed You are Pardoning, Generous, You love pardon, so pardon me.",
+    reference: "Jami' at-Tirmidhi (3513) • graded Sahih by Al-Albani [https://sunnah.com/tirmidhi:3513]",
+    waqia: "'Aishah (RA) said: 'O Messenger of Allah, if I know which night is Laylatul Qadr, what should I say in it?' He said: 'Say: O Allah, You are Pardoning, Generous, You love pardon, so pardon me.'",
+    lesson: "On the greatest night of the year, the Prophet ﷺ taught us to ask for one thing above all: Allah's pardon."
+  },
+  {
+    id: "dua-chheenk",
+    title: "When You Sneeze (Chheenk Aane Par)",
+    category: "Daily Sunnah & Etiquette",
+    phrases: ["chheenk", "chheenk aane", "chhink", "chheenk ki dua", "sneeze", "sneezing", "yarhamukallah", "yarhamuk allah", "alhamdulillah sneeze"],
+    keywords: ["chheenk", "chhink", "chheink", "sneeze", "sneezing", "sneezes", "yarhamukallah"],
+    counsel: "The Prophet ﷺ taught three short phrases for a sneeze (Sahih al-Bukhari 6224): the one who sneezes says Al-hamdu lillaah; the one who hears says Yarhamukallaah; and the one who sneezed answers Yahdeekumullaahu wa yuslihu baalakum.",
+    arabic: "الْحَمْدُ لِلَّهِ، يَرْحَمُكَ اللَّهُ، يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+    roman: "Al-hamdu lillaah. (Reply:) Yarhamukallaah. (Answer:) Yahdeekumullaahu wa yuslihu baalakum.",
+    translationUrdu: "سب تعریف اللہ کے لیے ہے۔ (جواب:) اللہ تم پر رحم کرے۔ (جواب کا جواب:) اللہ تمہیں ہدایت دے اور تمہارا حال درست کرے۔",
+    matlab: "Sab tareef Allah ke liye hai. (Jawab:) Allah tum par rehem kare. (Jawab ka jawab:) Allah tumhein hidayat de aur tumhara haal durust kare.",
+    translationEnglish: "All praise is for Allah. (Reply:) May Allah have mercy on you. (Answer:) May Allah guide you and set your affairs right.",
+    reference: "Sahih al-Bukhari (6224) [https://sunnah.com/bukhari:6224]",
+    waqia: "Abu Hurairah (RA) narrated that the Prophet ﷺ said: 'If any of you sneezes, he should say Al-hamdu lillaah, and his brother or companion should say to him Yarhamukallaah. When he says Yarhamukallaah, the one who sneezed should say Yahdeekumullaahu wa yuslihu baalakum.'",
+    lesson: "Even a sneeze becomes worship and a kindness between two Muslims."
   },
   {
     id: "dua-roza-kholna",
@@ -352,8 +416,8 @@ const MasterKnowledge = [
     id: "dua-musibat-loss",
     title: "In Times of Tragedy, Loss or Bad News (Inna Lillahi)",
     category: "Patience & Adversity",
-    phrases: ["inna lillahi", "musibat ki dua", "loss dua", "death dua", "intiqal", "hadesa", "bad news", "accident dua"],
-    keywords: ["musibat", "loss", "grief", "death", "intiqal", "inna lillahi", "raji'oon", "patience"],
+    phrases: ["inna lillahi", "musibat ki dua", "loss dua", "death dua", "intiqal", "hadesa", "bad news", "accident dua", "maut ki khabar", "inna lillah", "inna lillahi wa inna"],
+    keywords: ["musibat", "loss", "grief", "death", "intiqal", "inna lillahi", "raji'oon", "patience", "maut", "wafat", "inna", "lillah"],
     arabic: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
     roman: "Innaa lillaahi wa innaa ilaihi raaji'oon. Allahummajurni fee museebatee wa akhlif lee khayran minhaa.",
     translationUrdu: "بے شک ہم اللہ ہی کے ہیں اور اسی کی طرف لوٹ کر جانے والے ہیں۔ اے اللہ! میری اس مصیبت پر مجھے اجر عطا فرما اور مجھے اس کے بدلے میں اس سے بہتر عطا فرما۔",
@@ -366,8 +430,8 @@ const MasterKnowledge = [
     id: "dua-qabrastan",
     title: "Entering Graveyard (Qabrastan Me Dakhil Hone Ki Dua)",
     category: "Remembrance of Hereafter",
-    phrases: ["qabrastan ki dua", "qabr par jane", "graveyard dua", "cemetery dua", "ziyarat qaboor"],
-    keywords: ["qabrastan", "qabr", "graveyard", "cemetery", "grave", "death", "akhirah", "ahlad-diyar"],
+    phrases: ["qabrastan ki dua", "qabr par jane", "graveyard dua", "cemetery dua", "ziyarat qaboor", "qabristan ki dua", "kabristan ki dua"],
+    keywords: ["qabrastan", "qabristan", "kabristan", "qabr", "graveyard", "cemetery", "grave", "death", "akhirah", "ahlad-diyar"],
     arabic: "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
     roman: "Assalaamu 'alaikum ahlad-diyaari minal-mu'mineena wal-muslimeen, wa innaa in shaa' Allaahu bikum laahiqoon, nas'alullaaha lanaa wa lakumul-'aafiyah.",
     translationUrdu: "تم پر سلامتی ہو اے بستی کے مؤمن اور مسلمان رہنے والو! اور بے شک ہم بھی اللہ نے چاہا تو تم سے ملنے والے ہیں، ہم اللہ سے اپنے لیے اور تمہارے لیے عافیت و مغفرت مانگتے ہیں۔",
@@ -438,8 +502,8 @@ const MasterKnowledge = [
     id: "dua-maghfirat",
     title: "Sayyidul Istighfar (The Master Supplication for Forgiveness)",
     category: "Guilt & Forgiveness",
-    phrases: ["sayyidul istighfar", "maafi ki dua", "tauba ki dua", "gunah ki maafi", "forgiveness dua", "astaghfirullah"],
-    keywords: ["gunah", "gunahon", "paap", "tauba", "tawbah", "maafi", "istighfar", "astaghfirullah", "forgive", "forgiveness", "guilt", "pashayman", "sharminda", "sins", "sin", "pardon", "mercy", "rehmat", "shaitan", "regret", "mistake", "ghalti", "bad deeds", "sayyidul istighfar", "repent", "repentance"],
+    phrases: ["sayyidul istighfar", "maafi ki dua", "tauba ki dua", "gunah ki maafi", "forgiveness dua", "astaghfirullah", "istighfar ki dua"],
+    keywords: ["gunah", "gunahon", "paap", "tauba", "tawbah", "maafi", "istighfar", "astaghfirullah", "astaghfar", "astagfar", "istaghfar", "astaghfirullah", "forgive", "forgiveness", "guilt", "pashayman", "sharminda", "sins", "sin", "pardon", "mercy", "rehmat", "shaitan", "regret", "mistake", "ghalti", "bad deeds", "sayyidul istighfar", "repent", "repentance"],
     arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
     roman: "Allahumma Anta Rabbee laa ilaaha illaa Anta, khalaqtanee wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika mastata'tu, a'oodhu bika min sharri maa sana'tu, aboo'u laka bini'matika 'alayya, wa aboo'u bidhambee faghfir lee fa-innahu laa yaghfirudh-dhunooba illaa Anta.",
     translationUrdu: "اے اللہ! تو ہی میرا رب ہے، تیرے سوا کوئی معبود نہیں، تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں، میں اپنی طاقت کے مطابق تیرے عہد اور وعدے پر قائم ہوں۔ میں اپنے کیے کے شر سے تیری پناہ مانگتا ہوں، اپنے اوپر تیری نعمتوں کا اعتراف کرتا ہوں اور اپنے گناہوں کا اقرار کرتا ہوں، پس مجھے معاف فرما دے کیونکہ تیرے سوا کوئی گناہوں کو معاف نہیں کر سکتا۔",
@@ -522,8 +586,8 @@ const MasterKnowledge = [
     id: "dua-knowledge",
     title: "Increase in Wisdom, Memory & Understanding (Rabbi Zidni 'Ilma)",
     category: "Wisdom & Knowledge",
-    phrases: ["ilm me izafa", "padhai ki dua", "memory increase", "concentration in study", "yadast tez", "rabbi zidni ilma"],
-    keywords: ["knowledge", "ilm", "padhai", "study", "memory", "yadast", "bhul gaya", "forget", "wisdom", "hikmat", "student", "talib e ilm", "iqbal", "focus", "concentration"],
+    phrases: ["ilm me izafa", "padhai ki dua", "memory increase", "concentration in study", "yadast tez", "rabbi zidni ilma", "imtihan ki dua", "imtehan ki dua", "exam ki dua", "exam dua", "paper ki dua"],
+    keywords: ["knowledge", "ilm", "padhai", "study", "memory", "yadast", "bhul gaya", "forget", "wisdom", "hikmat", "student", "talib e ilm", "iqbal", "focus", "concentration", "exam", "exams", "imtihan", "imtehan", "paper", "result"],
     arabic: "رَّبِّ زِدْنِي عِلْمًا",
     roman: "Rabbi zidnee 'ilmaa.",
     translationUrdu: "اے میرے رب! میرے علم میں اضافہ فرما۔",
@@ -578,7 +642,7 @@ const MasterKnowledge = [
     id: "dua-nikah",
     title: "For a Righteous Spouse & Family (Shadi Ki Dua)",
     category: "Marriage & Family",
-    phrases: ["shadi ki dua", "nikah ki dua", "rishta ki dua", "achha rishta", "marriage dua", "dua for marriage", "nek biwi", "nek shohar", "jeevan saathi"],
+    phrases: ["shadi ki dua", "nikah ki dua", "rishta ki dua", "achha rishta", "marriage dua", "dua for marriage", "nek biwi", "nek shohar", "jeevan saathi", "aulad ki dua", "nek aulad", "bachon ke liye dua", "bachchon ke liye dua", "bachon ke liye"],
     keywords: ["shadi", "nikah", "marriage", "rishta", "rishte", "spouse", "biwi", "shohar", "husband", "wife", "zauja", "azwaj", "aulad"],
     arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
     roman: "Rabbanaa hab lanaa min azwaajinaa wa dhurriyyaatinaa qurrata a'yunin waj'alnaa lil-muttaqeena imaamaa.",
@@ -1881,6 +1945,7 @@ function renderDailyDua() {
 function sourceKindLabel(reference) {
   const r = String(reference || "");
   if (/^traditional|note:/i.test(r)) return "Verified Source";
+  if (/\bweak\b|da'?if/i.test(r)) return "Weak Hadith (Da'if)";
   const hadith = /bukhari|muslim|tirmidhi|dawood|dawud|daud|nasa'?i|ibn majah|ahmad|muwatta|malik|hadith|riyad|adab al-mufrad|hisn|mishkat|bayhaqi|darimi|hakim|tabarani|ibn hibban/i.test(r);
   const quran = /surah|quran|qur'an/i.test(r) || (!hadith && /\b\d{1,3}:\d{1,3}\b/.test(r));
   if (quran && hadith) return "Quran & Hadith Reference";
@@ -2388,9 +2453,76 @@ function detectSurahInQuery(q) {
   return surahOpenId(s);
 }
 
-// When nothing matches, show Dua-e-Yunus (relief from distress), never an unrelated everyday Dua.
-function getFallbackDua() {
-  return MasterKnowledge.find(d => d.id === "dua-ghabrahat") || MasterKnowledge[0];
+// A local match must score at least this much (one exact keyword) to be shown as the answer.
+const LOCAL_MATCH_MIN = 35;
+
+// Pages that answer common searches better than a single Dua (e.g. "janaza", "zakat", "tahajjud").
+const SEARCH_PAGES = [
+  [/janaz|mayyat|mayit|kafan|ghusl e mayyat/, "janaza.html", "Janaza guide", "Ghusl, Kafan and the Janaza prayer"],
+  [/zakat|zakaat|nisab/, "zakat.html", "Zakat", "Calculator with Nisab"],
+  [/namaz|salah|salat|nama?z ka tarika|wudu|wuzu/, "namaz.html", "How to pray", "Wudu to Salam, step by step"],
+  [/tahajjud|witr|qunoot|qunut|duha|chasht|ishraq|tarawee?h|nafl|eid ki namaz|eid prayer/, "nafl.html", "Nafl prayers", "Tahajjud, Duha, Tarawih, Eid"],
+  [/hajj|umrah|umra|talbiyah|labbaik|arafah|arafat|ihram|tawaf/, "hajj.html", "Hajj & Umrah", "Step by step, day by day"],
+  [/ramadan|ramzan|sehri|suhoor|iftar|roza|taraweeh/, "ramadan.html", "Ramadan", "Sehri, Iftar and timetable"],
+  [/rajab|shaban|sha'ban|shab e barat|shab-e-barat|barat|muharram|ashura|eid|islamic (date|calendar|month)|hijri/, "calendar.html", "Islamic calendar", "Hijri dates and key days"],
+  [/jum'?u?a|friday/, "jumuah.html", "Jumu'ah checklist", "Friday Sunnahs, week by week"],
+  [/subah|morning|shaam|evening|azkar|adhkar|ayatul kursi|ayat ul kursi|darood|durood|darud/, "azkar.html", "Morning & evening Azkar", "Ayat-ul-Kursi, Darood and daily Azkar"],
+  [/bachch|bachon|kids|children|kalima/, "kids.html", "Kids corner", "Letters, Kalimas, short Surahs"],
+  [/qibla|kaaba direction/, "qibla.html", "Qibla", "Direction to Makkah"],
+  [/prayer time|namaz ka waqt|namaz ke waqt|azan|adhan/, "prayer.html", "Prayer Times", "Next prayer countdown"]
+];
+
+// Is the local match good enough to show as the answer? A guide page answers a topic search
+// ("namaz ka tarika", "janaza") better than a Dua matched by one loose word.
+function hasConfidentMatch(query, localResult) {
+  if (!localResult || !localResult.match || localResult.score < LOCAL_MATCH_MIN) return false;
+  const pageTopic = SEARCH_PAGES.some(pg => pg[0].test(String(query || "").toLowerCase()));
+  return !(pageTopic && localResult.score < 150);
+}
+
+// The closest verified Duas for a query (any shared word), best first.
+function closestDuas(query, limit) {
+  const words = String(query || "").toLowerCase().replace(/[^\w\s]/g, " ").split(/\s+/).filter(w => w.length >= 3);
+  const out = [];
+  words.forEach(w => {
+    const r = findBestDuaMatch(w);
+    if (r && r.match && r.score > 0 && !out.some(x => x.id === r.match.id)) out.push(r.match);
+  });
+  return out.slice(0, limit || 3);
+}
+
+function showDuaById(id) {
+  const d = MasterKnowledge.find(x => x.id === id);
+  if (!d) return;
+  currentSearchResult = d;
+  displaySearchResult(d, true);
+}
+
+function noMatchCardHtml(query) {
+  const q = String(query || "").toLowerCase();
+  const pages = SEARCH_PAGES.filter(p => p[0].test(q)).slice(0, 2);
+  const duas = closestDuas(query, 3);
+  const pageBtns = pages.map(p => `<a class="sk-welcome-btn" href="${p[1]}"><span><strong>${escapeHtml(p[2])}</strong><br><small>${escapeHtml(p[3])}</small></span></a>`).join("");
+  const duaBtns = duas.map(d => `<button type="button" class="sk-welcome-btn" onclick="showDuaById('${escapeHtml(d.id)}')"><span>${escapeHtml(d.title)}</span></button>`).join("");
+  const chips = `<button type="button" class="sk-welcome-btn" onclick="selectTopicPill('Peace')"><span>A Dua for peace</span></button>
+      <a class="sk-welcome-btn" href="duas.html"><span>Duas for every occasion</span></a>`;
+  return `<div class="sk-welcome sk-nomatch" data-nomatch>
+    <p class="sk-welcome-title">${pages.length ? "Here is where Sukun covers" : "No exact match for"} &ldquo;${escapeHtml(query)}&rdquo;.</p>
+    <p class="sk-welcome-hint" style="margin:-6px 0 14px">${pages.length ? "Open the guide below, or a verified Dua that may help:" : "Sukun shows a Dua only when it has a verified source for it. These may help:"}</p>
+    <div class="sk-welcome-grid">${pageBtns}${duaBtns}${pages.length || duas.length ? "" : chips}</div>
+    ${pages.length || duas.length ? `<p class="sk-welcome-hint">You can also browse <a href="duas.html">Duas for every occasion</a>.</p>` : ""}
+  </div>`;
+}
+
+function showNoMatch(query, shouldScroll) {
+  const box = document.getElementById("searchResultBox");
+  const loader = document.getElementById("aiLoadingIndicator");
+  const content = document.getElementById("resultCardContent");
+  currentSearchResult = null;
+  if (box) box.style.display = "block";
+  if (loader) loader.style.display = "none";
+  if (content) { content.style.display = "block"; content.innerHTML = noMatchCardHtml(query); }
+  if (shouldScroll && box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 // ---------- "Char Qul" chooser: Al-Kafiroon, Al-Ikhlas, Al-Falaq, An-Nas
@@ -2514,6 +2646,12 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
     return;
   }
 
+  // Nothing in the verified collection matches: say so, and never show an unrelated Dua.
+  if (!hasConfidentMatch(query, localResult)) {
+    if (isExplicitSearch) showNoMatch(query, shouldScroll);
+    return;
+  }
+
   // Deep AI invocation on explicit search (Enter, Mic, Search Button) or conversational query
   if (hasAi) {
     if (box) box.style.display = "block";
@@ -2524,7 +2662,7 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
     }
 
     try {
-      const baseDua = (localResult && localResult.match && localResult.score >= 40) ? localResult.match : getFallbackDua();
+      const baseDua = localResult.match;
       const contextPayload = {
         title: baseDua.title || "",
         arabic: baseDua.arabic || "",
@@ -2564,13 +2702,8 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
   if (loader) loader.style.display = "none";
   if (content) content.style.display = "block";
 
-  if (localResult && localResult.match && localResult.score >= 40) {
-    currentSearchResult = localResult.match;
-    displaySearchResult(localResult.match, shouldScroll);
-  } else {
-    currentSearchResult = getFallbackDua();
-    displaySearchResult(currentSearchResult, shouldScroll);
-  }
+  currentSearchResult = localResult.match;
+  displaySearchResult(localResult.match, shouldScroll);
 }
 
 function selectTopicPill(searchTerm) {
@@ -6123,10 +6256,11 @@ async function sendFollowUpMessage() {
     container.scrollTop = container.scrollHeight;
   }
 
-  // A verified local Dua for this message (or the general fallback Dua when nothing matches).
+  // A verified local Dua for this message; when nothing matches, the current card stays.
   const showLocalDua = () => {
     const localFallback = findBestDuaMatch(userText);
-    const dua = (localFallback && localFallback.match) ? localFallback.match : getFallbackDua();
+    if (!localFallback || !localFallback.match || localFallback.score < LOCAL_MATCH_MIN) return;
+    const dua = localFallback.match;
     currentSearchResult = dua;
     displaySearchResult(dua, false);
   };

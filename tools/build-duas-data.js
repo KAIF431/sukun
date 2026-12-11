@@ -25,7 +25,8 @@ const GROUPS = [
     ['dua-toilet-nikal', 'Leaving the washroom', 'Baitul khala se nikalte waqt'],
     ['dua-wudu-baad', 'After wudu', 'Wuzu ke baad'],
     ['dua-kapde', 'Wearing new clothes', 'Naye kapde pehante waqt'],
-    ['dua-aaina', 'Looking in the mirror', 'Aaina dekhte waqt']
+    ['dua-aaina', 'Looking in the mirror', 'Aaina dekhte waqt'],
+    ['dua-chheenk', 'When you sneeze', 'Chheenk aane par']
   ]],
   ['masjid', 'Masjid', [
     ['dua-masjid-dakhil', 'Entering the masjid', 'Masjid mein dakhil hote waqt'],
@@ -43,8 +44,11 @@ const GROUPS = [
     ['dua-barish', 'When it rains', 'Baarish ki dua'],
     ['dua-bijli', 'Hearing thunder', 'Badal garajne par']
   ]],
-  ['ramadan', 'Ramadan', [
-    ['dua-roza-kholna', 'Breaking the fast (Iftar)', 'Roza kholne ki dua']
+  ['ramadan', 'Ramadan & Islamic months', [
+    ['dua-naya-chand', 'Seeing the new moon', 'Naya chand dekhne ki dua'],
+    ['dua-rajab', 'When Rajab begins (weak narration)', 'Rajab ki dua'],
+    ['dua-roza-kholna', 'Breaking the fast (Iftar)', 'Roza kholne ki dua'],
+    ['dua-laylatul-qadr', 'Laylatul Qadr', 'Shab-e-Qadr ki dua']
   ]],
   ['family', 'Family', [
     ['dua-nikah', 'For a righteous spouse and children', 'Nek shareek-e-hayat aur aulad ke liye'],

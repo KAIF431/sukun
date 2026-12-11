@@ -25,12 +25,12 @@ const groups = ctx.window.SukunOccasionDuas;
 const duas = groups.flatMap(g => g.duas);
 const master = new Map((0, eval)(read('assets/js/main.js').match(/const MasterKnowledge = (\[[\s\S]*?\n\]);/)[1]).map(d => [d.id, d]));
 
-check('9 occasions, 40 Duas', groups.length === 9 && duas.length === 40, { groups: groups.length, duas: duas.length });
+check('9 occasions, 44 Duas', groups.length === 9 && duas.length === 44, { groups: groups.length, duas: duas.length });
 check('no Dua appears twice', new Set(duas.map(d => d.id)).size === duas.length && new Set(duas.map(d => d.arabic)).size === duas.length);
 const textDiff = duas.filter(d => { const m = master.get(d.id); return !m || m.arabic !== d.arabic || m.roman !== d.roman || m.translationEnglish !== d.en || m.translationUrdu !== d.urdu; });
 check('Arabic, transliteration and meanings are exact copies of the verified Duas', textDiff.length === 0, textDiff.map(d => d.id));
 check('the fasting intention (no marfu\' Hadith wording) is left out', !duas.some(d => d.id === 'dua-roza-rakhna'));
-check('every Dua shows a Quran or Hadith reference', duas.every(d => /Surah|Bukhari|Muslim|Dawood|Tirmidhi|Nasa'i|Majah|Ahmad|Malik|Hibban|Hakim|Shama'il|Hisnul/.test(d.reference)), duas.filter(d => !d.reference).map(d => d.id));
+check('every Dua shows a Quran or Hadith reference', duas.every(d => /Surah|Bukhari|Muslim|Dawood|Tirmidhi|Nasa'i|Majah|Ahmad|Malik|Hibban|Hakim|Shama'il|Hisnul|Mishkat/.test(d.reference)), duas.filter(d => !d.reference).map(d => d.id));
 check('references are shown without raw links', duas.every(d => !/https?:/.test(d.reference)));
 check('no AI-style "lesson" or story text is shown', !/lesson|waqia|Guarantees/i.test(fileNow));
 check('each Dua has a short English title and a Roman Urdu name', duas.every(d => d.title && d.title.length <= 40 && d.ur && /^[A-Za-z' -]+$/.test(d.ur)));

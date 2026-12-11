@@ -44,6 +44,10 @@ const an = fs.readFileSync(path.join(root, 'assets/js/anbiya.js'), 'utf8');
 const listed = [...an.matchAll(/\{ id: "(\w+)", ar: "[^"]+", parts: (\d+)/g)].map(m => [m[1], +m[2]]);
 const bad = listed.filter(([id, n]) => { const w = {}; try { new Function('window', fs.readFileSync(path.join(root, 'assets/js/stories', id + '.js'), 'utf8'))(w); return w.SukunStory.chapters.length !== n || w.SukunStory.id !== id; } catch (e) { return true; } });
 check(`every listed prophet (${listed.length}) has its story file with the right number of parts`, listed.length === files.length && !bad.length, bad.join(', '));
+{ const sod = fs.readFileSync(path.join(root, 'assets/js/sunnah-of-day.js'), 'utf8');
+  const home = [...sod.matchAll(/\["([a-z]+)", "[^"]+", (\d+)\]/g)].map(m => [m[1], +m[2]]);
+  check('home Anbiya card lists the same prophets and parts as the Anbiya page', JSON.stringify(home) === JSON.stringify(listed), home);
+  check('home page has the Anbiya card under the Sunnah of the day', /id="sotdCard"[^\n]*\n\s*<aside[^>]*id="anbiyaHome"/.test(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))); }
 check('menu links to Anbiya', /"anbiya\.html"/.test(fs.readFileSync(path.join(root, 'assets/js/menu.js'), 'utf8')));
 check('old preview link sends readers to the new page', /anbiya\.html\?p=adam/.test(fs.readFileSync(path.join(root, 'preview/anbiya-adam/index.html'), 'utf8')));
 console.log(fail ? `\nSTORY CHECKS FAILED — ${pass} passed, ${fail} failed` : `\nALL STORY CHECKS PASSED — ${pass} passed, 0 failed`);

@@ -109,6 +109,16 @@ window.SukunOccasionDuas = [
     "en": "O Allah, just as You made my external appearance good, beautify my internal character and conduct.",
     "urdu": "اے اللہ! جیسے تو نے میری ظاہری صورت کو خوبصورت بنایا ہے، ویسے ہی میرے اخلاق و کردار کو بھی سنوار دے۔",
     "reference": "Musnad Ahmad (24392) • Sahih Ibn Hibban"
+   },
+   {
+    "id": "dua-chheenk",
+    "title": "When you sneeze",
+    "ur": "Chheenk aane par",
+    "arabic": "الْحَمْدُ لِلَّهِ، يَرْحَمُكَ اللَّهُ، يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+    "roman": "Al-hamdu lillaah. (Reply:) Yarhamukallaah. (Answer:) Yahdeekumullaahu wa yuslihu baalakum.",
+    "en": "All praise is for Allah. (Reply:) May Allah have mercy on you. (Answer:) May Allah guide you and set your affairs right.",
+    "urdu": "سب تعریف اللہ کے لیے ہے۔ (جواب:) اللہ تم پر رحم کرے۔ (جواب کا جواب:) اللہ تمہیں ہدایت دے اور تمہارا حال درست کرے۔",
+    "reference": "Sahih al-Bukhari (6224)"
    }
   ]
  },
@@ -232,8 +242,28 @@ window.SukunOccasionDuas = [
  },
  {
   "id": "ramadan",
-  "title": "Ramadan",
+  "title": "Ramadan & Islamic months",
   "duas": [
+   {
+    "id": "dua-naya-chand",
+    "title": "Seeing the new moon",
+    "ur": "Naya chand dekhne ki dua",
+    "arabic": "اللَّهُمَّ أَهْلِلْهُ عَلَيْنَا بِالْيُمْنِ وَالإِيمَانِ وَالسَّلاَمَةِ وَالإِسْلاَمِ رَبِّي وَرَبُّكَ اللَّهُ",
+    "roman": "Allaahumma ahlilhu 'alainaa bil-yumni wal-eemaan, was-salaamati wal-Islaam. Rabbee wa rabbukallaah.",
+    "en": "O Allah, bring it over us with blessing and faith, and security and Islam. My Lord and your Lord is Allah.",
+    "urdu": "اے اللہ! مبارک کر ہمیں یہ چاند، برکت اور ایمان اور سلامتی اور اسلام کے ساتھ، ( اے چاند! ) میرا اور تمہارا رب اللہ ہے۔",
+    "reference": "Jami' at-Tirmidhi (3451) • graded Sahih by Al-Albani"
+   },
+   {
+    "id": "dua-rajab",
+    "title": "When Rajab begins (weak narration)",
+    "ur": "Rajab ki dua",
+    "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ",
+    "roman": "Allaahumma baarik lanaa fee Rajabin wa Sha'baana, wa ballighnaa Ramadaan.",
+    "en": "O Allah, bless us in Rajab and Sha'ban, and bring us to Ramadan.",
+    "urdu": "اے اللہ! ہمارے لیے رجب اور شعبان میں برکت دے، اور ہمیں رمضان تک پہنچا۔",
+    "reference": "Mishkat al-Masabih (1369), from Al-Bayhaqi's Ad-Da'awat al-Kabir • graded weak (Da'if) by Al-Albani"
+   },
    {
     "id": "dua-roza-kholna",
     "title": "Breaking the fast (Iftar)",
@@ -243,6 +273,16 @@ window.SukunOccasionDuas = [
     "en": "The thirst has vanished, the veins are moistened, and the divine reward is established, if Allah wills.",
     "urdu": "پیاس چلی گئی، رگیں تر ہو گئیں، اور اللہ نے چاہا تو اجر ثابت ہو گیا۔",
     "reference": "Sunan Abi Dawood (2357) • Sunan an-Nasa'i • Sahih"
+   },
+   {
+    "id": "dua-laylatul-qadr",
+    "title": "Laylatul Qadr",
+    "ur": "Shab-e-Qadr ki dua",
+    "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+    "roman": "Allaahumma innaka 'Afuwwun Kareemun, tuhibbul-'afwa fa'fu 'annee.",
+    "en": "O Allah, indeed You are Pardoning, Generous, You love pardon, so pardon me.",
+    "urdu": "اے اللہ! تو عفو و درگزر کرنے والا مہربان ہے، اور عفو و درگزر کرنے کو تو پسند کرتا ہے، اس لیے تو ہمیں معاف و درگزر کر دے۔",
+    "reference": "Jami' at-Tirmidhi (3513) • graded Sahih by Al-Albani"
    }
   ]
  },

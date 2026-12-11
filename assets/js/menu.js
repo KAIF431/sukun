@@ -335,7 +335,7 @@
     try { seen = localStorage.getItem("sukun_welcome_v1") === "1"; } catch (err) {}
     if (!seen) setTimeout(() => {
       const hint = document.createElement("div");
-      hint.className = "sk-welcome";
+      hint.className = "sk-hint-toast";
       hint.setAttribute("role", "status");
       hint.innerHTML = `<p><strong>Welcome to Sukun.</strong> Search a feeling or a Dua, read the Quran, or set your city for prayer times.</p><button type="button" class="sk-welcome-ok">Got it</button>`;
       document.body.appendChild(hint);

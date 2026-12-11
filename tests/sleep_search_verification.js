@@ -24,6 +24,6 @@ const sleep = ctx.MasterKnowledge.find(d => d.id === 'dua-sone-ki');
 check('sleep note does not mention anxiety', !/anxiety/i.test(sleep.counsel || ''), sleep.counsel);
 check('sleep note cites Bukhari 2311, 5017, 3705 and Muslim 2727', ['2311', '5017', '3705', '2727'].every(n => (sleep.counsel || '').includes(n)));
 check('anxiety search still finds Dua-e-Yunus', (ctx.find('ghabrahat ki dua').match || {}).id === 'dua-ghabrahat');
-check('search flow answers strong matches locally before the AI', /strongLocal[\s\S]{0,400}displaySearchResult\(localResult\.match[\s\S]{0,200}if \(hasAi\)/.test(main));
+check('search flow answers strong matches locally before the AI', /strongLocal[\s\S]{0,400}displaySearchResult\(localResult\.match[\s\S]{0,600}if \(hasAi\)/.test(main));
 console.log(fail ? `\nSLEEP SEARCH CHECKS FAILED — ${pass} passed, ${fail} failed` : `\nALL SLEEP SEARCH CHECKS PASSED — ${pass} passed, 0 failed`);
 process.exit(fail ? 1 : 0);

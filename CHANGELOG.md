@@ -2,6 +2,15 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Honest search, and Anbiya on the home page
+- Search no longer falls back to Dua-e-Yunus when nothing matches (e.g. "rajab ki dua"). It now says "No exact match", and offers the right guide page (Janaza, Zakat, How to pray, Nafl, Hajj, Calendar, Azkar) and the closest verified Duas.
+- New Duas: Rajab (Mishkat al-Masabih 1369, clearly labelled weak, Da'if), the new moon (Tirmidhi 3451), Laylatul Qadr (Tirmidhi 3513) and sneezing (Bukhari 6224). Also on the Duas page.
+- A weak narration is never labelled "Authentic Hadith Reference".
+- More everyday words find the right Dua: exam, gaadi, bukhar, ghussa, qabristan, maut ki khabar, astaghfar, bachon ke liye.
+- Home: a small "Anbiya ke Qisse" card under the Sunnah of the day, with "Jaari rakhiye" for a half-read story.
+- Fixed: the greeting card ("salam") and the new search card were styled as the welcome pop-up. CSS build 28, service worker shell v55.
+- New test: tests/search_nomatch_verification.js (47 searches).
+
 ## 2026-12-10: Anbiya, third batch
 - Hazrat Yaqub (AS): 5 parts, 18 Ayat, Bukhari 3390. Sabr-e-jameel, "I complain only to Allah", and his last advice (2:132-133).
 - Hazrat Yusuf (AS): 12 parts, 61 Ayat from Surah Yusuf, Bukhari 3387 and 3390. The palace chapter is told modestly.

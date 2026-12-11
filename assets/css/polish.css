@@ -2178,7 +2178,7 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 27; }
+:root { --sk-build: 28; }
 
 /* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
 .sk-side-rail-btn, .sk-side-more { display: none; }
@@ -2367,17 +2367,17 @@ body:not(.sk-no-side) .home-main::before { inset: 0 calc(50% - 50vw + var(--sk-s
 @media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) { .sk-tabs { transition: none; } }
 .my-hasanat-empty { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 4px; }
 .my-hasanat-empty-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--gold-bright); }
-.sk-welcome {
+.sk-hint-toast {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 46; width: min(520px, calc(100% - 24px));
   display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 16px; background: #0a4a5e; color: #d9f0f2;
   box-shadow: 0 12px 32px rgba(10, 74, 94, 0.3); font-size: 0.88rem; line-height: 1.45; transition: opacity 0.3s ease;
 }
-.sk-welcome p { margin: 0; }
-.sk-welcome strong { color: #ffffff; }
+.sk-hint-toast p { margin: 0; }
+.sk-hint-toast strong { color: #ffffff; }
 .sk-welcome-ok { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: #ffffff; color: #0d5c75; font: 700 0.82rem/1 var(--font-sans); cursor: pointer; }
-.sk-welcome.is-gone { opacity: 0; }
-@media (min-width: 1024px) { .sk-welcome { left: calc(50% + var(--sk-side-w, 0px) / 2); } }
-@media (max-width: 1023.98px) { .sk-welcome { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+.sk-hint-toast.is-gone { opacity: 0; }
+@media (min-width: 1024px) { .sk-hint-toast { left: calc(50% + var(--sk-side-w, 0px) / 2); } }
+@media (max-width: 1023.98px) { .sk-hint-toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---- Header B (owner's pick): logo left; search pill, next-prayer chip, Saved and menu on the right; every page ---- */
 .skh .nav-container, .doc-header.skh { display: flex; align-items: center; gap: 12px; }
