@@ -6,6 +6,8 @@
   const LIST = [
     { id: "adam", ar: "آدَم", parts: 9, name: { ro: "Hazrat Adam (AS)", en: "Prophet Adam (AS)", ur: "حضرت آدم علیہ السلام" },
       tag: { ro: "Pehle insaan, aur tauba ka pehla qissa", en: "The first human, and the first story of Tawbah", ur: "پہلے انسان، اور توبہ کا پہلا قصہ" } },
+    { id: "idris", ar: "إِدْرِيس", parts: 1, name: { ro: "Hazrat Idris (AS)", en: "Prophet Idris (AS)", ur: "حضرت ادریس علیہ السلام" },
+      tag: { ro: "Sachche nabi, jinhein buland maqaam mila", en: "A man of truth, raised to a high place", ur: "سچے نبی، جنہیں بلند مقام ملا" } },
     { id: "nooh", ar: "نُوح", parts: 8, name: { ro: "Hazrat Nooh (AS)", en: "Prophet Nuh (AS)", ur: "حضرت نوح علیہ السلام" },
       tag: { ro: "Saadhe nau sau saal ka sabr, aur badi kashti", en: "950 years of patience, and the great ship", ur: "ساڑھے نو سو سال کا صبر، اور بڑی کشتی" } },
     { id: "hood", ar: "هُود", parts: 5, name: { ro: "Hazrat Hood (AS)", en: "Prophet Hud (AS)", ur: "حضرت ہود علیہ السلام" },

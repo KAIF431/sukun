@@ -2,6 +2,9 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Hazrat Idris (AS)
+- Hazrat Idris (AS): 1 part, 5 Ayat (Maryam, Al-Anbiya), placed after Hazrat Adam (AS). All prophets named in the Quran before Huzoor ﷺ are now covered: 22 stories. Service worker shell v60.
+
 ## 2026-12-11: Anbiya, seventh batch
 - Hazrat Zakariya and Yahya (AS): 4 parts, 17 Ayat (Al 'Imran, Maryam, Al-Anbiya), with two Duas of Zakariya (AS).
 - Hazrat Isa (AS): 8 parts, 39 Ayat (Al 'Imran, Maryam, Al-Ma'idah, An-Nisa, As-Saff). Maryam, the good news, the palm tree, the baby who spoke, the signs by Allah's permission, the table from the sky, being raised to Allah, and his return. Hadith: Bukhari 3432, 3448, 3442.
