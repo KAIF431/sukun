@@ -2,6 +2,12 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Masnoon Amal, morning to night
+- Seven new parts: Subah Jaagna (Bukhari 6312), Bait-ul-Khala (Bukhari 142, 5630), Wuzu (Bukhari 162), Joote aur Kapde (Bukhari 5855), Majlis ke Aadaab (Bukhari 6229), Ghar mein Aana (An-Nur 24:61), Raat Hone Par (Bukhari 3280).
+- The list now runs as a day: waking, washroom, wudu, miswak, clothes, masjid, eating, salaam, sitting together, coming home, night, sleep.
+- Not added: a dua for leaving home, because none is in Sahih al-Bukhari (the known ones are in Abu Dawud and Tirmidhi).
+- Roman of the Arabic duas in Bukhari 6312 and 142 corrected; "zikr" in Bukhari 5630 read as "sharmgaah" so it is not confused with dhikr. sunnat.js v2, service worker shell v69.
+
 ## 2026-12-11: Hazrat Hamza (RA)
 - Hazrat Hamza (RA): 3 parts, told as Bukhari 4072 narrates it (Wahshi's own account of Uhud, meeting the Prophet ﷺ, and Musailamah), with the full verified translation. It was earlier left out for being harsh; the owner asked that every story be told as the source narrates it.
 - sahaba.js v5.

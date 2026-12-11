@@ -4,21 +4,35 @@
   "use strict";
   // parts = chapters in the story file.
   const LIST = [
-    { id: "khana", ar: "الطَّعَام", parts: 2, name: { ro: "Khaane ki Sunnatein", en: "Sunnahs of Eating", ur: "کھانے کی سنتیں" },
-      tag: { ro: "Bismillah, daahina haath, aur shukr", en: "Bismillah, the right hand, and thanks", ur: "بسم اللہ، داہنا ہاتھ، اور شکر" } },
-    { id: "sona", ar: "النَّوْم", parts: 2, name: { ro: "Sone ki Sunnatein", en: "Sunnahs of Sleep", ur: "سونے کی سنتیں" },
-      tag: { ro: "Bistar jhaado, wuzu karo, daahini karwat", en: "Dust the bed, make wudu, lie on the right", ur: "بستر جھاڑو، وضو کرو، داہنی کروٹ" } },
-    { id: "salaam", ar: "السَّلَام", parts: 2, name: { ro: "Salaam aur Chheenk", en: "Salaam and Sneezing", ur: "سلام اور چھینک" },
-      tag: { ro: "Sab ko salaam, aur chheenk ka jawaab", en: "Greet everyone, and answer a sneeze", ur: "سب کو سلام، اور چھینک کا جواب" } },
+    { id: "jaagna", ar: "الاسْتِيقَاظ", parts: 1, name: { ro: "Subah Jaagna", en: "Waking Up", ur: "صبح جاگنا" },
+      tag: { ro: "Allah ki hamd jis ne phir zindagi di", en: "Praise Allah who gave life again", ur: "اللہ کی حمد جس نے پھر زندگی دی" } },
+    { id: "bathroom", ar: "الخَلَاء", parts: 2, name: { ro: "Bait-ul-Khala", en: "The Washroom", ur: "بیت الخلاء" },
+      tag: { ro: "Darwaaze par dua, aur baayaan haath", en: "A dua at the door, and the left hand", ur: "دروازے پر دعا، اور بایاں ہاتھ" } },
+    { id: "wuzu", ar: "الوُضُوء", parts: 1, name: { ro: "Wuzu", en: "Wudu", ur: "وضو" },
+      tag: { ro: "Pehle haath dhoo, aur naak saaf karo", en: "Wash the hands first, and clean the nose", ur: "پہلے ہاتھ دھوؤ، اور ناک صاف کرو" } },
     { id: "safai", ar: "السِّوَاك", parts: 2, name: { ro: "Miswak aur Daahini Taraf", en: "Miswak and the Right Side", ur: "مسواک اور داہنی طرف" },
       tag: { ro: "Chhoti aadatein jo Nabi ﷺ ko pasand theen", en: "Small habits the Prophet ﷺ loved", ur: "چھوٹی عادتیں جو نبی ﷺ کو پسند تھیں" } },
+    { id: "libaas", ar: "اللِّبَاس", parts: 1, name: { ro: "Joote aur Kapde", en: "Shoes and Clothes", ur: "جوتے اور کپڑے" },
+      tag: { ro: "Pehente waqt daahina, utaarte waqt baayaan", en: "Right first on, left first off", ur: "پہنتے وقت داہنا، اتارتے وقت بایاں" } },
     { id: "masjid", ar: "المَسْجِد", parts: 1, name: { ro: "Masjid mein Daakhil Hona", en: "Entering the Masjid", ur: "مسجد میں داخل ہونا" },
-      tag: { ro: "Baithne se pehle do rakat", en: "Two rak'ahs before sitting", ur: "بیٹھنے سے پہلے دو رکعت" } }
+      tag: { ro: "Baithne se pehle do rakat", en: "Two rak'ahs before sitting", ur: "بیٹھنے سے پہلے دو رکعت" } },
+    { id: "khana", ar: "الطَّعَام", parts: 2, name: { ro: "Khaane ki Sunnatein", en: "Sunnahs of Eating", ur: "کھانے کی سنتیں" },
+      tag: { ro: "Bismillah, daahina haath, aur shukr", en: "Bismillah, the right hand, and thanks", ur: "بسم اللہ، داہنا ہاتھ، اور شکر" } },
+    { id: "salaam", ar: "السَّلَام", parts: 2, name: { ro: "Salaam aur Chheenk", en: "Salaam and Sneezing", ur: "سلام اور چھینک" },
+      tag: { ro: "Sab ko salaam, aur chheenk ka jawaab", en: "Greet everyone, and answer a sneeze", ur: "سب کو سلام، اور چھینک کا جواب" } },
+    { id: "majlis", ar: "المَجْلِس", parts: 1, name: { ro: "Majlis ke Aadaab", en: "Sitting Together", ur: "مجلس کے آداب" },
+      tag: { ro: "Raaste ka haq", en: "The right of the road", ur: "راستے کا حق" } },
+    { id: "ghar", ar: "البَيْت", parts: 1, name: { ro: "Ghar mein Aana", en: "Coming Home", ur: "گھر میں آنا" },
+      tag: { ro: "Ghar walon ko salaam", en: "Give salaam to your family", ur: "گھر والوں کو سلام" } },
+    { id: "raat", ar: "اللَّيْل", parts: 1, name: { ro: "Raat Hone Par", en: "When Night Falls", ur: "رات ہونے پر" },
+      tag: { ro: "Darwaaza, chiraagh aur bartan, Bismillah ke saath", en: "Doors, lamps and vessels, with Bismillah", ur: "دروازہ، چراغ اور برتن، بسم اللہ کے ساتھ" } },
+    { id: "sona", ar: "النَّوْم", parts: 2, name: { ro: "Sone ki Sunnatein", en: "Sunnahs of Sleep", ur: "سونے کی سنتیں" },
+      tag: { ro: "Bistar jhaado, wuzu karo, daahini karwat", en: "Dust the bed, make wudu, lie on the right", ur: "بستر جھاڑو، وضو کرو، داہنی کروٹ" } }
   ];
   const UI = {
-    ro: { title: "Masnoon Amal", sub: "Roz ki Sunnatein, har ek Sahih Bukhari ke hawale ke saath. Awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Sunnatein", next: "Agli Sunnat", more: "Aur Sunnatein jald aa rahi hain, in sha Allah. Duaon ke liye Daily Routine dekhiye." },
-    en: { title: "Sunnahs of Daily Life", sub: "Everyday Sunnahs, each with its reference in Sahih al-Bukhari. With audio.", parts: "parts", read: "Read", cont: "Continue", done: "Finished", all: "All Sunnahs", next: "Next Sunnah", more: "More Sunnahs are coming soon, in sha Allah. For the Duas, see the Daily Routine." },
-    ur: { title: "مسنون اعمال", sub: "روز کی سنتیں، ہر ایک صحیح بخاری کے حوالے کے ساتھ۔ آواز کے ساتھ۔", parts: "حصے", read: "پڑھیے", cont: "جاری رکھیے", done: "پڑھ لیا", all: "سب سنتیں", next: "اگلی سنت", more: "مزید سنتیں جلد آ رہی ہیں، ان شاء اللہ۔ دعاؤں کے لیے ڈیلی روٹین دیکھیے۔" }
+    ro: { title: "Masnoon Amal", sub: "Subah se raat tak ki Sunnatein, har ek Sahih Bukhari ke hawale ke saath. Awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Sunnatein", next: "Agli Sunnat", more: "Aur Sunnatein jald aa rahi hain, in sha Allah. Duaon ke liye Daily Routine dekhiye." },
+    en: { title: "Sunnahs of Daily Life", sub: "Sunnahs from morning to night, each with its reference in Sahih al-Bukhari. With audio.", parts: "parts", read: "Read", cont: "Continue", done: "Finished", all: "All Sunnahs", next: "Next Sunnah", more: "More Sunnahs are coming soon, in sha Allah. For the Duas, see the Daily Routine." },
+    ur: { title: "مسنون اعمال", sub: "صبح سے رات تک کی سنتیں، ہر ایک صحیح بخاری کے حوالے کے ساتھ۔ آواز کے ساتھ۔", parts: "حصے", read: "پڑھیے", cont: "جاری رکھیے", done: "پڑھ لیا", all: "سب سنتیں", next: "اگلی سنت", more: "مزید سنتیں جلد آ رہی ہیں، ان شاء اللہ۔ دعاؤں کے لیے ڈیلی روٹین دیکھیے۔" }
   };
   const LANG_KEY = "sukun_story_lang_v1";
   const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
