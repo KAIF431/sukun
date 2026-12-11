@@ -14,6 +14,8 @@
       tag: { ro: "Chhoti aadatein jo Nabi ﷺ ko pasand theen", en: "Small habits the Prophet ﷺ loved", ur: "چھوٹی عادتیں جو نبی ﷺ کو پسند تھیں" } },
     { id: "libaas", ar: "اللِّبَاس", parts: 1, name: { ro: "Joote aur Kapde", en: "Shoes and Clothes", ur: "جوتے اور کپڑے" },
       tag: { ro: "Pehente waqt daahina, utaarte waqt baayaan", en: "Right first on, left first off", ur: "پہنتے وقت داہنا، اتارتے وقت بایاں" } },
+    { id: "nikalna", ar: "الخُرُوج", parts: 1, name: { ro: "Ghar se Nikalna", en: "Leaving Home", ur: "گھر سے نکلنا" },
+      tag: { ro: "Bismillah, tawakkul, aur hifaazat", en: "Bismillah, tawakkul, and protection", ur: "بسم اللہ، توکل، اور حفاظت" } },
     { id: "masjid", ar: "المَسْجِد", parts: 1, name: { ro: "Masjid mein Daakhil Hona", en: "Entering the Masjid", ur: "مسجد میں داخل ہونا" },
       tag: { ro: "Baithne se pehle do rakat", en: "Two rak'ahs before sitting", ur: "بیٹھنے سے پہلے دو رکعت" } },
     { id: "khana", ar: "الطَّعَام", parts: 2, name: { ro: "Khaane ki Sunnatein", en: "Sunnahs of Eating", ur: "کھانے کی سنتیں" },

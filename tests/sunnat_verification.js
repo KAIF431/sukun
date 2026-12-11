@@ -18,14 +18,14 @@ files.forEach(f => {
       const at = `ch${ci + 1}.${bi + 1}`;
       if (b.t === 'p') {
         ['en', 'ro', 'ur'].forEach(l => { if (!b[l]) bad.push(`${at} ${l}`); });
-        if (!/(\d+:\d+|^Sahih (al-Bukhari|Muslim) \d+|^Hanafi ruling$)/.test(b.ref || '')) bad.push(`${at} ref`);
+        if (!/(\d+:\d+|^Sahih (al-Bukhari|Muslim) \d+|^Hanafi ruling$|^(Sunan Abi Dawud|Jami at-Tirmidhi|Sunan an-Nasa'i|Sunan Ibn Majah) \d+ \((Sahih|Hasan|Hasan Sahih), Al-Albani\)$)/.test(b.ref || '')) bad.push(`${at} ref`);
         if (/[؀-ۿ]/.test(b.ro.replace(/ﷺ/g, '')) || /[a-z]{3}/i.test(b.ur)) bad.push(`${at} script mix`);
       } else if (b.t === 'ayah') {
         const a = S.ayat[b.k];
         if (!a || !a.ar || !a.ur || !a.ro || !a.en || !a.ref.endsWith(b.k)) bad.push(`${at} ayah ${b.k}`);
       } else if (b.t === 'hadith') {
         const h = S.hadith[b.k];
-        if (!h || !h.en || !h.ur || !h.ro || !/^https:\/\/sunnah\.com\//.test(h.url) || !/^Sahih (al-Bukhari|Muslim) \d+/.test(h.ref)) bad.push(`${at} hadith ${b.k}`);
+        if (!h || !h.en || !h.ur || !h.ro || !/^https:\/\/sunnah\.com\//.test(h.url) || !/^(Sahih (al-Bukhari|Muslim) \d+|(Sunan Abi Dawud|Jami at-Tirmidhi|Sunan an-Nasa'i|Sunan Ibn Majah) \d+ \((Sahih|Hasan|Hasan Sahih), Al-Albani\))$/.test(h.ref)) bad.push(`${at} hadith ${b.k}`);
       } else bad.push(`${at} unknown block`);
     });
   });

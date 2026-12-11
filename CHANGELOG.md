@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Akhlaq aur Adab, and the dua for leaving home
+- New page adab.html (Menu > Daily > Akhlaq aur adab), same reader: Sach (Bukhari 6094), Zabaan ki Hifaazat (Bukhari 10, 6018), Maa Baap (Al-Isra 17:23-24, Bukhari 5971), Padosi (Bukhari 6014), Ghussa (Bukhari 6114, 6116), Rahm aur Bhaichaara (Bukhari 6013, 13), Haya (Bukhari 6118). Own share image, offline cache, sitemap entry.
+- Masnoon Amal: new part "Ghar se Nikalna" with the dua from Sunan Abi Dawud 5095, graded Sahih by Al-Albani; the grade is shown with the reference. Story builder now takes Abu Dawud, Tirmidhi, Nasa'i and Ibn Majah, and only accepts Sahih or Hasan grades.
+- New tests/adab_verification.js; the Sunnat test accepts graded Sunan references. Menu test expects "Akhlaq aur adab". Service worker shell v70, menu.js v16.
+
 ## 2026-12-11: Masnoon Amal, morning to night
 - Seven new parts: Subah Jaagna (Bukhari 6312), Bait-ul-Khala (Bukhari 142, 5630), Wuzu (Bukhari 162), Joote aur Kapde (Bukhari 5855), Majlis ke Aadaab (Bukhari 6229), Ghar mein Aana (An-Nur 24:61), Raat Hone Par (Bukhari 3280).
 - The list now runs as a day: waking, washroom, wudu, miswak, clothes, masjid, eating, salaam, sitting together, coming home, night, sleep.
