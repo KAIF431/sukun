@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Sahaba, second batch
+- Hazrat Usman Ghani (RA): 2 parts. Hadith: Bukhari 3695, 3698, and Al 'Imran 3:155.
+- Hazrat Ali Murtaza (RA): 4 parts. Hadith: Bukhari 3701, 3703, 3705, 3706. The Roman reading of "alam" (flag) in Bukhari 3701 is fixed (it was read as "ilm").
+- Service worker shell v63.
+
 ## 2026-12-11: Stories of the Sahaba
 - New page sahaba.html (Menu > Explore > Sahaba), with the same reader, look and languages as the Anbiya stories, its own share image, offline caching and sitemap entry.
 - Hazrat Abu Bakr Siddiq (RA): 4 parts. Hadith: Bukhari 3661, 3653, 3662, 3654, 3675, 3693, and At-Tawbah 9:40.

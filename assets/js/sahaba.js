@@ -7,7 +7,11 @@
     { id: "abubakr", ar: "أَبُو بَكْر", parts: 4, name: { ro: "Hazrat Abu Bakr Siddiq (RA)", en: "Abu Bakr As-Siddiq (RA)", ur: "حضرت ابوبکر صدیق رضی اللہ عنہ" },
       tag: { ro: "Jinhon ne kaha: \"Aap sachche hain\"", en: "The one who said: \"He speaks the truth\"", ur: "جنہوں نے کہا: ”آپ سچے ہیں“" } },
     { id: "umar", ar: "عُمَر", parts: 4, name: { ro: "Hazrat Umar Farooq (RA)", en: "Umar bin Al-Khattab (RA)", ur: "حضرت عمر فاروق رضی اللہ عنہ" },
-      tag: { ro: "Ilm, deen, aur woh raasta jis se shaitan bhaage", en: "Knowledge, religion, and a road Shaytan avoids", ur: "علم، دین، اور وہ راستہ جس سے شیطان بھاگے" } }
+      tag: { ro: "Ilm, deen, aur woh raasta jis se shaitan bhaage", en: "Knowledge, religion, and a road Shaytan avoids", ur: "علم، دین، اور وہ راستہ جس سے شیطان بھاگے" } },
+    { id: "usman", ar: "عُثْمَان", parts: 2, name: { ro: "Hazrat Usman Ghani (RA)", en: "Uthman bin Affan (RA)", ur: "حضرت عثمان غنی رضی اللہ عنہ" },
+      tag: { ro: "Jinka haath Nabi ﷺ ne apna haath kaha", en: "The hand the Prophet ﷺ called his own", ur: "جن کا ہاتھ نبی ﷺ نے اپنا ہاتھ کہا" } },
+    { id: "ali", ar: "عَلِيّ", parts: 4, name: { ro: "Hazrat Ali Murtaza (RA)", en: "'Ali bin Abi Talib (RA)", ur: "حضرت علی مرتضیٰ رضی اللہ عنہ" },
+      tag: { ro: "Khaibar ka jhanda, aur \"Abu Turab\"", en: "The flag of Khaybar, and \"Abu Turab\"", ur: "خیبر کا جھنڈا، اور ”ابو تراب“" } }
   ];
   const UI = {
     ro: { title: "Sahaba ke Qisse", sub: "Sahih Bukhari aur Quran se, har line ke hawale ke saath. Awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Sahaba", next: "Agla qissa", more: "Aur Sahaba ke qisse jald aa rahe hain, in sha Allah." },
