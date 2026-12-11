@@ -2,6 +2,10 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Hazrat Hamza (RA)
+- Hazrat Hamza (RA): 3 parts, told as Bukhari 4072 narrates it (Wahshi's own account of Uhud, meeting the Prophet ﷺ, and Musailamah), with the full verified translation. It was earlier left out for being harsh; the owner asked that every story be told as the source narrates it.
+- sahaba.js v5.
+
 ## 2026-12-11: Masnoon Amal
 - New page sunnat.html (Menu > Daily > Masnoon amal): everyday Sunnahs in the same reader as the stories, three languages, audio, share image, offline cache and sitemap entry.
 - Khaane ki Sunnatein (Bukhari 5376, 5398, 5458), Sone ki Sunnatein (Bukhari 6320, 247), Salaam aur Chheenk (Bukhari 12, 6231, 6224), Miswak aur Daahini Taraf (Bukhari 887, 168), Masjid mein Daakhil Hona (Bukhari 444, with a Hanafi note on the makruh times).

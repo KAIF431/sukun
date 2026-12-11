@@ -12,6 +12,8 @@
       tag: { ro: "Jinka haath Nabi ﷺ ne apna haath kaha", en: "The hand the Prophet ﷺ called his own", ur: "جن کا ہاتھ نبی ﷺ نے اپنا ہاتھ کہا" } },
     { id: "ali", ar: "عَلِيّ", parts: 4, name: { ro: "Hazrat Ali Murtaza (RA)", en: "'Ali bin Abi Talib (RA)", ur: "حضرت علی مرتضیٰ رضی اللہ عنہ" },
       tag: { ro: "Khaibar ka jhanda, aur \"Abu Turab\"", en: "The flag of Khaybar, and \"Abu Turab\"", ur: "خیبر کا جھنڈا، اور ”ابو تراب“" } },
+    { id: "hamza", ar: "حَمْزَة", parts: 3, name: { ro: "Hazrat Hamza (RA)", en: "Hamza bin 'Abdul Muttalib (RA)", ur: "حضرت حمزہ رضی اللہ عنہ" },
+      tag: { ro: "Nabi ﷺ ke chacha, Uhud ke shaheed", en: "The uncle of the Prophet ﷺ, martyred at Uhud", ur: "نبی ﷺ کے چچا، احد کے شہید" } },
     { id: "bilal", ar: "بِلَال", parts: 2, name: { ro: "Hazrat Bilal (RA)", en: "Bilal bin Rabah (RA)", ur: "حضرت بلال رضی اللہ عنہ" },
       tag: { ro: "Jinke qadmon ki aawaaz jannat mein suni gayi", en: "Whose footsteps were heard in Paradise", ur: "جن کے قدموں کی آواز جنت میں سنی گئی" } },
     { id: "khadijah", ar: "خَدِيجَة", parts: 3, name: { ro: "Hazrat Khadijah (RA)", en: "Khadijah bint Khuwaylid (RA)", ur: "حضرت خدیجہ رضی اللہ عنہا" },
