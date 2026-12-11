@@ -12,6 +12,7 @@
 
 .st-langs { display: inline-flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid #d1e3ed; border-radius: 999px; }
 .st-langs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: 600 .9rem/1 var(--font-sans, sans-serif); color: #0d5c75; cursor: pointer; min-height: 38px; }
+@media (pointer: coarse) { .st-langs button { min-height: 44px; } }
 .st-langs button[aria-pressed="true"] { background: #087f8c; color: #fff; }
 .st-langs button:focus-visible { outline: 2px solid #087f8c; outline-offset: 2px; }
 

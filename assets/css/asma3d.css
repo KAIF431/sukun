@@ -42,7 +42,7 @@
 .asma3d-stage.is-intro.is-in { opacity: 1; transform: none; }
 .asma3d-card:hover, .asma3d-card:focus-visible { border-color: var(--cat); box-shadow: 0 0 0 2px var(--cat-soft), 0 10px 26px rgba(8, 127, 140, 0.25); outline: none; }
 .asma3d-top { position: absolute; top: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: center; }
-.asma3d-no { font-size: 0.62rem; font-weight: 700; color: var(--cat); background: var(--cat-soft); border-radius: 999px; padding: 1px 7px; line-height: 1.5; }
+.asma3d-no { font-size: 0.75rem; font-weight: 700; color: var(--cat); background: var(--cat-soft); border-radius: 999px; padding: 1px 7px; line-height: 1.5; }
 .asma3d-heart { font-size: 0.7rem; color: #be123c; visibility: hidden; }
 .asma3d-card.is-saved .asma3d-heart { visibility: visible; }
 .asma3d-ar { font-family: var(--font-arabic); font-size: 1.6rem; color: var(--gold-bright); white-space: nowrap; margin-top: 8px; line-height: 1.4; }

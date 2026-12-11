@@ -2,6 +2,14 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: UX pass (from the UI UX Pro Max rules)
+- Audited all 23 pages at 390 and 1440 for tap size, small text, contrast, missing labels and sideways scroll. No sideways scroll and no images without alt text were found.
+- Phone tab bar labels are now 12px (were 11.2px); the 99 Names number badges are 12px (were about 10px).
+- On touch screens, city chips, Names category chips and the story language buttons are now 44px tall.
+- The About page footnote uses the existing --text-muted colour so it passes contrast.
+- The menu filter box has a proper label for screen readers.
+- No colour, header or footer changes. Service worker shell v66.
+
 ## 2026-12-11: Sahaba, fourth batch
 - Hazrat Abu Hurairah (RA): 2 parts. Hadith: Bukhari 118, 3648.
 - Hazrat Abdullah ibn Abbas (RA): 2 parts. Hadith: Bukhari 3756, 143.

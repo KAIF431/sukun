@@ -2437,3 +2437,10 @@ html.sk-dark { filter: invert(.9) hue-rotate(180deg); background: #fff; }
 html.sk-dark :is(img, video, canvas, picture, iframe, .sk-footer, .home-sky, .home-sphere-sky, .top-ribbon, .duas-hero, .asma-hero, .about-hero, .prayer-hero, .ram-hero, .zakat-summary, .khatam-portion, .ayah-chain-bar),
 html.sk-dark .sk-home:not(.sk-head-solid) .site-header { filter: hue-rotate(180deg) invert(1) contrast(1.25); }
 html.sk-dark :is(.sk-footer, .home-sky, .home-sphere-sky, .top-ribbon, .duas-hero, .asma-hero, .about-hero, .prayer-hero, .ram-hero, .zakat-summary, .khatam-portion, .ayah-chain-bar) :is(img, video, canvas, picture, iframe) { filter: none; }
+
+/* UX pass (2026-12-11): readable small text and finger-sized controls; same colours, header and footer untouched */
+.about-footnote { color: var(--text-muted) !important; }
+@media (max-width: 1023.98px) { .sk-tab { font-size: 0.75rem; } }
+@media (pointer: coarse) {
+  .prayer-chips button { min-height: 44px; }
+}

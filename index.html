@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=3.7">
   <script>try{if(localStorage.getItem('sukun_simple_v1')==='1')document.documentElement.classList.add('sk-simple');if(localStorage.getItem('sukun_dark_v1')==='1')document.documentElement.classList.add('sk-dark');if(localStorage.getItem('sukun_side_open_v1')==='1')document.documentElement.classList.add('sk-side-open')}catch(e){}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__skBIP=e});</script>
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=47">
+  <link rel="stylesheet" href="assets/css/polish.css?v=48">
 
 </head>
 <body class="sk-home">
@@ -660,6 +660,7 @@
       <input 
         type="text" 
         id="drawerFilterInput" 
+        aria-label="Filter the menu by name, number or keyword"
         placeholder="Filter by name, number, or keyword..." 
         class="drawer-filter-input"
         oninput="filterDrawerContent(this.value)"
