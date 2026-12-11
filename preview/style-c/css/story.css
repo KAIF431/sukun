@@ -1,0 +1,104 @@
+/* ==========================================================================
+   SUKUN - Stories of the Prophets (story reader). Ocean Teal (#1a3272 / #1b2e60) on Ice-Blue/White.
+   ========================================================================== */
+.st-body { background: var(--bg-deep, #f2f4f9); color: #131c35; overflow-x: hidden; }
+.st-page { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; box-sizing: border-box; }
+
+.st-hero { text-align: center; padding: 18px 8px 8px; }
+.st-kicker { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #1a3272; }
+.st-name { margin: 0 0 6px; font-family: var(--font-heading, 'Cinzel', serif); font-size: clamp(1.7rem, 4.4vw, 2.5rem); color: #131c35; line-height: 1.2; }
+.st-name[lang="ur"], .st-tag[lang="ur"] { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2; }
+.st-tag { margin: 0 auto 18px; max-width: 520px; color: #484c55; font-size: 1.02rem; }
+
+.st-langs { display: inline-flex; gap: 4px; padding: 4px; background: #ffffff; border: 1px solid #d5dae9; border-radius: 999px; }
+.st-langs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: 600 .9rem/1 var(--font-sans, sans-serif); color: #1b2e60; cursor: pointer; min-height: 38px; }
+@media (pointer: coarse) { .st-langs button { min-height: 44px; } }
+.st-langs button[aria-pressed="true"] { background: #1a3272; color: #ffffff; }
+.st-langs button:focus-visible { outline: 2px solid #1a3272; outline-offset: 2px; }
+
+.st-dots { display: flex; justify-content: center; gap: 6px; margin: 20px 0 8px; flex-wrap: wrap; }
+.st-dot { width: 26px; height: 6px; border-radius: 3px; border: 0; padding: 0; background: #d5dae9; cursor: pointer; }
+.st-dot.is-read { background: #96a2c3; }
+.st-dot.is-on { background: #1a3272; }
+
+.st-card { background: #ffffff; border: 1px solid #d5dae9; border-top: 3px solid #1a3272; border-radius: 20px; padding: 26px 24px 22px; box-shadow: 0 8px 24px rgba(27, 46, 96, .06); }
+.st-head { margin-bottom: 18px; }
+.st-count { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1a3272; }
+.st-title { margin: 0 0 14px; font-family: var(--font-heading, 'Cinzel', serif); font-size: clamp(1.35rem, 3.4vw, 1.8rem); color: #131c35; line-height: 1.3; }
+.st-listen-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.st-listen { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #1a3272; background: #ffffff; color: #1a3272; padding: 9px 16px; border-radius: 999px; font: 600 .92rem/1 var(--font-sans, sans-serif); cursor: pointer; min-height: 40px; }
+.st-listen svg, .st-play svg { width: 18px; height: 18px; fill: currentColor; }
+.st-listen.is-on, .st-listen:hover { background: #1a3272; color: #ffffff; }
+.st-stop { border: 0; background: none; color: #484c55; text-decoration: underline; font: 500 .9rem var(--font-sans, sans-serif); cursor: pointer; min-height: 40px; }
+.st-novoice { margin: 10px 0 0; font-size: .88rem; color: #3f4249; }
+
+.st-blocks { display: flex; flex-direction: column; gap: 18px; }
+.st-para { padding: 4px 10px; margin: 0 -10px; border-radius: 12px; transition: background .25s; }
+.st-text { margin: 0; font-size: 1.14rem; line-height: 1.85; color: #151d32; }
+.st-ref { margin: 6px 0 0; font-size: .8rem; color: #5b616b; letter-spacing: .01em; }
+.st-ref a { color: #1a3272; }
+.st-saw { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 1.1em; line-height: 1; }
+.is-ur .st-text, .is-ur .st-tr, .is-ur .st-by, .is-ur .st-chain p { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; font-size: 1.18rem; line-height: 2.3; }
+.is-ur .st-title { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2; }
+
+.st-ayah, .st-hadith { margin: 0; padding: 18px 18px 14px; border-radius: 16px; background: #f5f7fb; border: 1px solid #dce0ed; transition: box-shadow .25s, background .25s; }
+.st-ayah.is-dua { background: #ebedf4; border-color: #a7b2ce; }
+.st-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.st-badge { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1b2e60; background: #ffffff; border: 1px solid #d5dae9; border-radius: 999px; padding: 4px 10px; }
+.is-ur .st-badge { text-transform: none; letter-spacing: 0; }
+.st-play { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #1a3272; background: #ffffff; color: #1a3272; display: grid; place-items: center; cursor: pointer; }
+.st-play.is-on { background: #1a3272; color: #ffffff; }
+.st-ar { margin: 6px 0 12px; font-family: var(--font-quran, 'Amiri Quran', 'Amiri', serif); font-size: clamp(1.45rem, 3.6vw, 1.75rem); line-height: 2.2; color: #131c35; text-align: right; }
+.st-ayah.is-dua .st-ar { font-size: clamp(1.6rem, 4vw, 1.95rem); text-align: center; }
+.st-tr { margin: 0; font-size: 1.02rem; line-height: 1.75; color: #232b40; }
+.st-by { margin: 0 0 6px; font-weight: 600; color: #1b2e60; font-size: .95rem; }
+.st-chain { margin-top: 10px; font-size: .88rem; color: #5b616b; }
+.st-chain summary { cursor: pointer; color: #1a3272; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.st-chain p { margin: 6px 0 0; line-height: 1.7; }
+.is-ur .st-chain p { font-size: .95rem; }
+
+.is-reading.st-para { background: #e8ebf3; }
+.st-ayah.is-reading, .st-hadith.is-reading { box-shadow: 0 0 0 2px #1a3272; background: #ffffff; }
+
+.st-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; padding-top: 18px; border-top: 1px solid #e5e8f1; }
+.st-btn { border: 1px solid #d5dae9; background: #ffffff; color: #1b2e60; padding: 11px 18px; border-radius: 999px; font: 600 .95rem/1 var(--font-sans, sans-serif); cursor: pointer; min-height: 44px; }
+.st-btn-primary { background: #1a3272; border-color: #1a3272; color: #ffffff; }
+.st-btn-primary:hover { background: #1b2e60; }
+.is-ur .st-nav { direction: rtl; }
+
+.st-done { text-align: center; padding: 26px 8px; }
+.st-done-mark { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; background: #e8ebf3; color: #1a3272; display: grid; place-items: center; font-size: 1.6rem; }
+.st-done h2 { font-family: var(--font-heading, 'Cinzel', serif); color: #131c35; margin: 0 0 16px; }
+.st-note { margin: 18px 4px 0; font-size: .84rem; color: #5b616b; line-height: 1.6; text-align: center; }
+
+@media (max-width: 600px) {
+  .st-page { padding: 14px 12px 48px; }
+  .st-card { padding: 20px 16px 18px; border-radius: 16px; }
+  .st-text { font-size: 1.08rem; }
+  .st-ayah, .st-hadith { padding: 14px 14px 12px; }
+  .st-langs button { padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-para, .st-ayah, .st-hadith { transition: none; } }
+
+/* Anbiya list */
+.an-list { display: grid; gap: 12px; margin-top: 18px; }
+.an-card { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #ffffff; border: 1px solid #d5dae9; border-radius: 18px; text-decoration: none; color: inherit; box-shadow: 0 6px 18px rgba(27, 46, 96, .05); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.an-card:hover, .an-card:focus-visible { border-color: #1a3272; box-shadow: 0 10px 24px rgba(27, 46, 96, .1); transform: translateY(-1px); outline: none; }
+.an-num { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #e8ebf3; color: #1a3272; font-weight: 700; font-size: .95rem; }
+.an-card.is-done .an-num { background: #1a3272; color: #ffffff; }
+.an-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.an-name { font-family: var(--font-heading, 'Cinzel', serif); font-weight: 700; font-size: 1.12rem; color: #131c35; }
+.an-tag { color: #484c55; font-size: .95rem; line-height: 1.5; }
+.an-meta { color: #5b616b; font-size: .8rem; }
+.an-meta b { color: #1a3272; font-weight: 700; }
+.an-ar { flex: 0 0 auto; font-family: 'Amiri', serif; font-size: 1.6rem; color: #1b2e60; line-height: 1; }
+.is-ur .an-name, .is-ur .an-tag { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2; }
+.is-ur .an-name { font-size: 1.05rem; }
+.an-more { margin: 18px 0 0; text-align: center; color: #484c55; font-size: .92rem; }
+.an-back { display: inline-flex; align-items: center; min-height: 40px; color: #1a3272; font-weight: 600; text-decoration: none; font-size: .92rem; }
+.an-back:hover { text-decoration: underline; }
+.st-done .st-next { display: inline-flex; align-items: center; text-decoration: none; margin: 0 6px 10px; }
+@media (max-width: 600px) { .an-card { padding: 14px; gap: 12px; } .an-ar { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { .an-card { transition: none; } .an-card:hover { transform: none; } }
+.st-long summary { cursor: pointer; color: #1a3272; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.st-long[open] summary { margin-bottom: 6px; }
