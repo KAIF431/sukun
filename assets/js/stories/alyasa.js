@@ -45,9 +45,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "Allah also says that Ismail, Idris and Dhul-Kifl were all patient, and He entered them into His mercy, for they were among the righteous. The Quran gives no more detail about them, so we say no more.",
-"ro": "Allah yeh bhi farmata hai ke Ismail, Idris aur Dhul-Kifl sab sabr karne wale the, aur usne unhein apni rehmat mein daakhil kiya, kyunke woh nek logon mein se the. Quran in ke baare mein is se zyada tafseel nahi deta, is liye hum bhi is se aage kuch nahi kehte.",
-"ur": "اللہ یہ بھی فرماتا ہے کہ اسماعیل، ادریس اور ذوالکفل سب صبر کرنے والے تھے، اور اس نے انہیں اپنی رحمت میں داخل کیا، کیونکہ وہ نیک لوگوں میں سے تھے۔ قرآن ان کے بارے میں اس سے زیادہ تفصیل نہیں دیتا، اس لیے ہم بھی اس سے آگے کچھ نہیں کہتے۔",
+"en": "Allah also says that Ismail, Idris and Dhul-Kifl were all patient, and He entered them into His mercy, for they were among the righteous.",
+"ro": "Allah yeh bhi farmata hai ke Ismail, Idris aur Dhul-Kifl sab sabr karne wale the, aur usne unhein apni rehmat mein daakhil kiya, kyunke woh nek logon mein se the.",
+"ur": "اللہ یہ بھی فرماتا ہے کہ اسماعیل، ادریس اور ذوالکفل سب صبر کرنے والے تھے، اور اس نے انہیں اپنی رحمت میں داخل کیا، کیونکہ وہ نیک لوگوں میں سے تھے۔",
 "ref": "Al-Anbiya 21:85-86"
 },
 {

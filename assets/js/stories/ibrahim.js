@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Ibrahim was a man of truth and a prophet. While still young, he spoke to his father with great love: \"O my father, why do you worship something that cannot hear, cannot see, and cannot help you at all?\"",
-"ro": "Hazrat Ibrahim (AS) sachche aur nabi the. Jawaani hi mein unhon ne bade pyaar se apne walid se kaha: \"Ae mere abba, aap aisi cheez ki ibaadat kyun karte hain jo na sunti hai, na dekhti hai, aur na aap ke kisi kaam aa sakti hai?\"",
-"ur": "حضرت ابراہیم علیہ السلام سچے اور نبی تھے۔ جوانی ہی میں انہوں نے بڑے پیار سے اپنے والد سے کہا: ”اے میرے ابا، آپ ایسی چیز کی عبادت کیوں کرتے ہیں جو نہ سنتی ہے، نہ دیکھتی ہے، اور نہ آپ کے کسی کام آ سکتی ہے؟“",
+"en": "Ibrahim was a man of truth and a prophet. He said to his father: \"O my father, why do you worship something that cannot hear, cannot see, and cannot help you at all?\"",
+"ro": "Hazrat Ibrahim (AS) sachche aur nabi the. Unhon ne apne walid se kaha: \"Ae mere abba, aap aisi cheez ki ibaadat kyun karte hain jo na sunti hai, na dekhti hai, aur na aap ke kisi kaam aa sakti hai?\"",
+"ur": "حضرت ابراہیم علیہ السلام سچے اور نبی تھے۔ انہوں نے اپنے والد سے کہا: ”اے میرے ابا، آپ ایسی چیز کی عبادت کیوں کرتے ہیں جو نہ سنتی ہے، نہ دیکھتی ہے، اور نہ آپ کے کسی کام آ سکتی ہے؟“",
 "ref": "Maryam 19:41-42"
 },
 {
@@ -386,7 +386,7 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "Then Allah told him: \"Call the people to Hajj. They will come to you on foot and on every lean camel, from every far-off road.\" And people have been coming ever since.",
+"en": "Then Allah told him: \"Call the people to Hajj. They will come to you on foot and on every lean camel, from every far-off road.\"",
 "ro": "Phir Allah Ta'ala ne farmaya: \"Logon mein Hajj ka elaan kar do. Woh tumhare paas paidal aur har dubli oontni par aayenge, door door ke raaston se.\"",
 "ur": "پھر اللہ تعالیٰ نے فرمایا: ”لوگوں میں حج کا اعلان کر دو۔ وہ تمہارے پاس پیدل اور ہر دبلی اونٹنی پر آئیں گے، دور دور کے راستوں سے۔“",
 "ref": "Al-Hajj 22:27"

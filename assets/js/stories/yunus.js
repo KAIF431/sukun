@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Yunus was one of the messengers. He left his people in anger and went to a loaded ship. Lots were drawn on board, and he lost. Then a big fish swallowed him, while he blamed himself.",
-"ro": "Yunus (AS) rasoolon mein se the. Woh ghusse mein apni qaum ko chhod kar ek bhari hui kashti ki taraf chale gaye. Kashti mein qur'a daala gaya aur woh haar gaye. Phir ek badi machhli ne unhein nigal liya, aur woh apne aap ko malaamat kar rahe the.",
-"ur": "یونس علیہ السلام رسولوں میں سے تھے۔ وہ غصے میں اپنی قوم کو چھوڑ کر ایک بھری ہوئی کشتی کی طرف چلے گئے۔ کشتی میں قرعہ ڈالا گیا اور وہ ہار گئے۔ پھر ایک بڑی مچھلی نے انہیں نگل لیا، اور وہ اپنے آپ کو ملامت کر رہے تھے۔",
+"en": "Yunus was one of the messengers. He ran to a loaded ship. Lots were drawn on board, and he lost. Then a big fish swallowed him, and he was to blame.",
+"ro": "Yunus (AS) rasoolon mein se the. Woh bhaag kar ek bhari hui kashti ki taraf gaye. Kashti mein qur'a daala gaya aur woh haar gaye. Phir ek badi machhli ne unhein nigal liya, aur woh malaamat ke qaabil kaam kar chuke the.",
+"ur": "یونس علیہ السلام رسولوں میں سے تھے۔ وہ بھاگ کر ایک بھری ہوئی کشتی کی طرف گئے۔ کشتی میں قرعہ ڈالا گیا اور وہ ہار گئے۔ پھر ایک بڑی مچھلی نے انہیں نگل لیا، اور وہ قابلِ ملامت کام کر چکے تھے۔",
 "ref": "As-Saffat 37:139-142"
 },
 {

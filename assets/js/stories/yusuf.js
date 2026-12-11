@@ -418,9 +418,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "The hard years came, and Yusuf's brothers came to Egypt for food. He knew them, but they did not know him. He gave them their supplies and said: \"Next time, bring your brother from your father. Do you not see I give full measure? If you do not bring him, there will be no grain for you.\"",
-"ro": "Sakht saal aaye aur Hazrat Yusuf (AS) ke bhai ghalla lene Misr aaye. Aap ne unhein pehchaan liya, magar woh aap ko na pehchaan sake. Aap ne unka saamaan tayyar karwaya aur farmaya: \"Agli baar apne baap ki taraf se apne bhai ko bhi saath laana. Dekhte nahi main poora naap kar deta hoon? Agar use na laaye to tumhein ghalla nahi milega.\"",
-"ur": "سخت سال آئے اور حضرت یوسف علیہ السلام کے بھائی غلہ لینے مصر آئے۔ آپ نے انہیں پہچان لیا، مگر وہ آپ کو نہ پہچان سکے۔ آپ نے ان کا سامان تیار کروایا اور فرمایا: ”اگلی بار اپنے باپ کی طرف سے اپنے بھائی کو بھی ساتھ لانا۔ دیکھتے نہیں میں پورا ناپ کر دیتا ہوں؟ اگر اسے نہ لائے تو تمہیں غلہ نہیں ملے گا۔“",
+"en": "Yusuf's brothers came to Egypt for food. He knew them, but they did not know him. He gave them their supplies and said: \"Next time, bring your brother from your father. Do you not see I give full measure? If you do not bring him, there will be no grain for you.\"",
+"ro": "Hazrat Yusuf (AS) ke bhai ghalla lene Misr aaye. Aap ne unhein pehchaan liya, magar woh aap ko na pehchaan sake. Aap ne unka saamaan tayyar karwaya aur farmaya: \"Agli baar apne baap ki taraf se apne bhai ko bhi saath laana. Dekhte nahi main poora naap kar deta hoon? Agar use na laaye to tumhein ghalla nahi milega.\"",
+"ur": "حضرت یوسف علیہ السلام کے بھائی غلہ لینے مصر آئے۔ آپ نے انہیں پہچان لیا، مگر وہ آپ کو نہ پہچان سکے۔ آپ نے ان کا سامان تیار کروایا اور فرمایا: ”اگلی بار اپنے باپ کی طرف سے اپنے بھائی کو بھی ساتھ لانا۔ دیکھتے نہیں میں پورا ناپ کر دیتا ہوں؟ اگر اسے نہ لائے تو تمہیں غلہ نہیں ملے گا۔“",
 "ref": "Yusuf 12:58-60"
 },
 {
@@ -440,9 +440,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "When they came back with his brother, Yusuf took him aside and said quietly: \"I am your brother. Do not be sad about what they used to do.\" Then, by a plan Allah gave him, he kept his brother with him: a measuring cup was found in his brother's bag.",
-"ro": "Jab woh unke bhai ko le kar aaye to Hazrat Yusuf (AS) ne use alag le ja kar chupke se kaha: \"Main tumhara bhai hoon. Jo yeh log karte rahe us par gham na karo.\" Phir us tadbeer se jo Allah ne unhein sikhayi, apne bhai ko apne paas rok liya: naapne ka pyaala bhai ke bore se nikla.",
-"ur": "جب وہ ان کے بھائی کو لے کر آئے تو حضرت یوسف علیہ السلام نے اسے الگ لے جا کر چپکے سے کہا: ”میں تمہارا بھائی ہوں۔ جو یہ لوگ کرتے رہے اس پر غم نہ کرو۔“ پھر اس تدبیر سے جو اللہ نے انہیں سکھائی، اپنے بھائی کو اپنے پاس روک لیا: ناپنے کا پیالہ بھائی کے بورے سے نکلا۔",
+"en": "When they came back with his brother, Yusuf took his brother to himself and said: \"I am your brother. Do not be sad about what they used to do.\" Then, by a plan Allah gave him, he kept his brother with him: a measuring cup was found in his brother's bag.",
+"ro": "Jab woh unke bhai ko le kar aaye to Hazrat Yusuf (AS) ne use apne paas jagah di aur kaha: \"Main tumhara bhai hoon. Jo yeh log karte rahe us par gham na karo.\" Phir us tadbeer se jo Allah ne unhein sikhayi, apne bhai ko apne paas rok liya: naapne ka pyaala bhai ke bore se nikla.",
+"ur": "جب وہ ان کے بھائی کو لے کر آئے تو حضرت یوسف علیہ السلام نے اسے اپنے پاس جگہ دی اور کہا: ”میں تمہارا بھائی ہوں۔ جو یہ لوگ کرتے رہے اس پر غم نہ کرو۔“ پھر اس تدبیر سے جو اللہ نے انہیں سکھائی، اپنے بھائی کو اپنے پاس روک لیا: ناپنے کا پیالہ بھائی کے بورے سے نکلا۔",
 "ref": "Yusuf 12:69-76"
 },
 {

@@ -85,7 +85,7 @@
   setBack();
   app.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(setBack, 0); });
   const s = document.createElement("script");
-  s.src = "assets/js/stories/" + item.id + ".js?v=2";
+  s.src = "assets/js/stories/" + item.id + ".js?v=3";
   s.onload = () => {
     const nx = LIST[idx + 1];
     if (window.SukunStory && nx) window.SukunStory.next = { href: "anbiya.html?p=" + nx.id, name: nx.name, label: { ro: UI.ro.next, en: UI.en.next, ur: UI.ur.next } };

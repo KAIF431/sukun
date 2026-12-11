@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Reference audit of the story readers
+- All 353 referenced lines in Anbiya, Sahaba, Masnoon Amal and Akhlaq were compared with the Ayah or Hadith named under them (English Sahih International / sunnah.com, and the Urdu translation shown on the card).
+- 26 lines said a little more than their source and were corrected in all three languages: Yunus (37:139-142), Yaqub (12:16-18, 12:64-66, 12:83), Yusuf (12:58, 12:69), Adam (2:30, Bukhari 3326, 7:23), Al-Yasa (21:85-86), Musa (28:4, 28:24, and the reference 20:59-69 for the festival day), Ibrahim (19:41, 22:27), Hood (7:69, 89:7), Ishaq (11:71), Muhammad ﷺ (5:3), Lut (29:26), Saleh (Bukhari 3380), Ayyub (38:43), Sulaiman (27:19), Usman (Bukhari 3695), Ibn Abbas (Bukhari 3756, 143), Khadijah (Bukhari 3815).
+- New tests/story_refs_verification.js: every line has a reference in a valid format, every Surah:Ayah exists, the cited Ayah or Hadith is shown in the same story, and every Hadith links to its own number on sunnah.com.
+
 ## 2026-12-11: Akhlaq aur Adab, and the dua for leaving home
 - New page adab.html (Menu > Daily > Akhlaq aur adab), same reader: Sach (Bukhari 6094), Zabaan ki Hifaazat (Bukhari 10, 6018), Maa Baap (Al-Isra 17:23-24, Bukhari 5971), Padosi (Bukhari 6014), Ghussa (Bukhari 6114, 6116), Rahm aur Bhaichaara (Bukhari 6013, 13), Haya (Bukhari 6118). Own share image, offline cache, sitemap entry.
 - Masnoon Amal: new part "Ghar se Nikalna" with the dua from Sunan Abi Dawud 5095, graded Sahih by Al-Albani; the grade is shown with the reference. Story builder now takes Abu Dawud, Tirmidhi, Nasa'i and Ibn Majah, and only accepts Sahih or Hasan grades.

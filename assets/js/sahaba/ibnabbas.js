@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Abdullah ibn Abbas (RA) was the young cousin of the Prophet ﷺ. He said: the Prophet ﷺ held me to his chest and said: \"O Allah, give him the knowledge of wisdom.\"",
-"ro": "Hazrat Abdullah ibn Abbas (RA) Nabi ﷺ ke chhote chacha-zaad bhai the. Woh kehte hain: Nabi ﷺ ne mujhe seene se lagaaya aur farmaya: \"Ae Allah, ise hikmat ka ilm ata farma.\"",
-"ur": "حضرت عبداللہ بن عباس رضی اللہ عنہما نبی ﷺ کے چھوٹے چچا زاد بھائی تھے۔ وہ کہتے ہیں: نبی ﷺ نے مجھے سینے سے لگایا اور فرمایا: ”اے اللہ، اسے حکمت کا علم عطا فرما۔“",
+"en": "Abdullah ibn Abbas (RA) said: the Prophet ﷺ held me to his chest and said: \"O Allah, give him the knowledge of wisdom.\"",
+"ro": "Hazrat Abdullah ibn Abbas (RA) kehte hain: Nabi ﷺ ne mujhe seene se lagaaya aur farmaya: \"Ae Allah, ise hikmat ka ilm ata farma.\"",
+"ur": "حضرت عبداللہ بن عباس رضی اللہ عنہما کہتے ہیں: نبی ﷺ نے مجھے سینے سے لگایا اور فرمایا: ”اے اللہ، اسے حکمت کا علم عطا فرما۔“",
 "ref": "Sahih al-Bukhari 3756"
 },
 {
@@ -48,9 +48,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Once Ibn Abbas quietly put out water for the Prophet's wudu. The Prophet ﷺ asked: \"Who put this here?\" When he was told, he prayed: \"O Allah, give him understanding of the religion.\"",
-"ro": "Ek baar Ibn Abbas (RA) ne chupke se Nabi ﷺ ke wuzu ke liye paani rakh diya. Aap ne poocha: \"Yeh kis ne rakha?\" Jab bataaya gaya to aap ne dua di: \"Ae Allah, ise deen ki samajh ata farma.\"",
-"ur": "ایک بار ابن عباس رضی اللہ عنہما نے چپکے سے نبی ﷺ کے وضو کے لیے پانی رکھ دیا۔ آپ نے پوچھا: ”یہ کس نے رکھا؟“ جب بتایا گیا تو آپ نے دعا دی: ”اے اللہ، اسے دین کی سمجھ عطا فرما۔“",
+"en": "Once Ibn Abbas put out water for the Prophet's wudu. The Prophet ﷺ asked: \"Who put this here?\" When he was told, he prayed: \"O Allah, give him understanding of the religion.\"",
+"ro": "Ek baar Ibn Abbas (RA) ne Nabi ﷺ ke wuzu ke liye paani rakh diya. Aap ne poocha: \"Yeh kis ne rakha?\" Jab bataaya gaya to aap ne dua di: \"Ae Allah, ise deen ki samajh ata farma.\"",
+"ur": "ایک بار ابن عباس رضی اللہ عنہما نے نبی ﷺ کے وضو کے لیے پانی رکھ دیا۔ آپ نے پوچھا: ”یہ کس نے رکھا؟“ جب بتایا گیا تو آپ نے دعا دی: ”اے اللہ، اسے دین کی سمجھ عطا فرما۔“",
 "ref": "Sahih al-Bukhari 143"
 },
 {

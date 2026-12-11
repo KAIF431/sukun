@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Lut believed in Ibrahim and left his homeland with him. Allah then sent Lut to a people who lived in wickedness. He said to them: \"Will you not fear Allah? I am a trustworthy messenger to you. I ask you for no payment; my reward is only with the Lord of all the worlds.\"",
-"ro": "Hazrat Lut (AS) Hazrat Ibrahim (AS) par imaan laaye aur unke saath watan chhoda. Phir Allah Ta'ala ne Hazrat Lut (AS) ko ek aisi qaum ki taraf bheja jo buraai mein doobi hui thi. Aap ne unse farmaya: \"Kya tum Allah se darte nahi? Main tumhare liye amaanatdaar rasool hoon. Main tum se koi ujrat nahi maangta, mera ajr to saare jahanon ke Rabb ke zimme hai.\"",
-"ur": "حضرت لوط علیہ السلام حضرت ابراہیم علیہ السلام پر ایمان لائے اور ان کے ساتھ وطن چھوڑا۔ پھر اللہ تعالیٰ نے حضرت لوط علیہ السلام کو ایک ایسی قوم کی طرف بھیجا جو برائی میں ڈوبی ہوئی تھی۔ آپ نے ان سے فرمایا: ”کیا تم اللہ سے ڈرتے نہیں؟ میں تمہارے لیے امانت دار رسول ہوں۔ میں تم سے کوئی اجرت نہیں مانگتا، میرا اجر تو سارے جہانوں کے رب کے ذمے ہے۔“",
+"en": "Lut believed in Ibrahim, and Ibrahim said: \"I will emigrate to my Lord.\" Allah then sent Lut to a people who lived in wickedness. He said to them: \"Will you not fear Allah? I am a trustworthy messenger to you. I ask you for no payment; my reward is only with the Lord of all the worlds.\"",
+"ro": "Hazrat Lut (AS) Hazrat Ibrahim (AS) par imaan laaye, aur Hazrat Ibrahim (AS) ne farmaya: \"Main apne Rabb ki taraf hijrat karne wala hoon.\" Phir Allah Ta'ala ne Hazrat Lut (AS) ko ek aisi qaum ki taraf bheja jo buraai mein doobi hui thi. Aap ne unse farmaya: \"Kya tum Allah se darte nahi? Main tumhare liye amaanatdaar rasool hoon. Main tum se koi ujrat nahi maangta, mera ajr to saare jahanon ke Rabb ke zimme hai.\"",
+"ur": "حضرت لوط علیہ السلام حضرت ابراہیم علیہ السلام پر ایمان لائے، اور حضرت ابراہیم علیہ السلام نے فرمایا: ”میں اپنے رب کی طرف ہجرت کرنے والا ہوں۔“ پھر اللہ تعالیٰ نے حضرت لوط علیہ السلام کو ایک ایسی قوم کی طرف بھیجا جو برائی میں ڈوبی ہوئی تھی۔ آپ نے ان سے فرمایا: ”کیا تم اللہ سے ڈرتے نہیں؟ میں تمہارے لیے امانت دار رسول ہوں۔ میں تم سے کوئی اجرت نہیں مانگتا، میرا اجر تو سارے جہانوں کے رب کے ذمے ہے۔“",
 "ref": "Al-'Ankabut 29:26, Ash-Shu'ara 26:161-164"
 },
 {

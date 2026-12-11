@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Firaun ruled Egypt with cruelty. He divided its people into groups, oppressed one group, killed their sons and let their daughters live. But Allah wanted to favour those who were oppressed, and make them leaders.",
-"ro": "Firaun Misr par zulm se hukoomat karta tha. Usne logon ko giroh giroh bana diya, ek giroh ko kamzor kar rakha tha, unke beton ko qatl karta aur betiyon ko zinda rehne deta. Magar Allah Ta'ala ka iraada tha ke jo kamzor kiye gaye unpar ehsaan kare aur unhein peshwa banaye.",
-"ur": "فرعون مصر پر ظلم سے حکومت کرتا تھا۔ اس نے لوگوں کو گروہ گروہ بنا دیا، ایک گروہ کو کمزور کر رکھا تھا، ان کے بیٹوں کو قتل کرتا اور بیٹیوں کو زندہ رہنے دیتا۔ مگر اللہ تعالیٰ کا ارادہ تھا کہ جو کمزور کیے گئے ان پر احسان کرے اور انہیں پیشوا بنائے۔",
+"en": "Firaun made himself high and mighty in the land. He divided its people into groups, oppressed one group, killed their sons and let their daughters live. But Allah wanted to favour those who were oppressed, and make them leaders.",
+"ro": "Firaun ne mulk mein sar utha rakha tha. Usne logon ko giroh giroh bana diya, ek giroh ko kamzor kar rakha tha, unke beton ko qatl karta aur betiyon ko zinda rehne deta. Magar Allah Ta'ala ka iraada tha ke jo kamzor kiye gaye unpar ehsaan kare aur unhein peshwa banaye.",
+"ur": "فرعون نے ملک میں سر اٹھا رکھا تھا۔ اس نے لوگوں کو گروہ گروہ بنا دیا، ایک گروہ کو کمزور کر رکھا تھا، ان کے بیٹوں کو قتل کرتا اور بیٹیوں کو زندہ رہنے دیتا۔ مگر اللہ تعالیٰ کا ارادہ تھا کہ جو کمزور کیے گئے ان پر احسان کرے اور انہیں پیشوا بنائے۔",
 "ref": "Al-Qasas 28:4-5"
 },
 {
@@ -179,9 +179,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "Then he went back to the shade, alone in a strange land, and made a Dua: \"My Lord, I am in need of whatever good You send down to me.\"",
-"ro": "Phir woh saaye mein laut aaye, ajnabi zameen mein akele, aur dua ki: \"Ae mere Rabb, jo bhi bhalaai tu mujh par utaare, main uska mohtaaj hoon.\"",
-"ur": "پھر وہ سائے میں لوٹ آئے، اجنبی زمین میں اکیلے، اور دعا کی: ”اے میرے رب، جو بھی بھلائی تو مجھ پر اتارے، میں اس کا محتاج ہوں۔“",
+"en": "Then he went back to the shade and made a Dua: \"My Lord, I am in need of whatever good You send down to me.\"",
+"ro": "Phir woh saaye mein laut aaye aur dua ki: \"Ae mere Rabb, jo bhi bhalaai tu mujh par utaare, main uska mohtaaj hoon.\"",
+"ur": "پھر وہ سائے میں لوٹ آئے اور دعا کی: ”اے میرے رب، جو بھی بھلائی تو مجھ پر اتارے، میں اس کا محتاج ہوں۔“",
 "ref": "Al-Qasas 28:24"
 },
 {
@@ -458,7 +458,7 @@ window.SukunStory = {
 "en": "Firaun gathered his magicians on a festival day. \"Musa, will you throw, or shall we?\" \"No, you throw.\" Their ropes and sticks seemed to move by their magic, and Musa felt a fear inside. Allah said: \"Do not fear, you will be on top. Throw what is in your right hand; it will swallow what they made.\"",
 "ro": "Firaun ne mele ke din apne jaadugar jama kiye. \"Musa, tum daaloge ya hum daalein?\" \"Nahi, tum hi daalo.\" Unke jaadu se unki rassiyan aur laathiyan daudti hui maaloom hone lagin, aur Musa (AS) ne dil mein dar mehsoos kiya. Allah ne farmaya: \"Daro mat, tum hi ghalib rahoge. Jo tumhare daayen haath mein hai use daal do, woh unki banayi hui cheezon ko nigal jayega.\"",
 "ur": "فرعون نے میلے کے دن اپنے جادوگر جمع کیے۔ ”موسیٰ، تم ڈالو گے یا ہم ڈالیں؟“ ”نہیں، تم ہی ڈالو۔“ ان کے جادو سے ان کی رسیاں اور لاٹھیاں دوڑتی ہوئی معلوم ہونے لگیں، اور موسیٰ علیہ السلام نے دل میں ڈر محسوس کیا۔ اللہ نے فرمایا: ”ڈرو مت، تم ہی غالب رہو گے۔ جو تمہارے دائیں ہاتھ میں ہے اسے ڈال دو، وہ ان کی بنائی ہوئی چیزوں کو نگل جائے گا۔“",
-"ref": "Ta-Ha 20:65-69"
+"ref": "Ta-Ha 20:59-69"
 },
 {
 "t": "ayah",

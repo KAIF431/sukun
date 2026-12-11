@@ -71,9 +71,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Ibrahim's wife was standing there, and she smiled. Then the angels gave her the good news of Ishaq, and after Ishaq, Yaqub.",
-"ro": "Hazrat Ibrahim (AS) ki biwi paas khadi thin, woh muskura padin. Phir farishton ne unhein Ishaq ki khushkhabri di, aur Ishaq ke baad Yaqub ki.",
-"ur": "حضرت ابراہیم علیہ السلام کی بیوی پاس کھڑی تھیں، وہ مسکرا پڑیں۔ پھر فرشتوں نے انہیں اسحاق کی خوشخبری دی، اور اسحاق کے بعد یعقوب کی۔",
+"en": "Ibrahim's wife was standing there, and she smiled. Then she was given the good news of Ishaq, and after Ishaq, Yaqub.",
+"ro": "Hazrat Ibrahim (AS) ki biwi paas khadi thin, woh muskura padin. Phir unhein Ishaq ki khushkhabri di gayi, aur Ishaq ke baad Yaqub ki.",
+"ur": "حضرت ابراہیم علیہ السلام کی بیوی پاس کھڑی تھیں، وہ مسکرا پڑیں۔ پھر انہیں اسحاق کی خوشخبری دی گئی، اور اسحاق کے بعد یعقوب کی۔",
 "ref": "Hud 11:71"
 },
 {

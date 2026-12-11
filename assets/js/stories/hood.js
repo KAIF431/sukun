@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "After the people of Nuh, Allah made the people of 'Ad the successors on the earth, and gave them great size and strength. They lived in Iram, the city of tall pillars, whose like had never been made in any land.",
-"ro": "Hazrat Nooh (AS) ki qaum ke baad Allah Ta'ala ne qaum-e-Aad ko zameen par jaanasheen banaya, aur unhein bade qad aur bada zor diya. Woh Iram mein rehte the, oonche sutoonon wala sheher, jis jaisa kisi mulk mein nahi banaya gaya.",
-"ur": "حضرت نوح علیہ السلام کی قوم کے بعد اللہ تعالیٰ نے قومِ عاد کو زمین پر جانشین بنایا، اور انہیں بڑے قد اور بڑا زور دیا۔ وہ ارم میں رہتے تھے، اونچے ستونوں والا شہر، جس جیسا کسی ملک میں نہیں بنایا گیا۔",
+"en": "After the people of Nuh, Allah made the people of 'Ad the successors on the earth, and made them very large in build. They were Iram, the tall ones, whose like had never been made in any land.",
+"ro": "Hazrat Nooh (AS) ki qaum ke baad Allah Ta'ala ne qaum-e-Aad ko zameen par jaanasheen banaya, aur unhein badi jasaamat di. Woh Iram the, lambe qad wale, jis jaisa kisi mulk mein nahi banaya gaya.",
+"ur": "حضرت نوح علیہ السلام کی قوم کے بعد اللہ تعالیٰ نے قومِ عاد کو زمین پر جانشین بنایا، اور انہیں بڑی جسامت دی۔ وہ ارم تھے، لمبے قد والے، جس جیسا کسی ملک میں نہیں بنایا گیا۔",
 "ref": "Al-A'raf 7:69, Al-Fajr 89:6-8"
 },
 {

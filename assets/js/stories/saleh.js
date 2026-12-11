@@ -211,9 +211,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Centuries later, the Prophet ﷺ passed by Al-Hijr, the land of Thamud. He said: \"Do not enter the homes of those who wronged themselves unless you are weeping, so that what struck them does not strike you.\" Then he covered his face with his cloth while on his mount.",
-"ro": "Sadiyon baad Nabi ﷺ Hijr ke maqaam se guzre, jo Samood ki basti thi. Aap ﷺ ne farmaya: \"Un logon ki bastiyon mein jinhon ne apne oopar zulm kiya, dakhil na ho magar rote hue, kahin tum par bhi wahi na aa jaye jo un par aaya.\" Phir aap ﷺ ne sawaari par baithe baithe apni chaadar se chehra mubarak dhak liya.",
-"ur": "صدیوں بعد نبی ﷺ حجر کے مقام سے گزرے، جو ثمود کی بستی تھی۔ آپ ﷺ نے فرمایا: ”ان لوگوں کی بستیوں میں جنہوں نے اپنے اوپر ظلم کیا، داخل نہ ہو مگر روتے ہوئے، کہیں تم پر بھی وہی نہ آ جائے جو ان پر آیا۔“ پھر آپ ﷺ نے سواری پر بیٹھے بیٹھے اپنی چادر سے چہرہ مبارک ڈھک لیا۔",
+"en": "The Prophet ﷺ passed by Al-Hijr. He said: \"Do not enter the homes of those who wronged themselves unless you are weeping, so that what struck them does not strike you.\" Then he covered his face with his cloth while on his mount.",
+"ro": "Nabi ﷺ Hijr ke maqaam se guzre. Aap ﷺ ne farmaya: \"Un logon ki bastiyon mein jinhon ne apne oopar zulm kiya, dakhil na ho magar rote hue, kahin tum par bhi wahi na aa jaye jo un par aaya.\" Phir aap ﷺ ne sawaari par baithe baithe apni chaadar se chehra mubarak dhak liya.",
+"ur": "نبی ﷺ حجر کے مقام سے گزرے۔ آپ ﷺ نے فرمایا: ”ان لوگوں کی بستیوں میں جنہوں نے اپنے اوپر ظلم کیا، داخل نہ ہو مگر روتے ہوئے، کہیں تم پر بھی وہی نہ آ جائے جو ان پر آیا۔“ پھر آپ ﷺ نے سواری پر بیٹھے بیٹھے اپنی چادر سے چہرہ مبارک ڈھک لیا۔",
 "ref": "Sahih al-Bukhari 3380"
 },
 {

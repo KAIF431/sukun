@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "In a garden of Madinah the Prophet ﷺ asked Abu Musa to guard the gate. Abu Bakr came, then Umar, and each was given the good news of Paradise. Then a third man asked to enter. The Prophet ﷺ was quiet for a moment, then said: \"Let him in, and give him the good news of Paradise, with a trial that will reach him.\" It was Uthman bin Affan.",
-"ro": "Madinah ke ek baagh mein Nabi ﷺ ne Abu Musa (RA) ko darwaaze par pehra dene ko kaha. Abu Bakr (RA) aaye, phir Umar (RA), aur dono ko jannat ki khushkhabri di gayi. Phir ek teesre sahib ne ijaazat maangi. Nabi ﷺ thodi der khaamosh rahe, phir farmaya: \"Inhein aane do, aur jannat ki khushkhabri do, ek aazmaaish ke saath jo in par aayegi.\" Woh Usman bin Affan (RA) the.",
-"ur": "مدینہ کے ایک باغ میں نبی ﷺ نے ابوموسیٰ رضی اللہ عنہ کو دروازے پر پہرہ دینے کو کہا۔ ابوبکر رضی اللہ عنہ آئے، پھر عمر رضی اللہ عنہ، اور دونوں کو جنت کی خوشخبری دی گئی۔ پھر ایک تیسرے صاحب نے اجازت مانگی۔ نبی ﷺ تھوڑی دیر خاموش رہے، پھر فرمایا: ”انہیں آنے دو، اور جنت کی خوشخبری دو، ایک آزمائش کے ساتھ جو ان پر آئے گی۔“ وہ عثمان بن عفان رضی اللہ عنہ تھے۔",
+"en": "In a garden (Bir Aris) the Prophet ﷺ asked Abu Musa to guard the gate. Abu Bakr came, then Umar, and each was given the good news of Paradise. Then a third man asked to enter. The Prophet ﷺ was quiet for a moment, then said: \"Let him in, and give him the good news of Paradise, with a trial that will reach him.\" It was Uthman bin Affan.",
+"ro": "Ek baagh (Bir Aris) mein Nabi ﷺ ne Abu Musa (RA) ko darwaaze par pehra dene ko kaha. Abu Bakr (RA) aaye, phir Umar (RA), aur dono ko jannat ki khushkhabri di gayi. Phir ek teesre sahib ne ijaazat maangi. Nabi ﷺ thodi der khaamosh rahe, phir farmaya: \"Inhein aane do, aur jannat ki khushkhabri do, ek aazmaaish ke saath jo in par aayegi.\" Woh Usman bin Affan (RA) the.",
+"ur": "ایک باغ (بئر اریس) میں نبی ﷺ نے ابوموسیٰ رضی اللہ عنہ کو دروازے پر پہرہ دینے کو کہا۔ ابوبکر رضی اللہ عنہ آئے، پھر عمر رضی اللہ عنہ، اور دونوں کو جنت کی خوشخبری دی گئی۔ پھر ایک تیسرے صاحب نے اجازت مانگی۔ نبی ﷺ تھوڑی دیر خاموش رہے، پھر فرمایا: ”انہیں آنے دو، اور جنت کی خوشخبری دو، ایک آزمائش کے ساتھ جو ان پر آئے گی۔“ وہ عثمان بن عفان رضی اللہ عنہ تھے۔",
 "ref": "Sahih al-Bukhari 3695"
 },
 {

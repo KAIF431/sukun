@@ -65,9 +65,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Yaqub loved his son Yusuf deeply. When his other sons came back at night, weeping, with Yusuf's shirt stained with false blood, Yaqub said: \"Your souls have made something look good to you. So patience is beautiful, and Allah is the One whose help is sought.\"",
-"ro": "Hazrat Yaqub (AS) apne bete Yusuf se bahut mohabbat karte the. Jab doosre bete raat ko rote hue Yusuf ka kurta jhoote khoon mein ranga hua le aaye, to Hazrat Yaqub (AS) ne farmaya: \"Tumhare dilon ne ek baat bana li hai. To sabr hi behtar hai, aur Allah hi se madad maangi jaati hai.\"",
-"ur": "حضرت یعقوب علیہ السلام اپنے بیٹے یوسف سے بہت محبت کرتے تھے۔ جب دوسرے بیٹے رات کو روتے ہوئے یوسف کا کرتا جھوٹے خون میں رنگا ہوا لے آئے، تو حضرت یعقوب علیہ السلام نے فرمایا: ”تمہارے دلوں نے ایک بات بنا لی ہے۔ تو صبر ہی بہتر ہے، اور اللہ ہی سے مدد مانگی جاتی ہے۔“",
+"en": "When his other sons came back at night, weeping, with Yusuf's shirt stained with false blood, Yaqub said: \"Your souls have made something look good to you. So patience is beautiful, and Allah is the One whose help is sought.\"",
+"ro": "Jab doosre bete raat ko rote hue Yusuf ka kurta jhoote khoon mein ranga hua le aaye, to Hazrat Yaqub (AS) ne farmaya: \"Tumhare dilon ne ek baat bana li hai. To sabr hi behtar hai, aur Allah hi se madad maangi jaati hai.\"",
+"ur": "جب دوسرے بیٹے رات کو روتے ہوئے یوسف کا کرتا جھوٹے خون میں رنگا ہوا لے آئے، تو حضرت یعقوب علیہ السلام نے فرمایا: ”تمہارے دلوں نے ایک بات بنا لی ہے۔ تو صبر ہی بہتر ہے، اور اللہ ہی سے مدد مانگی جاتی ہے۔“",
 "ref": "Yusuf 12:16-18"
 },
 {
@@ -77,9 +77,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "Years later, when they asked to take their youngest brother to Egypt, he said: \"Shall I trust you with him as I trusted you with his brother before? But Allah is the best guardian, and He is the Most Merciful.\" He made them promise by Allah, and said: \"Allah is Witness over what we say.\"",
-"ro": "Barson baad jab unhon ne sab se chhote bhai ko Misr le jaane ki ijaazat maangi to farmaya: \"Kya main is ke baare mein tum par waisa hi bharosa karun jaisa pehle iske bhai ke baare mein kiya tha? Magar Allah sab se behtar hifaazat karne wala hai, aur Woh sab se badh kar meharbaan hai.\" Unse Allah ki qasam ka waada liya aur farmaya: \"Jo hum keh rahe hain Allah us par gawah hai.\"",
-"ur": "برسوں بعد جب انہوں نے سب سے چھوٹے بھائی کو مصر لے جانے کی اجازت مانگی تو فرمایا: ”کیا میں اس کے بارے میں تم پر ویسا ہی بھروسہ کروں جیسا پہلے اس کے بھائی کے بارے میں کیا تھا؟ مگر اللہ سب سے بہتر حفاظت کرنے والا ہے، اور وہ سب سے بڑھ کر مہربان ہے۔“ ان سے اللہ کی قسم کا وعدہ لیا اور فرمایا: ”جو ہم کہہ رہے ہیں اللہ اس پر گواہ ہے۔“",
+"en": "When they asked to take Yusuf's brother with them, he said: \"Shall I trust you with him as I trusted you with his brother before? But Allah is the best guardian, and He is the Most Merciful.\" He made them promise by Allah, and said: \"Allah is Witness over what we say.\"",
+"ro": "Jab unhon ne Yusuf ke bhai ko saath le jaane ki ijaazat maangi to farmaya: \"Kya main is ke baare mein tum par waisa hi bharosa karun jaisa pehle iske bhai ke baare mein kiya tha? Magar Allah sab se behtar hifaazat karne wala hai, aur Woh sab se badh kar meharbaan hai.\" Unse Allah ki qasam ka waada liya aur farmaya: \"Jo hum keh rahe hain Allah us par gawah hai.\"",
+"ur": "جب انہوں نے یوسف کے بھائی کو ساتھ لے جانے کی اجازت مانگی تو فرمایا: ”کیا میں اس کے بارے میں تم پر ویسا ہی بھروسہ کروں جیسا پہلے اس کے بھائی کے بارے میں کیا تھا؟ مگر اللہ سب سے بہتر حفاظت کرنے والا ہے، اور وہ سب سے بڑھ کر مہربان ہے۔“ ان سے اللہ کی قسم کا وعدہ لیا اور فرمایا: ”جو ہم کہہ رہے ہیں اللہ اس پر گواہ ہے۔“",
 "ref": "Yusuf 12:64-66"
 },
 {
@@ -115,9 +115,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "When the sons came back without the youngest too, Yaqub said again: \"Patience is beautiful. Perhaps Allah will bring them all back to me.\" He turned away and said: \"Oh, my sorrow for Yusuf!\" His eyes turned white from grief, yet he held it in.",
-"ro": "Jab bete sab se chhote ke baghair bhi laut aaye to Hazrat Yaqub (AS) ne phir farmaya: \"Sabr hi behtar hai. Shayad Allah un sab ko mere paas le aaye.\" Aap ne munh pher liya aur farmaya: \"Haaye Yusuf ka gham!\" Gham se unki aankhein safed ho gayin, magar woh gham ko andar hi dabaye rahe.",
-"ur": "جب بیٹے سب سے چھوٹے کے بغیر بھی لوٹ آئے تو حضرت یعقوب علیہ السلام نے پھر فرمایا: ”صبر ہی بہتر ہے۔ شاید اللہ ان سب کو میرے پاس لے آئے۔“ آپ نے منہ پھیر لیا اور فرمایا: ”ہائے یوسف کا غم!“ غم سے ان کی آنکھیں سفید ہو گئیں، مگر وہ غم کو اندر ہی دبائے رہے۔",
+"en": "When the sons came back without Yusuf's brother too, Yaqub said again: \"Patience is beautiful. Perhaps Allah will bring them all back to me.\" He turned away and said: \"Oh, my sorrow for Yusuf!\" His eyes turned white from grief, yet he held it in.",
+"ro": "Jab bete Yusuf ke bhai ke baghair bhi laut aaye to Hazrat Yaqub (AS) ne phir farmaya: \"Sabr hi behtar hai. Shayad Allah un sab ko mere paas le aaye.\" Aap ne munh pher liya aur farmaya: \"Haaye Yusuf ka gham!\" Gham se unki aankhein safed ho gayin, magar woh gham ko andar hi dabaye rahe.",
+"ur": "جب بیٹے یوسف کے بھائی کے بغیر بھی لوٹ آئے تو حضرت یعقوب علیہ السلام نے پھر فرمایا: ”صبر ہی بہتر ہے۔ شاید اللہ ان سب کو میرے پاس لے آئے۔“ آپ نے منہ پھیر لیا اور فرمایا: ”ہائے یوسف کا غم!“ غم سے ان کی آنکھیں سفید ہو گئیں، مگر وہ غم کو اندر ہی دبائے رہے۔",
 "ref": "Yusuf 12:83-84"
 },
 {

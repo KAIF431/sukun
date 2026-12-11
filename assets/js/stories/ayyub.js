@@ -78,9 +78,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "Allah gave him back his family, and as many again with them, as a mercy from Him and a reminder for those who worship and those who understand.",
-"ro": "Allah Ta'ala ne unhein unke ghar wale wapas diye, aur unke saath utne hi aur bhi, apni taraf se rehmat ke taur par, aur ibaadat karne walon aur aql walon ke liye naseehat.",
-"ur": "اللہ تعالیٰ نے انہیں ان کے گھر والے واپس دیے، اور ان کے ساتھ اتنے ہی اور بھی، اپنی طرف سے رحمت کے طور پر، اور عبادت کرنے والوں اور عقل والوں کے لیے نصیحت۔",
+"en": "Allah gave him back his family, and as many again with them, as a mercy from Him and a reminder for those who understand.",
+"ro": "Allah Ta'ala ne unhein unke ghar wale wapas diye, aur unke saath utne hi aur bhi, apni taraf se rehmat ke taur par, aur aql walon ke liye naseehat.",
+"ur": "اللہ تعالیٰ نے انہیں ان کے گھر والے واپس دیے، اور ان کے ساتھ اتنے ہی اور بھی، اپنی طرف سے رحمت کے طور پر، اور عقل والوں کے لیے نصیحت۔",
 "ref": "Sad 38:43"
 },
 {

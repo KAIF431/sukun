@@ -296,9 +296,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "In those days Allah revealed: \"Today I have perfected your religion for you, completed My favour upon you, and chosen Islam as your religion.\"",
-"ro": "Unhi dinon Allah ne utaara: \"Aaj maine tumhare liye tumhara deen mukammal kar diya, tum par apni nemat poori kar di, aur tumhare liye Islam ko deen pasand kiya.\"",
-"ur": "انہی دنوں اللہ نے اتارا: ”آج میں نے تمہارے لیے تمہارا دین مکمل کر دیا، تم پر اپنی نعمت پوری کر دی، اور تمہارے لیے اسلام کو دین پسند کیا۔“",
+"en": "Allah says: \"Today I have perfected your religion for you, completed My favour upon you, and chosen Islam as your religion.\"",
+"ro": "Allah farmata hai: \"Aaj maine tumhare liye tumhara deen mukammal kar diya, tum par apni nemat poori kar di, aur tumhare liye Islam ko deen pasand kiya.\"",
+"ur": "اللہ فرماتا ہے: ”آج میں نے تمہارے لیے تمہارا دین مکمل کر دیا، تم پر اپنی نعمت پوری کر دی، اور تمہارے لیے اسلام کو دین پسند کیا۔“",
 "ref": "Al-Ma'idah 5:3"
 },
 {

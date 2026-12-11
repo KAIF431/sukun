@@ -23,9 +23,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Before any human being had walked on the earth, Allah told the angels that He was going to place a khalifah, a successor, on the earth.",
-"ro": "Abhi zameen par koi insaan nahi tha. Tab Allah Ta'ala ne farishton se farmaya ke Woh zameen mein ek khalifa, yaani naaib, banane wala hai.",
-"ur": "ابھی زمین پر کوئی انسان نہیں تھا۔ تب اللہ تعالیٰ نے فرشتوں سے فرمایا کہ وہ زمین میں ایک خلیفہ، یعنی نائب، بنانے والا ہے۔",
+"en": "Allah told the angels that He was going to place a khalifah, a successor, on the earth.",
+"ro": "Allah Ta'ala ne farishton se farmaya ke Woh zameen mein ek khalifa, yaani naaib, banane wala hai.",
+"ur": "اللہ تعالیٰ نے فرشتوں سے فرمایا کہ وہ زمین میں ایک خلیفہ، یعنی نائب، بنانے والا ہے۔",
 "ref": "Al-Baqarah 2:30"
 },
 {
@@ -167,9 +167,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "Adam said: \"As-salamu alaikum.\" The angels replied: \"As-salamu alaika wa rahmatullah\", adding \"wa rahmatullah\". So the Salaam we say to each other today is the greeting Allah gave Adam on his very first day.",
-"ro": "Hazrat Adam (AS) ne kaha: \"As-salamu alaikum.\" Farishton ne jawab diya: \"As-salamu alaika wa rahmatullah\", aur \"wa rahmatullah\" barha diya. Yaani jo Salaam hum aaj ek doosre ko karte hain, woh wahi hai jo Allah Ta'ala ne Hazrat Adam (AS) ko pehle hi din sikhaya.",
-"ur": "حضرت آدم علیہ السلام نے کہا: ”السلام علیکم۔“ فرشتوں نے جواب دیا: ”السلام علیک ورحمۃ اللہ“، اور ”ورحمۃ اللہ“ بڑھا دیا۔ یعنی جو سلام ہم آج ایک دوسرے کو کرتے ہیں، وہ وہی ہے جو اللہ تعالیٰ نے حضرت آدم علیہ السلام کو پہلے ہی دن سکھایا۔",
+"en": "Adam said: \"As-salamu alaikum.\" The angels replied: \"As-salamu alaika wa rahmatullah\", adding \"wa rahmatullah\". So the Salaam we say to each other today is the greeting Allah taught Adam when He created him.",
+"ro": "Hazrat Adam (AS) ne kaha: \"As-salamu alaikum.\" Farishton ne jawab diya: \"As-salamu alaika wa rahmatullah\", aur \"wa rahmatullah\" barha diya. Yaani jo Salaam hum aaj ek doosre ko karte hain, woh wahi hai jo Allah Ta'ala ne Hazrat Adam (AS) ko paida karte hi sikhaya.",
+"ur": "حضرت آدم علیہ السلام نے کہا: ”السلام علیکم۔“ فرشتوں نے جواب دیا: ”السلام علیک ورحمۃ اللہ“، اور ”ورحمۃ اللہ“ بڑھا دیا۔ یعنی جو سلام ہم آج ایک دوسرے کو کرتے ہیں، وہ وہی ہے جو اللہ تعالیٰ نے حضرت آدم علیہ السلام کو پیدا کرتے ہی سکھایا۔",
 "ref": "Sahih al-Bukhari 3326"
 },
 {
@@ -232,9 +232,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Adam and his wife did not argue or make excuses. They both turned to Allah and said this Dua:",
-"ro": "Hazrat Adam (AS) aur un ki biwi ne koi bahana nahi banaya. Dono ne Allah Ta'ala ki taraf rujoo kiya aur yeh Dua ki:",
-"ur": "حضرت آدم علیہ السلام اور ان کی بیوی نے کوئی بہانہ نہیں بنایا۔ دونوں نے اللہ تعالیٰ کی طرف رجوع کیا اور یہ دعا کی:",
+"en": "Adam and his wife both turned to Allah and said this Dua:",
+"ro": "Hazrat Adam (AS) aur un ki biwi dono ne Allah Ta'ala ki taraf rujoo kiya aur yeh Dua ki:",
+"ur": "حضرت آدم علیہ السلام اور ان کی بیوی دونوں نے اللہ تعالیٰ کی طرف رجوع کیا اور یہ دعا کی:",
 "ref": "Al-A'raf 7:23"
 },
 {
@@ -247,7 +247,7 @@ window.SukunStory = {
 "en": "Adam received words from his Lord, and Allah accepted his repentance. Truly He is the One who accepts repentance, the Most Merciful. Then his Lord chose him, turned to him in mercy, and guided him.",
 "ro": "Hazrat Adam (AS) ne apne Rabb se kuch kalimaat seekhe, aur Allah Ta'ala ne un ki tauba qubool farma li. Beshak Woh bahut tauba qubool karne wala, nihayat meherbaan hai. Phir un ke Rabb ne unhein chun liya, un par meherbani ki aur unhein hidayat di.",
 "ur": "حضرت آدم علیہ السلام نے اپنے رب سے کچھ کلمات سیکھے، اور اللہ تعالیٰ نے ان کی توبہ قبول فرما لی۔ بے شک وہ بہت توبہ قبول کرنے والا، نہایت مہربان ہے۔ پھر ان کے رب نے انہیں چن لیا، ان پر مہربانی کی اور انہیں ہدایت دی۔",
-"ref": "Al-Baqarah 2:37; Ta-Ha 20:122"
+"ref": "Al-Baqarah 2:37, Ta-Ha 20:122"
 },
 {
 "t": "ayah",

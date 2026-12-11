@@ -28,9 +28,9 @@ window.SukunStory = {
 "blocks": [
 {
 "t": "p",
-"en": "Khadijah (RA) was the first wife of the Prophet ﷺ, and she was with him when the first revelation came. The Prophet ﷺ said: \"The best of the women of her time was Maryam, and the best of the women of this nation is Khadijah.\"",
-"ro": "Hazrat Khadijah (RA) Nabi ﷺ ki pehli biwi theen, aur pehli wahi ke waqt woh aap ke saath theen. Nabi ﷺ ne farmaya: \"Apne zamaane mein Maryam sab se afzal aurat theen, aur (is ummat mein) Khadijah sab se afzal hain.\"",
-"ur": "حضرت خدیجہ رضی اللہ عنہا نبی ﷺ کی پہلی بیوی تھیں، اور پہلی وحی کے وقت وہ آپ کے ساتھ تھیں۔ نبی ﷺ نے فرمایا: ”اپنے زمانے میں مریم سب سے افضل عورت تھیں، اور (اس امت میں) خدیجہ سب سے افضل ہیں۔“",
+"en": "The Prophet ﷺ said: \"The best of the women of her time was Maryam, and the best of the women of this nation is Khadijah.\"",
+"ro": "Nabi ﷺ ne farmaya: \"Apne zamaane mein Maryam sab se afzal aurat theen, aur (is ummat mein) Khadijah sab se afzal hain.\"",
+"ur": "نبی ﷺ نے فرمایا: ”اپنے زمانے میں مریم سب سے افضل عورت تھیں، اور (اس امت میں) خدیجہ سب سے افضل ہیں۔“",
 "ref": "Sahih al-Bukhari 3815"
 },
 {

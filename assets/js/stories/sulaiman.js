@@ -131,9 +131,9 @@ window.SukunStory = {
 },
 {
 "t": "p",
-"en": "Sulaiman smiled at her words, and instead of feeling proud, he thanked Allah: \"My Lord, inspire me to be grateful for Your favour on me and my parents, to do good that pleases You, and admit me by Your mercy among Your righteous servants.\"",
-"ro": "Sulaiman (AS) uski baat par muskura diye, aur ghuroor ke bajaye Allah ka shukr ada kiya: \"Ae mere Rabb, mujhe taufeeq de ke main teri us nemat ka shukr karoon jo tu ne mujh par aur mere maa baap par ki, aur aise nek kaam karoon jo tujhe pasand hon, aur apni rehmat se mujhe apne nek bandon mein daakhil kar.\"",
-"ur": "سلیمان علیہ السلام اس کی بات پر مسکرا دیے، اور غرور کے بجائے اللہ کا شکر ادا کیا: ”اے میرے رب، مجھے توفیق دے کہ میں تیری اس نعمت کا شکر کروں جو تو نے مجھ پر اور میرے ماں باپ پر کی، اور ایسے نیک کام کروں جو تجھے پسند ہوں، اور اپنی رحمت سے مجھے اپنے نیک بندوں میں داخل کر۔“",
+"en": "Sulaiman smiled at her words, and said: \"My Lord, inspire me to be grateful for Your favour on me and my parents, to do good that pleases You, and admit me by Your mercy among Your righteous servants.\"",
+"ro": "Sulaiman (AS) uski baat par muskura diye, aur kaha: \"Ae mere Rabb, mujhe taufeeq de ke main teri us nemat ka shukr karoon jo tu ne mujh par aur mere maa baap par ki, aur aise nek kaam karoon jo tujhe pasand hon, aur apni rehmat se mujhe apne nek bandon mein daakhil kar.\"",
+"ur": "سلیمان علیہ السلام اس کی بات پر مسکرا دیے، اور کہا: ”اے میرے رب، مجھے توفیق دے کہ میں تیری اس نعمت کا شکر کروں جو تو نے مجھ پر اور میرے ماں باپ پر کی، اور ایسے نیک کام کروں جو تجھے پسند ہوں، اور اپنی رحمت سے مجھے اپنے نیک بندوں میں داخل کر۔“",
 "ref": "An-Naml 27:19"
 },
 {
