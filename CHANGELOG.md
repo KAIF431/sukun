@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Sahaba, fourth batch
+- Hazrat Abu Hurairah (RA): 2 parts. Hadith: Bukhari 118, 3648.
+- Hazrat Abdullah ibn Abbas (RA): 2 parts. Hadith: Bukhari 3756, 143.
+- Hazrat Khalid bin Waleed (RA): 1 part. Hadith: Bukhari 3757 (Roman "alam", flag, fixed).
+- Hazrat Hamza (RA) is left out for now: the only detailed Sahih account (Bukhari 4072) describes his martyrdom graphically.
+- Service worker shell v65.
+
 ## 2026-12-11: Sahaba, third batch
 - Hazrat Bilal (RA): 2 parts. Hadith: Bukhari 3754, 1149.
 - Hazrat Khadijah (RA): 3 parts. Hadith: Bukhari 3815, 3820, 3818.

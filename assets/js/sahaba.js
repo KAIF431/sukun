@@ -19,7 +19,13 @@
     { id: "aishah", ar: "عَائِشَة", parts: 2, name: { ro: "Hazrat Aishah Siddiqah (RA)", en: "'Aishah bint Abi Bakr (RA)", ur: "حضرت عائشہ صدیقہ رضی اللہ عنہا" },
       tag: { ro: "Jinhein Jibreel ne salaam kaha", en: "Jibreel sent her salaam", ur: "جنہیں جبریل نے سلام کہا" } },
     { id: "fatimah", ar: "فَاطِمَة", parts: 2, name: { ro: "Hazrat Fatimah Zahra (RA)", en: "Fatimah bint Muhammad (RA)", ur: "حضرت فاطمہ زہرا رضی اللہ عنہا" },
-      tag: { ro: "\"Mere jism ka tukda\"", en: "\"A part of me\"", ur: "”میرے جسم کا ٹکڑا“" } }
+      tag: { ro: "\"Mere jism ka tukda\"", en: "\"A part of me\"", ur: "”میرے جسم کا ٹکڑا“" } },
+    { id: "abuhurairah", ar: "أَبُو هُرَيْرَة", parts: 2, name: { ro: "Hazrat Abu Hurairah (RA)", en: "Abu Hurairah (RA)", ur: "حضرت ابوہریرہ رضی اللہ عنہ" },
+      tag: { ro: "Jo phir koi Hadith na bhoole", en: "He never forgot a hadith", ur: "جو پھر کوئی حدیث نہ بھولے" } },
+    { id: "ibnabbas", ar: "ابْن عَبَّاس", parts: 2, name: { ro: "Hazrat Abdullah ibn Abbas (RA)", en: "'Abdullah ibn 'Abbas (RA)", ur: "حضرت عبداللہ بن عباس رضی اللہ عنہما" },
+      tag: { ro: "Jinke ilm ki dua Nabi ﷺ ne ki", en: "The Prophet ﷺ prayed for his knowledge", ur: "جن کے علم کی دعا نبی ﷺ نے کی" } },
+    { id: "khalid", ar: "خَالِد", parts: 1, name: { ro: "Hazrat Khalid bin Waleed (RA)", en: "Khalid bin al-Walid (RA)", ur: "حضرت خالد بن ولید رضی اللہ عنہ" },
+      tag: { ro: "\"Allah ki talwaaron mein se ek talwaar\"", en: "\"A sword from the swords of Allah\"", ur: "”اللہ کی تلواروں میں سے ایک تلوار“" } }
   ];
   const UI = {
     ro: { title: "Sahaba ke Qisse", sub: "Sahih Bukhari aur Quran se, har line ke hawale ke saath. Awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Sahaba", next: "Agla qissa", more: "Aur Sahaba ke qisse jald aa rahe hain, in sha Allah." },
