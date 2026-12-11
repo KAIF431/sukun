@@ -2,6 +2,10 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Seerat of Huzoor ﷺ
+- Huzoor Nabi-e-Kareem ﷺ: 11 parts, 24 Ayat and 9 Hadith from Sahih al-Bukhari (3, 4770, 3231, 3653, 4287, 1739, 4463, 3560, 6035). The cave of Hira, Ad-Duha, the call from Safa, Ta'if, the Night Journey, the cave of Thawr, Badr, the conquest of Makkah, the Farewell Hajj, his last words, and his character.
+- A non-breaking space keeps ﷺ on the same line as the name. The Anbiya list now has 23 stories. Service worker shell v61.
+
 ## 2026-12-11: Hazrat Idris (AS)
 - Hazrat Idris (AS): 1 part, 5 Ayat (Maryam, Al-Anbiya), placed after Hazrat Adam (AS). All prophets named in the Quran before Huzoor ﷺ are now covered: 22 stories. Service worker shell v60.
 

@@ -47,7 +47,9 @@
     { id: "zakariya", ar: "زَكَرِيَّا · يَحْيَىٰ", parts: 4, name: { ro: "Hazrat Zakariya aur Yahya (AS)", en: "Zakariya and Yahya (AS)", ur: "حضرت زکریا اور یحییٰ علیہما السلام" },
       tag: { ro: "Chupke se dua, aur beta Yahya", en: "A quiet prayer, and a son named Yahya", ur: "چپکے سے دعا، اور بیٹا یحییٰ" } },
     { id: "isa", ar: "عِيسَىٰ", parts: 8, name: { ro: "Hazrat Isa (AS)", en: "Prophet Isa (AS)", ur: "حضرت عیسیٰ علیہ السلام" },
-      tag: { ro: "Ibn Maryam, nishaani aur rehmat", en: "Son of Maryam, a sign and a mercy", ur: "ابن مریم، نشانی اور رحمت" } }
+      tag: { ro: "Ibn Maryam, nishaani aur rehmat", en: "Son of Maryam, a sign and a mercy", ur: "ابن مریم، نشانی اور رحمت" } },
+    { id: "muhammad", ar: "مُحَمَّد ﷺ", parts: 11, name: { ro: "Huzoor Nabi-e-Kareem ﷺ", en: "Prophet Muhammad ﷺ", ur: "حضور نبی کریم ﷺ" },
+      tag: { ro: "Aakhri Nabi, saare jahanon ke liye rehmat", en: "The last Prophet, a mercy to the worlds", ur: "آخری نبی، سارے جہانوں کے لیے رحمت" } }
   ];
   const UI = {
     ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },
