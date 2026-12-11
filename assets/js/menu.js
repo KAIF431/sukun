@@ -27,7 +27,8 @@
       ["Qibla", "Direction to Makkah", "compass", "qibla.html"],
       ["Khatam", "Daily reading plan", "calcheck", "khatam.html"],
       ["99 Names", "Asma-ul-Husna", "star", "asma.html"],
-      ["Anbiya", "Stories of the Prophets", "story", "anbiya.html"]
+      ["Anbiya", "Stories of the Prophets", "story", "anbiya.html"],
+      ["Sahaba", "Stories of the Companions", "story", "sahaba.html"]
     ]],
     ["Learn", [
       ["99 Names practice", "Quiz and flashcards", "cards", "names-quiz.html"],

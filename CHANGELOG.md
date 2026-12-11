@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Stories of the Sahaba
+- New page sahaba.html (Menu > Explore > Sahaba), with the same reader, look and languages as the Anbiya stories, its own share image, offline caching and sitemap entry.
+- Hazrat Abu Bakr Siddiq (RA): 4 parts. Hadith: Bukhari 3661, 3653, 3662, 3654, 3675, 3693, and At-Tawbah 9:40.
+- Hazrat Umar Farooq (RA): 4 parts. Hadith: Bukhari 3689, 3681, 3691, 3683, 3692.
+- The Anbiya page now says every prophet named in the Quran is covered, and points to the Sahaba stories.
+- New tests/sahaba_verification.js; the menu test expects the Sahaba link. Service worker shell v62, menu.js v14.
+
 ## 2026-12-11: Seerat of Huzoor ﷺ
 - Huzoor Nabi-e-Kareem ﷺ: 11 parts, 24 Ayat and 9 Hadith from Sahih al-Bukhari (3, 4770, 3231, 3653, 4287, 1739, 4463, 3560, 6035). The cave of Hira, Ad-Duha, the call from Safa, Ta'if, the Night Journey, the cave of Thawr, Badr, the conquest of Makkah, the Farewell Hajj, his last words, and his character.
 - A non-breaking space keeps ﷺ on the same line as the name. The Anbiya list now has 23 stories. Service worker shell v61.

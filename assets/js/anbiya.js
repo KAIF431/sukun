@@ -52,9 +52,9 @@
       tag: { ro: "Aakhri Nabi, saare jahanon ke liye rehmat", en: "The last Prophet, a mercy to the worlds", ur: "آخری نبی، سارے جہانوں کے لیے رحمت" } }
   ];
   const UI = {
-    ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Aur Anbiya ke qisse jald aa rahe hain, in sha Allah." },
-    en: { title: "Stories of the Prophets", sub: "From the Quran and Sahih Hadith, with the reference under every line. With recitation and audio.", parts: "parts", read: "Read", cont: "Continue", done: "Finished", all: "All Prophets", next: "Next story", more: "More stories of the Prophets are on the way, in sha Allah." },
-    ur: { title: "انبیاء کے قصے", sub: "قرآن اور صحیح حدیث سے، ہر سطر کے حوالے کے ساتھ۔ تلاوت اور آواز کے ساتھ۔", parts: "حصے", read: "پڑھیے", cont: "جاری رکھیے", done: "پڑھ لیا", all: "سب انبیاء", next: "اگلا قصہ", more: "مزید انبیاء کے قصے جلد آ رہے ہیں، ان شاء اللہ۔" }
+    ro: { title: "Anbiya ke Qisse", sub: "Quran aur Sahih Hadith se, har line ke hawale ke saath. Tilawat aur awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Anbiya", next: "Agla qissa", more: "Quran mein jin Anbiya ke naam aaye hain, un sab ke qisse yahan hain. Sahaba ke qisse bhi padhiye." },
+    en: { title: "Stories of the Prophets", sub: "From the Quran and Sahih Hadith, with the reference under every line. With recitation and audio.", parts: "parts", read: "Read", cont: "Continue", done: "Finished", all: "All Prophets", next: "Next story", more: "Every prophet named in the Quran has a story here. Read the stories of the Sahaba too." },
+    ur: { title: "انبیاء کے قصے", sub: "قرآن اور صحیح حدیث سے، ہر سطر کے حوالے کے ساتھ۔ تلاوت اور آواز کے ساتھ۔", parts: "حصے", read: "پڑھیے", cont: "جاری رکھیے", done: "پڑھ لیا", all: "سب انبیاء", next: "اگلا قصہ", more: "قرآن میں جن انبیاء کے نام آئے ہیں، ان سب کے قصے یہاں ہیں۔ صحابہ کے قصے بھی پڑھیے۔" }
   };
   const LANG_KEY = "sukun_story_lang_v1";
   const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
