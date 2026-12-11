@@ -2,6 +2,12 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Masnoon Amal
+- New page sunnat.html (Menu > Daily > Masnoon amal): everyday Sunnahs in the same reader as the stories, three languages, audio, share image, offline cache and sitemap entry.
+- Khaane ki Sunnatein (Bukhari 5376, 5398, 5458), Sone ki Sunnatein (Bukhari 6320, 247), Salaam aur Chheenk (Bukhari 12, 6231, 6224), Miswak aur Daahini Taraf (Bukhari 887, 168), Masjid mein Daakhil Hona (Bukhari 444, with a Hanafi note on the makruh times).
+- Roman Urdu of the Arabic duas inside Bukhari 5458, 6320 and 247 is corrected by hand.
+- New tests/sunnat_verification.js; menu test expects "Masnoon amal". Service worker shell v67, menu.js v15.
+
 ## 2026-12-11: UX pass (from the UI UX Pro Max rules)
 - Audited all 23 pages at 390 and 1440 for tap size, small text, contrast, missing labels and sideways scroll. No sideways scroll and no images without alt text were found.
 - Phone tab bar labels are now 12px (were 11.2px); the 99 Names number badges are 12px (were about 10px).

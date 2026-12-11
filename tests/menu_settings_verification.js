@@ -22,7 +22,7 @@ check('menu has 4 groups: Explore, Learn, Daily, Sukun', G.map(g => g[0]).join()
 const titles = G.flatMap(g => g[1].map(r => r[0]));
 check('Explore: Quran, Parahs, Hadith, Tasbih, Prayer Times, Azkar, Duas, Qibla, Khatam, 99 Names, Anbiya, Sahaba', G[0][1].map(r => r[0]).join() === 'Quran,Parahs,Hadith,Tasbih,Prayer Times,Azkar,Duas,Qibla,Khatam,99 Names,Anbiya,Sahaba');
 check('Learn: 99 Names practice, How to pray, Hajj & Umrah, Janaza guide, Kids corner, Tajweed basics', G[1][1].map(r => r[0]).join() === '99 Names practice,How to pray,Hajj & Umrah,Janaza guide,Kids corner,Tajweed basics');
-check("Daily: Islamic calendar, Jumu'ah checklist, Nafl prayers, Daily routine, Ramadan, Zakat", G[2][1].map(r => r[0]).join() === "Islamic calendar,Jumu'ah checklist,Nafl prayers,Daily routine,Ramadan,Zakat");
+check("Daily: Islamic calendar, Jumu'ah checklist, Nafl prayers, Daily routine, Masnoon amal, Ramadan, Zakat", G[2][1].map(r => r[0]).join() === "Islamic calendar,Jumu'ah checklist,Nafl prayers,Daily routine,Masnoon amal,Ramadan,Zakat");
 check('Sukun: Saved, Settings, About, Privacy, Contact', G[3][1].map(r => r[0]).join() === 'Saved,Settings,About,Privacy,Contact');
 const subs = Object.fromEntries(G.flatMap(g => g[1].map(r => [r[0], r[1]])));
 check('clean subtitles', subs.Quran === '114 Surahs' && subs.Parahs === '30 Juz' && subs.Hadith === '4 Books' && subs.Tasbih === 'Dhikr counter' && subs['Prayer Times'] === 'Next prayer countdown' && subs.Azkar === 'Morning & evening' && subs.Duas === 'For every occasion' && subs.Qibla === 'Direction to Makkah' && subs.Khatam === 'Daily reading plan' && subs['99 Names'] === 'Asma-ul-Husna');

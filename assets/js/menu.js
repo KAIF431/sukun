@@ -43,6 +43,7 @@
       ["Jumu'ah checklist", "Friday Sunnahs, week by week", "calcheck", "jumuah.html"],
       ["Nafl prayers", "Tahajjud, Duha, Tarawih, Eid", "mehrab", "nafl.html"],
       ["Daily routine", "Sunnah from waking to sleep", "route", "routine.html"],
+      ["Masnoon amal", "Sunnahs with their Hadith", "route", "sunnat.html"],
       ["Ramadan", "Sehri, Iftar and timetable", "moon", "ramadan.html"],
       ["Zakat", "Calculator with Nisab", "coins", "zakat.html"]
     ]],
