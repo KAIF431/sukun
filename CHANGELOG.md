@@ -2,6 +2,13 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-11: Sahaba, third batch
+- Hazrat Bilal (RA): 2 parts. Hadith: Bukhari 3754, 1149.
+- Hazrat Khadijah (RA): 3 parts. Hadith: Bukhari 3815, 3820, 3818.
+- Hazrat Aishah Siddiqah (RA): 2 parts. Hadith: Bukhari 3768, 3769, 3771.
+- Hazrat Fatimah Zahra (RA): 2 parts. Hadith: Bukhari 3767, 3705.
+- Service worker shell v64.
+
 ## 2026-12-11: Sahaba, second batch
 - Hazrat Usman Ghani (RA): 2 parts. Hadith: Bukhari 3695, 3698, and Al 'Imran 3:155.
 - Hazrat Ali Murtaza (RA): 4 parts. Hadith: Bukhari 3701, 3703, 3705, 3706. The Roman reading of "alam" (flag) in Bukhari 3701 is fixed (it was read as "ilm").
