@@ -2178,7 +2178,7 @@ body.has-ayah-chain .toast-msg { bottom: 168px; }
 }
 
 /* Build marker: footer.js reloads once if an older cached copy of this file was served. */
-:root { --sk-build: 28; }
+:root { --sk-build: 29; }
 
 /* ---- Batch 22: slim icon rail by default (76px); the rail button opens the full 260px sidebar ---- */
 .sk-side-rail-btn, .sk-side-more { display: none; }
@@ -2437,6 +2437,15 @@ html.sk-dark { filter: invert(.9) hue-rotate(180deg); background: #fff; }
 html.sk-dark :is(img, video, canvas, picture, iframe, .sk-footer, .home-sky, .home-sphere-sky, .top-ribbon, .duas-hero, .asma-hero, .about-hero, .prayer-hero, .ram-hero, .zakat-summary, .khatam-portion, .ayah-chain-bar),
 html.sk-dark .sk-home:not(.sk-head-solid) .site-header { filter: hue-rotate(180deg) invert(1) contrast(1.25); }
 html.sk-dark :is(.sk-footer, .home-sky, .home-sphere-sky, .top-ribbon, .duas-hero, .asma-hero, .about-hero, .prayer-hero, .ram-hero, .zakat-summary, .khatam-portion, .ayah-chain-bar) :is(img, video, canvas, picture, iframe) { filter: none; }
+/* One night palette (2026-12-12): white boxes inside the night-sky sections (home search card, Duas search, Name of
+   the day, footer buttons) are turned dark again, like every other card, instead of showing as a pale grey slab.
+   The page, the sidebar and the header get a faint teal tint before the turn, so they end as deep slate-teal that
+   sits with the night sky, not flat black. */
+html.sk-dark :is(.home-sky .search-container, .duas-hero .duas-search, .asma-hero .asma-today, .sk-footer .sk-foot-btn-ghost, .sk-footer .sk-totop) { filter: invert(.9) hue-rotate(180deg); }
+html.sk-dark { --bg-deep: #d3e7ee; background: #d3e7ee; }
+html.sk-dark body { background: #d3e7ee; }
+html.sk-dark :is(.sk-side, .sk-tabs, .sk-menu-sheet) { background: #dbecf2; }
+html.sk-dark .site-header { background-color: #dbecf2; }
 
 /* UX pass (2026-12-11): readable small text and finger-sized controls; same colours, header and footer untouched */
 .about-footnote { color: var(--text-muted) !important; }
@@ -2444,3 +2453,15 @@ html.sk-dark :is(.sk-footer, .home-sky, .home-sphere-sky, .top-ribbon, .duas-her
 @media (pointer: coarse) {
   .prayer-chips button { min-height: 44px; }
 }
+
+/* Contrast pass (2026-12-11): small text reaches 4.5:1 using the existing darker teal and greys; footer headings a little larger */
+.sk-tab { color: #355168; }
+.an-num, .st-kicker, .section-label, .about-cta-link, .prayer-note a { color: #0d5c75 !important; }
+.continue-card-note { color: #5a738e !important; }
+.duas-chip span { color: #355168 !important; }
+.footer-heading { font-size: 0.85rem !important; }
+/* Keep the light-on-dark cases light: a finished part's number, and the label on the home night sky */
+.an-card.is-done .an-num { color: #fff !important; }
+.home-sphere-sky .section-label { color: #a8ecef !important; }
+.duas-chip[aria-pressed="true"] span { color: #fff !important; background: rgba(0, 0, 0, 0.2) !important; }
+.hd-seg-btn:not(.active) { color: #4a647d; }

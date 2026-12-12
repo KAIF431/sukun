@@ -87,7 +87,7 @@
     if (!loading3d) {
       loading3d = new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "assets/js/asma3d.js?v=5";
+        s.src = "assets/js/asma3d.js?v=6";
         s.onload = resolve;
         s.onerror = () => { loading3d = null; reject(new Error("3D could not load")); };
         document.head.appendChild(s);

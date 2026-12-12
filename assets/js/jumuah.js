@@ -50,7 +50,7 @@
       quote: "",
       reference: "Reported by al-Hakim (al-Mustadrak) and al-Bayhaqi; graded Sahih by al-Albani (Sahih al-Jami' 6470)",
       actionLabel: "Read Surah Al-Kahf →",
-      actionHref: "./#read=18:1"
+      actionHref: "index.html#read=18:1"
     },
     {
       id: "durood",

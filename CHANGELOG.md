@@ -2,6 +2,16 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-12: Clean-up and bug fixes
+- The "Sukun" logo in the footer, and every Home link, now point to index.html, so they open the home page also when the site is opened from a folder (they showed a folder listing before). Same for links such as index.html#read=18:1.
+- Contrast pass: menu tab labels, part numbers, section labels, chips and links meet 4.5:1; finished part numbers, the label on the home night sky and the selected Duas chip stay light.
+- main.js: the letter ش is now written "sh" in Roman (a broken map entry had skipped it); a blocked browser storage no longer stops the rest of the home page from starting; saving Tasbih, saved Duas and the daily Dua cannot throw; the Tasbih sound and vibration buttons show the saved setting instead of always "ON".
+- AI answers: only the plain reply is used. The old path that could show Arabic text written by the AI is removed, so Arabic on screen always comes from Sukun's verified data.
+- README no longer mentions the removed helpline list; it lists the newer pages and tests.
+- 99 Names sphere: in Simple mode (or with reduced motion on the phone) it starts still and the button now says "Spin: Off". Tapping it makes the sphere turn; before, the button said "On" and nothing moved.
+- Night mode: the white boxes inside the night-sky sections (home search card, Duas search, Name of the day, footer buttons) are dark like every other card, no longer a pale grey slab; the page, sidebar, header and menu have a deep slate-teal tint that goes with the night sky.
+- Service worker shell v72; main.js v5.17, menu.js v17, settings.js v4, jumuah.js v4, khatam.js v4, kids.js v3, tajweed.js v3, asma.js v9, asma3d.js v6, asma3d.css v4, polish.css v50 (build 29), footer.js v13.
+
 ## 2026-12-11: Reference audit of the story readers
 - All 353 referenced lines in Anbiya, Sahaba, Masnoon Amal and Akhlaq were compared with the Ayah or Hadith named under them (English Sahih International / sunnah.com, and the Urdu translation shown on the card).
 - 26 lines said a little more than their source and were corrected in all three languages: Yunus (37:139-142), Yaqub (12:16-18, 12:64-66, 12:83), Yusuf (12:58, 12:69), Adam (2:30, Bukhari 3326, 7:23), Al-Yasa (21:85-86), Musa (28:4, 28:24, and the reference 20:59-69 for the festival day), Ibrahim (19:41, 22:27), Hood (7:69, 89:7), Ishaq (11:71), Muhammad ﷺ (5:3), Lut (29:26), Saleh (Bukhari 3380), Ayyub (38:43), Sulaiman (27:19), Usman (Bukhari 3695), Ibn Abbas (Bukhari 3756, 143), Khadijah (Bukhari 3815).

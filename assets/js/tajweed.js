@@ -234,7 +234,7 @@
           <p class="taj-letters">${esc(r.letters)}</p>
           <div class="taj-example">
             <div class="taj-ex-head">
-              <a class="taj-ex-ref" href="./#read=${r.surah}:${r.ayah}">${esc(refText)} (${ex ? esc(ex.surahTitle) : "Verified Ayah"}) →</a>
+              <a class="taj-ex-ref" href="index.html#read=${r.surah}:${r.ayah}">${esc(refText)} (${ex ? esc(ex.surahTitle) : "Verified Ayah"}) →</a>
               <button type="button" class="taj-listen-btn" data-surah="${r.surah}" data-ayah="${r.ayah}" aria-label="Listen to ${esc(refText)}">▶ Listen</button>
             </div>
             ${ex

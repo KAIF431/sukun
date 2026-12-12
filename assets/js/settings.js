@@ -18,7 +18,7 @@
     ["azkar-morning", "Morning Azkar", "06:30", "DAILY", "azkar.html", "Time for the morning Azkar. Open Sukun: " + SITE + "azkar.html"],
     ["azkar-evening", "Evening Azkar", "17:30", "DAILY", "azkar.html", "Time for the evening Azkar. Open Sukun: " + SITE + "azkar.html"],
     ["quran-daily", "Daily Quran reading", "21:00", "DAILY", "khatam.html", "Read today's portion of the Quran. Open Sukun: " + SITE + "khatam.html"],
-    ["kahf-friday", "Surah Al-Kahf (Friday)", "10:00", "WEEKLY;BYDAY=FR", "./#quran", "It is Friday: read Surah Al-Kahf. Open Sukun: " + SITE + "#read=18:1"]
+    ["kahf-friday", "Surah Al-Kahf (Friday)", "10:00", "WEEKLY;BYDAY=FR", "index.html#quran", "It is Friday: read Surah Al-Kahf. Open Sukun: " + SITE + "#read=18:1"]
   ];
 
   function isSimple() { try { return localStorage.getItem(SIMPLE_KEY) === "1"; } catch (e) { return false; } }

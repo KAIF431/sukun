@@ -198,7 +198,7 @@
     if (surahGrid) {
       surahGrid.innerHTML = SHORT_SURAHS.map(
         s => `
-        <a class="kids-surah-link" href="./#read=${s.num}:1">
+        <a class="kids-surah-link" href="index.html#read=${s.num}:1">
           <span class="kids-surah-name">${s.num}. ${esc(s.name)}</span>
           <span class="kids-surah-meta">${esc(s.meaning)} · ${s.ayahs} Ayahs · Open in Reader →</span>
         </a>`

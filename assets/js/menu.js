@@ -14,13 +14,13 @@
   const onHome = !!document.getElementById("find-solution");
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
-  // [title, subtitle, icon, href]; "./#x" links open that part of the home page.
+  // [title, subtitle, icon, href]; "index.html#x" links open that part of the home page.
   const GROUPS = [
     ["Explore", [
-      ["Quran", "114 Surahs", "quran", "./#quran"],
-      ["Parahs", "30 Juz", "parah", "./#parahs"],
-      ["Hadith", "4 Books", "hadith", "./#hadith"],
-      ["Tasbih", "Dhikr counter", "tasbih", "./#tasbih"],
+      ["Quran", "114 Surahs", "quran", "index.html#quran"],
+      ["Parahs", "30 Juz", "parah", "index.html#parahs"],
+      ["Hadith", "4 Books", "hadith", "index.html#hadith"],
+      ["Tasbih", "Dhikr counter", "tasbih", "index.html#tasbih"],
       ["Prayer Times", "Next prayer countdown", "clock", "prayer.html"],
       ["Azkar", "Morning & evening", "sun", "azkar.html"],
       ["Duas", "For every occasion", "hands", "duas.html"],
@@ -49,11 +49,11 @@
       ["Zakat", "Calculator with Nisab", "coins", "zakat.html"]
     ]],
     ["Sukun", [
-      ["Saved", "Your saved Duas", "bookmark", "./#saved"],
+      ["Saved", "Your saved Duas", "bookmark", "index.html#saved"],
       ["Settings", "Simple mode, text and reminders", "gear", "#settings"],
       ["About", "", "info", "about.html"],
       ["Privacy", "", "shield", "privacy.html"],
-      ["Contact", "", "mail", "./#contact"]
+      ["Contact", "", "mail", "index.html#contact"]
     ]]
   ];
 
@@ -92,10 +92,10 @@
   };
   const icon = k => `<svg class="sk-menu-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k] || ""}</svg>`;
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const homeHref = h => (onHome && h.startsWith("./#") ? h.slice(2) : h);
+  const homeHref = h => (onHome && h.startsWith("index.html#") ? h.slice(10) : h);
 
   function isCurrent(href) {
-    if (href.startsWith("./#") || href.startsWith("#")) return false;
+    if (href.startsWith("index.html#") || href.startsWith("#")) return false;
     return href.toLowerCase() === page;
   }
 
@@ -108,7 +108,7 @@
     <div class="sk-menu-backdrop" data-close></div>
     <div class="sk-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="skMenuTitle">
       <div class="sk-menu-head">
-        <a class="sk-menu-brand" href="./" id="skMenuTitle" aria-label="Sukun home"><img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="32" height="32" alt="">Sukun<span class="sk-logo-div" aria-hidden="true"></span><span lang="ar" dir="rtl">سُكُون</span></a>
+        <a class="sk-menu-brand" href="index.html" id="skMenuTitle" aria-label="Sukun home"><img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="32" height="32" alt="">Sukun<span class="sk-logo-div" aria-hidden="true"></span><span lang="ar" dir="rtl">سُكُون</span></a>
         <button type="button" class="sk-menu-close" data-close aria-label="Close menu">${icon("close")}</button>
       </div>
       <nav class="sk-menu-body" aria-label="Main">
@@ -142,7 +142,7 @@
   side.innerHTML = `
     <button type="button" class="sk-side-rail-btn" aria-controls="skSide" aria-expanded="${railOpen() ? "true" : "false"}" aria-label="${railOpen() ? "Collapse menu" : "Expand menu"}" title="${railOpen() ? "Collapse menu" : "Expand menu"}">${icon("rail")}<span class="sk-side-rail-label">Menu</span></button>
     <nav class="sk-side-body" aria-label="Main sections">
-      <ul class="sk-side-home">${rowHtml(["Home", "Search Duas, Quran and Hadith", "home", onHome ? "#find-solution" : "./"]).replace('class="sk-menu-row"', onHome ? 'class="sk-menu-row is-current" aria-current="page"' : 'class="sk-menu-row"')}</ul>
+      <ul class="sk-side-home">${rowHtml(["Home", "Search Duas, Quran and Hadith", "home", onHome ? "#find-solution" : "index.html"]).replace('class="sk-menu-row"', onHome ? 'class="sk-menu-row is-current" aria-current="page"' : 'class="sk-menu-row"')}</ul>
       ${GROUPS.map(([g, items], i) => {
         const shut = closedGroups.includes(g);
         return `
@@ -255,12 +255,12 @@
   function toggle() { isOpen ? close() : open(); }
 
   // ---------- Phone tab bar (below 1024px): Home, Quran, Prayer, Tasbih, More ----------
-  const TABS = [["Home", "home", onHome ? "#find-solution" : "./"], ["Quran", "quran", "./#quran"], ["Prayer", "clock", "prayer.html"], ["Tasbih", "tasbih", "./#tasbih"]];
+  const TABS = [["Home", "home", onHome ? "#find-solution" : "index.html"], ["Quran", "quran", "index.html#quran"], ["Prayer", "clock", "prayer.html"], ["Tasbih", "tasbih", "index.html#tasbih"]];
   const tabs = document.createElement("nav");
   tabs.className = "sk-tabs";
   tabs.id = "skTabs";
   tabs.setAttribute("aria-label", "Quick sections");
-  const tabCurrent = h => (h === "prayer.html" && page === "prayer.html") || ((h === "./" || h === "#find-solution") && onHome);
+  const tabCurrent = h => (h === "prayer.html" && page === "prayer.html") || ((h === "index.html" || h === "#find-solution") && onHome);
   tabs.innerHTML = TABS.map(([t, ic, h]) => {
     const href = homeHref(h), cur = tabCurrent(h);
     return `<a class="sk-tab${cur ? " is-current" : ""}" href="${esc(href)}"${cur ? ' aria-current="page"' : ""}>${icon(ic)}<span>${esc(t)}</span></a>`;
@@ -315,7 +315,7 @@
     renderNext();
     setInterval(renderNext, 30000);
   }
-  // Header search: on the home page it focuses the big search box; other pages link to "./#search".
+  // Header search: on the home page it focuses the big search box; other pages link to "index.html#search".
   const focusSearch = () => {
     const q = document.getElementById("searchQuery");
     if (!q) return false;

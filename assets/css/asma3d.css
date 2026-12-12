@@ -72,3 +72,6 @@
 .asma3d-stage.is-spinning .asma3d-spinner { animation-play-state: running; }
 @keyframes asma3d-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
 @media (prefers-reduced-motion: reduce) { .asma3d-spinner { animation: none; } }
+/* A reader who taps "Spin: On" gets the spin, also with reduced motion or Simple mode */
+@media (prefers-reduced-motion: reduce) { .asma3d-stage.is-user-spin .asma3d-spinner { animation: asma3d-spin 50s linear infinite; } }
+html.sk-simple .asma3d-stage.is-user-spin .asma3d-spinner { animation: asma3d-spin 50s linear infinite !important; }

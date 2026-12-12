@@ -29,7 +29,7 @@ const syn = spawnSync(process.execPath, ["--check", path.join(root, "assets/js/j
 check("assets/js/jumuah.js syntax valid", syn.status === 0, syn.stderr);
 check("full OG/canonical meta tags on jumuah.html", /property="og:title"/.test(html) && /rel="canonical"/.test(html) && /name="twitter:card"/.test(html));
 check("Kahf item cites only the Friday narration (no 3614 / 4323)", !js.includes("3614") && !js.includes("4323") && js.includes("Sahih al-Jami' 6470"));
-check("Surah Al-Kahf button links to ./#read=18:1", html.includes('href="./#read=18:1"') && html.includes("Read Surah Al-Kahf"));
+check("Surah Al-Kahf button links to index.html#read=18:1", html.includes('href="index.html#read=18:1"') && html.includes("Read Surah Al-Kahf"));
 check("Ocean Teal, zero gold, no Hindi, no secrets, no new CDN",
   css.includes("#087f8c") &&
   !/#d4af37|#f3cf7a|#c9a227|\bgold\b/i.test(css.replace(/\/\*[\s\S]*?\*\//g, "")) &&
@@ -122,8 +122,8 @@ print(json.dumps(out))
     const res = JSON.parse(stdout.trim());
     for (const w of ["390", "1440"]) {
       const d = res[w];
-      check(`at ${w}px renders 8 Jumu'ah items, persists ticks, resets, links ./#read=18:1 & zero overflow`,
-        d && d.count === 8 && d.prog === "2 of 8 completed" && d.persisted && d.kahf === "./#read=18:1" && d.after_reset === "0 of 8 completed" && !d.overflow,
+      check(`at ${w}px renders 8 Jumu'ah items, persists ticks, resets, links index.html#read=18:1 & zero overflow`,
+        d && d.count === 8 && d.prog === "2 of 8 completed" && d.persisted && d.kahf === "index.html#read=18:1" && d.after_reset === "0 of 8 completed" && !d.overflow,
         JSON.stringify(d)
       );
     }

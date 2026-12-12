@@ -79,7 +79,7 @@ const html = read('khatam.html'), home = read('index.html'), sw = read('sw.js'),
 check('khatam.html loads only its own two scripts (plus the shared site scripts)', (html.replace(/<script src="[^"]*(share-stub|install-prompt|menu|maghrib|footer)\.js\?v=\d+" defer><\/script>/g, '').match(/<script /g) || []).length === 2 && /khatam-data\.js\?v=\d+" defer/.test(html) && /khatam\.js\?v=\d+" defer/.test(html));
 check('home links to the Khatam planner (footer, menu Explore)', (home.match(/href="khatam\.html"/g) || []).length === 1 && /"khatam\.html"/.test(read('assets/js/menu.js')) && !/khatam\.js/.test(home));
 check('kept for offline use', /"khatam\.html"/.test(sw) && /"assets\/js\/khatam\.js"/.test(sw) && /"assets\/js\/khatam-data\.js"/.test(sw));
-check('"Read now" opens the Surah at the Ayah on the home page', /href = `\.\/#read=\$\{a\[0\]\}:\$\{a\[1\]\}`/.test(js) && /\^#read=\(\\d\{1,3\}\):\(\\d\{1,3\}\)\$/.test(main));
+check('"Read now" opens the Surah at the Ayah on the home page', /href = `index\.html#read=\$\{a\[0\]\}:\$\{a\[1\]\}`/.test(js) && /\^#read=\(\\d\{1,3\}\):\(\\d\{1,3\}\)\$/.test(main));
 check('privacy page lists the Khatam plan', /Khatam plan/.test(read('privacy.html')));
 check('UI text is Latin script only (no Devanagari)', !/[ऀ-ॿ]/.test(html + js));
 

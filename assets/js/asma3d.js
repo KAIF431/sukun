@@ -41,7 +41,9 @@
   // ---------- The 3D view ----------
   function mount(host, opts) {
     const names = opts.names, esc = opts.esc;
-    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Reduced motion on the phone, or Sukun's Simple mode: the sphere starts still. The Spin button still works.
+    const reduce = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      document.documentElement.classList.contains("sk-simple");
     const PTS = sphere(names.length);
     const saved = opts.isSaved || (() => false);
 
@@ -100,7 +102,7 @@
       spinState();
       kick();
     }
-    spinBtn.addEventListener("click", e => { e.stopPropagation(); setSpin(!st.spin); });
+    spinBtn.addEventListener("click", e => { e.stopPropagation(); stage.classList.add("is-user-spin"); setSpin(!st.spin); });
     spinBtn.addEventListener("pointerdown", e => e.stopPropagation());
 
     // Drag to turn (mouse, pen or a finger moving sideways; up/down still scrolls the page on phones).

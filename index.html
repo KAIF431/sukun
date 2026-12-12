@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=3.7">
   <script>try{if(localStorage.getItem('sukun_simple_v1')==='1')document.documentElement.classList.add('sk-simple');if(localStorage.getItem('sukun_dark_v1')==='1')document.documentElement.classList.add('sk-dark');if(localStorage.getItem('sukun_side_open_v1')==='1')document.documentElement.classList.add('sk-side-open')}catch(e){}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__skBIP=e});</script>
   <!-- PR 5 UI polish (loaded after the master stylesheet so it wins) -->
-  <link rel="stylesheet" href="assets/css/polish.css?v=48">
+  <link rel="stylesheet" href="assets/css/polish.css?v=50">
 
 </head>
 <body class="sk-home">
@@ -468,7 +468,7 @@
   <footer class="sk-footer">
     <div class="sk-footer-inner">
       <div class="sk-footer-brand">
-        <a href="./" class="sk-footer-logo" aria-label="Sukun home">
+        <a href="index.html" class="sk-footer-logo" aria-label="Sukun home">
           <img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="44" height="44" alt="">
           <span class="sk-footer-name">Sukun</span>
           <span class="sk-logo-div" aria-hidden="true"></span>
@@ -486,9 +486,9 @@
         <details class="sk-footer-col" open>
           <summary><h2>Read</h2></summary>
           <ul>
-            <li><a href="./#quran">Quran</a></li>
-            <li><a href="./#parahs">Parahs</a></li>
-            <li><a href="./#hadith">Hadith</a></li>
+            <li><a href="index.html#quran">Quran</a></li>
+            <li><a href="index.html#parahs">Parahs</a></li>
+            <li><a href="index.html#hadith">Hadith</a></li>
             <li><a href="asma.html">99 Names</a></li>
             <li><a href="khatam.html">Khatam plan</a></li>
           </ul>
@@ -522,7 +522,7 @@
           <ul>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="./#contact">Contact</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
             <li><a href="#settings" data-settings>Settings</a></li>
           </ul>
         </details>
@@ -715,7 +715,7 @@
   <script>
   (function () {
     var d = document, w = window, started = false;
-    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.6", "assets/js/main.js?v=5.16"];
+    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.6", "assets/js/main.js?v=5.17"];
     // A tap that comes before main.js has loaded is kept and replayed once it is ready.
     var queue = [], stubs = {};
     ("changeDhikr clearConversation closeModal closeQuranDrawer closeTasbihModal copyDuaText executeSearch filterDrawerContent " +
@@ -770,8 +770,8 @@
   <script src="assets/js/report.js?v=1" defer></script>
   <script src="assets/js/share-stub.js?v=1" defer></script>
   <script src="assets/js/install-prompt.js?v=2" defer></script>
-  <script src="assets/js/menu.js?v=16" defer></script>
+  <script src="assets/js/menu.js?v=17" defer></script>
   <script src="assets/js/maghrib.js?v=1" defer></script>
-  <script src="assets/js/footer.js?v=12" defer></script>
+  <script src="assets/js/footer.js?v=13" defer></script>
 </body>
 </html>

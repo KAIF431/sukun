@@ -162,7 +162,7 @@
       <p class="khatam-pages">Pages ${s.from}–${s.to} <span>(${s.count} ${s.count === 1 ? "page" : "pages"})</span></p>
       <p class="khatam-refs">${refText(data, a)} → ${refText(data, b)}</p>
       <p class="khatam-sub">Juz ${juzA === juzB ? juzA : juzA + "–" + juzB}</p>`;
-    $("khatamRead").href = `./#read=${a[0]}:${a[1]}`;
+    $("khatamRead").href = `index.html#read=${a[0]}:${a[1]}`;
     $("khatamDoneBtn").disabled = s.doneToday;
     $("khatamDoneBtn").textContent = s.doneToday ? "✓ Done for today" : "Done for today";
     $("khatamUpTo").value = plan.lastPage >= plan.fromPage ? plan.lastPage : "";

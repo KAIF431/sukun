@@ -882,7 +882,7 @@ function transliterateArabic(text) {
   const consonantMap = {
     "ء": "'", "أ": "", "إ": "", "ؤ": "'", "ئ": "'", "آ": "aa",
     "ب": "b", "ت": "t", "ث": "th", "ج": "j", "ح": "h", "خ": "kh",
-    "د": "d", "ذ": "dh", "ر": "r", "ز": "z", "س": "s", "sh": "sh",
+    "د": "d", "ذ": "dh", "ر": "r", "ز": "z", "س": "s", "ش": "sh",
     "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "'", "غ": "gh",
     "ف": "f", "ق": "q", "ك": "k", "ل": "l", "م": "m", "ن": "n",
     "ه": "h", "ة": "h", "پ": "p", "چ": "ch", "ژ": "zh", "گ": "g"
@@ -1898,20 +1898,21 @@ function initFridayCheck() {
 
 // Daily Dua Engine (Dynamic Live Rotation on Every Refresh)
 function initDailyDua() {
-  const lastId = sessionStorage.getItem("sukun_last_daily_id");
+  let lastId = null;
+  try { lastId = sessionStorage.getItem("sukun_last_daily_id"); } catch (e) {}
   let pool = DailyDuasPool.filter(d => d.id !== lastId);
   if (pool.length === 0) pool = DailyDuasPool;
   
   const picked = pool[Math.floor(Math.random() * pool.length)];
   currentDailyDua = picked;
-  sessionStorage.setItem("sukun_last_daily_id", picked.id);
+  try { sessionStorage.setItem("sukun_last_daily_id", picked.id); } catch (e) {}
   renderDailyDua();
 }
 
 function rotateDailyDua() {
   const nextIdx = (DailyDuasPool.indexOf(currentDailyDua) + 1) % DailyDuasPool.length;
   currentDailyDua = DailyDuasPool[nextIdx];
-  sessionStorage.setItem("sukun_last_daily_id", currentDailyDua.id);
+  try { sessionStorage.setItem("sukun_last_daily_id", currentDailyDua.id); } catch (e) {}
   renderDailyDua();
   showToast("Shuffled to next Daily Sunnah Dua.");
 }
@@ -2226,8 +2227,8 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
 
   const cacheKey = "sukun_ai_cache_" + encodeURIComponent(queryText.trim().toLowerCase());
   try {
-    const cached = sessionStorage.getItem(cacheKey);
-    if (cached) return JSON.parse(cached);
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+    if (cached && typeof cached.reply === "string" && cached.reply) return { reply: cached.reply };
   } catch (e) {}
 
   try {
@@ -2299,25 +2300,18 @@ async function fetchScriptureFromAI(queryText, contextData = {}) {
     // offline message and a verified local Dua. (An older Worker sent a fixed line for these.)
     if (typeof rawData.reply === "string") rawData.reply = rawData.reply.replace(/\[CRISIS_TRIGGERED\]/g, "").trim();
     const legacyFallback = /^Aap akele nahi hain\. Baraye meherbani foran helpline/.test(String(rawData.reply || ""));
-    if (legacyFallback || rawData.blockReason || rawData.unavailable || (!rawData.reply && !rawData.arabic)) {
+    if (legacyFallback || rawData.blockReason || rawData.unavailable || !rawData.reply) {
       return null;
     }
 
-    // Live AI Counsel Reply from Gemini
-    if (rawData.reply) {
+    // Only the AI's reply text is used. A Dua's Arabic, translation and reference always come from
+    // the verified local collection, never from the AI.
+    if (typeof rawData.reply === "string" && rawData.reply) {
+      const out = { reply: rawData.reply };
       try {
-        sessionStorage.setItem(cacheKey, JSON.stringify(rawData));
+        sessionStorage.setItem(cacheKey, JSON.stringify(out));
       } catch (e) {}
-      return rawData;
-    }
-
-    const sanitized = sanitizeScriptureOutput(rawData);
-
-    if (sanitized && sanitized.arabic && sanitized.reference) {
-      try {
-        sessionStorage.setItem(cacheKey, JSON.stringify(sanitized));
-      } catch (e) {}
-      return sanitized;
+      return out;
     }
     return null;
   } catch (err) {
@@ -2684,14 +2678,6 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
         displaySearchResult(enrichedDua, false);
         return;
       }
-
-      if (aiDua && aiDua.arabic && aiDua.reference) {
-        currentSearchResult = aiDua;
-        if (loader) loader.style.display = "none";
-        if (content) content.style.display = "block";
-        displaySearchResult(aiDua, false);
-        return;
-      }
     } catch (err) {
       console.warn("Multi-AI Orchestrator fallback:", err);
     }
@@ -2970,7 +2956,7 @@ function loadTasbihFromStorage() {
 }
 
 function saveTasbihToStorage() {
-  localStorage.setItem("sukun_tasbih_data", JSON.stringify(tasbihState));
+  try { localStorage.setItem("sukun_tasbih_data", JSON.stringify(tasbihState)); } catch (e) {}
 }
 
 function incrementTasbih() {
@@ -3052,6 +3038,11 @@ function renderTasbih() {
   if (arabicElem) arabicElem.innerText = currentDhikr.arabic;
   if (meaningElem) meaningElem.innerText = currentDhikr.meaning;
   if (selectElem) selectElem.value = tasbihState.dhikrIndex;
+  // The saved Sound / Vibrate choice, so the buttons never say ON while it is off.
+  const soundBtn = document.getElementById("tasbihSoundBtn");
+  if (soundBtn) soundBtn.innerText = tasbihState.soundEnabled ? "Sound: ON" : "Sound: OFF";
+  const vibrateBtn = document.getElementById("tasbihVibrateBtn");
+  if (vibrateBtn) vibrateBtn.innerText = tasbihState.vibrateEnabled ? "Vibrate: ON" : "Vibrate: OFF";
 
   if (metaElem) {
     const targetText = tasbihState.target > 0 ? `Target: ${tasbihState.target}` : `Target: Unlimited`;
@@ -3095,7 +3086,7 @@ function toggleSaveItem(item) {
     savedDuas.push(item);
     showToast("Dua saved to your sanctuary.");
   }
-  localStorage.setItem("sukun_saved_list", JSON.stringify(savedDuas));
+  try { localStorage.setItem("sukun_saved_list", JSON.stringify(savedDuas)); } catch (e) {}
   updateSavedBadge();
   updateDailyBookmarkUI();
   updateResultBookmarkUI();
@@ -3563,7 +3554,7 @@ function copySingleAyah(num) {
 
 function removeSavedDua(id) {
   savedDuas = savedDuas.filter(d => String(d.id) !== String(id));
-  localStorage.setItem("sukun_saved_list", JSON.stringify(savedDuas));
+  try { localStorage.setItem("sukun_saved_list", JSON.stringify(savedDuas)); } catch (e) {}
   updateSavedBadge();
   updateDailyBookmarkUI();
   updateResultBookmarkUI();
@@ -6264,8 +6255,6 @@ async function sendFollowUpMessage() {
     currentSearchResult = dua;
     displaySearchResult(dua, false);
   };
-  const isFullDua = (d) => Boolean(d && d.title && d.arabic && d.reference);
-
   try {
     const aiResponse = await fetchScriptureFromAI(userText);
     const typingElem = document.getElementById(typingId);
@@ -6274,17 +6263,7 @@ async function sendFollowUpMessage() {
     if (aiResponse && typeof aiResponse.reply === "string" && aiResponse.reply.trim()) {
       // The Worker answers with { reply }: that text is the chat answer.
       appendChatMessage('model', aiResponse.reply);
-      if (isFullDua(aiResponse)) {
-        currentSearchResult = aiResponse;
-        displaySearchResult(aiResponse, false);
-      } else {
-        showLocalDua();
-      }
-    } else if (isFullDua(aiResponse)) {
-      const counselText = generateConversationalCounsel(aiResponse, userText);
-      appendChatMessage('model', counselText);
-      currentSearchResult = aiResponse;
-      displaySearchResult(aiResponse, false);
+      showLocalDua();
     } else {
       appendChatMessage('model', '', { kind: 'offline' });
       showLocalDua();
@@ -6450,9 +6429,9 @@ function initHomeNamesSphere() {
     if (started) return;
     started = true;
     Promise.all([
-      addCss("assets/css/asma3d.css?v=2"),
+      addCss("assets/css/asma3d.css?v=4"),
       window.SukunAsmaData ? null : addScript("assets/js/asma-data.js?v=1"),
-      window.SukunAsma3D && window.SukunAsma3D.mount ? null : addScript("assets/js/asma3d.js?v=5")
+      window.SukunAsma3D && window.SukunAsma3D.mount ? null : addScript("assets/js/asma3d.js?v=6")
     ]).then(() => {
       let saved = new Set();
       try { saved = new Set(JSON.parse(localStorage.getItem("sukun_asma_saved_v1")) || []); } catch (e) {}
@@ -6621,8 +6600,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 function sukunIsFriday(d) { return (d || new Date()).getDay() === 5; }
 
-// Links like about.html → "./#contact" open the contact form directly.
-// Links like "./#read=2:142" (from the Khatam planner) open that Surah at that Ayah.
+// Links like about.html → "index.html#contact" open the contact form directly.
+// Links like "index.html#read=2:142" (from the Khatam planner) open that Surah at that Ayah.
 document.addEventListener("DOMContentLoaded", () => {
   try { localStorage.removeItem("sukun_text_size_v1"); } catch (e) {} // the text size button was removed
   openFromHomeHash();
