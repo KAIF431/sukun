@@ -715,14 +715,14 @@
   <script>
   (function () {
     var d = document, w = window, started = false;
-    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.6", "assets/js/main.js?v=5.17"];
+    var srcs = ["assets/js/surah-registry.js?v=3.5", "assets/js/surahs.js?v=3.6", "assets/js/main.js?v=5.18"];
     // A tap that comes before main.js has loaded is kept and replayed once it is ready.
     var queue = [], stubs = {};
     ("changeDhikr clearConversation closeModal closeQuranDrawer closeTasbihModal copyDuaText executeSearch filterDrawerContent " +
      "incrementTasbih navigateModalBack openModal openQuranDrawer playDuaAudio resetTasbih rotateDailyDua runSuggestedSearch " +
      "sayUrduNear sendFollowUpMessage setCustomTarget setResultLang setTasbihPreset shareDailyDua switchDrawerTab toggleMobileMenu " +
      "toggleSaveDaily toggleSaveResult toggleTasbihSound toggleTasbihVibrate toggleVoiceSearch openTasbihModal openParahModal " +
-     "continueReading openFromHomeHash focusSearchInput").split(" ").forEach(function (n) {
+     "continueReading openFromHomeHash").split(" ").forEach(function (n) {
       if (typeof w[n] === "function") return;
       stubs[n] = w[n] = function () { queue.push([n, arguments]); go(); };
     });

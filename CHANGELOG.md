@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-12: Unused code removed (owner approved)
+- main.js: the retired theme toggle, the old mobile drawer handlers (menu.js does this now), the Jummah badge check for a badge that no longer exists, focusSearchInput, an unused audio flag, an unused 33-line AI prompt, and the read of old admin "custom duas" (that data is already deleted on load). About 110 lines; nothing on the site changes.
+- Old header previews preview/header-a, -b and -c deleted. preview/anbiya-adam stays: it sends old shared links to the Adam (AS) story.
+- main.js v5.18, service worker shell v73.
+
 ## 2026-12-12: Clean-up and bug fixes
 - The "Sukun" logo in the footer, and every Home link, now point to index.html, so they open the home page also when the site is opened from a folder (they showed a folder listing before). Same for links such as index.html#read=18:1.
 - Contrast pass: menu tab labels, part numbers, section labels, chips and links meet 4.5:1; finished part numbers, the label on the home night sky and the selected Duas chip stay light.

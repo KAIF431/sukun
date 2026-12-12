@@ -749,7 +749,6 @@ const TasbihDhikrList = [
 let currentDailyDua = DailyDuasPool[0];
 let currentSearchResult = null;
 let savedDuas = [];
-let audioReciting = false;
 
 let tasbihState = {
   count: 0,
@@ -1671,55 +1670,12 @@ if (typeof window !== "undefined") {
 
 // 5. INITIALIZATION & LIVE INPUT LISTENERS
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
   loadSavedFromStorage();
   loadTasbihFromStorage();
-  initFridayCheck();
   initDailyDua();
   renderTasbih();
   initLiveSearchListeners();
-
-  // Close mobile drawer on outside click
-  document.addEventListener("click", (e) => {
-    const drawer = document.getElementById("mobileNavDrawer");
-    const btn = document.getElementById("mobileMenuBtn");
-    if (drawer && drawer.classList.contains("open")) {
-      if (!drawer.contains(e.target) && !btn.contains(e.target)) {
-        closeMobileMenu();
-      }
-    }
-  });
 });
-
-// Mobile Navigation Drawer Toggle Handlers
-function toggleMobileMenu() {
-  const drawer = document.getElementById("mobileNavDrawer");
-  const btn = document.getElementById("mobileMenuBtn");
-  if (!drawer || !btn) return;
-  const isOpen = drawer.classList.toggle("open");
-  btn.classList.toggle("active", isOpen);
-}
-
-function closeMobileMenu() {
-  const drawer = document.getElementById("mobileNavDrawer");
-  const btn = document.getElementById("mobileMenuBtn");
-  if (drawer) drawer.classList.remove("open");
-  if (btn) btn.classList.remove("active");
-}
-
-// 0. THEME MANAGEMENT (Unified Soft Ice-Blue & Ocean Teal Sanctuary)
-function initTheme() {
-  document.body.classList.remove("light-theme");
-  try { localStorage.removeItem("sukun_theme"); } catch (e) {}
-}
-
-function toggleTheme() {
-  // Theme toggle retired in favor of permanent Ice-Blue & Ocean Teal palette
-}
-
-function updateThemeButtonUI() {
-  // Theme toggle button retired
-}
 
 // Voice Recognition & Search Handlers (Web Speech API for Elder Accessibility)
 let speechRecognizer = null;
@@ -1830,20 +1786,6 @@ function runSuggestedSearch(term) {
   executeSearch(term, true, true);
 }
 
-// Quick Navigation Search Focus (Scrolls directly to Search Hub from top bar)
-function focusSearchInput() {
-  const findSec = document.getElementById("find-solution");
-  const input = document.getElementById("searchQuery");
-  if (findSec) {
-    findSec.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  if (input) {
-    setTimeout(() => {
-      input.focus();
-    }, 300);
-  }
-}
-
 // Setup Live Real-Time Search Listeners
 function initLiveSearchListeners() {
   const searchBox = document.getElementById("searchQuery");
@@ -1884,15 +1826,6 @@ function initLiveSearchListeners() {
     voiceSearchBtn.addEventListener("click", () => {
       toggleVoiceSearch();
     });
-  }
-}
-
-// Friday / Jummah Auto-Detection
-function initFridayCheck() {
-  const isFriday = new Date().getDay() === 5;
-  const badge = document.getElementById("jummahBadge");
-  if (badge) {
-    badge.style.display = isFriday ? "inline-block" : "none";
   }
 }
 
@@ -1981,14 +1914,7 @@ function findBestDuaMatch(queryText) {
   const cleanQuery = queryText.toLowerCase().replace(/[^\w\s\u0600-\u06FF]/gi, ' ').replace(/\s+/g, ' ').trim();
   const queryTokens = cleanQuery.split(' ').filter(t => t.length >= 3 && !stopWords.has(t));
 
-  // Combine MasterKnowledge with custom Duas from Admin
-  let allDuas = [...MasterKnowledge];
-  try {
-    const custom = JSON.parse(localStorage.getItem("sukun_custom_duas") || "[]");
-    if (Array.isArray(custom)) {
-      allDuas = [...allDuas, ...custom];
-    }
-  } catch (e) {}
+  const allDuas = MasterKnowledge;
 
   let bestMatch = null;
   let highestScore = 0;
@@ -2059,41 +1985,6 @@ function getAiOfflineFriendlyBanner() {
       </div>
     </div>`;
 }
-
-const SYSTEM_INSTRUCTION_SCRIPTURE = `You are Sukun AI — an advanced, intelligent, scholarly, and dignified Islamic Spiritual AI Engine for 'SUKUN (سُكُون) — Sanctuary for the Soul'.
-A seeker is asking for authentic spiritual guidance or supplications (Dua/Quranic Ayat/Sahih Hadith) for their life situation or emotional condition.
-
-MANDATORY PROTOCOLS & STRICT CONSTRAINTS:
-1. PROFESSIONAL, DIGNIFIED & SCHOLARLY AI TONE:
-   - Speak as an intelligent, articulate, objective, and respectful Islamic AI Companion.
-   - NEVER use informal pet names, romantic words, or familial terms.
-   - STRICTLY FORBIDDEN TERMS: "bhai", "behan", "bhaijaan", "mere bhai", "meri behan", "pyare bhai", "pyari behan", "dost", "yaar", "meri jaan", "meri pyari rooh", "baby", "darling", "dear", "sweetheart", "saathi".
-   - Address the situation with intellectual clarity, Islamic empathy, and dignified respect in Roman Urdu (or English if queried in English).
-2. ABSOLUTE ZERO CHINESE & DEVANAGARI:
-   - NEVER output Chinese characters (like 所谓, 的, etc.) or Hindi/Devanagari characters (like री, क, etc.) anywhere in any field.
-3. PURE ARABIC:
-   - The 'arabic' field must contain ONLY pure Arabic with complete Tashkeel (harakat). NEVER mix English letters (like 'uka') into Arabic.
-4. PURE URDU:
-   - The 'translationUrdu' field must contain ONLY pure Urdu text in Arabic script. NEVER mix English words or foreign characters.
-5. NO BRAND MENTION:
-   - NEVER mention Google, OpenAI, Claude, LLM, or bot. Speak as 'Sukun AI Companion'.
-6. ALWAYS AUTHENTIC:
-   - Provide genuine Quranic verses or Sahih Hadith (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawood, Jami' at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah).
-
-Strictly return a JSON object with this exact schema:
-{
-  "id": "neural-${Date.now()}",
-  "counsel": "Professional, intelligent, and comforting response in clear Roman Urdu (2-3 sentences). Directly explain the situation through Quranic and Prophetic wisdom, and introduce the Dua as the authentic remedy without using familial words like bhai, behan, or dost.",
-  "title": "Descriptive Title in English (e.g. Divine Remedy for Severe Hardship & Anxiety)",
-  "category": "Category Name (e.g. Solace & Relief / Peace of Mind)",
-  "arabic": "Full Arabic text with accurate Tashkeel (harakat)",
-  "roman": "Clear Roman transliteration / pronunciation",
-  "translationUrdu": "Eloquent, pure Urdu translation in Nastaliq style",
-  "translationEnglish": "Noble, dignified English translation",
-  "reference": "Exact Book & Hadith Number or Surah:Ayat (e.g. Sahih al-Bukhari 6306 or Surah Al-Baqarah 2:155)",
-  "waqia": "Brief authentic historical background or context of this supplication (2-3 sentences in English)",
-  "lesson": "Deep spiritual counsel and practical Sunnah advice (2 sentences in English)"
-}`;
 
 // Strict Spiritual Sanitization Shield: Purges Flirting Pet Names, Chinese/Hindi, & Stray Characters
 function sanitizeScriptureOutput(obj) {
