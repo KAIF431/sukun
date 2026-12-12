@@ -2,6 +2,11 @@
 
 Each live batch, newest first. Screenshots of each batch are kept under `audit-YYYY-MM-DD/`.
 
+## 2026-12-12: Page buttons and titles in English
+- Story pages (Prophets, Sahaba, Sunnahs, Character): buttons and labels are English also when Roman Urdu is chosen ("Story complete", "Next story", "Read again", "Next part", "Listen to this part", "Read", "Continue"). Only the story lines themselves stay in Roman Urdu.
+- Page titles and menu: "Stories of the Prophets", "Stories of the Sahaba", "Sunnahs of daily life", "Character and manners". The home card for the stories is in English too.
+- story.js v4, anbiya.js v12, sahaba.js v7, sunnat.js v4, adab.js v2, sunnah-of-day.js v9, menu.js v18, service worker shell v74.
+
 ## 2026-12-12: Unused code removed (owner approved)
 - main.js: the retired theme toggle, the old mobile drawer handlers (menu.js does this now), the Jummah badge check for a badge that no longer exists, focusSearchInput, an unused audio flag, an unused 33-line AI prompt, and the read of old admin "custom duas" (that data is already deleted on load). About 110 lines; nothing on the site changes.
 - Old header previews preview/header-a, -b and -c deleted. preview/anbiya-adam stays: it sends old shared links to the Adam (AS) story.

@@ -20,10 +20,11 @@
       tag: { ro: "Haya imaan ka hissa hai", en: "Haya is part of faith", ur: "حیا ایمان کا حصہ ہے" } }
   ];
   const UI = {
-    ro: { title: "Akhlaq aur Adab", sub: "Achhe akhlaaq, Quran aur Sahih Bukhari se, har line ke hawale ke saath. Awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Akhlaq", next: "Agla sabaq", more: "Aur sabaq jald aa rahe hain, in sha Allah." },
     en: { title: "Character and Manners", sub: "Good character from the Quran and Sahih al-Bukhari, with the reference under every line. With audio.", parts: "parts", read: "Read", cont: "Continue", done: "Finished", all: "All lessons", next: "Next lesson", more: "More lessons are coming soon, in sha Allah." },
     ur: { title: "اخلاق اور آداب", sub: "اچھے اخلاق، قرآن اور صحیح بخاری سے، ہر سطر کے حوالے کے ساتھ۔ آواز کے ساتھ۔", parts: "حصے", read: "پڑھیے", cont: "جاری رکھیے", done: "پڑھ لیا", all: "سب اسباق", next: "اگلا سبق", more: "مزید اسباق جلد آ رہے ہیں، ان شاء اللہ۔" }
   };
+  // The page text (titles, buttons) is English in Roman mode too; only the story lines are in Roman Urdu.
+  UI.ro = UI.en;
   const LANG_KEY = "sukun_story_lang_v1";
   const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -47,7 +48,7 @@
   // ---------- one story ----------
   const item = LIST[idx];
   indexEl.hidden = true; app.hidden = false;
-  document.title = item.name.en + ": Akhlaq aur Adab — Sukun";
+  document.title = item.name.en + ": Character and Manners — Sukun";
   const back = document.getElementById("anbiyaBack");
   const setBack = () => { const l = lang(); back.textContent = (l === "ur" ? "→ " : "← ") + UI[l].all; back.dir = l === "ur" ? "rtl" : "ltr"; };
   setBack();
@@ -57,7 +58,7 @@
   s.onload = () => {
     const nx = LIST[idx + 1];
     if (window.SukunStory && nx) window.SukunStory.next = { href: "adab.html?p=" + nx.id, name: nx.name, label: { ro: UI.ro.next, en: UI.en.next, ur: UI.ur.next } };
-    const r = document.createElement("script"); r.src = "assets/js/story.js?v=3"; document.body.appendChild(r);
+    const r = document.createElement("script"); r.src = "assets/js/story.js?v=4"; document.body.appendChild(r);
   };
   document.body.appendChild(s);
 

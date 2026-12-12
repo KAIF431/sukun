@@ -75,12 +75,12 @@
     const pos = id => { try { return parseInt(localStorage.getItem("sukun_story_pos_" + id + "_v1") || "0", 10) || 0; } catch (e) { return 0; } };
     const open = ANBIYA.find(x => pos(x[0]) > 0 && pos(x[0]) < x[2]);
     an.innerHTML = `
-      <span class="sotd-kicker">Anbiya ke Qisse</span>
+      <span class="sotd-kicker">Stories of the Prophets</span>
       <p class="sotd-en">Stories of the Prophets, from Hazrat Adam (AS) onwards: ${ANBIYA.length} so far.</p>
-      <p class="sotd-ro">Quran aur Sahih Hadith se, har line ke hawale ke saath. Roman Urdu, English aur Urdu mein, tilawat aur awaaz ke saath.</p>
+      <p class="sotd-ro">From the Quran and Sahih Hadith, with the reference under every line. In Roman Urdu, English and Urdu, with recitation and audio.</p>
       <div class="sotd-foot">${open
-        ? `<a class="sotd-ref" href="anbiya.html?p=${open[0]}">Jaari rakhiye: ${esc(open[1])}, hissa ${Math.min(pos(open[0]) + 1, open[2])} / ${open[2]} →</a><a class="sotd-ref" href="anbiya.html">Sab qisse</a>`
-        : `<a class="sotd-ref" href="anbiya.html">Qisse padhiye →</a>`}</div>`;
+        ? `<a class="sotd-ref" href="anbiya.html?p=${open[0]}">Continue: ${esc(open[1])}, part ${Math.min(pos(open[0]) + 1, open[2])} / ${open[2]} →</a><a class="sotd-ref" href="anbiya.html">All stories</a>`
+        : `<a class="sotd-ref" href="anbiya.html">Read the stories →</a>`}</div>`;
     an.hidden = false;
   }
 })();

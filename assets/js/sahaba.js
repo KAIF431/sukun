@@ -30,10 +30,11 @@
       tag: { ro: "\"Allah ki talwaaron mein se ek talwaar\"", en: "\"A sword from the swords of Allah\"", ur: "”اللہ کی تلواروں میں سے ایک تلوار“" } }
   ];
   const UI = {
-    ro: { title: "Sahaba ke Qisse", sub: "Sahih Bukhari aur Quran se, har line ke hawale ke saath. Awaaz ke saath.", parts: "hisse", read: "Padhiye", cont: "Jaari rakhiye", done: "Padh liya", all: "Sab Sahaba", next: "Agla qissa", more: "Aur Sahaba ke qisse jald aa rahe hain, in sha Allah." },
     en: { title: "Stories of the Sahaba", sub: "From Sahih al-Bukhari and the Quran, with the reference under every line. With audio.", parts: "parts", read: "Read", cont: "Continue", done: "Finished", all: "All Sahaba", next: "Next story", more: "More stories of the Sahaba are on the way, in sha Allah." },
     ur: { title: "صحابہ کے قصے", sub: "صحیح بخاری اور قرآن سے، ہر سطر کے حوالے کے ساتھ۔ آواز کے ساتھ۔", parts: "حصے", read: "پڑھیے", cont: "جاری رکھیے", done: "پڑھ لیا", all: "سب صحابہ", next: "اگلا قصہ", more: "مزید صحابہ کے قصے جلد آ رہے ہیں، ان شاء اللہ۔" }
   };
+  // The page text (titles, buttons) is English in Roman mode too; only the story lines are in Roman Urdu.
+  UI.ro = UI.en;
   const LANG_KEY = "sukun_story_lang_v1";
   const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -67,7 +68,7 @@
   s.onload = () => {
     const nx = LIST[idx + 1];
     if (window.SukunStory && nx) window.SukunStory.next = { href: "sahaba.html?p=" + nx.id, name: nx.name, label: { ro: UI.ro.next, en: UI.en.next, ur: UI.ur.next } };
-    const r = document.createElement("script"); r.src = "assets/js/story.js?v=3"; document.body.appendChild(r);
+    const r = document.createElement("script"); r.src = "assets/js/story.js?v=4"; document.body.appendChild(r);
   };
   document.body.appendChild(s);
 

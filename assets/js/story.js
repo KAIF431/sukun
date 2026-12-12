@@ -12,15 +12,14 @@
   const RECITERS = { alafasy: "Alafasy_128kbps", basit: "Abdul_Basit_Murattal_192kbps", maher: "MaherAlMuaiqly128kbps", husary: "Husary_128kbps", minshawi: "Minshawy_Murattal_128kbps" };
   const UI = {
     en: { full: "Read the full Hadith", part: "Part", of: "of", next: "Next part", prev: "Previous", listen: "Listen to this part", pause: "Pause", resume: "Resume", stop: "Stop",
-          quran: "Quran", hadith: "Hadith", dua: "The Dua of Tawbah", chain: "Chain of narrators", play: "Play recitation", done: "You have finished the story",
+          quran: "Quran", hadith: "Hadith", dua: "The Dua of Tawbah", chain: "Chain of narrators", play: "Play recitation", done: "Story complete",
           again: "Read again", noVoice: "This device has no English voice, so only the Quran recitation will play.", source: "Read on sunnah.com" },
-    ro: { full: "Poori Hadith padhiye", part: "Hissa", of: "/", next: "Agla hissa", prev: "Pichla", listen: "Yeh hissa suniye", pause: "Rokein", resume: "Jaari rakhein", stop: "Band karein",
-          quran: "Quran", hadith: "Hadith", dua: "Tauba ki Dua", chain: "Riwayat ki sanad", play: "Tilawat suniye", done: "Qissa mukammal hua",
-          again: "Dobara padhein", noVoice: "Is device par Urdu awaaz nahi hai, is liye sirf Quran ki tilawat chalegi.", source: "sunnah.com par dekhein" },
     ur: { full: "پوری حدیث پڑھیے", part: "حصہ", of: "/", next: "اگلا حصہ", prev: "پچھلا", listen: "یہ حصہ سنیے", pause: "روکیں", resume: "جاری رکھیں", stop: "بند کریں",
           quran: "قرآن", hadith: "حدیث", dua: "توبہ کی دعا", chain: "روایت کی سند", play: "تلاوت سنیے", done: "قصہ مکمل ہوا",
           again: "دوبارہ پڑھیں", noVoice: "اس ڈیوائس پر اردو آواز نہیں ہے، اس لیے صرف قرآن کی تلاوت چلے گی۔", source: "sunnah.com پر دیکھیں" }
   };
+  // Buttons and labels are English in Roman mode too; only the story lines are in Roman Urdu.
+  UI.ro = Object.assign({}, UI.en, { noVoice: "This device has no Urdu voice, so only the Quran recitation will play." });
   const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
