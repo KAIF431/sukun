@@ -24,7 +24,7 @@
       tag: { ro: "Farishton ke saath aayi khushkhabri", en: "Good news that came with the angels", ur: "فرشتوں کے ساتھ آئی خوشخبری" } },
     { id: "yaqub", ar: "يَعْقُوب", parts: 5, name: { ro: "Hazrat Yaqub (AS)", en: "Prophet Yaqub (AS)", ur: "حضرت یعقوب علیہ السلام" },
       tag: { ro: "Sabr-e-jameel, aur kabhi na umeed na hona", en: "Beautiful patience, and never losing hope", ur: "صبرِ جمیل، اور کبھی ناامید نہ ہونا" } },
-    { id: "yusuf", ar: "يُوسُف", parts: 12, name: { ro: "Hazrat Yusuf (AS)", en: "Prophet Yusuf (AS)", ur: "حضرت یوسف علیہ السلام" },
+    { id: "yusuf", ar: "يُوسُف", parts: 15, name: { ro: "Hazrat Yusuf (AS)", en: "Prophet Yusuf (AS)", ur: "حضرت یوسف علیہ السلام" },
       tag: { ro: "Sab se behtareen qissa: kuen se takht tak", en: "The best of stories: from the well to the throne", ur: "سب سے بہترین قصہ: کنویں سے تخت تک" } },
     { id: "ayyub", ar: "أَيُّوب", parts: 3, name: { ro: "Hazrat Ayyub (AS)", en: "Prophet Ayyub (AS)", ur: "حضرت ایوب علیہ السلام" },
       tag: { ro: "Takleef mein sabr, aur qubool hui dua", en: "Patience in hardship, and a Dua that was answered", ur: "تکلیف میں صبر، اور قبول ہوئی دعا" } },
