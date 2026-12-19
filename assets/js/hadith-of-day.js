@@ -43,6 +43,7 @@
       <div class="hotd-foot">
         <p class="hotd-ref"><svg class="ico" aria-hidden="true"><use href="#i-hadith"/></svg><span>${esc(h.reference)} · Sahih</span></p>
         <div class="hotd-actions">
+          <button type="button" class="hotd-btn" data-act="audio" aria-label="Listen in Arabic"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg></button>
           <button type="button" class="hotd-btn" data-act="copy">Copy</button>
           <button type="button" class="hotd-btn hotd-btn-share" data-act="share">Share</button>
         </div>
@@ -54,6 +55,14 @@
         card.dataset.lang = b.dataset.lang;
         card.querySelectorAll("[data-lang]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
         try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (err) {}
+        return;
+      }
+      if (b.dataset.act === "audio") {
+        if (typeof window.speakInVoice === "function" && h.arabic) {
+          if (!window.speakInVoice(h.arabic, "ar", b)) {
+            toast("Your device has no Arabic voice.");
+          }
+        }
         return;
       }
       const text = shareText(h, card.dataset.lang);

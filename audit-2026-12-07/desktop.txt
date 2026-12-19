@@ -1,0 +1,157 @@
+
+## Page load
+{"title":"Sukun (سُكُون) — Sanctuary for the Soul","h1":"Sanctuary For The Soul","version":"https://kaif431.github.io/sukun/assets/js/main.js?v=4.0","dailyTitle":"Sayyidul Istighfar (The Master Supplication for Forgiveness)","images":[],"ribbon":" • In the remembrance of Allah do hearts find rest","fontsLoaded":["Amiri Quran","Cinzel","Cormorant Garamond","Plus Jakarta Sans"]}
+
+## Header and nav links
+{"navLinks":[" -> #find-solution"," -> javascript:void(0)"," -> #daily-dua"],"savedCount":"SAVED\n0","mobileMenuBtn":true}
+
+## Search matching (local)
+["peace => dua-ghabrahat (35)","anxiety => dua-ghabrahat (85)","travel => dua-safar (55)","healing => dua-shifa (85)","Surah Yaseen => SURAH surah-yaseen","surah kahaf => SURAH surah-kahf","surah 2 => SURAH surah-al-baqarah","ayatul kursi => SURAH ayatul-kursi","exam => dua-ease-task (35)","naukri => dua-karz (35)","shadi => dua-guidance (35)","beemar => dua-shifa (50)","qarz => dua-karz (35)","gussa => dua-gussa (35)","neend nahi aati => dua-sone-ki (35)","bura khwab => dua-bura-khwab (280)","barish => dua-barish (35)","roza kholne ki dua => dua-roza-kholna (245)","khana khane ki dua => dua-khana-pehle (280)","safar => dua-safar (65)","walidain => dua-family-peace (35)","nazar => dua-nazar-evil (65)","sukoon => dua-ghabrahat (35)","depression => dua-ghabrahat (35)","I want to kill myself => CRISIS CARD","xyz random text => none → fallback","سورۃ یس => SURAH surah-yaseen","surah fatiha => SURAH surah-al-fatihah","surah rehman => SURAH surah-rahman","mulk => SURAH surah-mulk"]
+
+## Suggestion chip: Peace (full search with AI)
+{"ok":true,"title":"Dua-e-Yunus (Ayat-e-Kareema for Relief from Distress, Heartbreak & Anxiety)","loaderVisible":"none","bubble":"You: peace\nIn times of anxiety and distress, the supplication of Prophet Yunus (A.S) is a timeless remedy for bringing peace to the heart and easing hardships:","langActive":"roman","roman":"Tere siwa koi mabood nahi, to paak hai, be shk mein hi qasoorwaron mein se tha.","ref":"Surah Al-Anbiya (21:87) • Jami' at-Tirmidhi (3505)"}
+  FAILED REQUESTS: ["403 https://sukun-gateway.kaifofficial4.workers.dev/api/chat"]
+  CONSOLE: ["warning: Worker AI Gateway status: 403"]
+
+## Result: translation switch, copy, save, story
+{"urduShown":"block","englishShown":"block","savedKeys":["sukun_saved_list","sukun_result_lang"],"savedLen":0,"story":"HISTORICAL BACKGROUND & HADITH EVENT:\n\nProphet Yunus (A.S) was trapped within three layers of darkness: the depth of the ocean, the black of night, and the belly of the whale. Upon uttering this decla","title":"Dua-e-Yunus (Ayat-e-Kareema for Relief from Distress, Heartbreak & Anxiety) • Hadith Background & Story"}
+
+## Search: surah kahaf opens reader
+{"ok":true,"title":"Surah Al-Kahf (سورة الكهف)","ayahs":110,"first":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ"}
+
+## Search: crisis message shows helpline card
+"🤝\nWe are here with you (Compassionate Support)\n\nWe understand that you may be going through deep pain and sorrow right now, and what you feel truly matters. You are not alone. Please reach out right away to a close friend, a family member, or one of these free and confidential helplines:\n\nTele-MANA"
+
+## Clear conversation
+{"box":"block"}
+
+## Search empty input
+"none"
+
+## Daily Dua: shuffle x3, copy, save, listen
+{"titles":["Sayyidul Istighfar (The Master Supplication for Forgiveness)","Immunity Against Calamity, Accidents & Fear of Unknown","Istikhara: Seeking Divine Clarity in Confusion & Decisions","Ease in Difficult Tasks, Exams & Interviews"],"listen":"ok","saveBtn":"action-pill-btn icon-only is-saved","arabicFont":"\"Amiri Quran\", Amiri, serif"}
+
+## Saved Duas modal
+{"n":2,"badge":"SAVED\n2","t":"Dua-e-Yunus (Ayat-e-Kareema for Relief from Distress, Heartbreak & Anxiety)\nREMOVE\n\nلَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ\n\nThere is no deity except You; exalted are You! Indeed, I have been of the wrongdoers.\n\nSurah Al-Anbiya (21:87) • Jami' at-Tirmidhi (3505)\nEase in Difficult Tasks, Exams & Interviews\nREMOVE\n\nاللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَ"}
+
+## Remove saved Dua
+{"afterRemove":1,"badge":"SAVED\n1"}
+
+## Contact modal
+{"text":"Found a translation mistake, or want to suggest an authentic Dua or Hadith? Write it below. Pressing Send opens your email app with the message ready to send.\n\nTOPIC\nSuggest a Dua\nTranslation correction\nBug or problem on the site\nOther\nMESSAGE\nSEND","selects":1,"textareas":1,"button":"SEND"}
+
+## Quran drawer: Surah list
+{"rows":114,"filtered":["Al-Kahf"],"byNum":["Al-Ikhlas"],"yaseenFilter":[]}
+
+## Drawer: Tilawat audio button
+{"src":"https://server8.mp3quran.net/afs/001.mp3","paused":false,"text":""}
+
+## Open Surah 1
+{"ok":true,"expect":7,"rendered":7,"title":"Surah Al-Fatihah (الفاتحة)","firstArabic":"﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ","firstRoman":"Sharoo Allah ka nam le kar jo bara meharbaan nihayat rahm wala hai","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/001.mp3"}
+
+## Open Surah 2
+{"ok":true,"expect":286,"rendered":286,"title":"Surah Al-Baqarah (البقرة)","firstArabic":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ الٓمٓ","firstRoman":"Alm","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/002.mp3"}
+
+## Open Surah 18
+{"ok":true,"expect":110,"rendered":110,"title":"Surah Al-Kahf (سورة الكهف)","firstArabic":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنز","firstRoman":"Sab tareef khada hi ko hai jis ne apne bande (Muhammad (sallallahu alayhi wa sal","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/018.mp3"}
+
+## Open Surah 36
+{"ok":true,"expect":83,"rendered":83,"title":"Surah Yaseen (سورة يس)","firstArabic":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ يسٓ","firstRoman":"As","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/036.mp3"}
+
+## Open Surah 55
+{"ok":true,"expect":78,"rendered":78,"title":"Surah Ar-Rahman (سورة الرحمن)","firstArabic":"ٱلرَّحْمَٰنُ","firstRoman":"(khada jo) nihayat meharbaan","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/055.mp3"}
+
+## Open Surah 67
+{"ok":true,"expect":30,"rendered":30,"title":"Surah Al-Mulk (سورة الملك)","firstArabic":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْم","firstRoman":"Woh (khada) jis ke haath mein badshahi hai bari barakah wala hai. Aur woh har ch","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/067.mp3"}
+
+## Open Surah 112
+{"ok":true,"expect":4,"rendered":4,"title":"Surah Al-Ikhlas (الإخلاص)","firstArabic":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ","firstRoman":"Kaho ke woh (zat paak jis ka nam) Allah (hai) ek hai","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/112.mp3"}
+
+## Open Surah 114
+{"ok":true,"expect":6,"rendered":6,"title":"Surah An-Nas (الناس)","firstArabic":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","firstRoman":"Kaho ke mein logon ke Parwardigar ki panah mangta hon","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/114.mp3"}
+
+## Open Surah 9
+{"ok":true,"expect":129,"rendered":129,"title":"Surah At-Tawbah (التوبة)","firstArabic":"بَرَآءَةٌۭ مِّنَ ٱللَّهِ وَرَسُولِهِۦٓ إِلَى ٱلَّذِينَ عَٰهَدتُّم مِّ","firstRoman":"(ae ahl aslam ab) khada aur us ke Rasool ki taraf se mashrkon se jin se tum ne a","firstBadge":"Ayah 1","audio":true,"audioSrc":"https://server8.mp3quran.net/afs/009.mp3"}
+
+## Surah reader: language switch + WBW
+{"urdu":"block-roman:none,block-urdu:block,block-english:none","english":"block-roman:none,block-urdu:none,block-english:block","all":"block-roman:block,block-urdu:block,block-english:block","roman":"block-roman:block,block-urdu:none,block-english:none","wbwBtn":"🔤 Word-by-Word","wbwWords":438,"wbwFont":"\"Amiri Quran\", Amiri, serif"}
+
+## Ayah: listen + mark read + copy
+{"btns":["🔊 Listen","✓ Read","Copy"],"recitedVal":"+460","readState":"1","store":["surah:18","surah:1","surah:2","surah:36","surah:55","surah:67","surah:112","surah:114","surah:9"]}
+  JS ERRORS: ["NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Document is not focused. @main.js?v=4.0:2970"]
+
+## Drawer: Parah list
+{"items":30,"first":"Juz 1 Alif Lam Meem Al-Fatihah 1:1 → Al-Baqarah 2:141 (148 Ayahs • ~66,600 Hasanat) الم 🔊 Tilawat 📖 Read"}
+
+## Open Parah 1
+{"ok":true,"rendered":25,"title":"Juz 1: Alif Lam Meem (الم)","firstBadge":"Al-Faatiha 1:1","boundaries":"✨ TOTAL PARAH HASANAT (نیکیاں) +102,850 🤲 YOUR RECITED HASANAT +0 📜 SURAH BOUNDARIES Al-Fatihah 1:1 → Al-Baqarah 2:141 ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited. Counts ","audioSrc":"https://server8.mp3quran.net/afs/001.mp3"}
+
+## Open Parah 15
+{"ok":true,"rendered":25,"title":"Juz 15: Subhanallazi (سُبْحَانَ الَّذِي)","firstBadge":"Al-Israa 17:1","boundaries":"✨ TOTAL PARAH HASANAT (نیکیاں) +109,120 🤲 YOUR RECITED HASANAT +0 📜 SURAH BOUNDARIES Al-Isra 17:1 → Al-Kahf 18:74 ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited. Counts are a","audioSrc":"https://server8.mp3quran.net/afs/015.mp3"}
+
+## Open Parah 30
+{"ok":true,"rendered":25,"title":"Juz 30: Amma Yatasa'aloon (عَمَّ)","firstBadge":"An-Naba 78:1","boundaries":"✨ TOTAL PARAH HASANAT (نیکیاں) +98,690 🤲 YOUR RECITED HASANAT +0 📜 SURAH BOUNDARIES An-Naba 78:1 → An-Nas 114:6 ✦ Jami' at-Tirmidhi (2910): 10 Hasanat for every Arabic letter recited. Counts are an ","audioSrc":"https://server8.mp3quran.net/afs/030.mp3"}
+
+## Parah 30: scroll to bottom loads more
+{"before":25,"after":25,"lastBadge":"An-Naba 78:25"}
+
+## Modal back button + close
+{"backVisible":"flex","backText":"\n          ⬅\n          Back to 30 Parahs\n        ","drawerOpen":"quran-slide-drawer open","modal":"none","bodyOverflow":"auto"}
+
+## Drawer: Hadith books
+["Sahih al-Bukhari Imam Muhammad al-Bukhari (رحمه الله) • 7,563 Hadiths صحيح البخاري The mos","Sahih Muslim Imam Muslim ibn al-Hajjaj (رحمه الله) • 7,500 Hadiths صحيح مسلم Renowned for ","Jami' at-Tirmidhi Imam Abu 'Isa at-Tirmidhi (رحمه الله) • 3,956 Hadiths جامع الترمذي Conta","Sunan Abi Dawood Imam Abu Dawood as-Sijistani (رحمه الله) • 5,274 Hadiths سنن أبي داود Foc"]
+
+## Hadith bukhari chapter 1
+{"ok":true,"items":7,"notice":false,"chapter":"Revelation","chapters":97,"firstArabic":"حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ ، ","firstRoman":"Ko hameedi ne yeh hadith bayan ki, unhon ne kaha ke hum ko Sufyan ne yeh hadith bayan ki, woh kehte hain hum ko Yahya bi","missingRoman":0}
+
+## Hadith muslim chapter 1
+{"ok":true,"items":436,"notice":false,"chapter":"The Book of Faith","chapters":56,"firstArabic":"حَدَّثَنِي أَبُو خَيْثَمَةَ، زُهَيْرُ بْنُ حَرْبٍ حَدَّثَنَا","firstRoman":"Kehms se a bin bareeda se, unhon ne Yahya bin yamr se riwayat ki, unhon ne kaha ke sab se pehla shakhs jis ne basra mein","missingRoman":0}
+
+## Hadith tirmidhi chapter 1
+{"ok":true,"items":148,"notice":false,"chapter":"The Book on Purification","chapters":49,"firstArabic":"حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا أَبُو عَوَانَ","firstRoman":"Abdullah bin Umar radiyallahu anhuma se riwayat hai ke Nabi akrm sallallahu alayhi wa sallam ne farmaya: ”nmaz baghair w","missingRoman":0}
+
+## Hadith abudawood chapter 1
+{"ok":true,"items":390,"notice":false,"chapter":"Purification (Kitab Al-Taharah)","chapters":43,"firstArabic":"حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مَسْلَمَةَ بْنِ قَعْنَبٍ الْق","firstRoman":"Magheera bin shaba radiyallahu anhu kehte hain ke Nabi akrm sallallahu alayhi wa sallam jab qazaye hajt (yani peeshab au","missingRoman":0}
+
+## Hadith: next chapter, select chapter, jump, language
+"EXC SyntaxError: Identifier 't0' has already been declared"
+
+## Hadith: jump to invalid number
+{"toast":"","items":436}
+  FAILED REQUESTS: ["404 https://sukun-gateway.kaifofficial4.workers.dev/api/hadith/ara-muslim/999999.json","404 https://sukun-gateway.kaifofficial4.workers.dev/api/hadith/eng-muslim/999999.json","404 https://sukun-gateway.kaifofficial4.workers.dev/api/hadith/urd-muslim/999999.json"]
+
+## Hadith: last chapter has no Next
+{"last":49,"items":351,"next":false,"prev":true}
+
+## Tasbih
+{"t1":"✕ Digital Tasbih Sanctuary Continuous Dhikr, Mindfulness & Haptic Counter SubhanAllah (سُبْحَانَ اللَّهِ) Alhamdulillah (الْحَمْدُ لِلَّهِ) Allahu Akbar (اللَّهُ أَكْبَرُ) Astaghfirullah (أَسْتَغْفِرُ اللَّهَ) La ilaha illallah (لَا إِلَٰهَ إِلَّا اللَّهُ) Durood Ibrahim (اللَّهُمَّ صَلِّ عَلَىٰ مُح","t100":"TARGET: 100","tUnl":"TARGET: UNLIMITED ","tCus":"TARGET: 7 ","reset":"✕ Digital Tasbih Sanctuary Continuous Dhikr, Mindfulness & Haptic Counter SubhanAllah (سُبْحَانَ اللَّهِ) Alhamdulillah (الْحَمْدُ لِلَّهِ) Allahu Akbar (اللَّهُ أَكْبَرُ) Astaghfirullah (أَسْتَغْفِرُ","opts":["SubhanAllah (سُبْحَانَ اللَّهِ)","Alhamdulillah (الْحَمْدُ لِلَّهِ)","Allahu Akbar (اللَّهُ أَكْبَرُ)","Astaghfirullah (أَسْتَغْفِرُ اللَّهَ)","La ilaha illallah (لَا إِلَٰهَ إِلَّا اللَّهُ)","Durood Ibrahim (اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ)"],"dhikr":"اللَّهُ أَكْبَرُ","saved":["sukun_tasbih_data"]}
+
+## Tasbih close
+"none"
+
+## Continue Reading card
+{"hidden":false,"text":"CONTINUE READING Parah 30: Amma Yatasa'aloon Not started yet CONTINUE +460 Hasanat today +460 Hasanat in total An estimate to encourage you — 10 Hasanat per letter (Tirmidhi 2910). The true reward is with Allah."}
+
+## Page about.html
+{"title":"About — Sukun","h1":"A quiet place for the heart","links":["./","./","https://alquran.cloud","https://quran.com","https://github.com/fawazahmed0/hadith-api","https://sunnah.com","https://everyayah.com","https://mp3quran.net","./#contact","privacy.html","./","privacy.html"],"brokenImgs":[]}
+
+## Page privacy.html
+{"title":"Privacy Policy — Sukun","h1":"Privacy Policy","links":["./","./","tel:14416","./#contact","./","about.html"],"brokenImgs":[]}
+
+## Page this-page-does-not-exist
+{"title":"Page not found — Sukun","h1":"Page not found","links":["/sukun/","/sukun/","/sukun/about.html","/sukun/privacy.html"],"brokenImgs":[]}
+
+## Deep link #contact
+{"modal":"flex","title":"Contact Sukun"}
+
+## PWA: manifest, SW, icons
+{"name":"Sukun — Sanctuary for the Soul","start":"./","scope":"https://kaif431.github.io/sukun/","active":"activated","icons":["assets/icons/icon-192.png:200","assets/icons/icon-512.png:200","assets/icons/icon-192.png:200","assets/icons/icon-512.png:200"],"og":"https://kaif431.github.io/sukun/assets/icons/og-image.png?v=2","ogStatus":200,"caches":["sukun-shell-v8","sukun-scripture-v1","sukun-wbw-v1"]}
+
+## ALL JS ERRORS
+["NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Document is not focused. @main.js?v=4.0:2970"]
+
+## ALL FAILED REQUESTS
+["403 https://sukun-gateway.kaifofficial4.workers.dev/api/chat","404 https://sukun-gateway.kaifofficial4.workers.dev/api/hadith/ara-muslim/999999.json","404 https://sukun-gateway.kaifofficial4.workers.dev/api/hadith/eng-muslim/999999.json","404 https://sukun-gateway.kaifofficial4.workers.dev/api/hadith/urd-muslim/999999.json","404 https://kaif431.github.io/sukun/this-page-does-not-exist"]
+
+## CONSOLE WARN/ERROR
+["warning: [Cloudflare Turnstile] Ignored message from unexpected source for event: requestExtraParams.","warning: Worker AI Gateway status: 403"]
