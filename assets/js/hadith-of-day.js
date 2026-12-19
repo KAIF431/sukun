@@ -58,11 +58,36 @@
         return;
       }
       if (b.dataset.act === "audio") {
-        if (typeof window.speakInVoice === "function" && h.arabic) {
-          if (!window.speakInVoice(h.arabic, "ar", b)) {
-            toast("Your device has no Arabic voice.");
-          }
+        const audioPath = `assets/audio/hotd/${h.id}.mp3`;
+        let audioObj = card._audioObj;
+        if (audioObj) {
+          audioObj.pause();
+          card._audioObj = null;
+          b.classList.remove("speaking");
+          return;
         }
+        audioObj = new Audio(audioPath);
+        card._audioObj = audioObj;
+        b.classList.add("speaking");
+        audioObj.play().catch(() => {
+          b.classList.remove("speaking");
+          if (typeof window.speakInVoice === "function" && h.arabic) {
+            window.speakInVoice(h.arabic, "ar", b);
+          } else {
+            toast("Could not play audio.");
+          }
+        });
+        audioObj.onended = () => {
+          b.classList.remove("speaking");
+          card._audioObj = null;
+        };
+        audioObj.onerror = () => {
+          b.classList.remove("speaking");
+          card._audioObj = null;
+          if (typeof window.speakInVoice === "function" && h.arabic) {
+            window.speakInVoice(h.arabic, "ar", b);
+          }
+        };
         return;
       }
       const text = shareText(h, card.dataset.lang);
