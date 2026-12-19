@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.42.0";
-const SHELL_CACHE = "sukun-shell-v74";
+const SW_VERSION = "6.43.0";
+const SHELL_CACHE = "sukun-shell-v75";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -119,7 +119,11 @@ const SHELL_FILES = [
   "assets/css/tajweed.css",
   "assets/js/quran-search.js",
   "assets/css/quran-search.css",
-  "assets/icons/icon-512.png?v=3"
+  "assets/icons/icon-512.png?v=3",
+  ...require('fs').readdirSync('assets/js/stories').map(f => 'assets/js/stories/' + f),
+  ...require('fs').readdirSync('assets/js/sahaba').map(f => 'assets/js/sahaba/' + f),
+  ...require('fs').readdirSync('assets/js/sunnat').map(f => 'assets/js/sunnat/' + f),
+  ...require('fs').readdirSync('assets/js/adab').map(f => 'assets/js/adab/' + f)
 ];
 
 const SCOPE_URL = new URL("./", self.location.href);
