@@ -13,8 +13,11 @@
 function getAllowedOrigin(request, env) {
   const PROD_ORIGIN = "https://kaif431.github.io";
   const reqOrigin = request.headers.get("Origin") || "";
-  // Localhost is strictly blocked in production; only permitted when ENVIRONMENT is explicitly set to 'development'
-  if (env && env.ENVIRONMENT === "development" && (reqOrigin.startsWith("http://localhost:") || reqOrigin.startsWith("http://127.0.0.1:"))) {
+  // Localhost is allowed in development mode OR when running locally (wrangler dev)
+  // Check both ENVIRONMENT var and the fact that we're on localhost
+  const isLocalhost = reqOrigin.startsWith("http://localhost:") || reqOrigin.startsWith("http://127.0.0.1:");
+  const isDev = env && env.ENVIRONMENT === "development";
+  if (isLocalhost && (isDev || env && env.LOCAL_DEV === "true")) {
     return reqOrigin;
   }
   return PROD_ORIGIN;
@@ -589,7 +592,8 @@ export default {
 
       const turnstileToken = request.headers.get("X-Turnstile-Token") || parsedBody.turnstileToken;
       if (turnstileToken) {
-        if (turnstileToken === "1x00000000000000000000AA" && env && env.ENVIRONMENT === "development" && (allowedOrigin.startsWith("http://localhost:") || allowedOrigin.startsWith("http://127.0.0.1:"))) {
+        const isLocalDev = env && (env.ENVIRONMENT === "development" || env.LOCAL_DEV === "true");
+        if (turnstileToken === "1x00000000000000000000AA" && isLocalDev && (allowedOrigin.startsWith("http://localhost:") || allowedOrigin.startsWith("http://127.0.0.1:"))) {
           isSessionValid = true;
           newSessionToken = await createSessionToken(sessionSecret);
         } else {
@@ -629,8 +633,15 @@ export default {
     const allowedReferences = Array.isArray(providedContext.references) ? providedContext.references : [];
 
     const activeModel = env.GEMINI_MODEL || "gemini-3.7-flash";
-    const geminiKey = env.GEMINI_API_KEY;
-    if (!geminiKey) {
+    const geminiKeys = Array.from(new Set(
+      [env.GEMINI_API_KEY, env.GEMINI_API_KEY_2, env.GEMINI_API_KEY_3]
+        .concat(String(env.GEMINI_API_KEYS || "").split(","))
+        .map(k => (k || "").trim())
+        .filter(Boolean)
+    ));
+    const groqKey = (env.GROQ_API_KEY || "").trim();
+    const nvidiaKey = (env.NVIDIA_API_KEY || "").trim();
+    if (!geminiKeys.length && !groqKey && !nvidiaKey) {
       return new Response(JSON.stringify({ error: "Server AI configuration error" }), {
         status: 500,
         headers: { "Access-Control-Allow-Origin": allowedOrigin }
@@ -646,48 +657,76 @@ RULES:
 5. NO REFERENCES FROM MEMORY: Never name a Hadith book (Bukhari, Muslim, Tirmidhi, Abu Dawood, Nasai, Ibn Majah or any other), a Hadith number, or a verse number unless it appears in CONTEXT.references. If more evidence would help, say "please verify with a qualified scholar".
 6. FORMAT: Plain sentences in 2 short paragraphs at most. No headings, no markdown, and do not end with a colon.`;
 
+    const groundedUserPrompt = `CONTEXT (Verified Scripture): ${JSON.stringify(providedContext)}\n\nUSER QUERY: ${userMessage}\n\nTask: Provide comforting spiritual reflection based STRICTLY on the provided context.`;
     const geminiPayload = {
       systemInstruction: { parts: [{ text: systemInstruction }] },
-      contents: [
-        {
-          role: "user",
-          parts: [{
-            text: `CONTEXT (Verified Scripture): ${JSON.stringify(providedContext)}\n\nUSER QUERY: ${userMessage}\n\nTask: Provide comforting spiritual reflection based STRICTLY on the provided context.`
-          }]
-        }
-      ],
-      generationConfig: {
-        temperature: 0.25,
-        maxOutputTokens: 600
-      }
+      contents: [{ role: "user", parts: [{ text: groundedUserPrompt }] }],
+      generationConfig: { temperature: 0.25, maxOutputTokens: 600 }
     };
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${geminiKey}`;
     const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigin };
-    let apiRes;
-    try {
-      apiRes = await fetch(geminiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(geminiPayload)
-      });
-    } catch (e) {
-      return new Response(JSON.stringify({ reply: "", unavailable: true, sessionToken: newSessionToken }), { status: 200, headers: jsonHeaders });
+    const geminiModels = Array.from(new Set([activeModel, "gemini-3.5-flash-lite", "gemini-2.5-flash"]));
+    let replyText = "";
+    let blockReason = null;
+
+    // Try Gemini keys & models with graceful 429/outage failover
+    outerGemini:
+    for (const model of geminiModels) {
+      for (const gKey of geminiKeys) {
+        try {
+          const gRes = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${gKey}`,
+            { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(geminiPayload) }
+          );
+          const aiData = await gRes.json().catch(() => null);
+          if (!gRes.ok || !aiData || aiData.error) continue;
+          const candidate = aiData.candidates?.[0];
+          const pBlock = aiData.promptFeedback?.blockReason || (candidate?.finishReason === "SAFETY" ? "SAFETY" : null);
+          if (pBlock) {
+            blockReason = pBlock;
+            break outerGemini;
+          }
+          const txt = candidate?.content?.parts?.[0]?.text || "";
+          if (txt.trim()) {
+            replyText = txt;
+            break outerGemini;
+          }
+        } catch (e) {
+          // Try next Gemini key/model
+        }
+      }
     }
 
-    const aiData = await apiRes.json().catch(() => null);
-
-    // A Gemini error (bad model, quota, outage) is "AI unavailable". The site then shows its normal "please try again" message.
-    if (!apiRes.ok || !aiData || aiData.error) {
-      return new Response(JSON.stringify({ reply: "", unavailable: true, sessionToken: newSessionToken }), { status: 200, headers: jsonHeaders });
+    // Optional OpenAI-compatible backup providers (Groq / NVIDIA) if Gemini keys are rate-limited
+    if (!replyText && !blockReason) {
+      const fallbacks = [];
+      if (groqKey) fallbacks.push({ url: "https://api.groq.com/openai/v1/chat/completions", key: groqKey, model: env.GROQ_MODEL || "llama-3.3-70b-versatile" });
+      if (nvidiaKey) fallbacks.push({ url: "https://integrate.api.nvidia.com/v1/chat/completions", key: nvidiaKey, model: env.NVIDIA_MODEL || "meta/llama-3.3-70b-instruct" });
+      for (const fb of fallbacks) {
+        try {
+          const fRes = await fetch(fb.url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${fb.key}` },
+            body: JSON.stringify({
+              model: fb.model,
+              messages: [{ role: "system", content: systemInstruction }, { role: "user", content: groundedUserPrompt }],
+              temperature: 0.25,
+              max_tokens: 600
+            })
+          });
+          const fData = await fRes.json().catch(() => null);
+          const fTxt = fData?.choices?.[0]?.message?.content || "";
+          if (fRes.ok && fTxt.trim()) {
+            replyText = fTxt;
+            break;
+          }
+        } catch (e) {}
+      }
     }
 
-    const candidate = aiData.candidates?.[0];
-    const promptFeedback = aiData.promptFeedback;
-    const finishReason = candidate?.finishReason;
-    const blockReason = promptFeedback?.blockReason || (finishReason === "SAFETY" ? "SAFETY" : null);
-
-    let replyText = candidate?.content?.parts?.[0]?.text || "";
+    if (!replyText && !blockReason) {
+      return new Response(JSON.stringify({ reply: "", unavailable: true, sessionToken: newSessionToken }), { status: 200, headers: jsonHeaders });
+    }
 
     // 6. No crisis card any more (owner decision, 2026-12-09). The system prompt asks the model to answer
     // deep pain with warmth and gentle encouragement to talk to someone. A safety block or an empty reply

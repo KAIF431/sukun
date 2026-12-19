@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.43.0";
-const SHELL_CACHE = "sukun-shell-v75";
+const SW_VERSION = "6.44.0";
+const SHELL_CACHE = "sukun-shell-v76";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -120,10 +120,28 @@ const SHELL_FILES = [
   "assets/js/quran-search.js",
   "assets/css/quran-search.css",
   "assets/icons/icon-512.png?v=3",
-  ...require('fs').readdirSync('assets/js/stories').map(f => 'assets/js/stories/' + f),
-  ...require('fs').readdirSync('assets/js/sahaba').map(f => 'assets/js/sahaba/' + f),
-  ...require('fs').readdirSync('assets/js/sunnat').map(f => 'assets/js/sunnat/' + f),
-  ...require('fs').readdirSync('assets/js/adab').map(f => 'assets/js/adab/' + f)
+  // Story modules (Anbiya, Sahaba, Sunnat, Adab) pre-cached explicitly for browser Service Worker compatibility
+  "assets/js/stories/adam.js", "assets/js/stories/alyasa.js", "assets/js/stories/ayyub.js",
+  "assets/js/stories/dawud.js", "assets/js/stories/harun.js", "assets/js/stories/hood.js",
+  "assets/js/stories/ibrahim.js", "assets/js/stories/idris.js", "assets/js/stories/ilyas.js",
+  "assets/js/stories/isa.js", "assets/js/stories/ishaq.js", "assets/js/stories/ismail.js",
+  "assets/js/stories/lut.js", "assets/js/stories/muhammad.js", "assets/js/stories/musa.js",
+  "assets/js/stories/nooh.js", "assets/js/stories/saleh.js", "assets/js/stories/shuaib.js",
+  "assets/js/stories/sulaiman.js", "assets/js/stories/yaqub.js", "assets/js/stories/yunus.js",
+  "assets/js/stories/yusuf.js", "assets/js/stories/zakariya.js",
+  "assets/js/sahaba/abubakr.js", "assets/js/sahaba/abuhurairah.js", "assets/js/sahaba/aishah.js",
+  "assets/js/sahaba/ali.js", "assets/js/sahaba/bilal.js", "assets/js/sahaba/fatimah.js",
+  "assets/js/sahaba/hamza.js", "assets/js/sahaba/ibnabbas.js", "assets/js/sahaba/khadijah.js",
+  "assets/js/sahaba/khalid.js", "assets/js/sahaba/umar.js", "assets/js/sahaba/usman.js",
+  "assets/js/sunnat/bathroom.js", "assets/js/sunnat/ghar.js", "assets/js/sunnat/jaagna.js",
+  "assets/js/sunnat/khana.js", "assets/js/sunnat/libaas.js", "assets/js/sunnat/majlis.js",
+  "assets/js/sunnat/masjid.js", "assets/js/sunnat/nikalna.js", "assets/js/sunnat/raat.js",
+  "assets/js/sunnat/safai.js", "assets/js/sunnat/salaam.js", "assets/js/sunnat/sona.js",
+  "assets/js/sunnat/wuzu.js",
+  "assets/js/adab/ghussa.js", "assets/js/adab/haya.js", "assets/js/adab/padosi.js",
+  "assets/js/adab/rahm.js", "assets/js/adab/sach.js", "assets/js/adab/waalidain.js",
+  "assets/js/adab/zabaan.js",
+  "assets/audio/adam/part-1-ro.mp3"
 ];
 
 const SCOPE_URL = new URL("./", self.location.href);
@@ -150,7 +168,7 @@ function sukunRouteFor(urlString, method, mode, scopeHref) {
     // Scripts and styles always come from the network when online (the cache is only the offline
     // copy), so a new page can never be paired with an older stylesheet or script.
     if (/\.(m?js|css)$/i.test(path)) return "network-first";
-    if (/\.(png|jpe?g|webp|gif|svg|ico|webmanifest|woff2?)$/i.test(path)) return "stale-while-revalidate";
+    if (/\.(png|jpe?g|webp|gif|svg|ico|webmanifest|woff2?|mp3)$/i.test(path)) return "stale-while-revalidate";
     return "bypass";
   }
 

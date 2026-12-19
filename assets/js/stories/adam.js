@@ -13,6 +13,11 @@ window.SukunStory = {
 		"ro": "Pehle insaan, aur tauba ka pehla qissa",
 		"ur": "پہلے انسان، اور توبہ کا پہلا قصہ"
 	},
+	"audio": {
+		"ro": {
+			"0": "assets/audio/adam/part-1-ro.mp3"
+		}
+	},
 	"chapters": [
 		{
 			"title": {

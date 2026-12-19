@@ -196,10 +196,28 @@
     stopAll();
     const my = run; playing = true; setListenUi();
     const voiceLang = lang === "en" ? "en" : "ur";
+    const studioAudio = S.audio && S.audio[lang] && S.audio[lang][String(part)];
     const nv = document.getElementById("stNoVoice");
-    if (nv) nv.hidden = !!voiceFor(voiceLang);
+    if (nv) nv.hidden = !!(studioAudio || voiceFor(voiceLang));
     const ch = S.chapters[part];
     const nodes = els.body.querySelectorAll(".st-blocks > [data-i]");
+    if (studioAudio) {
+      if (nodes[0]) markReading(nodes[0]);
+      const ok = await playUrl(studioAudio, my);
+      if (my !== run) return;
+      if (ok) {
+        for (let i = 0; i < ch.blocks.length; i++) {
+          if (my !== run) return;
+          if (ch.blocks[i].t === "ayah") {
+            markReading(nodes[i]);
+            await playUrl(ayahUrl(ch.blocks[i].k), my);
+          }
+        }
+        if (my === run) stopAll();
+        return;
+      }
+      if (nv) nv.hidden = !!voiceFor(voiceLang);
+    }
     for (let i = 0; i < ch.blocks.length; i++) {
       if (my !== run) return;
       const b = ch.blocks[i];
