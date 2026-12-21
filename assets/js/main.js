@@ -3,7 +3,7 @@
    Authentic Quran & Sunnah Knowledge Base (35+ Duas & Surahs)
    Intelligent Multi-Tier Natural Language Search Engine
    Zero Devanagari Hindi • Pure International English UI Controls
-   Master Admin: kaifofficial4@gmail.com
+   Master Admin: sukunislaamic431@gmail.com
    ========================================================================== */
 
 // 1. COMPREHENSIVE AUTHENTIC ISLAMIC KNOWLEDGE BASE (35+ Dimensions)

@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const EMAIL = "kaifofficial4@gmail.com"; // the same address as the contact form on the home page
+  const EMAIL = "sukunislaamic431@gmail.com"; // the same address as the contact form on the home page
 
   // Each kind of card: how to find it and how to read its reference.
   const KINDS = [
