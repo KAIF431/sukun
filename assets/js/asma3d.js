@@ -65,7 +65,7 @@
     const stage = host.querySelector(".asma3d-stage"), world = host.querySelector(".asma3d-world");
     const cards = [...world.querySelectorAll(".asma3d-card")];
     const spinBtn = host.querySelector("[data-spin]");
-    const st = { lon: 20, lat: -10, tLon: 20, tLat: -10, spin: !reduce, drag: null, moved: 0, visible: true, raf: 0, ready: false, k: 1, scrollAt: 0 };
+    const st = { lon: 20, lat: -10, tLon: 20, tLat: -10, vLon: 0, vLat: 0, spin: !reduce, drag: null, moved: 0, visible: true, raf: 0, ready: false, k: 1, scrollAt: 0 };
 
     function fit() {
       const w = stage.clientWidth, h = stage.clientHeight;
@@ -82,10 +82,21 @@
     }
     function loop() {
       st.raf = 0;
-      st.lon += (st.tLon - st.lon) * 0.12;
-      st.lat += (st.tLat - st.lat) * 0.12;
+      if (st.drag) {
+        st.vLon = (st.tLon - st.lon) * 0.4;
+        st.vLat = (st.tLat - st.lat) * 0.4;
+        st.lon = st.tLon;
+        st.lat = st.tLat;
+      } else {
+        st.lon += st.vLon;
+        st.lat += st.vLat;
+        st.vLon *= 0.95;
+        st.vLat *= 0.95;
+        st.tLon = st.lon;
+        st.tLat = st.lat;
+      }
       paint();
-      const moving = Math.abs(st.tLon - st.lon) > 0.01 || Math.abs(st.tLat - st.lat) > 0.01;
+      const moving = st.drag || Math.abs(st.vLon) > 0.01 || Math.abs(st.vLat) > 0.01;
       if (moving) kick();
     }
     // The slow spin is a CSS animation on its own layer, so it runs off the main thread (smooth on phones);
@@ -108,7 +119,9 @@
     // Drag to turn (mouse, pen or a finger moving sideways; up/down still scrolls the page on phones).
     stage.addEventListener("pointerdown", e => {
       if (e.button !== undefined && e.button !== 0) return;
-      st.drag = { x: e.clientX, y: e.clientY, lon: st.tLon, lat: st.tLat, id: e.pointerId };
+      st.drag = { x: e.clientX, y: e.clientY, lon: st.lon, lat: st.lat, id: e.pointerId, t: Date.now() };
+      st.vLon = 0;
+      st.vLat = 0;
       st.moved = 0;
       spinState();
     });
@@ -117,8 +130,8 @@
       if (!d || e.pointerId !== d.id) return;
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
       st.moved = Math.max(st.moved, Math.hypot(dx, dy));
-      st.tLon = d.lon + dx * 0.3;
-      if (e.pointerType !== "touch") st.tLat = Math.max(-70, Math.min(70, d.lat - dy * 0.3));
+      st.tLon = d.lon + dx * 0.35;
+      if (e.pointerType !== "touch") st.tLat = Math.max(-70, Math.min(70, d.lat - dy * 0.35));
       kick();
     });
     const endDrag = () => {
