@@ -89,7 +89,7 @@ const SHELL_FILES = [
   "assets/js/settings.js",
   "manifest.webmanifest",
   "assets/icons/icon-192.png?v=3",
-  "assets/icons/logo-tile.svg?v=2",
+  "assets/icons/logo-new.svg",
   "assets/js/footer.js",
   "assets/js/tafsir.js",
   "assets/css/tafsir.css",

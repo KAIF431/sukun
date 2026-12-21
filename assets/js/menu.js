@@ -108,7 +108,7 @@
     <div class="sk-menu-backdrop" data-close></div>
     <div class="sk-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="skMenuTitle">
       <div class="sk-menu-head">
-        <a class="sk-menu-brand" href="index.html" id="skMenuTitle" aria-label="Sukun home"><img class="sk-logo-tile" src="assets/icons/logo-tile.svg?v=1" width="32" height="32" alt="">Sukun<span class="sk-logo-div" aria-hidden="true"></span><span lang="ar" dir="rtl">سُكُون</span></a>
+        <a class="sk-menu-brand" href="index.html" id="skMenuTitle" aria-label="Sukun home"><img class="sk-logo-tile" src="assets/icons/logo-new.svg" width="32" height="32" alt="">Sukun<span class="sk-logo-div" aria-hidden="true"></span><span lang="ar" dir="rtl">سُكُون</span></a>
         <button type="button" class="sk-menu-close" data-close aria-label="Close menu">${icon("close")}</button>
       </div>
       <nav class="sk-menu-body" aria-label="Main">
