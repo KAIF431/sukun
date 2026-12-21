@@ -2521,7 +2521,7 @@ async function executeSearch(forcedQuery = null, shouldScroll = true, isExplicit
 
   // A clear phrase match (e.g. "neend na aane ki dua") is answered with its own verified Dua and note;
   // the AI is not asked, so it can never swap in a different Dua or a different reason.
-  const strongLocal = !!(localResult && localResult.match && localResult.score >= 150);
+  const strongLocal = false; // Forced AI path (bypass strongLocal threshold)
   if (strongLocal) {
     currentSearchResult = localResult.match;
     if (box) box.style.display = "block";
