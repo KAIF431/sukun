@@ -134,6 +134,77 @@ window.SukunStory = {
 },
 {
 "title": {
+"en": "The Mob at the Door",
+"ro": "Darwaze par bheed",
+"ur": "دروازے پر بھیڑ"
+},
+"blocks": [
+{
+"t": "p",
+"en": "Lut's people came to his house, looking for his guests. Lut said: \"O my people, these are my daughters (the women of the nation); they are purer for you. So fear Allah and do not disgrace me with my guests. Is there not among you one right-minded man?\"",
+"ro": "Hazrat Lut (AS) ki qaum unke ghar aa gayi aur unke mehmaanon ko talash karne lagi. Hazrat Lut (AS) ne farmaya: \"Ae meri qaum, yeh meri betiyan (qaum ki khawateen) hain; yeh tumhare liye zyada paak hain. To Allah se daro aur mere mehmaanon ke baare mein mujhe ruswa na karo. Kya tum mein koi ek bhi samajhdaar aadmi nahi?\"",
+"ur": "حضرت لوط علیہ السلام کی قوم ان کے گھر آگئی اور ان کے مہمانوں کو تلاش کرنے لگی۔ حضرت لوط علیہ السلام نے فرمایا: ”اے میری قوم، یہ میری بیٹیاں (قوم کی خواتین) ہیں؛ یہ تمہارے لیے زیادہ پاک ہیں۔ تو اللہ سے ڈرو اور میرے مہمانوں کے بارے میں مجھے رسوا نہ کرو۔ کیا تم میں کوئی ایک بھی سمجھدار آدمی نہیں؟“",
+"ref": "Hud 11:78"
+},
+{
+"t": "ayah",
+"k": "11:78",
+"dua": false
+},
+{
+"t": "p",
+"en": "They said: \"You know well we have no right to your daughters, and you know exactly what we want.\"",
+"ro": "Woh bole: \"Tumhein khoob maloom hai ke hamara tumhari betiyon se koi lena dena nahi, aur tum jaante ho ke hum kya chahte hain.\"",
+"ur": "وہ بولے: ”تمہیں خوب معلوم ہے کہ ہمارا تمہاری بیٹیوں سے کوئی لینا دینا نہیں، اور تم جانتے ہو کہ ہم کیا چاہتے ہیں۔“",
+"ref": "Hud 11:79"
+},
+{
+"t": "ayah",
+"k": "11:79",
+"dua": false
+}
+]
+},
+{
+"title": {
+"en": "The Warning to the People",
+"ro": "Qaum ko tambeeh",
+"ur": "قوم کو تنبیہ"
+},
+"blocks": [
+{
+"t": "p",
+"en": "Lut cried out: \"I detest your deed! My Lord, save me and my family from what they do.\"",
+"ro": "Hazrat Lut (AS) pukaar uthe: \"Main tumhare is kaam se bezaar hoon! Ae mere Rabb, mujhe aur mere ghar walon ko un ke kartooton se bacha le.\"",
+"ur": "حضرت لوط علیہ السلام پکار اٹھے: ”میں تمہارے اس کام سے بیزار ہوں! اے میرے رب، مجھے اور میرے گھر والوں کو ان کے کرتوتوں سے بچا لے۔“",
+"ref": "Ash-Shu'ara 26:168-169"
+},
+{
+"t": "ayah",
+"k": "26:168",
+"dua": false
+},
+{
+"t": "ayah",
+"k": "26:169",
+"dua": true
+},
+{
+"t": "p",
+"en": "His people said: \"Bring us the punishment of Allah if you are truthful!\" Lut prayed: \"My Lord, help me against the corrupt people.\"",
+"ro": "Unki qaum ne kaha: \"Agar tum sachche ho to hum par Allah ka azaab le aao!\" Hazrat Lut (AS) ne dua ki: \"Ae mere Rabb, is fasaadi qaum ke khilaaf meri madad farma.\"",
+"ur": "ان کی قوم نے کہا: ”اگر تم سچے ہو تو ہم پر اللہ کا عذاب لے آؤ!“ حضرت لوط علیہ السلام نے دعا کی: ”اے میرے رب، اس فسادی قوم کے خلاف میری مدد فرما۔“",
+"ref": "Al-'Ankabut 29:29-30"
+},
+{
+"t": "ayah",
+"k": "29:30",
+"dua": true
+}
+]
+},
+{
+"title": {
 "en": "\"Leave by night\"",
 "ro": "\"Raaton raat nikal jao\"",
 "ur": "”راتوں رات نکل جاؤ“"
@@ -193,23 +264,6 @@ window.SukunStory = {
 "t": "ayah",
 "k": "51:36",
 "dua": false
-},
-{
-"t": "p",
-"en": "Allah gave Lut wisdom and knowledge, saved him from the town of evil deeds, and entered him into His mercy. He was among the righteous.",
-"ro": "Allah Ta'ala ne Hazrat Lut (AS) ko hikmat aur ilm diya, unhein buraiyon wali basti se bacha liya, aur unhein apni rehmat mein daakhil kiya. Woh nek logon mein se the.",
-"ur": "اللہ تعالیٰ نے حضرت لوط علیہ السلام کو حکمت اور علم دیا، انہیں برائیوں والی بستی سے بچا لیا، اور انہیں اپنی رحمت میں داخل کیا۔ وہ نیک لوگوں میں سے تھے۔",
-"ref": "Al-Anbiya 21:74-75"
-},
-{
-"t": "ayah",
-"k": "21:74",
-"dua": false
-},
-{
-"t": "ayah",
-"k": "21:75",
-"dua": false
 }
 ]
 },
@@ -230,6 +284,49 @@ window.SukunStory = {
 {
 "t": "ayah",
 "k": "66:10",
+"dua": false
+}
+]
+},
+{
+"title": {
+"en": "A sign for those who reflect",
+"ro": "Gaur karne walon ke liye nishaani",
+"ur": "غور کرنے والوں کے لیے نشانی"
+},
+"blocks": [
+{
+"t": "p",
+"en": "Allah left of it a clear sign for a people who use reason. You pass by their ruins morning and night. Will you not understand?",
+"ro": "Allah Ta'ala ne us (basti) ki ek saaf nishaani un logon ke liye chhod di jo aqal rakhte hain. Tum log subah aur raat un ke khandaraat ke paas se guzarte ho. Kya tum samajhte nahi?",
+"ur": "اللہ تعالیٰ نے اس (بستی) کی ایک صاف نشانی ان لوگوں کے لیے چھوڑ دی جو عقل رکھتے ہیں۔ تم لوگ صبح اور رات ان کے کھنڈرات کے پاس سے گزرتے ہو۔ کیا تم سمجھتے نہیں؟",
+"ref": "Adh-Dhariyat 51:37, As-Saffat 37:137-138"
+},
+{
+"t": "ayah",
+"k": "51:37",
+"dua": false
+},
+{
+"t": "ayah",
+"k": "37:137",
+"dua": false
+},
+{
+"t": "ayah",
+"k": "37:138",
+"dua": false
+},
+{
+"t": "p",
+"en": "Allah entered Lut into His mercy, for he was truly among the righteous.",
+"ro": "Allah Ta'ala ne Hazrat Lut (AS) ko apni rehmat mein daakhil kiya, kyunke woh waqai nek logon mein se the.",
+"ur": "اللہ تعالیٰ نے حضرت لوط علیہ السلام کو اپنی رحمت میں داخل کیا، کیونکہ وہ واقعی نیک لوگوں میں سے تھے۔",
+"ref": "Al-Anbiya 21:75"
+},
+{
+"t": "ayah",
+"k": "21:75",
 "dua": false
 }
 ]
@@ -259,13 +356,13 @@ window.SukunStory = {
 },
 "7:80": {
 "ar": "وَلُوطًا إِذْ قَالَ لِقَوْمِهِۦٓ أَتَأْتُونَ ٱلْفَٰحِشَةَ مَا سَبَقَكُم بِهَا مِنْ أَحَدٍۢ مِّنَ ٱلْعَٰلَمِينَ",
-"ur": "اور اسی طرح جب ہم نے لوط کو (پیغمبر بنا کر بھیجا تو) اس وقت انہوں نے اپنی قوم سے کہا کہ تم ایسی بےحیائی کا کام کیوں کرتے ہو کہ تم سے اہل عالم میں سے کسی نے اس طرح کا کام نہیں کیا",
+"ur": "اور اسی طرح جب ہم نے لوط کو (پیغمبر بنا کر بھیجا تو) اس وقت انہوں نے اپنی قوم سے کہا کہ تم ایسی بےحیائی کا کام کیوں کرتے ہو کہ تم سے اہل عالم میں سے کسی نے اس طرح ka kaam nahi kiya",
 "en": "And [We had sent] Lot when he said to his people, \"Do you commit such immorality as no one has preceded you with from among the worlds?",
 "ref": "Al-A'raf 7:80",
 "ro": "Aur usi tarah jab hum ne Loot ko (paighambar bana kar bheja to) us waqt unhon ne apni qaum se kaha ke tum aisi behayayi ka kaam kyun karte ho ke tum se ahl aalam mein se kisi ne us tarah ka kaam nahi kiya"
 },
 "7:82": {
-"ar": "وَمَا كَانَ جَوَابَ قَوْمِهِۦٓ إِلَّآ أَن قَالُوٓا۟ أَخْرِجُوهُم مِّن قَرْيَتِكُمْ ۖ إِنَّهُمْ أُنَاسٌۭ يَتَطَهَّرُونَ",
+"ar": "وَمَا كَانَ جَوَابَ قومِهِۦٓ إِلَّآ أَن قَالُوٓا۟ أَخْرِجُوهُم مِّن قَرْيَتِكُمْ ۖ إِنَّهُمْ أُنَاسٌۭ يَتَطَهَّرُونَ",
 "ur": "تو ان سے اس کا جواب کچھ نہ بن پڑا اور بولے تو یہ بولے کہ ان لوگوں (یعنی لوط اور اس کے گھر والوں) کو اپنے گاؤں سے نکال دو (کہ) یہ لوگ پاک بننا چاہتے ہیں",
 "en": "But the answer of his people was only that they said, \"Evict them from your city! Indeed, they are men who keep themselves pure.\"",
 "ref": "Al-A'raf 7:82",
@@ -285,6 +382,20 @@ window.SukunStory = {
 "ref": "Hud 11:77",
 "ro": "Aur jab hamare farishte Loot ke paas aaye to woh un (ke aane) se ghamnaak aur tang dil hue aur kehne lage ke aaj ka din bari mushkil ka din hai"
 },
+"11:78": {
+"ar": "وَجَآءَهُۥ قَوْمُهُۥ يُهْرَعُونَ إِلَيْهِ وَمِن قَبْلُ كَانُوا۟ يَعْمَلُونَ ٱلسَّيِّـَٔاتِ ۚ قَالَ يَٰقَوْمِ هَٰؤُلَآءِ بَنَاتِى هُنَّ أَطْهَرُ لَكُمْ ۖ فَٱتَّقُوا۟ ٱللَّهَ وَلَا تُخْزُونِ فِى ضَيْفِىٓ ۖ أَلَيْسَ مِنكُمْ رَجُلٌۭ رَّشِيدٌۭ",
+"ur": "اور ان کی قوم ان کے پاس دوڑتی ہوئی آئی اور وہ پہلے سے برے کام کیا کرتے تھے (لوط نے) کہا کہ اے قوم یہ میری (قوم کی) بیٹیاں ہیں یہ تمہارے لئے بہت پاکیزہ ہیں تو خدا سے ڈرو اور میرے مہمانوں کے بارے میں مجھے رسوا نہ کرو کیا تم میں کوئی شائستہ آدمی نہیں؟",
+"en": "And his people came rushing to him, and before they had been doing evil deeds. He said, \"O my people, these are my daughters; they are purer for you. So fear Allah and do not disgrace me concerning my guests. Is there not among you a man of reason?\"",
+"ref": "Hud 11:78",
+"ro": "Aur un ki qaum un ke paas daudti hui aayi aur woh pehle se bure kaam kiya karte the (Loot ne) kaha ke ae qaum yeh meri (qaum ki) betiyan hain yeh tumhare liye bahut pakeeza hain to Khuda se darye aur mere mehmaanon ke baare mein mujhe ruswa na kijiye kya tum mein koi shaista aadmi nahi?"
+},
+"11:79": {
+"ar": "قَالُوا۟ لَقَدْ عَلِمْتَ مَا لَنَا فِى بَنَاتِكَ مِنْ حَقٍّۢ وَإِنَّكَ لَتَعْلَمُ مَا نُرِيدُ",
+"ur": "انہوں نے کہا کہ تم کو معلوم ہے کہ تمہاری بیٹیوں کی ہمیں کچھ حاجت نہیں اور جو ہم چاہتے ہیں اسے تم (خوب) جانتے ہو",
+"en": "They said, \"You have already known that we have not concerning your daughters any right, and indeed, you know what we want.\"",
+"ref": "Hud 11:79",
+"ro": "Unhon ne kaha ke tum ko maloom hai ke tumhari betiyon ki hamein kuch haajat nahi aur jo hum chahte hain use tum (khoob) jaante ho"
+},
 "11:80": {
 "ar": "قَالَ لَوْ أَنَّ لِى بِكُمْ قُوَّةً أَوْ ءَاوِىٓ إِلَىٰ رُكْنٍۢ شَدِيدٍۢ",
 "ur": "لوط نے کہا اے کاش مجھ میں تمہارے مقابلے کی طاقت ہوتی یا کسی مضبوط قلعے میں پناہ پکڑ سکتا",
@@ -292,9 +403,30 @@ window.SukunStory = {
 "ref": "Hud 11:80",
 "ro": "Loot ne kaha ae kaash mujh mein tumhare muqable ki taaqat hoti ya kisi mazboot qile mein panaah pakad sakta"
 },
+"26:168": {
+"ar": "قَالَ إِنِّى لِعَمَلِكُم مِّنَ ٱلْقَالِينَ",
+"ur": "لوط نے کہا کہ میں تمہارے فعل سے سخت بیزار ہوں",
+"en": "He said, \"Indeed, I am, to your deed, of those who detest [it].",
+"ref": "Ash-Shu'ara 26:168",
+"ro": "Loot ne kaha ke main tumhare fe'l se sakht bezaar hoon"
+},
+"26:169": {
+"ar": "رَبِّ نَجِّنِى وَأَهْلِى مِمَّا يَعْمَلُونَ",
+"ur": "اے میرے پروردگار مجھے اور میرے گھر والوں کو ان کے کاموں (کے وبال) سے بچالے",
+"en": "My Lord, save me and my family from what they do.\"",
+"ref": "Ash-Shu'ara 26:169",
+"ro": "Ae mere Parwardigar mujhe aur mere ghar walon ko un ke kaamon (ke wabaal) se bacha le"
+},
+"29:30": {
+"ar": "قَالَ رَبِّ ٱنصُرْنِى عَلَى ٱلْقَوْمِ ٱلْمُفْسِدِينَ",
+"ur": "لوط نے دعا کی کہ اے میرے پروردگار ان مفسدوں کے مقابلے میں میری مدد فرما",
+"en": "He said, \"My Lord, support me against the corrupting people.\"",
+"ref": "Al-'Ankabut 29:30",
+"ro": "Loot ne dua ki ke ae mere Parwardigar in mufsidoon ke muqable mein meri madad farma"
+},
 "11:81": {
 "ar": "قَالُوا۟ يَٰلُوطُ إِنَّا رُسُلُ رَبِّكَ لَن يَصِلُوٓا۟ إِلَيْكَ ۖ فَأَسْرِ بِأَهْلِكَ بِقِطْعٍۢ مِّنَ ٱلَّيْلِ وَلَا يَلْتَفِتْ مِنكُمْ أَحَدٌ إِلَّا ٱمْرَأَتَكَ ۖ إِنَّهُۥ مُصِيبُهَا مَآ أَصَابَهُمْ ۚ إِنَّ مَوْعِدَهُمُ ٱلصُّبْحُ ۚ أَلَيْسَ ٱلصُّبْحُ بِقَرِيبٍۢ",
-"ur": "فرشتوں نے کہا کہ لوط ہم تمہارے پروردگار کے فرشتے ہیں۔ یہ لوگ ہرگز تم تک نہیں پہنچ سکیں گے تو کچھ رات رہے سے اپنے گھر والوں کو لے کر چل دو اور تم میں سے کوئی شخص پیچھے پھر کر نہ دیکھے۔ مگر تمہاری بیوی کہ جو آفت ان پر پڑنے والی ہے وہی اس پر پڑے گی۔ ان کے (عذاب کے) وعدے کا وقت صبح ہے۔ اور کیا صبح کچھ دور ہے؟",
+"ur": "فرشتوں نے کہا کہ لوط ہم تمہارے پروردگار کے فرشتے ہیں۔ یہ لوگ ہرگز تم تک نہیں پہنچ سکیں گے تو کچھ رات رہے سے اپنے گھر والوں ko le kar chal do aur tum mein se koi shakhs peechhe phir kar na dekhe. Magar tumhari biwi ke jo aafat un par padne wali hai wahi us par pade gi. Un ke (azaab ke) waade ka waqt subah hai. Aur kya subah kuch door hai?",
 "en": "The angels said, \"O Lot, indeed we are messengers of your Lord; [therefore], they will never reach you. So set out with your family during a portion of the night and let not any among you look back - except your wife; indeed, she will be struck by that which strikes them. Indeed, their appointment is [for] the morning. Is not the morning near?\"",
 "ref": "Hud 11:81",
 "ro": "Farishton ne kaha ke Loot hum tumhare Parwardigar ke farishte hain. Yeh log hargiz tum tak nahi pahunch saken ge to kuch raat rahe se apne ghar walon ko le kar chal do aur tum mein se koi shakhs peechhe phir kar na dekhe. Magar tumhari biwi ke jo aafat un par padne wali hai wahi us par pade gi. Un ke (azaab ke) waade ka waqt subah hai. Aur kya subah kuch door hai?"
@@ -327,12 +459,33 @@ window.SukunStory = {
 "ref": "Adh-Dhariyat 51:36",
 "ro": "Aur us mein ek ghar ke siwa musalmanon ka koi ghar na paaya"
 },
-"21:74": {
-"ar": "وَلُوطًا ءَاتَيْنَٰهُ حُكْمًۭا وَعِلْمًۭا وَنَجَّيْنَٰهُ مِنَ ٱلْقَرْيَةِ ٱلَّتِى كَانَت تَّعْمَلُ ٱلْخَبَٰٓئِثَ ۗ إِنَّهُمْ كَانُوا۟ قَوْمَ سَوْءٍۢ فَٰسِقِينَ",
-"ur": "اور لوط (کا قصہ یاد کرو) جب ان کو ہم نے حکم (یعنی حکمت ونبوت) اور علم بخشا اور اس بستی سے جہاں کے لوگ گندے کام کیا کرتے تھے۔ بچا نکالا۔ بےشک وہ برے اور بدکردار لوگ تھے",
-"en": "And to Lot We gave judgement and knowledge, and We saved him from the city that was committing wicked deeds. Indeed, they were a people of evil, defiantly disobedient.",
-"ref": "Al-Anbiya 21:74",
-"ro": "Aur Loot (ka qissa yaad karo) jab un ko hum ne hukm (yani hikmat wa nubuwwat) aur ilm bakhsha aur us basti se jahan ke log gande kaam kiya karte the. Bacha nikaala. Beshak woh bure aur badkirdaar log the"
+"66:10": {
+"ar": "ضَرَبَ ٱللَّهُ مَثَلًۭا لِّلَّذِينَ كَفَرُوا۟ ٱمْرَأَتَ نُوحٍۢ وَٱمْرَأَتَ لُوطٍۢ ۖ كَانَتَا تَحْتَ عَبْدَيْنِ مِنْ عِبَادِنَا صَٰلِحَيْنِ فَخَانَتَاهُمَا فَلَمْ يُغْنِيَا عَنْهُمَا مِنَ ٱللَّهِ شَيْـًۭٔا وَقِيلَ ٱدْخُلَا ٱلنَّارَ مَعَ ٱلدَّٰخِلِينَ",
+"ur": "خدا نے کافروں کے لئے نوحؑ کی بیوی اور لوطؑ کی بیوی کی مثال بیان فرمائی ہے۔ دونوں ہمارے دو نیک بندوں کے گھر میں تھیں اور دونوں نے ان کی خیانت کی تو وہ خدا کے مقابلے میں اور ان عورتوں کے کچھ بھی کام نہ آئے اور ان کو حکم دیا گیا کہ اور داخل ہونے والوں کے ساتھ تم بھی دوزخ میں داخل ہو جاؤ",
+"en": "Allah presents an example of those who disbelieved: the wife of Noah and the wife of Lot. They were under two of Our righteous servants but betrayed them, so those prophets did not avail them from Allah at all, and it was said, \"Enter the Fire with those who enter.\"",
+"ref": "At-Tahrim 66:10",
+"ro": "Khuda ne kafiron ke liye Nooh (alayhis salaam) ki biwi aur Loot (alayhis salaam) ki biwi ki misaal bayan farmayi hai. Dono hamare do nek bandon ke ghar mein theen aur dono ne un ki khayanat ki to woh Khuda ke muqable mein aur un auraton ke kuch bhi kaam na aaye aur un ko hukm diya gaya ke aur daakhil hone walon ke saath tum bhi dozakh mein daakhil ho jao"
+},
+"51:37": {
+"ar": "وَتَرَكْنَا فِيهَآ ءَايَةًۭ لِّلَّذِينَ يَخَافُونَ ٱلْعَذَابَ ٱلْأَلِيمَ",
+"ur": "اور جو لوگ دردناک عذاب سے ڈرتے ہیں ان کے لئے ہم نے وہاں ایک نشانی چھوڑ دی",
+"en": "And We left therein a sign for those who fear the painful punishment.",
+"ref": "Adh-Dhariyat 51:37",
+"ro": "Aur jo log dardnaak azaab se darte hain un ke liye hum ne wahan ek nishaani chhod di"
+},
+"37:137": {
+"ar": "وَإِنَّكُمْ لَتَمُرُّونَ عَلَيْهِم مُّصْبِحِينَ",
+"ur": "اور تم صبح کے وقت ان کے (اجڑے ہوئے شہر کے) پاس سے گزرتے ہو",
+"en": "And indeed, you pass by them in the morning",
+"ref": "As-Saffat 37:137",
+"ro": "Aur tum subah ke waqt un ke (ujre hue shehar ke) paas se guzarte ho"
+},
+"37:138": {
+"ar": "وَبِٱلَّيْلِ ۗ أَفَلَا تَعْقِلُونَ",
+"ur": "اور رات کو بھی۔ کیا تم عقل سے کام نہیں لیتے؟",
+"en": "And at night. Then will you not use reason?",
+"ref": "As-Saffat 37:138",
+"ro": "Aur raat ko bhi. Kya tum aql se kaam nahi lete?"
 },
 "21:75": {
 "ar": "وَأَدْخَلْنَٰهُ فِى رَحْمَتِنَآ ۖ إِنَّهُۥ مِنَ ٱلصَّٰلِحِينَ",
@@ -340,13 +493,6 @@ window.SukunStory = {
 "en": "And We admitted him into Our mercy. Indeed, he was of the righteous.",
 "ref": "Al-Anbiya 21:75",
 "ro": "Aur unhen apni rahmat ke (mahal mein) daakhil kiya. Kuch shak nahi ke woh nek bakhton mein the"
-},
-"66:10": {
-"ar": "ضَرَبَ ٱللَّهُ مَثَلًۭا لِّلَّذِينَ كَفَرُوا۟ ٱمْرَأَتَ نُوحٍۢ وَٱمْرَأَتَ لُوطٍۢ ۖ كَانَتَا تَحْتَ عَبْدَيْنِ مِنْ عِبَادِنَا صَٰلِحَيْنِ فَخَانَتَاهُمَا فَلَمْ يُغْنِيَا عَنْهُمَا مِنَ ٱللَّهِ شَيْـًۭٔا وَقِيلَ ٱدْخُلَا ٱلنَّارَ مَعَ ٱلدَّٰخِلِينَ",
-"ur": "خدا نے کافروں کے لئے نوحؑ کی بیوی اور لوطؑ کی بیوی کی مثال بیان فرمائی ہے۔ دونوں ہمارے دو نیک بندوں کے گھر میں تھیں اور دونوں نے ان کی خیانت کی تو وہ خدا کے مقابلے میں اور ان عورتوں کے کچھ بھی کام نہ آئے اور ان کو حکم دیا گیا کہ اور داخل ہونے والوں کے ساتھ تم بھی دوزخ میں داخل ہو جاؤ",
-"en": "Allah presents an example of those who disbelieved: the wife of Noah and the wife of Lot. They were under two of Our righteous servants but betrayed them, so those prophets did not avail them from Allah at all, and it was said, \"Enter the Fire with those who enter.\"",
-"ref": "At-Tahrim 66:10",
-"ro": "Khuda ne kafiron ke liye Nooh (alayhis salaam) ki biwi aur Loot (alayhis salaam) ki biwi ki misaal bayan farmayi hai. Dono hamare do nek bandon ke ghar mein theen aur dono ne un ki khayanat ki to woh Khuda ke muqable mein aur un auraton ke kuch bhi kaam na aaye aur un ko hukm diya gaya ke aur daakhil hone walon ke saath tum bhi dozakh mein daakhil ho jao"
 }
 },
 "hadith": {

@@ -60,9 +60,9 @@
 
   // Stories of the Prophets: a small card under the Sunnah, with "continue" if a story is half read.
   // [id, name, parts]: must match LIST in assets/js/anbiya.js (tests/story_verification.js checks).
-  const ANBIYA = [["adam", "Hazrat Adam (AS)", 9], ["idris", "Hazrat Idris (AS)", 9], ["nooh", "Hazrat Nooh (AS)", 8], ["hood", "Hazrat Hood (AS)", 5],
-    ["saleh", "Hazrat Saleh (AS)", 6], ["ibrahim", "Hazrat Ibrahim (AS)", 12], ["lut", "Hazrat Lut (AS)", 6],
-    ["ismail", "Hazrat Ismail (AS)", 7], ["ishaq", "Hazrat Ishaq (AS)", 4], ["yaqub", "Hazrat Yaqub (AS)", 5],
+  const ANBIYA = [["adam", "Hazrat Adam (AS)", 9], ["idris", "Hazrat Idris (AS)", 9], ["nooh", "Hazrat Nooh (AS)", 9], ["hood", "Hazrat Hood (AS)", 9],
+    ["saleh", "Hazrat Saleh (AS)", 6], ["ibrahim", "Hazrat Ibrahim (AS)", 12], ["lut", "Hazrat Lut (AS)", 9],
+    ["ismail", "Hazrat Ismail (AS)", 10], ["ishaq", "Hazrat Ishaq (AS)", 9], ["yaqub", "Hazrat Yaqub (AS)", 5],
     ["yusuf", "Hazrat Yusuf (AS)", 12], ["ayyub", "Hazrat Ayyub (AS)", 3], ["shuaib", "Hazrat Shuaib (AS)", 5],
     ["musa", "Hazrat Musa (AS)", 15], ["harun", "Hazrat Harun (AS)", 3],
     ["dawud", "Hazrat Dawud (AS)", 5], ["sulaiman", "Hazrat Sulaiman (AS)", 6],
