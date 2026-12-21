@@ -136,20 +136,36 @@
 
   function speakLetter(text, btn) {
     const voice = findArabicVoice();
-    if (!voice || !("speechSynthesis" in window)) return false;
+
+    // If no voice found, we could use a fallback audio file in future.
+    // For now, let's try to speak with default if ar-SA fails,
+    // but usually ar-SA is needed for correct pronunciation.
+    if (!voice) {
+      console.warn("No Arabic voice found for TTS");
+      // Add a visual feedback even if voice fails
+      btn.classList.add("is-error");
+      setTimeout(() => btn.classList.remove("is-error"), 500);
+      return false;
+    }
+
     window.speechSynthesis.cancel();
     document.querySelectorAll(".kids-letter-card.is-speaking").forEach(x => x.classList.remove("is-speaking"));
+
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = voice.lang || "ar-SA";
-    u.rate = 0.8;
+    u.rate = 0.7; // Slightly slower for kids to hear clearly
+    u.pitch = 1.1; // Slightly higher pitch for kids' appeal
+
     btn.classList.add("is-speaking");
     currentUtterance = u;
+
     u.onend = u.onerror = function () {
-      if (currentUtterance !== u) return; // a newer tap owns the highlight now
+      if (currentUtterance !== u) return;
       currentUtterance = null;
       btn.classList.remove("is-speaking");
     };
+
     window.speechSynthesis.speak(u);
     return true;
   }
