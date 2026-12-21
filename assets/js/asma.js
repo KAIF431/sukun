@@ -187,18 +187,20 @@
     <button type="button" class="asma-d-btn asma-heart${on ? " is-on" : ""}" data-heart="${n.n}" aria-pressed="${on}"><span aria-hidden="true">♥</span> ${on ? "Saved" : "Save"}</button>
     ${voice ? `<button type="button" class="asma-d-btn asma-listen" data-say="${n.n}">Listen (Arabic)</button>` : ""}
   </div>
-  <section class="asma-d-box">
-    <h3>Meaning</h3>
-    <p class="asma-d-ur" lang="ur" dir="rtl">${esc(n.ur)}</p>
-    <p class="asma-d-en">${esc(n.en)}</p>
-  </section>
-  <section class="asma-d-box asma-d-ex">
-    <h3>Explanation</h3>
-    <p>${esc(n.exEn)}</p>
-    <p lang="ur" dir="rtl">${esc(n.exUr)}</p>
-  </section>
-  ${n.refs.length ? `<section class="asma-d-box asma-d-refs"><h3>In the Quran</h3><p>${n.refs.map(r => esc(r.label)).join(" · ")}</p></section>` : ""}
-  <p class="asma-d-src">From the list of 99 Names in Jami' at-Tirmidhi 3507.</p>
+  <div class="asma-d-scrollable">
+    <section class="asma-d-box">
+      <h3>Meaning</h3>
+      <p class="asma-d-ur" lang="ur" dir="rtl">${esc(n.ur)}</p>
+      <p class="asma-d-en">${esc(n.en)}</p>
+    </section>
+    <section class="asma-d-box asma-d-ex">
+      <h3>Explanation</h3>
+      <p>${esc(n.exEn)}</p>
+      <p lang="ur" dir="rtl">${esc(n.exUr)}</p>
+    </section>
+    ${n.refs.length ? `<section class="asma-d-box asma-d-refs"><h3>In the Quran</h3><p>${n.refs.map(r => esc(r.label)).join(" · ")}</p></section>` : ""}
+    <p class="asma-d-src">From the list of 99 Names in Jami' at-Tirmidhi 3507.</p>
+  </div>
   <div class="asma-d-nav">
     <button type="button" class="asma-d-btn" data-nav="prev" data-go="${n.n === 1 ? 99 : n.n - 1}">← Previous</button>
     <button type="button" class="asma-d-btn" data-nav="next" data-go="${n.n === 99 ? 1 : n.n + 1}">Next →</button>
