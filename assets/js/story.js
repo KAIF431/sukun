@@ -198,7 +198,7 @@
     const voiceLang = lang === "en" ? "en" : "ur";
     const studioAudio = S.audio && S.audio[lang] && S.audio[lang][String(part)];
     const nv = document.getElementById("stNoVoice");
-    if (nv) nv.hidden = !!(studioAudio || voiceFor(voiceLang));
+    if (nv) nv.hidden = true;
     const ch = S.chapters[part];
     const nodes = els.body.querySelectorAll(".st-blocks > [data-i]");
     if (studioAudio) {
