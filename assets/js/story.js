@@ -93,11 +93,10 @@
           <h2 class="st-title">${esc(ch.title[lang])}</h2>
           <div class="st-listen-row"><button type="button" class="st-listen" id="stListen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${esc(t("listen"))}</span></button>
           <button type="button" class="st-stop" id="stStop" hidden>${esc(t("stop"))}</button></div>
-          <p class="st-novoice" id="stNoVoice" hidden>${esc(t("noVoice"))}</p></div>
         <div class="st-blocks">${ch.blocks.map(blockHtml).join("")}</div>
         <nav class="st-nav">${part > 0 ? `<button type="button" class="st-btn" data-go="${part - 1}">${lang === "ur" ? "→" : "←"} ${esc(t("prev"))}</button>` : "<span></span>"}
           <button type="button" class="st-btn st-btn-primary" data-go="${part + 1}">${part + 1 < n ? esc(t("next")) + (lang === "ur" ? " ←" : " →") : esc(t("done")) + " ✓"}</button></nav>`;
-      els.body.querySelectorAll(".st-text, .st-by, .st-title, .st-count, .st-listen-row, .st-novoice").forEach(textDir);
+      els.body.querySelectorAll(".st-text, .st-by, .st-title, .st-count, .st-listen-row").forEach(textDir);
     }
     save(POS_KEY, String(part));
     if (scroll) app.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -197,8 +196,6 @@
     const my = run; playing = true; setListenUi();
     const voiceLang = lang === "en" ? "en" : "ur";
     const studioAudio = S.audio && S.audio[lang] && S.audio[lang][String(part)];
-    const nv = document.getElementById("stNoVoice");
-    if (nv) nv.hidden = true;
     const ch = S.chapters[part];
     const nodes = els.body.querySelectorAll(".st-blocks > [data-i]");
     if (studioAudio) {
@@ -216,7 +213,6 @@
         if (my === run) stopAll();
         return;
       }
-      if (nv) nv.hidden = !!voiceFor(voiceLang);
     }
     for (let i = 0; i < ch.blocks.length; i++) {
       if (my !== run) return;
