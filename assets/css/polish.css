@@ -1735,7 +1735,7 @@ html.sk-simple .hotd-en, html.sk-simple .dua-en, html.sk-simple .azkar-en, html.
   color: #c9f1f3; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
 }
 .sk-footer-hijri:not([hidden])::before {
-  content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset -3px 1px 0 0 #c9f1f3; transform: rotate(-20deg);
+  content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 3px -1px 0 0 #c9f1f3; transform: rotate(-20deg);
 }
 .sk-footer-sadaqah { color: #c9eef0; }
 .sk-footer-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
