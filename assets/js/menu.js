@@ -138,9 +138,20 @@
       <span class="sk-menu-icon">${icon(ic)}</span>
       <span class="sk-menu-text"><span class="sk-menu-title">${esc(t)}</span>${sub ? `<span class="sk-menu-sub">${esc(sub)}</span>` : ""}</span>
     </a></li>`;
+  const GROUP_ICONS = { Explore: "compass", Learn: "quran", Daily: "sun", Sukun: "gear" };
   const railOpen = () => document.documentElement.classList.contains("sk-side-open");
+  const railCatsHtml = GROUPS.map(([g, items], i) => {
+    const active = items.some(([, , , href]) => isCurrent(href));
+    const ic = GROUP_ICONS[g] || "more";
+    return `<button type="button" class="sk-rail-cat${active ? " is-current" : ""}" data-fly-group="${i}" aria-haspopup="menu" aria-expanded="false" aria-controls="skFlyout" aria-label="${esc(g)}" title="${esc(g)}"><span class="sk-menu-icon">${icon(ic)}</span></button>`;
+  }).join("");
   side.innerHTML = `
     <button type="button" class="sk-side-rail-btn" aria-controls="skSide" aria-expanded="${railOpen() ? "true" : "false"}" aria-label="${railOpen() ? "Collapse menu" : "Expand menu"}" title="${railOpen() ? "Collapse menu" : "Expand menu"}">${icon("rail")}<span class="sk-side-rail-label">Menu</span></button>
+    <nav class="sk-side-rail-cats" aria-label="Categories">
+      <a class="sk-rail-cat${onHome ? " is-current" : ""}" href="${esc(onHome ? "#find-solution" : "index.html")}"${onHome ? ' aria-current="page"' : ""} aria-label="Home" title="Home"><span class="sk-menu-icon">${icon("home")}</span></a>
+      <span class="sk-rail-sep" aria-hidden="true"></span>
+      ${railCatsHtml}
+    </nav>
     <nav class="sk-side-body" aria-label="Main sections">
       <ul class="sk-side-home">${rowHtml(["Home", "Search Duas, Quran and Hadith", "home", onHome ? "#find-solution" : "index.html"]).replace('class="sk-menu-row"', onHome ? 'class="sk-menu-row is-current" aria-current="page"' : 'class="sk-menu-row"')}</ul>
       ${GROUPS.map(([g, items], i) => {
@@ -148,17 +159,100 @@
         return `
         <h2 class="sk-side-group"><button type="button" class="sk-side-toggle" aria-expanded="${shut ? "false" : "true"}" aria-controls="skSideG${i}" data-group="${esc(g)}">
           <span>${esc(g)}</span>${icon("chev")}</button></h2>
-        <ul id="skSideG${i}"${shut ? " hidden" : ""}>${items.map(rowHtml).join("")}</ul>${i === 0 ? `
-        <button type="button" class="sk-side-more" title="More: Learn, Daily, Saved, Settings" aria-label="More: Learn, Daily, Saved, Settings"><span class="sk-menu-icon">${icon("more")}</span></button>` : ""}`;
+        <ul id="skSideG${i}"${shut ? " hidden" : ""}>${items.map(rowHtml).join("")}</ul>`;
       }).join("")}
     </nav>`;
+  // Floating hover/click flyout for the collapsed icon rail (RouteTrust-style)
+  const flyout = document.createElement("div");
+  flyout.className = "sk-flyout";
+  flyout.id = "skFlyout";
+  flyout.setAttribute("role", "menu");
+  flyout.hidden = true;
+  document.body.appendChild(flyout);
+
+  let flyTimer = 0, flyActiveBtn = null, flyGroupIdx = -1;
+  const clearFlyTimer = () => { if (flyTimer) { clearTimeout(flyTimer); flyTimer = 0; } };
+  function closeFlyout() {
+    clearFlyTimer();
+    if (flyActiveBtn) { flyActiveBtn.setAttribute("aria-expanded", "false"); flyActiveBtn.classList.remove("is-open"); flyActiveBtn = null; }
+    flyGroupIdx = -1;
+    flyout.classList.remove("is-open");
+    flyout.hidden = true;
+  }
+  function openFlyout(trigger, idx) {
+    if (railOpen() || !sideWide.matches) return;
+    const entry = GROUPS[idx];
+    if (!entry) return;
+    clearFlyTimer();
+    if (flyActiveBtn && flyActiveBtn !== trigger) {
+      flyActiveBtn.setAttribute("aria-expanded", "false");
+      flyActiveBtn.classList.remove("is-open");
+    }
+    flyActiveBtn = trigger;
+    flyGroupIdx = idx;
+    trigger.setAttribute("aria-expanded", "true");
+    trigger.classList.add("is-open");
+    const [g, items] = entry;
+    flyout.innerHTML = `<div class="sk-flyout-head">${esc(g)}</div><ul class="sk-flyout-list">${items.map(([t, sub, ic, href]) => `
+      <li><a class="sk-flyout-item${isCurrent(href) ? " is-current" : ""}" role="menuitem" href="${esc(homeHref(href))}"${isCurrent(href) ? ' aria-current="page"' : ""}>
+        <span class="sk-flyout-ico">${icon(ic)}</span>
+        <span class="sk-flyout-text"><span class="sk-flyout-title">${esc(t)}</span>${sub ? `<span class="sk-flyout-sub">${esc(sub)}</span>` : ""}</span>
+      </a></li>`).join("")}</ul>`;
+    flyout.hidden = false;
+    const rect = trigger.getBoundingClientRect();
+    const fh = flyout.offsetHeight || 260;
+    const maxTop = Math.max(12, window.innerHeight - fh - 16);
+    const top = Math.min(Math.max(12, rect.top - 6), maxTop);
+    flyout.style.top = `${Math.round(top)}px`;
+    requestAnimationFrame(() => flyout.classList.add("is-open"));
+  }
+  const scheduleFlyClose = () => {
+    clearFlyTimer();
+    flyTimer = setTimeout(closeFlyout, 140);
+  };
+  side.addEventListener("pointerover", e => {
+    const b = e.target.closest("button.sk-rail-cat[data-fly-group]");
+    if (!b || e.pointerType === "touch") return;
+    openFlyout(b, Number(b.dataset.flyGroup));
+  });
+  side.addEventListener("pointerleave", e => {
+    if (e.pointerType === "touch") return;
+    scheduleFlyClose();
+  });
+  flyout.addEventListener("pointerenter", clearFlyTimer);
+  flyout.addEventListener("pointerleave", e => {
+    if (e.pointerType === "touch") return;
+    scheduleFlyClose();
+  });
+  document.addEventListener("pointerdown", e => {
+    if (flyout.hidden) return;
+    if (!flyout.contains(e.target) && !e.target.closest("button.sk-rail-cat[data-fly-group]")) closeFlyout();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !flyout.hidden) closeFlyout();
+  });
+  flyout.addEventListener("click", e => {
+    const a = e.target.closest("a.sk-flyout-item");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    closeFlyout();
+    if (href === "#settings") { e.preventDefault(); window.sukunOpenSettings(); return; }
+    if (onHome && href.startsWith("#")) {
+      e.preventDefault();
+      if (href === "#find-solution") { window.scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" }); return; }
+      if (href === "#saved" && typeof window.openModal === "function") { window.openModal("saved"); return; }
+      try { history.replaceState(null, "", href); } catch (err) {}
+      if (typeof window.openFromHomeHash === "function") window.openFromHomeHash();
+    }
+  });
   // Hidden unless the screen is wide enough, so it never shows unstyled (e.g. with an older stylesheet).
   const sideWide = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: false };
   side.hidden = !sideWide.matches;
-  if (sideWide.addEventListener) sideWide.addEventListener("change", () => { side.hidden = !sideWide.matches; });
+  if (sideWide.addEventListener) sideWide.addEventListener("change", () => { side.hidden = !sideWide.matches; if (!sideWide.matches) closeFlyout(); });
   document.body.insertBefore(side, document.body.firstChild);
-  // Slim icon rail by default; the rail button (or "More") opens the full labelled sidebar. Remembered on the device.
+  // Slim icon rail by default; hover/click category icons for flyout menu, or click top toggle for full labelled sidebar.
   function setRail(open) {
+    closeFlyout();
     document.documentElement.classList.toggle("sk-side-open", open);
     const rb = side.querySelector(".sk-side-rail-btn");
     rb.setAttribute("aria-expanded", String(open));
@@ -168,7 +262,20 @@
   }
   side.addEventListener("click", e => {
     if (e.target.closest(".sk-side-rail-btn")) { setRail(!railOpen()); return; }
-    if (e.target.closest(".sk-side-more")) { setRail(true); const g = side.querySelector("#skSideG1"); if (g) g.scrollIntoView({ block: "nearest" }); return; }
+    const catBtn = e.target.closest("button.sk-rail-cat[data-fly-group]");
+    if (catBtn) {
+      const idx = Number(catBtn.dataset.flyGroup);
+      if (!flyout.hidden && flyGroupIdx === idx) closeFlyout();
+      else openFlyout(catBtn, idx);
+      return;
+    }
+    const homeCat = e.target.closest("a.sk-rail-cat");
+    if (homeCat) {
+      closeFlyout();
+      const href = homeCat.getAttribute("href");
+      if (onHome && href === "#find-solution") { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" }); }
+      return;
+    }
     const tg = e.target.closest(".sk-side-toggle");
     if (tg) {
       const list = document.getElementById(tg.getAttribute("aria-controls"));

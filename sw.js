@@ -14,8 +14,8 @@
      other APIs) .................... not intercepted
    ========================================================================== */
 
-const SW_VERSION = "6.44.2";
-const SHELL_CACHE = "sukun-shell-v78";
+const SW_VERSION = "6.45.0";
+const SHELL_CACHE = "sukun-shell-v79";
 const SCRIPTURE_CACHE = "sukun-scripture-v1";
 const SCRIPTURE_MAX_ENTRIES = 400;
 const NETWORK_TIMEOUT_MS = 4000;
