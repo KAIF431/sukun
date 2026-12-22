@@ -3613,7 +3613,7 @@ function savedAyahsHtml() {
 
 // The site is static and has no mail server, so the form hands the message to the
 // visitor's own email app instead of pretending it was sent.
-const SUKUN_CONTACT_EMAIL = "kaifofficial4@gmail.com";
+const SUKUN_CONTACT_EMAIL = "sukunislaamic431@gmail.com";
 
 function submitContactForm() {
   const subjectElem = document.getElementById("contactSubject");
